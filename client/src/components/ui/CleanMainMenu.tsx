@@ -76,9 +76,130 @@ export default function CleanMainMenu() {
         </div>
       </div>
 
-      {/* Main Content - Optimized for 1600x720 */}
-      <div className="flex items-center justify-center min-h-screen p-4">
-        <div className="text-center max-w-7xl w-full">
+      {/* Main Content - Split Layout for 1600x720 */}
+      <div className="flex items-center justify-between min-h-screen p-4">
+        
+        {/* Left Side - Preview Area with Character and Domino */}
+        <div className="flex-1 flex items-center justify-center pr-8">
+          <div className="relative">
+            {/* Character with Animation */}
+            <div className="mb-6">
+              <div className="relative">
+                <img 
+                  src="/images/character-higgs.png"
+                  alt="Higgs Character"
+                  className="w-40 h-52 object-contain mx-auto drop-shadow-2xl hover:scale-105 transition-transform duration-300"
+                />
+                {/* Character name badge */}
+                <div className="absolute -bottom-2 left-1/2 transform -translate-x-1/2 bg-gradient-to-r from-purple-600 to-purple-700 text-white px-3 py-1 rounded-full text-sm font-bold shadow-lg">
+                  Higgs
+                </div>
+              </div>
+            </div>
+            
+            {/* Domino Preview - Realistic Style */}
+            <div className="relative">
+              {/* Wooden Table Base */}
+              <div className="bg-gradient-to-br from-amber-700 to-amber-900 rounded-2xl p-6 border-4 shadow-2xl" style={{ borderColor: '#8B4513' }}>
+                <div className="text-center mb-4">
+                  <h3 className="text-amber-100 font-bold text-lg mb-2 drop-shadow-lg">Live Domino Preview</h3>
+                </div>
+                
+                {/* Green Felt Table */}
+                <div className="bg-gradient-to-br from-green-700 via-green-800 to-green-900 rounded-xl p-6 relative overflow-hidden shadow-inner border-2 border-green-600">
+                  {/* Felt texture overlay */}
+                  <div className="absolute inset-0 opacity-30" style={{
+                    backgroundImage: `repeating-radial-gradient(circle at 0 0, transparent 0, rgba(34, 197, 94, 0.1) 2px, transparent 4px)`
+                  }}></div>
+                  
+                  {/* Domino Chain Layout */}
+                  <div className="relative">
+                    {/* Center domino line */}
+                    <div className="flex items-center justify-center space-x-1 mb-2">
+                      {/* Domino [6|4] */}
+                      <div className="bg-gradient-to-b from-gray-50 to-gray-200 rounded-lg w-10 h-16 border-2 border-gray-400 flex flex-col items-center justify-between py-1 shadow-lg transform rotate-3">
+                        <div className="flex-1 flex items-center justify-center">
+                          <div className="grid grid-cols-2 gap-1">
+                            <div className="w-1.5 h-1.5 bg-black rounded-full"></div>
+                            <div className="w-1.5 h-1.5 bg-black rounded-full"></div>
+                            <div className="w-1.5 h-1.5 bg-black rounded-full"></div>
+                            <div className="w-1.5 h-1.5 bg-black rounded-full"></div>
+                            <div className="w-1.5 h-1.5 bg-black rounded-full"></div>
+                            <div className="w-1.5 h-1.5 bg-black rounded-full"></div>
+                          </div>
+                        </div>
+                        <div className="w-full h-px bg-gray-400"></div>
+                        <div className="flex-1 flex items-center justify-center">
+                          <div className="grid grid-cols-2 gap-1">
+                            <div className="w-1.5 h-1.5 bg-black rounded-full"></div>
+                            <div className="w-1.5 h-1.5 bg-black rounded-full"></div>
+                            <div className="w-1.5 h-1.5 bg-black rounded-full"></div>
+                            <div className="w-1.5 h-1.5 bg-black rounded-full"></div>
+                          </div>
+                        </div>
+                      </div>
+                      
+                      {/* Domino [4|2] */}
+                      <div className="bg-gradient-to-b from-gray-50 to-gray-200 rounded-lg w-10 h-16 border-2 border-gray-400 flex flex-col items-center justify-between py-1 shadow-lg">
+                        <div className="flex-1 flex items-center justify-center">
+                          <div className="grid grid-cols-2 gap-1">
+                            <div className="w-1.5 h-1.5 bg-black rounded-full"></div>
+                            <div className="w-1.5 h-1.5 bg-black rounded-full"></div>
+                            <div className="w-1.5 h-1.5 bg-black rounded-full"></div>
+                            <div className="w-1.5 h-1.5 bg-black rounded-full"></div>
+                          </div>
+                        </div>
+                        <div className="w-full h-px bg-gray-400"></div>
+                        <div className="flex-1 flex items-center justify-center">
+                          <div className="grid grid-cols-1 gap-1">
+                            <div className="w-1.5 h-1.5 bg-black rounded-full"></div>
+                            <div className="w-1.5 h-1.5 bg-black rounded-full"></div>
+                          </div>
+                        </div>
+                      </div>
+
+                      {/* Domino [2|5] */}
+                      <div className="bg-gradient-to-b from-gray-50 to-gray-200 rounded-lg w-10 h-16 border-2 border-gray-400 flex flex-col items-center justify-between py-1 shadow-lg transform -rotate-2">
+                        <div className="flex-1 flex items-center justify-center">
+                          <div className="grid grid-cols-1 gap-1">
+                            <div className="w-1.5 h-1.5 bg-black rounded-full"></div>
+                            <div className="w-1.5 h-1.5 bg-black rounded-full"></div>
+                          </div>
+                        </div>
+                        <div className="w-full h-px bg-gray-400"></div>
+                        <div className="flex-1 flex items-center justify-center">
+                          <div className="grid grid-cols-2 gap-1">
+                            <div className="w-1.5 h-1.5 bg-black rounded-full"></div>
+                            <div className="w-1.5 h-1.5 bg-black rounded-full"></div>
+                            <div className="w-1.5 h-1.5 bg-black rounded-full"></div>
+                            <div className="w-1.5 h-1.5 bg-black rounded-full"></div>
+                            <div className="w-1.5 h-1.5 bg-black rounded-full ml-1"></div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+
+                    {/* Player's hand preview */}
+                    <div className="flex items-center justify-center space-x-1 mt-4">
+                      <div className="text-xs text-green-200 opacity-75">Your Hand:</div>
+                      {/* Mini dominos */}
+                      {[1,2,3,4].map((i) => (
+                        <div key={i} className="bg-gradient-to-b from-gray-100 to-gray-300 rounded w-6 h-8 border border-gray-400 shadow-sm transform hover:scale-110 transition-transform cursor-pointer"></div>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+                
+                {/* Decorative corner gems */}
+                <div className="absolute -top-1 -right-1 w-4 h-4 bg-gradient-to-br from-yellow-300 to-yellow-500 rounded-full animate-pulse shadow-lg"></div>
+                <div className="absolute -bottom-1 -left-1 w-3 h-3 bg-gradient-to-br from-red-400 to-red-600 rounded-full animate-pulse shadow-lg"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* Right Side - Game Options */}
+        <div className="flex-1 text-center max-w-4xl">
           
           {/* Game Title - More Compact for landscape */}
           <div className="mb-4">
@@ -277,6 +398,7 @@ export default function CleanMainMenu() {
             </div>
           </div>
         </div>
+        
       </div>
     </div>
   );
