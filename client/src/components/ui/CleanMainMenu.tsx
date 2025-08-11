@@ -198,8 +198,8 @@ export default function CleanMainMenu() {
           </div>
         </div>
 
-        {/* Right Side - Game Options */}
-        <div className="flex-1 flex flex-col justify-center items-end pr-8">
+        {/* Center - Game Options */}
+        <div className="flex-1 flex flex-col justify-center items-center">
           <div className="w-full max-w-lg">
             {/* Game Title - Compact for landscape */}
             <div className="mb-4 text-center">
