@@ -3,7 +3,7 @@ import { Button } from './button';
 import { Card } from './card';
 import { useDominoGame } from '../../lib/stores/useDominoGame';
 import { usePlayerData } from '../../lib/stores/usePlayerData';
-import { calculateLevel } from '../../lib/domino/xpSystem';
+import XPSystem from '../../lib/domino/xpSystem';
 
 interface OpeningScreenProps {
   onComplete: () => void;
@@ -122,7 +122,7 @@ export default function OpeningScreen({ onComplete }: OpeningScreenProps) {
               {/* Info singkat player */}
               <div className="flex justify-center items-center space-x-6 mt-4 text-sm">
                 <div className="bg-amber-700/50 rounded-lg px-3 py-1">
-                  Level {calculateLevel(profile.xp)}
+                  Level {XPSystem.calculateLevelFromXP(profile.xp)}
                 </div>
                 <div className="bg-yellow-600/50 rounded-lg px-3 py-1">
                   🪙 {profile.coins.toLocaleString()}
