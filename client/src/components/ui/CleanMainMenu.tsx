@@ -5,7 +5,7 @@ import { useDominoGame } from "../../lib/stores/useDominoGame";
 import { usePlayerData } from "../../lib/stores/usePlayerData";
 import PlayerProfile from "./PlayerProfile";
 import CasualModeSelect from "./CasualModeSelect";
-import CasualGameBoard from "./CasualGameBoard";
+import RealisticCasualGameBoard from "./RealisticCasualGameBoard";
 // import XPSystem from "../../lib/domino/xpSystem";
 
 export default function CleanMainMenu() {
@@ -24,7 +24,7 @@ export default function CleanMainMenu() {
 
   // Handle game state changes
   if (gameState === 'playing') {
-    return <CasualGameBoard />;
+    return <RealisticCasualGameBoard />;
   }
 
   if (currentView === 'casual-select') {
