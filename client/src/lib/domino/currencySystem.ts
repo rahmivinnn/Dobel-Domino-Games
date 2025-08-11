@@ -144,18 +144,18 @@ export class CurrencySystem {
     }
   ];
 
-  static earnCoins(source: keyof typeof CurrencySystem.COIN_SOURCES, ...params: any[]): number {
+  static earnCoins(source: keyof typeof CurrencySystem.COIN_SOURCES, ...params: number[]): number {
     const sourceFunction = this.COIN_SOURCES[source];
     if (typeof sourceFunction === 'function') {
-      return sourceFunction(...params);
+      return sourceFunction.apply(null, params);
     }
     return sourceFunction as number;
   }
 
-  static earnGems(source: keyof typeof CurrencySystem.GEM_SOURCES, ...params: any[]): number {
+  static earnGems(source: keyof typeof CurrencySystem.GEM_SOURCES, ...params: number[]): number {
     const sourceFunction = this.GEM_SOURCES[source];
     if (typeof sourceFunction === 'function') {
-      return sourceFunction(...params);
+      return sourceFunction.apply(null, params);
     }
     return sourceFunction as number;
   }

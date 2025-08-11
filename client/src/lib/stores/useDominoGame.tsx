@@ -33,6 +33,7 @@ interface DominoGameState {
   gameState: GameState;
   gameMode: GameMode;
   currentSession: GameSession | null;
+  currentGame: { gameMode: GameMode; startTime: Date } | null;
   selectedTile: string | null;
   hoveredTile: string | null;
   
@@ -40,7 +41,7 @@ interface DominoGameState {
   setGameState: (state: GameState) => void;
   setGameMode: (mode: GameMode) => void;
   startNewGame: (mode: GameMode) => void;
-  endGame: () => void;
+  endGame: (winner?: string, playerScore?: number, aiScore?: number) => void;
   selectTile: (tileId: string) => void;
   placeTile: (tileId: string, position: [number, number, number]) => void;
   nextTurn: () => void;
@@ -86,6 +87,7 @@ export const useDominoGame = create<DominoGameState>((set, get) => ({
   gameState: 'menu',
   gameMode: 'casual',
   currentSession: null,
+  currentGame: null,
   selectedTile: null,
   hoveredTile: null,
 
@@ -100,6 +102,12 @@ export const useDominoGame = create<DominoGameState>((set, get) => ({
   startNewGame: (mode: GameMode) => {
     const allTiles = generateDominoSet();
     const shuffledTiles = shuffle(allTiles);
+    
+    set({
+      gameState: 'playing',
+      gameMode: mode,
+      currentGame: { gameMode: mode, startTime: new Date() }
+    });
     
     // Deal 7 tiles to each player
     const playerTiles = shuffledTiles.slice(0, 7).map((tile, index) => ({
@@ -145,11 +153,12 @@ export const useDominoGame = create<DominoGameState>((set, get) => ({
     });
   },
 
-  endGame: () => {
+  endGame: (winner?: string, playerScore?: number, aiScore?: number) => {
     const state = get();
     if (state.currentSession) {
       set({
-        gameState: 'ended',
+        gameState: winner === 'menu' ? 'menu' : 'ended',
+        currentGame: null,
         currentSession: {
           ...state.currentSession,
           gameEnded: true

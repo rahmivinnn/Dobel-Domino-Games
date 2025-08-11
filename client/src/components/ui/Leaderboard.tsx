@@ -1,265 +1,277 @@
-import { useState, useEffect } from "react";
+import React, { useState, useEffect } from 'react';
 import { Button } from "./button";
 import { Card, CardContent, CardHeader, CardTitle } from "./card";
 import { Badge } from "./badge";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "./tabs";
 import { usePlayerData } from "../../lib/stores/usePlayerData";
-import { RankingSystem } from "../../lib/domino/rankingSystem";
-import { Trophy, Crown, Medal, Star, X, Users } from "lucide-react";
+import { Trophy, Medal, Crown, Star, X, Users, Target } from "lucide-react";
+
+interface LeaderboardEntry {
+  rank: number;
+  username: string;
+  level: number;
+  rankPoints: number;
+  tier: string;
+  totalWins: number;
+  winRate: number;
+  avatar: string;
+}
 
 interface LeaderboardProps {
   onClose: () => void;
 }
 
-interface LeaderboardPlayer {
-  id: string;
-  username: string;
-  rank: string;
-  rankPoints: number;
-  level: number;
-  totalWins: number;
-  totalGamesPlayed: number;
-  avatar: string;
-}
-
 export default function Leaderboard({ onClose }: LeaderboardProps) {
   const { profile } = usePlayerData();
-  const [leaderboardData, setLeaderboardData] = useState<LeaderboardPlayer[]>([]);
-  const [selectedTab, setSelectedTab] = useState<'all' | 'bronze' | 'silver' | 'gold' | 'platinum' | 'diamond' | 'master' | 'legend'>('all');
+  const [selectedTab, setSelectedTab] = useState<'global' | 'seasonal' | 'friends'>('global');
+  const [leaderboardData, setLeaderboardData] = useState<LeaderboardEntry[]>([]);
 
-  // Generate mock leaderboard data
+  // Mock leaderboard data (in real app, this would come from API)
   useEffect(() => {
-    const generateMockData = (): LeaderboardPlayer[] => {
-      const mockPlayers: LeaderboardPlayer[] = [];
-      
-      // Generate top players with realistic data
-      const names = [
-        'DominoMaster', 'TileKing', 'DoubleSix', 'ChainReaction', 'PipCounter',
-        'BlockBuster', 'EndGame', 'TileStorm', 'DominoWiz', 'MatchPoint',
-        'TileTitan', 'PipPro', 'ChainLord', 'BlockMaster', 'TileForce',
-        'DominoAce', 'SixSpot', 'TileRush', 'PipStorm', 'ChainBreaker'
-      ];
+    const mockData: LeaderboardEntry[] = [
+      { rank: 1, username: "DominoMaster", level: 45, rankPoints: 2850, tier: "Legend", totalWins: 342, winRate: 87, avatar: "👑" },
+      { rank: 2, username: "TileKing", level: 41, rankPoints: 2730, tier: "Diamond", totalWins: 298, winRate: 84, avatar: "🥷" },
+      { rank: 3, username: "DoubleAgent", level: 38, rankPoints: 2650, tier: "Diamond", totalWins: 276, winRate: 82, avatar: "🤖" },
+      { rank: 4, username: "QuickPlay", level: 36, rankPoints: 2480, tier: "Diamond", totalWins: 245, winRate: 79, avatar: "🧙" },
+      { rank: 5, username: "SixSix", level: 34, rankPoints: 2350, tier: "Platinum", totalWins: 223, winRate: 77, avatar: "👑" },
+      { rank: 6, username: "BlockChain", level: 32, rankPoints: 2200, tier: "Platinum", totalWins: 201, winRate: 75, avatar: "🥷" },
+      { rank: 7, username: "DoubleTrouble", level: 30, rankPoints: 2100, tier: "Platinum", totalWins: 189, winRate: 73, avatar: "🤖" },
+      { rank: 8, username: "PointCounter", level: 28, rankPoints: 1950, tier: "Gold", totalWins: 167, winRate: 71, avatar: "🧙" },
+      { rank: 9, username: "FastFinish", level: 26, rankPoints: 1850, tier: "Gold", totalWins: 145, winRate: 69, avatar: "👑" },
+      { rank: 10, username: "TileMaster", level: 25, rankPoints: 1750, tier: "Gold", totalWins: 134, winRate: 67, avatar: "🥷" },
+      // Add current player if not in top 10
+      ...(profile.rankPoints < 1750 ? [{
+        rank: 47,
+        username: profile.username || "You",
+        level: profile.level,
+        rankPoints: profile.rankPoints,
+        tier: profile.rank,
+        totalWins: profile.totalWins,
+        winRate: profile.totalGamesPlayed > 0 ? Math.round((profile.totalWins / profile.totalGamesPlayed) * 100) : 0,
+        avatar: "👤"
+      }] : [])
+    ];
 
-      for (let i = 0; i < 100; i++) {
-        const rankPoints = Math.max(0, 3500 - (i * 35) + Math.random() * 50);
-        const rank = RankingSystem.getRankFromPoints(rankPoints);
-        const totalGames = Math.floor(50 + Math.random() * 200);
-        const winRate = Math.max(0.3, 0.9 - (i * 0.005) + Math.random() * 0.1);
-        const totalWins = Math.floor(totalGames * winRate);
-
-        mockPlayers.push({
-          id: `player_${i}`,
-          username: i === 0 ? profile.username : `${names[i % names.length]}${Math.floor(Math.random() * 999)}`,
-          rank: rank.name,
-          rankPoints: Math.floor(rankPoints),
-          level: Math.floor(1 + rankPoints / 100),
-          totalWins,
-          totalGamesPlayed: totalGames,
-          avatar: 'default'
-        });
-      }
-
-      // Ensure current player is in the list with their actual data
-      const playerIndex = mockPlayers.findIndex(p => p.username === profile.username);
-      if (playerIndex !== -1) {
-        mockPlayers[playerIndex] = {
-          id: profile.id,
-          username: profile.username,
-          rank: profile.rank,
-          rankPoints: profile.rankPoints,
-          level: profile.level,
-          totalWins: profile.totalWins,
-          totalGamesPlayed: profile.totalGamesPlayed,
-          avatar: profile.avatar
-        };
-      }
-
-      return mockPlayers.sort((a, b) => b.rankPoints - a.rankPoints);
-    };
-
-    setLeaderboardData(generateMockData());
+    setLeaderboardData(mockData);
   }, [profile]);
 
-  const filteredData = selectedTab === 'all' 
-    ? leaderboardData 
-    : leaderboardData.filter(player => player.rank.toLowerCase() === selectedTab);
-
-  const getPositionIcon = (position: number) => {
-    switch (position) {
-      case 1: return <Crown className="h-5 w-5 text-yellow-400" />;
-      case 2: return <Medal className="h-5 w-5 text-gray-300" />;
-      case 3: return <Medal className="h-5 w-5 text-orange-400" />;
-      default: return <span className="text-gray-400">#{position}</span>;
+  // Get rank icon based on position
+  const getRankIcon = (rank: number) => {
+    switch (rank) {
+      case 1:
+        return <Crown className="w-6 h-6 text-yellow-500" />;
+      case 2:
+        return <Medal className="w-6 h-6 text-gray-400" />;
+      case 3:
+        return <Medal className="w-6 h-6 text-orange-600" />;
+      default:
+        return <span className="w-6 h-6 flex items-center justify-center font-bold text-gray-600">#{rank}</span>;
     }
   };
 
-  const getRankIcon = (rank: string) => {
-    const tier = RankingSystem.RANK_TIERS.find(t => t.name === rank);
-    return tier ? tier.icon : '🥉';
+  // Get tier color
+  const getTierColor = (tier: string) => {
+    switch (tier.toLowerCase()) {
+      case 'legend':
+        return 'bg-gradient-to-r from-red-500 to-pink-500';
+      case 'diamond':
+        return 'bg-gradient-to-r from-cyan-400 to-blue-500';
+      case 'platinum':
+        return 'bg-gradient-to-r from-gray-300 to-gray-500';
+      case 'gold':
+        return 'bg-gradient-to-r from-yellow-400 to-orange-500';
+      case 'silver':
+        return 'bg-gradient-to-r from-gray-200 to-gray-400';
+      default:
+        return 'bg-gradient-to-r from-orange-400 to-red-500';
+    }
   };
 
-  const playerPosition = leaderboardData.findIndex(p => p.username === profile.username) + 1;
+  // Render leaderboard entry
+  const renderLeaderboardEntry = (entry: LeaderboardEntry) => {
+    const isCurrentPlayer = entry.username === profile.username || entry.username === "You";
 
-  return (
-    <Card className="w-full max-w-6xl bg-black bg-opacity-90 border-orange-500 text-white max-h-[90vh] overflow-hidden">
-      <CardHeader className="border-b border-gray-700">
-        <div className="flex items-center justify-between">
-          <CardTitle className="text-2xl flex items-center gap-2">
-            <Trophy className="h-6 w-6 text-orange-400" />
-            Leaderboard
-          </CardTitle>
-          <Button variant="outline" size="sm" onClick={onClose}>
-            <X className="h-4 w-4" />
-          </Button>
-        </div>
-        
-        {/* Player's Current Position */}
-        <Card className="bg-gray-800 border-yellow-500 mt-4">
-          <CardContent className="p-4">
-            <div className="flex items-center justify-between">
-              <div className="flex items-center gap-3">
-                <div className="w-12 h-12 bg-gradient-to-br from-yellow-400 to-orange-500 rounded-full flex items-center justify-center">
-                  <span className="text-xl">👤</span>
-                </div>
-                <div>
-                  <h3 className="font-bold">{profile.username}</h3>
-                  <p className="text-sm text-gray-400">Your Position: #{playerPosition}</p>
-                </div>
-              </div>
-              <div className="flex items-center gap-4">
-                <div className="text-center">
-                  <p className="text-sm text-gray-400">Rank Points</p>
-                  <p className="font-bold">{profile.rankPoints}</p>
-                </div>
-                <Badge variant="outline" className="border-orange-400 text-orange-400">
-                  {getRankIcon(profile.rank)} {profile.rank}
-                </Badge>
-              </div>
-            </div>
-          </CardContent>
-        </Card>
-      </CardHeader>
-
-      <CardContent className="p-6 overflow-y-auto max-h-[calc(90vh-200px)]">
-        
-        {/* Rank Filter Tabs */}
-        <Tabs value={selectedTab} onValueChange={(value) => setSelectedTab(value as any)}>
-          <TabsList className="grid grid-cols-8 gap-1 bg-gray-800 p-1 mb-6">
-            <TabsTrigger value="all" className="text-xs">All</TabsTrigger>
-            {RankingSystem.RANK_TIERS.map((tier) => (
-              <TabsTrigger 
-                key={tier.name.toLowerCase()}
-                value={tier.name.toLowerCase()}
-                className="text-xs flex items-center gap-1"
-              >
-                <span>{tier.icon}</span>
-                <span className="hidden md:inline">{tier.name}</span>
-              </TabsTrigger>
-            ))}
-          </TabsList>
-
-          {/* Leaderboard Table */}
-          <div className="space-y-2">
-            {filteredData.slice(0, 50).map((player, index) => {
-              const globalPosition = selectedTab === 'all' 
-                ? index + 1 
-                : leaderboardData.findIndex(p => p.id === player.id) + 1;
-              
-              const isCurrentPlayer = player.username === profile.username;
-              const winRate = player.totalGamesPlayed > 0 
-                ? Math.round((player.totalWins / player.totalGamesPlayed) * 100) 
-                : 0;
-
-              return (
-                <Card 
-                  key={player.id} 
-                  className={`bg-gray-800 border-gray-600 transition-colors ${
-                    isCurrentPlayer ? 'border-yellow-500 bg-yellow-900 bg-opacity-20' : 'hover:border-gray-500'
-                  }`}
-                >
-                  <CardContent className="p-4">
-                    <div className="flex items-center justify-between">
-                      
-                      {/* Position & Player Info */}
-                      <div className="flex items-center gap-4">
-                        <div className="flex items-center justify-center w-12">
-                          {getPositionIcon(globalPosition)}
-                        </div>
-                        
-                        <div className="w-10 h-10 bg-gradient-to-br from-gray-600 to-gray-700 rounded-full flex items-center justify-center">
-                          <span>👤</span>
-                        </div>
-                        
-                        <div>
-                          <h3 className={`font-bold ${isCurrentPlayer ? 'text-yellow-400' : ''}`}>
-                            {player.username}
-                            {isCurrentPlayer && <span className="ml-2 text-sm">(You)</span>}
-                          </h3>
-                          <p className="text-sm text-gray-400">Level {player.level}</p>
-                        </div>
-                      </div>
-
-                      {/* Stats */}
-                      <div className="flex items-center gap-6">
-                        <div className="text-center">
-                          <p className="text-sm text-gray-400">Rank Points</p>
-                          <p className="font-bold">{player.rankPoints.toLocaleString()}</p>
-                        </div>
-                        
-                        <div className="text-center">
-                          <p className="text-sm text-gray-400">Win Rate</p>
-                          <p className="font-bold text-green-400">{winRate}%</p>
-                        </div>
-                        
-                        <div className="text-center">
-                          <p className="text-sm text-gray-400">Games</p>
-                          <p className="font-bold">{player.totalGamesPlayed}</p>
-                        </div>
-                        
-                        <Badge 
-                          variant="outline" 
-                          className={`${
-                            RankingSystem.RANK_TIERS.find(t => t.name === player.rank)?.name === 'Legend' 
-                              ? 'border-red-400 text-red-400'
-                              : RankingSystem.RANK_TIERS.find(t => t.name === player.rank)?.name === 'Master'
-                              ? 'border-purple-400 text-purple-400'
-                              : 'border-orange-400 text-orange-400'
-                          }`}
-                        >
-                          {getRankIcon(player.rank)} {player.rank}
-                        </Badge>
-                      </div>
-                    </div>
-                  </CardContent>
-                </Card>
-              );
-            })}
+    return (
+      <Card 
+        key={`${entry.rank}-${entry.username}`}
+        className={`mb-3 transition-all duration-200 hover:scale-102 ${
+          isCurrentPlayer ? 'border-2 border-blue-400 bg-blue-50' : 'bg-white'
+        }`}
+      >
+        <CardContent className="flex items-center p-4">
+          {/* Rank */}
+          <div className="flex items-center justify-center w-12 h-12 mr-4">
+            {getRankIcon(entry.rank)}
           </div>
 
-          {filteredData.length === 0 && (
-            <div className="text-center py-12 text-gray-400">
-              <Users className="h-16 w-16 mx-auto mb-4 opacity-50" />
-              <p>No players found in this rank.</p>
-              <p className="text-sm">Play ranked games to see more players!</p>
+          {/* Avatar */}
+          <div className="w-10 h-10 rounded-full bg-gradient-to-br from-blue-400 to-purple-500 flex items-center justify-center text-white font-bold mr-4">
+            <span className="text-lg">{entry.avatar}</span>
+          </div>
+
+          {/* Player Info */}
+          <div className="flex-1">
+            <div className="flex items-center gap-2 mb-1">
+              <h3 className={`font-semibold ${isCurrentPlayer ? 'text-blue-600' : 'text-gray-800'}`}>
+                {entry.username}
+                {isCurrentPlayer && <span className="text-sm text-blue-500 ml-1">(You)</span>}
+              </h3>
+              <Badge 
+                variant="outline" 
+                className={`text-white border-none ${getTierColor(entry.tier)}`}
+              >
+                {entry.tier}
+              </Badge>
             </div>
-          )}
+            
+            <div className="flex items-center gap-4 text-sm text-gray-600">
+              <span className="flex items-center gap-1">
+                <Star className="w-3 h-3" />
+                Level {entry.level}
+              </span>
+              <span className="flex items-center gap-1">
+                <Trophy className="w-3 h-3" />
+                {entry.rankPoints} RP
+              </span>
+              <span className="flex items-center gap-1">
+                <Target className="w-3 h-3" />
+                {entry.winRate}% WR
+              </span>
+            </div>
+          </div>
+
+          {/* Stats */}
+          <div className="text-right">
+            <div className="text-lg font-bold text-green-600">{entry.totalWins}</div>
+            <div className="text-xs text-gray-500">Wins</div>
+          </div>
+        </CardContent>
+      </Card>
+    );
+  };
+
+  return (
+    <Card className="w-full max-w-2xl max-h-[90vh] overflow-hidden bg-gradient-to-b from-indigo-900 to-purple-900 text-white">
+      <CardHeader className="relative">
+        <Button
+          variant="ghost"
+          size="sm"
+          onClick={onClose}
+          className="absolute top-2 right-2 text-white hover:bg-white hover:bg-opacity-20"
+        >
+          <X className="w-4 h-4" />
+        </Button>
+        
+        <div className="text-center">
+          <CardTitle className="text-2xl flex items-center justify-center">
+            <Trophy className="w-6 h-6 mr-2" />
+            Leaderboard
+          </CardTitle>
+          
+          {/* Current player rank preview */}
+          <div className="mt-4 bg-white bg-opacity-10 rounded-lg p-3">
+            <div className="text-sm opacity-80 mb-1">Your Current Rank</div>
+            <div className="flex items-center justify-center gap-4">
+              <div className="flex items-center gap-2">
+                <Badge className={`${getTierColor(profile.rank)} text-white border-none`}>
+                  {profile.rank}
+                </Badge>
+                <span className="font-semibold">{profile.rankPoints} RP</span>
+              </div>
+              <div className="text-sm opacity-80">
+                Level {profile.level}
+              </div>
+            </div>
+          </div>
+        </div>
+      </CardHeader>
+
+      <CardContent className="overflow-y-auto max-h-[70vh]">
+        <Tabs value={selectedTab} onValueChange={(value) => setSelectedTab(value as any)} className="w-full">
+          <TabsList className="grid w-full grid-cols-3 mb-6">
+            <TabsTrigger value="global" className="flex items-center gap-2">
+              <Users className="w-4 h-4" />
+              Global
+            </TabsTrigger>
+            <TabsTrigger value="seasonal" className="flex items-center gap-2">
+              <Trophy className="w-4 h-4" />
+              Seasonal
+            </TabsTrigger>
+            <TabsTrigger value="friends" className="flex items-center gap-2">
+              <Star className="w-4 h-4" />
+              Friends
+            </TabsTrigger>
+          </TabsList>
+
+          <TabsContent value="global" className="space-y-4">
+            <div className="flex items-center justify-between mb-4">
+              <h3 className="text-lg font-semibold">Global Rankings</h3>
+              <Badge variant="outline" className="text-gray-300 border-gray-300">
+                {leaderboardData.length} Players
+              </Badge>
+            </div>
+            
+            <div className="space-y-0">
+              {leaderboardData.slice(0, 10).map(renderLeaderboardEntry)}
+              
+              {/* Show current player if not in top 10 */}
+              {leaderboardData.length > 10 && leaderboardData[leaderboardData.length - 1].rank > 10 && (
+                <>
+                  <div className="text-center py-2">
+                    <span className="text-sm text-gray-400">...</span>
+                  </div>
+                  {renderLeaderboardEntry(leaderboardData[leaderboardData.length - 1])}
+                </>
+              )}
+            </div>
+          </TabsContent>
+
+          <TabsContent value="seasonal" className="space-y-4">
+            <div className="text-center py-8">
+              <Trophy className="w-16 h-16 text-yellow-500 mx-auto mb-4" />
+              <h3 className="text-lg font-semibold mb-2">Season 2025 - Winter</h3>
+              <p className="text-gray-300 mb-4">
+                Seasonal rankings reset every 3 months. Compete for exclusive rewards!
+              </p>
+              <Badge variant="outline" className="text-yellow-300 border-yellow-300">
+                23 days remaining
+              </Badge>
+            </div>
+            
+            <div className="space-y-0">
+              {leaderboardData.slice(0, 10).map((entry) => 
+                renderLeaderboardEntry({
+                  ...entry,
+                  rankPoints: Math.floor(entry.rankPoints * 0.8) // Seasonal points slightly lower
+                })
+              )}
+            </div>
+          </TabsContent>
+
+          <TabsContent value="friends" className="space-y-4">
+            <div className="text-center py-8">
+              <Users className="w-16 h-16 text-blue-400 mx-auto mb-4" />
+              <h3 className="text-lg font-semibold mb-2">Friends Leaderboard</h3>
+              <p className="text-gray-300 mb-4">
+                Add friends to see how you rank against them!
+              </p>
+              <Button variant="outline" className="text-blue-300 border-blue-300 hover:bg-blue-300 hover:text-black">
+                Add Friends
+              </Button>
+            </div>
+          </TabsContent>
         </Tabs>
 
-        {/* Season Info */}
-        <Card className="mt-6 bg-gray-800 border-blue-500">
-          <CardContent className="p-4">
-            <div className="flex items-center justify-between">
-              <div>
-                <h3 className="font-bold text-lg">Current Season</h3>
-                <p className="text-sm text-gray-400">Season resets in 15 days</p>
-              </div>
-              <div className="text-center">
-                <p className="text-sm text-gray-400">Season Rewards</p>
-                <p className="font-bold text-blue-400">Based on final rank</p>
-              </div>
-            </div>
-          </CardContent>
-        </Card>
+        {/* Season rewards preview */}
+        <div className="mt-6 p-4 bg-gradient-to-r from-yellow-600 to-orange-600 rounded-lg">
+          <h4 className="font-semibold mb-2">Season Rewards</h4>
+          <div className="text-sm">
+            <div>🏆 Top 1%: 1000 gems + Legendary avatar</div>
+            <div>🥇 Top 5%: 500 gems + Epic card skin</div>
+            <div>🥈 Top 10%: 250 gems + Rare background</div>
+            <div>🥉 Top 25%: 100 gems + Title badge</div>
+          </div>
+        </div>
       </CardContent>
     </Card>
   );

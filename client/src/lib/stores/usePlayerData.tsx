@@ -41,6 +41,7 @@ interface PlayerDataState {
   
   // Actions
   initializePlayer: () => void;
+  updateProfile: (updates: Partial<PlayerProfile>) => void;
   updateXP: (amount: number) => void;
   updateRankPoints: (amount: number) => void;
   updateCoins: (amount: number) => void;
@@ -100,6 +101,12 @@ export const usePlayerData = create<PlayerDataState>()(
           amount: i === 6 ? 25 : (i + 1) * 50
         }
       })),
+
+      updateProfile: (updates: Partial<PlayerProfile>) => {
+        set(state => ({
+          profile: { ...state.profile, ...updates }
+        }));
+      },
 
       initializePlayer: () => {
         const state = get();

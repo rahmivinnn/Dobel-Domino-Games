@@ -6,6 +6,9 @@ interface AudioState {
   successSound: HTMLAudioElement | null;
   isMuted: boolean;
   
+  // Initialization function
+  initAudio: () => void;
+  
   // Setter functions
   setBackgroundMusic: (music: HTMLAudioElement) => void;
   setHitSound: (sound: HTMLAudioElement) => void;
@@ -22,6 +25,10 @@ export const useAudio = create<AudioState>((set, get) => ({
   hitSound: null,
   successSound: null,
   isMuted: true, // Start muted by default
+  
+  initAudio: () => {
+    console.log("Audio system initialized");
+  },
   
   setBackgroundMusic: (music) => set({ backgroundMusic: music }),
   setHitSound: (sound) => set({ hitSound: sound }),

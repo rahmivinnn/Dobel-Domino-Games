@@ -1,9 +1,11 @@
+import React from 'react';
 import { Button } from "./button";
 import { Card, CardContent, CardHeader, CardTitle } from "./card";
 import { Badge } from "./badge";
 import { Progress } from "./progress";
 import { usePlayerData } from "../../lib/stores/usePlayerData";
-import { Coins, Gem, Trophy, Star, Calendar, Target, Award, X } from "lucide-react";
+import { calculateXPForNextLevel, calculateLevel } from "../../lib/domino/xpSystem";
+import { Coins, Gem, Trophy, Star, Calendar, Target, X } from "lucide-react";
 
 interface PlayerProfileProps {
   onClose: () => void;
@@ -11,218 +13,197 @@ interface PlayerProfileProps {
 
 export default function PlayerProfile({ onClose }: PlayerProfileProps) {
   const { profile } = usePlayerData();
-
+  
+  const currentLevel = calculateLevel(profile.xp);
+  const xpForNext = calculateXPForNextLevel(currentLevel);
+  const xpProgress = ((profile.xp - calculateXPForNextLevel(currentLevel - 1)) / 
+                     (xpForNext - calculateXPForNextLevel(currentLevel - 1))) * 100;
+  
   const winRate = profile.totalGamesPlayed > 0 
     ? Math.round((profile.totalWins / profile.totalGamesPlayed) * 100) 
     : 0;
 
   return (
-    <Card className="w-full max-w-4xl bg-black bg-opacity-90 border-yellow-500 text-white">
-      <CardHeader className="border-b border-gray-700">
-        <div className="flex items-center justify-between">
-          <CardTitle className="text-2xl">Player Profile</CardTitle>
-          <Button variant="outline" size="sm" onClick={onClose}>
-            <X className="h-4 w-4" />
-          </Button>
+    <Card className="w-full max-w-2xl max-h-[90vh] overflow-y-auto bg-gradient-to-b from-blue-900 to-blue-800 text-white">
+      <CardHeader className="relative">
+        <Button
+          variant="ghost"
+          size="sm"
+          onClick={onClose}
+          className="absolute top-2 right-2 text-white hover:bg-white hover:bg-opacity-20"
+        >
+          <X className="w-4 h-4" />
+        </Button>
+        
+        <div className="text-center space-y-4">
+          <div className="w-20 h-20 bg-gradient-to-br from-yellow-400 to-yellow-600 rounded-full mx-auto flex items-center justify-center">
+            <span className="text-2xl font-bold text-black">
+              {(profile.username || 'Player').charAt(0).toUpperCase()}
+            </span>
+          </div>
+          
+          <div>
+            <CardTitle className="text-2xl">{profile.username || 'Player'}</CardTitle>
+            <Badge variant="secondary" className="mt-2 bg-yellow-600 text-white">
+              {profile.rank} - Level {currentLevel}
+            </Badge>
+          </div>
         </div>
       </CardHeader>
 
-      <CardContent className="p-6">
-        <div className="grid grid-cols-2 gap-8">
-          
-          {/* Left Column - Basic Info */}
-          <div className="space-y-6">
-            <div className="text-center">
-              <div className="w-24 h-24 bg-gradient-to-br from-yellow-400 to-orange-500 rounded-full mx-auto mb-4 flex items-center justify-center">
-                <span className="text-3xl">👤</span>
-              </div>
-              <h2 className="text-2xl font-bold">{profile.username}</h2>
-              <Badge variant="outline" className="mt-2 border-yellow-400 text-yellow-400">
-                Level {profile.level}
-              </Badge>
-            </div>
-
-            {/* Level Progress */}
-            <Card className="bg-gray-800 border-gray-600">
-              <CardContent className="p-4">
-                <div className="flex justify-between items-center mb-2">
-                  <span>Level Progress</span>
-                  <span className="text-sm text-gray-400">
-                    {Math.max(0, 1000 - profile.xpToNextLevel)} / 1000 XP
-                  </span>
-                </div>
-                <Progress 
-                  value={Math.max(0, 100 - (profile.xpToNextLevel / 1000) * 100)} 
-                  className="h-3"
-                />
-              </CardContent>
-            </Card>
-
-            {/* Currency */}
-            <Card className="bg-gray-800 border-gray-600">
-              <CardContent className="p-4">
-                <h3 className="font-bold mb-3 flex items-center gap-2">
-                  <Coins className="h-5 w-5 text-yellow-400" />
-                  Currency
-                </h3>
-                <div className="space-y-2">
-                  <div className="flex justify-between">
-                    <span className="flex items-center gap-2">
-                      <Coins className="h-4 w-4 text-yellow-400" />
-                      Coins
-                    </span>
-                    <span className="font-bold">{profile.coins.toLocaleString()}</span>
-                  </div>
-                  <div className="flex justify-between">
-                    <span className="flex items-center gap-2">
-                      <Gem className="h-4 w-4 text-purple-400" />
-                      Gems
-                    </span>
-                    <span className="font-bold">{profile.gems.toLocaleString()}</span>
-                  </div>
-                </div>
-              </CardContent>
-            </Card>
-
-            {/* Login Info */}
-            <Card className="bg-gray-800 border-gray-600">
-              <CardContent className="p-4">
-                <h3 className="font-bold mb-3 flex items-center gap-2">
-                  <Calendar className="h-5 w-5 text-green-400" />
-                  Login Status
-                </h3>
-                <div className="space-y-2">
-                  <div className="flex justify-between">
-                    <span>Daily Streak</span>
-                    <span className="font-bold text-yellow-400">{profile.dailyLoginStreak} days</span>
-                  </div>
-                  <div className="flex justify-between">
-                    <span>Last Login</span>
-                    <span className="text-sm text-gray-400">
-                      {profile.lastLoginDate || 'Never'}
-                    </span>
-                  </div>
-                </div>
-              </CardContent>
-            </Card>
+      <CardContent className="space-y-6">
+        {/* XP Progress */}
+        <div className="space-y-2">
+          <div className="flex justify-between items-center">
+            <span className="text-sm font-medium">Experience Points</span>
+            <span className="text-sm">{profile.xp} / {xpForNext} XP</span>
           </div>
-
-          {/* Right Column - Stats & Achievements */}
-          <div className="space-y-6">
-            
-            {/* Rank Info */}
-            <Card className="bg-gray-800 border-gray-600">
-              <CardContent className="p-4">
-                <h3 className="font-bold mb-3 flex items-center gap-2">
-                  <Trophy className="h-5 w-5 text-orange-400" />
-                  Ranking
-                </h3>
-                <div className="space-y-3">
-                  <div className="text-center">
-                    <Badge 
-                      variant="outline" 
-                      className="text-lg px-4 py-2 border-orange-400 text-orange-400"
-                    >
-                      {profile.rank}
-                    </Badge>
-                    <p className="text-sm text-gray-400 mt-1">
-                      {profile.rankPoints} Rank Points
-                    </p>
-                  </div>
-                  <div className="flex justify-between">
-                    <span>Seasonal Rank</span>
-                    <Badge variant="secondary">{profile.seasonalRank}</Badge>
-                  </div>
-                </div>
-              </CardContent>
-            </Card>
-
-            {/* Game Statistics */}
-            <Card className="bg-gray-800 border-gray-600">
-              <CardContent className="p-4">
-                <h3 className="font-bold mb-3 flex items-center gap-2">
-                  <Target className="h-5 w-5 text-blue-400" />
-                  Game Statistics
-                </h3>
-                <div className="space-y-2">
-                  <div className="flex justify-between">
-                    <span>Games Played</span>
-                    <span className="font-bold">{profile.totalGamesPlayed}</span>
-                  </div>
-                  <div className="flex justify-between">
-                    <span>Wins</span>
-                    <span className="font-bold text-green-400">{profile.totalWins}</span>
-                  </div>
-                  <div className="flex justify-between">
-                    <span>Losses</span>
-                    <span className="font-bold text-red-400">{profile.totalLosses}</span>
-                  </div>
-                  <div className="flex justify-between">
-                    <span>Win Rate</span>
-                    <span className="font-bold">{winRate}%</span>
-                  </div>
-                </div>
-              </CardContent>
-            </Card>
-
-            {/* Premium Status */}
-            <Card className="bg-gray-800 border-gray-600">
-              <CardContent className="p-4">
-                <h3 className="font-bold mb-3 flex items-center gap-2">
-                  <Star className="h-5 w-5 text-purple-400" />
-                  Premium Status
-                </h3>
-                <div className="text-center">
-                  {profile.isPremiumMember ? (
-                    <div>
-                      <Badge variant="outline" className="border-purple-400 text-purple-400 mb-2">
-                        Premium Member
-                      </Badge>
-                      <p className="text-sm text-gray-400">
-                        Expires: {profile.premiumExpiry}
-                      </p>
-                    </div>
-                  ) : (
-                    <div>
-                      <Badge variant="outline" className="border-gray-500 text-gray-400 mb-2">
-                        Free Member
-                      </Badge>
-                      <Button variant="outline" size="sm" className="border-purple-400 text-purple-400">
-                        Upgrade to Premium
-                      </Button>
-                    </div>
-                  )}
-                </div>
-              </CardContent>
-            </Card>
-
-            {/* Achievements */}
-            <Card className="bg-gray-800 border-gray-600">
-              <CardContent className="p-4">
-                <h3 className="font-bold mb-3 flex items-center gap-2">
-                  <Award className="h-5 w-5 text-yellow-400" />
-                  Achievements
-                </h3>
-                <div className="space-y-2">
-                  {profile.achievements.length > 0 ? (
-                    profile.achievements.map((achievement, index) => (
-                      <Badge key={index} variant="outline" className="mr-2 mb-2">
-                        {achievement}
-                      </Badge>
-                    ))
-                  ) : (
-                    <p className="text-gray-400 text-sm">No achievements yet. Keep playing!</p>
-                  )}
-                </div>
-              </CardContent>
-            </Card>
+          <Progress value={xpProgress} className="h-3" />
+          <div className="text-center text-sm text-gray-300">
+            {xpForNext - profile.xp} XP to Level {currentLevel + 1}
           </div>
         </div>
 
-        <div className="mt-8 flex justify-center">
-          <Button onClick={onClose} className="px-8">
-            Close Profile
-          </Button>
+        {/* Currencies */}
+        <div className="grid grid-cols-2 gap-4">
+          <Card className="bg-yellow-600 text-white">
+            <CardContent className="flex items-center p-4">
+              <Coins className="w-8 h-8 mr-3" />
+              <div>
+                <div className="text-2xl font-bold">{profile.coins.toLocaleString()}</div>
+                <div className="text-sm opacity-80">Coins</div>
+              </div>
+            </CardContent>
+          </Card>
+          
+          <Card className="bg-purple-600 text-white">
+            <CardContent className="flex items-center p-4">
+              <Gem className="w-8 h-8 mr-3" />
+              <div>
+                <div className="text-2xl font-bold">{profile.gems.toLocaleString()}</div>
+                <div className="text-sm opacity-80">Gems</div>
+              </div>
+            </CardContent>
+          </Card>
+        </div>
+
+        {/* Ranking Info */}
+        <Card className="bg-gradient-to-r from-orange-500 to-red-500 text-white">
+          <CardContent className="p-4">
+            <div className="flex items-center justify-between">
+              <div className="flex items-center">
+                <Trophy className="w-8 h-8 mr-3" />
+                <div>
+                  <div className="text-xl font-bold">{profile.rankPoints} RP</div>
+                  <div className="text-sm opacity-80">{profile.rank} Rank</div>
+                </div>
+              </div>
+              <div className="text-right">
+                <div className="text-sm opacity-80">Seasonal Rank</div>
+                <div className="font-semibold">{profile.seasonalRank}</div>
+              </div>
+            </div>
+          </CardContent>
+        </Card>
+
+        {/* Game Statistics */}
+        <div>
+          <h3 className="text-lg font-semibold mb-3 flex items-center">
+            <Target className="w-5 h-5 mr-2" />
+            Game Statistics
+          </h3>
+          
+          <div className="grid grid-cols-2 gap-4">
+            <div className="bg-white bg-opacity-10 rounded-lg p-3 text-center">
+              <div className="text-2xl font-bold text-green-400">{profile.totalWins}</div>
+              <div className="text-sm">Wins</div>
+            </div>
+            <div className="bg-white bg-opacity-10 rounded-lg p-3 text-center">
+              <div className="text-2xl font-bold text-red-400">{profile.totalLosses}</div>
+              <div className="text-sm">Losses</div>
+            </div>
+            <div className="bg-white bg-opacity-10 rounded-lg p-3 text-center">
+              <div className="text-2xl font-bold">{profile.totalGamesPlayed}</div>
+              <div className="text-sm">Total Games</div>
+            </div>
+            <div className="bg-white bg-opacity-10 rounded-lg p-3 text-center">
+              <div className="text-2xl font-bold text-yellow-400">{winRate}%</div>
+              <div className="text-sm">Win Rate</div>
+            </div>
+          </div>
+        </div>
+
+        {/* Daily Login Streak */}
+        <div>
+          <h3 className="text-lg font-semibold mb-3 flex items-center">
+            <Calendar className="w-5 h-5 mr-2" />
+            Login Streak
+          </h3>
+          
+          <Card className="bg-gradient-to-r from-green-500 to-blue-500 text-white">
+            <CardContent className="p-4 text-center">
+              <div className="text-3xl font-bold">{profile.dailyLoginStreak}</div>
+              <div className="text-sm opacity-80">Days in a row</div>
+              <div className="text-xs mt-1">
+                Last login: {profile.lastLoginDate ? new Date(profile.lastLoginDate).toLocaleDateString() : 'Never'}
+              </div>
+            </CardContent>
+          </Card>
+        </div>
+
+        {/* Achievements */}
+        {profile.achievements && profile.achievements.length > 0 && (
+          <div>
+            <h3 className="text-lg font-semibold mb-3 flex items-center">
+              <Star className="w-5 h-5 mr-2" />
+              Achievements
+            </h3>
+            
+            <div className="grid grid-cols-2 gap-2">
+              {profile.achievements.slice(0, 6).map((achievement, index) => (
+                <Badge key={index} variant="outline" className="text-yellow-400 border-yellow-400">
+                  {achievement}
+                </Badge>
+              ))}
+              {profile.achievements.length > 6 && (
+                <Badge variant="outline" className="text-gray-400 border-gray-400">
+                  +{profile.achievements.length - 6} more
+                </Badge>
+              )}
+            </div>
+          </div>
+        )}
+
+        {/* Premium Status */}
+        {profile.isPremiumMember && (
+          <Card className="bg-gradient-to-r from-purple-600 to-pink-600 text-white">
+            <CardContent className="p-4 text-center">
+              <Star className="w-8 h-8 mx-auto mb-2" />
+              <div className="font-bold">Premium Member</div>
+              <div className="text-sm opacity-80">
+                {profile.premiumExpiry && `Expires: ${new Date(profile.premiumExpiry).toLocaleDateString()}`}
+              </div>
+            </CardContent>
+          </Card>
+        )}
+
+        {/* Customization */}
+        <div>
+          <h3 className="text-lg font-semibold mb-3">Customization</h3>
+          <div className="grid grid-cols-3 gap-2">
+            <div className="bg-white bg-opacity-10 rounded-lg p-3 text-center">
+              <div className="text-sm">Avatar</div>
+              <div className="font-semibold capitalize">{profile.avatar}</div>
+            </div>
+            <div className="bg-white bg-opacity-10 rounded-lg p-3 text-center">
+              <div className="text-sm">Background</div>
+              <div className="font-semibold capitalize">{profile.background}</div>
+            </div>
+            <div className="bg-white bg-opacity-10 rounded-lg p-3 text-center">
+              <div className="text-sm">Card Skin</div>
+              <div className="font-semibold capitalize">{profile.cardSkin}</div>
+            </div>
+          </div>
         </div>
       </CardContent>
     </Card>

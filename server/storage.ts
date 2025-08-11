@@ -172,8 +172,19 @@ export class MemStorage implements IStorage {
   async createGameSession(insertSession: InsertGameSession): Promise<GameSession> {
     const id = this.currentSessionId++;
     const session: GameSession = {
-      ...insertSession,
       id,
+      playerId: insertSession.playerId,
+      gameMode: insertSession.gameMode,
+      opponentType: insertSession.opponentType || "ai",
+      opponentId: insertSession.opponentId || null,
+      winner: insertSession.winner || null,
+      playerScore: insertSession.playerScore || 0,
+      opponentScore: insertSession.opponentScore || 0,
+      xpEarned: insertSession.xpEarned || 0,
+      rankPointsEarned: insertSession.rankPointsEarned || 0,
+      coinsEarned: insertSession.coinsEarned || 0,
+      gemsEarned: insertSession.gemsEarned || 0,
+      gameData: insertSession.gameData || null,
       startTime: new Date(),
       endTime: null,
       duration: null
@@ -214,10 +225,15 @@ export class MemStorage implements IStorage {
   async createDailyReward(insertReward: InsertDailyReward): Promise<DailyReward> {
     const id = this.currentRewardId++;
     const reward: DailyReward = {
-      ...insertReward,
       id,
+      playerId: insertReward.playerId,
+      day: insertReward.day,
+      rewardType: insertReward.rewardType,
+      rewardAmount: insertReward.rewardAmount,
+      rewardItem: insertReward.rewardItem || null,
       claimed: false,
-      claimedAt: null
+      claimedAt: null,
+      weekStartDate: insertReward.weekStartDate
     };
     this.dailyRewards.set(id, reward);
     return reward;
@@ -301,8 +317,15 @@ export class MemStorage implements IStorage {
   async createTransaction(insertTransaction: InsertTransaction): Promise<Transaction> {
     const id = this.currentTransactionId++;
     const transaction: Transaction = {
-      ...insertTransaction,
       id,
+      playerId: insertTransaction.playerId,
+      transactionType: insertTransaction.transactionType,
+      currency: insertTransaction.currency,
+      amount: insertTransaction.amount,
+      source: insertTransaction.source,
+      description: insertTransaction.description || null,
+      balanceBefore: insertTransaction.balanceBefore,
+      balanceAfter: insertTransaction.balanceAfter,
       createdAt: new Date()
     };
     this.transactions.set(id, transaction);

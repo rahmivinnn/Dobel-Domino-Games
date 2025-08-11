@@ -124,3 +124,17 @@ export class XPSystem {
     return rewards;
   }
 }
+
+// Export utility functions that are commonly used
+export const calculateLevel = XPSystem.calculateLevelFromXP;
+export const calculateXPForNextLevel = (level: number) => {
+  const xpStartOfLevel = XPSystem.getTotalXPForLevel(level);
+  return xpStartOfLevel + XPSystem.calculateXPForLevel(level);
+};
+export const calculateXPProgress = (currentXP: number, currentLevel: number) => {
+  const xpStartOfLevel = XPSystem.getTotalXPForLevel(currentLevel - 1);
+  const xpForCurrentLevel = XPSystem.calculateXPForLevel(currentLevel);
+  return ((currentXP - xpStartOfLevel) / xpForCurrentLevel) * 100;
+};
+
+export default XPSystem;

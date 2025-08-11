@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Button } from "../ui/button";
 import { Card, CardContent } from "../ui/card";
 import { Badge } from "../ui/badge";
@@ -16,9 +16,9 @@ export default function MainMenu() {
   const [currentView, setCurrentView] = useState<'main' | 'profile' | 'store' | 'leaderboard' | 'rewards'>('main');
 
   // Check daily login on menu load
-  useState(() => {
+  useEffect(() => {
     checkDailyLogin();
-  });
+  }, [checkDailyLogin]);
 
   const handlePlayCasual = () => {
     startNewGame('casual');

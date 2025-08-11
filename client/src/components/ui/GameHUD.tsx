@@ -1,208 +1,188 @@
-import { useState } from "react";
+import React from 'react';
 import { Button } from "./button";
-import { Card, CardContent } from "./card";
 import { Badge } from "./badge";
 import { Progress } from "./progress";
-import { useDominoGame } from "../../lib/stores/useDominoGame";
 import { usePlayerData } from "../../lib/stores/usePlayerData";
-import { Coins, Gem, Trophy, Clock, Users, Pause, Menu } from "lucide-react";
+import { useDominoGame } from "../../lib/stores/useDominoGame";
+import { Coins, Gem, Trophy, Clock, User, Settings, Home, Volume2, VolumeX } from "lucide-react";
+import { useAudio } from "../../lib/stores/useAudio";
 
-export default function GameHUD() {
-  const { currentSession, pauseGame, resetGame } = useDominoGame();
+interface GameHUDProps {
+  gameTimer?: number;
+  currentPlayer?: 'player' | 'ai';
+  playerTiles?: number;
+  aiTiles?: number;
+  onPause?: () => void;
+  onQuit?: () => void;
+}
+
+export default function GameHUD({ 
+  gameTimer = 0,
+  currentPlayer = 'player',
+  playerTiles = 7,
+  aiTiles = 7,
+  onPause,
+  onQuit 
+}: GameHUDProps) {
   const { profile } = usePlayerData();
-  const [showMenu, setShowMenu] = useState(false);
+  const { currentGame } = useDominoGame();
+  const { isMuted, toggleMute } = useAudio();
 
-  if (!currentSession) return null;
-
-  const gameTime = Math.floor((Date.now() - currentSession.startTime) / 1000);
-  const minutes = Math.floor(gameTime / 60);
-  const seconds = gameTime % 60;
-
-  const handlePause = () => {
-    pauseGame();
-    setShowMenu(true);
-  };
-
-  const handleQuit = () => {
-    resetGame();
+  // Format time display
+  const formatTime = (seconds: number) => {
+    const mins = Math.floor(seconds / 60);
+    const secs = seconds % 60;
+    return `${mins}:${secs.toString().padStart(2, '0')}`;
   };
 
   return (
-    <>
+    <div className="fixed top-0 left-0 right-0 z-40 bg-black bg-opacity-80 backdrop-blur-sm">
       {/* Top HUD Bar */}
-      <div className="fixed top-0 left-0 right-0 z-50 bg-black bg-opacity-50 backdrop-blur-sm">
-        <div className="flex items-center justify-between p-4">
-          
-          {/* Left Section - Player Info */}
-          <div className="flex items-center gap-4">
-            <Card className="bg-black bg-opacity-70 border-yellow-500">
-              <CardContent className="p-2 flex items-center gap-3">
-                <div className="text-white">
-                  <p className="font-bold">{profile.username}</p>
-                  <p className="text-sm text-gray-300">Level {profile.level}</p>
-                </div>
-                <Badge variant="outline" className="border-yellow-400 text-yellow-400">
-                  {profile.rank}
-                </Badge>
-              </CardContent>
-            </Card>
-
-            <Card className="bg-black bg-opacity-70 border-blue-500">
-              <CardContent className="p-2">
-                <div className="flex items-center gap-3 text-white">
-                  <div className="flex items-center gap-1">
-                    <Coins className="h-4 w-4 text-yellow-400" />
-                    <span className="text-sm">{profile.coins.toLocaleString()}</span>
-                  </div>
-                  <div className="flex items-center gap-1">
-                    <Gem className="h-4 w-4 text-purple-400" />
-                    <span className="text-sm">{profile.gems}</span>
-                  </div>
-                </div>
-              </CardContent>
-            </Card>
-          </div>
-
-          {/* Center Section - Game Info */}
-          <div className="flex items-center gap-4">
-            <Card className="bg-black bg-opacity-70 border-green-500">
-              <CardContent className="p-2">
-                <div className="flex items-center gap-2 text-white">
-                  <Clock className="h-4 w-4" />
-                  <span className="font-mono">
-                    {minutes.toString().padStart(2, '0')}:{seconds.toString().padStart(2, '0')}
-                  </span>
-                </div>
-              </CardContent>
-            </Card>
-
-            <Badge 
-              variant="outline" 
-              className={`px-3 py-1 ${
-                currentSession.mode === 'ranked' 
-                  ? 'border-red-500 text-red-400' 
-                  : 'border-green-500 text-green-400'
-              }`}
-            >
-              {currentSession.mode === 'ranked' ? '🏆 RANKED' : '🎮 CASUAL'}
+      <div className="flex justify-between items-center p-3">
+        {/* Left side - Player info */}
+        <div className="flex items-center gap-3">
+          <div className="flex items-center gap-2 bg-black bg-opacity-50 px-3 py-1 rounded-full">
+            <div className="w-8 h-8 bg-gradient-to-br from-blue-400 to-purple-500 rounded-full flex items-center justify-center">
+              <User className="w-4 h-4 text-white" />
+            </div>
+            <span className="text-white font-semibold text-sm">
+              {profile.username || 'Player'}
+            </span>
+            <Badge variant="secondary" className="text-xs">
+              {profile.rank}
             </Badge>
           </div>
+          
+          {/* Player tiles count */}
+          <div className="bg-green-600 px-2 py-1 rounded text-white text-sm font-semibold">
+            {playerTiles} tiles
+          </div>
+        </div>
 
-          {/* Right Section - Controls */}
+        {/* Center - Game info */}
+        <div className="flex items-center gap-4">
+          {/* Game mode */}
+          <Badge 
+            variant="outline" 
+            className={`${
+              currentGame?.gameMode === 'ranked' 
+                ? 'bg-red-600 text-white border-red-500' 
+                : 'bg-blue-600 text-white border-blue-500'
+            }`}
+          >
+            {currentGame?.gameMode === 'ranked' ? 'Ranked' : 'Casual'}
+          </Badge>
+
+          {/* Game timer */}
+          <div className="flex items-center gap-2 bg-black bg-opacity-50 px-3 py-1 rounded-full">
+            <Clock className="w-4 h-4 text-white" />
+            <span className="text-white font-mono text-sm">
+              {formatTime(gameTimer)}
+            </span>
+          </div>
+
+          {/* Turn indicator */}
+          <div className={`px-3 py-1 rounded-full text-sm font-semibold ${
+            currentPlayer === 'player' 
+              ? 'bg-green-600 text-white' 
+              : 'bg-red-600 text-white'
+          }`}>
+            {currentPlayer === 'player' ? 'Your Turn' : 'AI Turn'}
+          </div>
+        </div>
+
+        {/* Right side - Currency and controls */}
+        <div className="flex items-center gap-3">
+          {/* Currency display */}
           <div className="flex items-center gap-2">
-            <Button 
-              variant="outline" 
+            <div className="flex items-center gap-1 bg-yellow-600 px-2 py-1 rounded">
+              <Coins className="w-4 h-4 text-white" />
+              <span className="text-white font-semibold text-sm">
+                {profile.coins.toLocaleString()}
+              </span>
+            </div>
+            <div className="flex items-center gap-1 bg-purple-600 px-2 py-1 rounded">
+              <Gem className="w-4 h-4 text-white" />
+              <span className="text-white font-semibold text-sm">
+                {profile.gems.toLocaleString()}
+              </span>
+            </div>
+          </div>
+
+          {/* Control buttons */}
+          <div className="flex gap-1">
+            <Button
+              variant="ghost"
               size="sm"
-              className="border-gray-500 text-gray-300 hover:bg-gray-600"
-              onClick={handlePause}
+              onClick={toggleMute}
+              className="text-white hover:bg-white hover:bg-opacity-20 p-2"
             >
-              <Pause className="h-4 w-4" />
+              {isMuted ? <VolumeX className="w-4 h-4" /> : <Volume2 className="w-4 h-4" />}
             </Button>
             
-            <Button 
-              variant="outline" 
+            <Button
+              variant="ghost"
               size="sm"
-              className="border-red-500 text-red-400 hover:bg-red-600"
-              onClick={handleQuit}
+              onClick={onPause}
+              className="text-white hover:bg-white hover:bg-opacity-20 p-2"
             >
-              <Menu className="h-4 w-4" />
+              <Settings className="w-4 h-4" />
+            </Button>
+            
+            <Button
+              variant="ghost"
+              size="sm"
+              onClick={onQuit}
+              className="text-red-400 hover:bg-red-600 hover:text-white p-2"
+            >
+              <Home className="w-4 h-4" />
             </Button>
           </div>
         </div>
       </div>
 
-      {/* Bottom HUD Bar - Game Status */}
-      <div className="fixed bottom-0 left-0 right-0 z-50 bg-black bg-opacity-50 backdrop-blur-sm">
-        <div className="flex items-center justify-between p-4">
-          
-          {/* Player Status */}
-          <Card className="bg-black bg-opacity-70 border-green-500">
-            <CardContent className="p-3">
-              <div className="text-white">
-                <div className="flex items-center gap-2 mb-2">
-                  <Users className="h-4 w-4" />
-                  <span className="font-bold">You</span>
-                  {currentSession.currentTurn === 'player' && (
-                    <Badge variant="outline" className="border-green-400 text-green-400 animate-pulse">
-                      Your Turn
-                    </Badge>
-                  )}
-                </div>
-                <p className="text-sm text-gray-300">
-                  Tiles: {currentSession.playerTiles.length}
-                </p>
-              </div>
-            </CardContent>
-          </Card>
+      {/* Secondary bar - AI info */}
+      <div className="bg-black bg-opacity-30 px-3 py-2">
+        <div className="flex items-center justify-between">
+          <div className="flex items-center gap-2">
+            <div className="w-6 h-6 bg-red-500 rounded-full flex items-center justify-center">
+              <span className="text-white text-xs font-bold">AI</span>
+            </div>
+            <span className="text-white text-sm">AI Opponent</span>
+            <div className="bg-red-600 px-2 py-1 rounded text-white text-xs font-semibold">
+              {aiTiles} tiles
+            </div>
+          </div>
 
-          {/* Game Instructions */}
-          <Card className="bg-black bg-opacity-70 border-blue-500">
-            <CardContent className="p-3">
-              <div className="text-center text-white">
-                <p className="text-sm">
-                  {currentSession.currentTurn === 'player' 
-                    ? 'Click a tile to select, then click where to place it'
-                    : 'AI is thinking...'
-                  }
-                </p>
-                <div className="flex items-center justify-center gap-4 mt-1 text-xs text-gray-400">
-                  <span>SPACE: Select</span>
-                  <span>R: Rotate</span>
-                  <span>ESC: Cancel</span>
-                </div>
-              </div>
-            </CardContent>
-          </Card>
-
-          {/* AI Status */}
-          <Card className="bg-black bg-opacity-70 border-red-500">
-            <CardContent className="p-3">
-              <div className="text-white">
-                <div className="flex items-center gap-2 mb-2">
-                  <Users className="h-4 w-4" />
-                  <span className="font-bold">AI</span>
-                  {currentSession.currentTurn === 'ai' && (
-                    <Badge variant="outline" className="border-red-400 text-red-400 animate-pulse">
-                      AI Turn
-                    </Badge>
-                  )}
-                </div>
-                <p className="text-sm text-gray-300">
-                  Tiles: {currentSession.aiTiles.length}
-                </p>
-              </div>
-            </CardContent>
-          </Card>
+          {/* AI status */}
+          <div className={`text-xs font-semibold ${
+            currentPlayer === 'ai' ? 'text-red-300 animate-pulse' : 'text-gray-400'
+          }`}>
+            {currentPlayer === 'ai' ? 'AI thinking...' : 'AI waiting'}
+          </div>
         </div>
       </div>
 
-      {/* Pause Menu Overlay */}
-      {showMenu && (
-        <div className="fixed inset-0 bg-black bg-opacity-75 flex items-center justify-center z-50">
-          <Card className="w-96 bg-black bg-opacity-90 border-gray-500">
-            <CardContent className="p-6">
-              <h2 className="text-2xl font-bold text-white mb-6 text-center">Game Paused</h2>
-              
-              <div className="space-y-4">
-                <Button 
-                  className="w-full" 
-                  onClick={() => setShowMenu(false)}
-                >
-                  Resume Game
-                </Button>
-                
-                <Button 
-                  variant="outline" 
-                  className="w-full border-red-500 text-red-400 hover:bg-red-600"
-                  onClick={handleQuit}
-                >
-                  Quit to Menu
-                </Button>
-              </div>
-            </CardContent>
-          </Card>
+      {/* XP Progress bar (if in ranked mode) */}
+      {currentGame?.gameMode === 'ranked' && (
+        <div className="bg-black bg-opacity-20 px-3 py-1">
+          <div className="flex items-center justify-between text-xs text-white">
+            <div className="flex items-center gap-2">
+              <Trophy className="w-3 h-3" />
+              <span>{profile.rankPoints} RP</span>
+            </div>
+            <div className="flex-1 mx-4">
+              <Progress 
+                value={((profile.rankPoints % 100) / 100) * 100} 
+                className="h-1" 
+              />
+            </div>
+            <div>
+              {profile.rank}
+            </div>
+          </div>
         </div>
       )}
-    </>
+    </div>
   );
 }
