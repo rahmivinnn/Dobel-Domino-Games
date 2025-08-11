@@ -84,11 +84,10 @@ export default function SpinWheelModal({ isOpen, onClose, onComplete }: SpinWhee
           {/* Unity-style Title */}
           <div className="text-center mb-3 landscape:mb-2">
             <h2 
-              className="text-xl font-black text-white mb-1 tracking-wide landscape:text-lg" 
+              className="text-2xl font-black text-yellow-300 mb-1 tracking-wide landscape:text-xl" 
               style={{
                 fontFamily: 'Impact, Arial Black, sans-serif',
-                WebkitTextStroke: '2px #8B4513',
-                fontSize: '24px',
+                fontSize: '26px',
                 fontWeight: '900'
               }}
             >
@@ -96,11 +95,10 @@ export default function SpinWheelModal({ isOpen, onClose, onComplete }: SpinWhee
             </h2>
             <div className="bg-gradient-to-r from-orange-600 to-yellow-600 rounded-full px-2 py-1 mx-auto max-w-fit border border-yellow-400 shadow-lg">
               <p 
-                className="text-white text-sm font-black" 
+                className="text-white text-sm font-bold" 
                 style={{
                   fontFamily: 'Arial Black, sans-serif',
-                  WebkitTextStroke: '1px #B45309',
-                  fontWeight: '900'
+                  fontWeight: 'bold'
                 }}
               >
                 Putar & Menangkan Hadiah Harian!
@@ -171,9 +169,8 @@ export default function SpinWheelModal({ isOpen, onClose, onComplete }: SpinWhee
                         transform={`rotate(${textAngle} ${textX} ${textY})`}
                         style={{
                           fontFamily: 'Arial Black, sans-serif',
-                          fontWeight: '900',
-                          fontSize: '12px',
-                          WebkitTextStroke: '1px #000000'
+                          fontWeight: 'bold',
+                          fontSize: '11px'
                         }}
                       >
                         {segment.label}
@@ -194,12 +191,11 @@ export default function SpinWheelModal({ isOpen, onClose, onComplete }: SpinWhee
                 }}
               >
                 <div 
-                  className="text-white font-black text-xs tracking-wider landscape:text-xs"
+                  className="text-white font-bold text-sm tracking-wider landscape:text-sm"
                   style={{
                     fontFamily: 'Impact, Arial Black, sans-serif',
-                    fontSize: '10px',
-                    fontWeight: '900',
-                    WebkitTextStroke: '1px #92400E'
+                    fontSize: '12px',
+                    fontWeight: 'bold'
                   }}
                 >
                   SPIN
@@ -250,10 +246,9 @@ export default function SpinWheelModal({ isOpen, onClose, onComplete }: SpinWhee
                 {/* Celebration header with Unity game style */}
                 <div className="relative z-10">
                   <div 
-                    className="text-white text-2xl font-black mb-2 tracking-wider landscape:text-xl landscape:mb-1"
+                    className="text-yellow-300 text-3xl font-black mb-2 tracking-wider landscape:text-2xl landscape:mb-1"
                     style={{
                       fontFamily: 'Impact, Arial Black, sans-serif',
-                      WebkitTextStroke: '2px #166534',
                       fontWeight: '900'
                     }}
                   >
@@ -268,10 +263,9 @@ export default function SpinWheelModal({ isOpen, onClose, onComplete }: SpinWhee
                     }}
                   >
                     <div 
-                      className="text-white text-xl font-black landscape:text-lg"
+                      className="text-yellow-400 text-2xl font-black landscape:text-xl"
                       style={{
                         fontFamily: 'Arial Black, sans-serif',
-                        WebkitTextStroke: '2px #EA580C',
                         fontWeight: '900'
                       }}
                     >
@@ -281,11 +275,10 @@ export default function SpinWheelModal({ isOpen, onClose, onComplete }: SpinWhee
                   
                   {/* Success message */}
                   <div 
-                    className="text-white text-base font-black landscape:text-sm"
+                    className="text-white text-lg font-bold landscape:text-base"
                     style={{
                       fontFamily: 'Arial Black, sans-serif',
-                      WebkitTextStroke: '1px #92400E',
-                      fontWeight: '900'
+                      fontWeight: 'bold'
                     }}
                   >
                     Hadiah telah ditambahkan ke akun Anda!
@@ -333,11 +326,10 @@ export default function SpinWheelModal({ isOpen, onClose, onComplete }: SpinWhee
                     >
                       <div className="w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin"></div>
                       <div 
-                        className="text-white font-black text-lg tracking-wide"
+                        className="text-white font-bold text-lg tracking-wide"
                         style={{
                           fontFamily: 'Arial Black, sans-serif',
-                          fontWeight: '900',
-                          WebkitTextStroke: '1px #374151'
+                          fontWeight: 'bold'
                         }}
                       >
                         MEMUTAR RODA...
@@ -349,11 +341,10 @@ export default function SpinWheelModal({ isOpen, onClose, onComplete }: SpinWhee
                       style={{fontFamily: 'Impact, Arial Black, sans-serif'}}
                     >
                       <div 
-                        className="text-white font-black text-lg tracking-wide"
+                        className="text-white font-bold text-lg tracking-wide"
                         style={{
                           fontFamily: 'Impact, Arial Black, sans-serif',
-                          fontWeight: '900',
-                          WebkitTextStroke: '1px #D97706'
+                          fontWeight: 'bold'
                         }}
                       >
                         PUTAR RODA KEBERUNTUNGAN!
@@ -389,11 +380,10 @@ export default function SpinWheelModal({ isOpen, onClose, onComplete }: SpinWhee
                     style={{fontFamily: 'Impact, Arial Black, sans-serif'}}
                   >
                     <div 
-                      className="text-white font-black text-xl tracking-wide"
+                      className="text-white font-bold text-xl tracking-wide"
                       style={{
                         fontFamily: 'Impact, Arial Black, sans-serif',
-                        fontWeight: '900',
-                        WebkitTextStroke: '2px #166534'
+                        fontWeight: 'bold'
                       }}
                     >
                       TERIMA HADIAH & MAIN
