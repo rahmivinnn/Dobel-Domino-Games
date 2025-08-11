@@ -52,7 +52,7 @@ export default function DominoGame2D() {
   const [showLeaderboard, setShowLeaderboard] = useState(false);
   const [showRewards, setShowRewards] = useState(false);
   const [showTutorial, setShowTutorial] = useState(false);
-  const [gameMessage, setGameMessage] = useState<string>('Select a tile from your hand to play!');
+  const [gameMessage, setGameMessage] = useState<string>('KLIK kartu domino di tangan Anda untuk memilih!');
 
   // Generate domino set
   const generateDominoSet = (): DominoTile[] => {
@@ -93,7 +93,7 @@ export default function DominoGame2D() {
     
     setSelectedTile(null);
     setGameTime(0);
-    setGameMessage('Game started! Click a tile from your hand, then click "Play Selected Tile"');
+    setGameMessage('Game dimulai! KLIK kartu di tangan Anda, lalu KLIK tombol "PLAY SELECTED TILE"');
   };
 
   // Timer effect
@@ -118,16 +118,16 @@ export default function DominoGame2D() {
   // Handle tile selection
   const handleTileSelect = (tileId: string) => {
     if (game.currentPlayer !== 'player') {
-      setGameMessage("Wait for AI's turn to finish!");
+      setGameMessage("Tunggu giliran AI selesai!");
       return;
     }
     
     if (selectedTile === tileId) {
       setSelectedTile(null);
-      setGameMessage('Select a tile from your hand to play!');
+      setGameMessage('KLIK kartu domino di tangan Anda untuk memilih!');
     } else {
       setSelectedTile(tileId);
-      setGameMessage('Tile selected! Now click "Play Selected Tile" button to play it.');
+      setGameMessage('Kartu dipilih! Sekarang KLIK tombol hijau "PLAY SELECTED TILE" untuk memainkannya!');
     }
   };
 
@@ -135,7 +135,7 @@ export default function DominoGame2D() {
   const handleTilePlay = (tileId: string) => {
     if (!selectedTile || game.currentPlayer !== 'player') return;
     
-    setGameMessage('You played a tile! AI is thinking...');
+    setGameMessage('Anda memainkan kartu! AI sedang berpikir...');
     
     setGame(prev => {
       const newPlayerTiles = prev.playerTiles.filter(t => t.id !== selectedTile);
@@ -169,7 +169,7 @@ export default function DominoGame2D() {
             const newBoardTiles = [...prev.boardTiles, { ...aiTile, leftDots: Math.floor(Math.random() * 7), rightDots: Math.floor(Math.random() * 7) }];
             const aiGameEnded = newAiTiles.length === 0;
             
-            setGameMessage(aiGameEnded ? 'AI finished all tiles!' : 'Your turn! Select a tile to play.');
+            setGameMessage(aiGameEnded ? 'AI menghabiskan semua kartu!' : 'Giliran Anda! KLIK kartu untuk memilih.');
             
             return {
               ...prev,
@@ -247,39 +247,41 @@ export default function DominoGame2D() {
           <h2 className="text-2xl font-bold mb-4 text-center">How to Play Domino</h2>
           
           <div className="space-y-4">
-            <div>
-              <h3 className="font-bold text-lg mb-2">🎯 Goal:</h3>
-              <p>Be the first player to play all your domino tiles!</p>
+            <div className="bg-blue-50 p-4 rounded-lg">
+              <h3 className="font-bold text-lg mb-2 text-blue-800">🎯 Tujuan Permainan:</h3>
+              <p className="text-blue-700">Habiskan semua kartu domino Anda sebelum AI!</p>
             </div>
             
-            <div>
-              <h3 className="font-bold text-lg mb-2">🎮 How to Play:</h3>
-              <ol className="list-decimal list-inside space-y-2">
-                <li>Click on a tile from your hand (bottom row) to select it</li>
-                <li>Selected tile will move up and turn blue</li>
-                <li>Click "Play Selected Tile" button to place it on the board</li>
-                <li>AI will automatically play after you</li>
-                <li>Keep taking turns until someone runs out of tiles</li>
+            <div className="bg-green-50 p-4 rounded-lg">
+              <h3 className="font-bold text-lg mb-2 text-green-800">🎮 Cara Bermain:</h3>
+              <ol className="list-decimal list-inside space-y-2 text-green-700">
+                <li><strong>KLIK</strong> kartu domino di tangan Anda (baris bawah)</li>
+                <li>Kartu akan <strong>NAIK</strong> dan berubah warna <strong>BIRU</strong></li>
+                <li><strong>KLIK</strong> tombol hijau <strong>"PLAY SELECTED TILE"</strong></li>
+                <li>AI akan bermain otomatis setelah Anda</li>
+                <li>Ulangi sampai ada yang habis kartunya</li>
               </ol>
             </div>
             
-            <div>
-              <h3 className="font-bold text-lg mb-2">🎲 Domino Tiles:</h3>
-              <p>Each tile has dots (0-6) on top and bottom halves. In real domino, you match the dots, but this simplified version lets you play any tile!</p>
+            <div className="bg-yellow-50 p-4 rounded-lg">
+              <h3 className="font-bold text-lg mb-2 text-yellow-800">⚠️ Penting:</h3>
+              <p className="text-yellow-700">Pastikan Anda <strong>KLIK 2 KALI</strong>:</p>
+              <p className="text-yellow-700">1. Klik kartu untuk pilih</p>
+              <p className="text-yellow-700">2. Klik tombol untuk mainkan</p>
             </div>
             
-            <div>
-              <h3 className="font-bold text-lg mb-2">🏆 Winning:</h3>
-              <p>First player to use all tiles wins! You get XP and coins for winning.</p>
+            <div className="bg-purple-50 p-4 rounded-lg">
+              <h3 className="font-bold text-lg mb-2 text-purple-800">🏆 Menang:</h3>
+              <p className="text-purple-700">Yang pertama habis kartu menang! Dapat XP dan koin.</p>
             </div>
           </div>
           
           <div className="mt-6 text-center">
             <Button
               onClick={() => setShowTutorial(false)}
-              className="bg-green-600 hover:bg-green-700 text-white px-6 py-2"
+              className="bg-green-600 hover:bg-green-700 text-white px-8 py-3 text-lg font-bold"
             >
-              Got it! Let's Play
+              Paham! Mari Bermain!
             </Button>
           </div>
         </CardContent>
@@ -426,9 +428,10 @@ export default function DominoGame2D() {
           <div className="flex flex-wrap justify-center gap-2">
             {game.boardTiles.length === 0 ? (
               <div className="text-white/90 text-center py-12 bg-amber-500/20 rounded-xl border-2 border-dashed border-yellow-400/60">
-                <div className="text-2xl mb-2">🎮</div>
-                <div className="text-lg font-bold drop-shadow-lg">No tiles played yet!</div>
-                <div className="text-base drop-shadow-md">Start by playing your first tile!</div>
+                <div className="text-4xl mb-4 animate-bounce">👈</div>
+                <div className="text-xl font-bold drop-shadow-lg">Belum ada kartu yang dimainkan!</div>
+                <div className="text-lg drop-shadow-md mb-4">KLIK kartu di bawah, lalu KLIK tombol hijau!</div>
+                <div className="text-base text-yellow-200 animate-pulse">⬇️ Lihat tangan Anda di bawah ⬇️</div>
               </div>
             ) : (
               game.boardTiles.map((tile, index) => (
@@ -452,14 +455,33 @@ export default function DominoGame2D() {
           <div className="text-white text-xl font-bold drop-shadow-lg mb-3 bg-black/40 inline-block px-4 py-1 rounded-full">
             👤 Your Tiles ({game.playerTiles.length})
           </div>
+          
+          {/* Step indicator */}
+          {!selectedTile && game.currentPlayer === 'player' && (
+            <div className="mb-4">
+              <div className="bg-gradient-to-r from-yellow-400 to-orange-500 text-black px-6 py-3 rounded-full font-bold text-lg animate-pulse shadow-lg">
+                LANGKAH 1: KLIK KARTU DI BAWAH! 👇
+              </div>
+            </div>
+          )}
+          
+          {selectedTile && game.currentPlayer === 'player' && (
+            <div className="mb-4">
+              <div className="bg-gradient-to-r from-green-400 to-emerald-500 text-white px-6 py-3 rounded-full font-bold text-lg animate-pulse shadow-lg">
+                LANGKAH 2: KLIK TOMBOL HIJAU DI BAWAH! ⬇️
+              </div>
+            </div>
+          )}
           <div className="flex justify-center space-x-1">
             {game.playerTiles.map((tile) => (
               <Card 
                 key={tile.id} 
                 className={`w-16 h-24 cursor-pointer transition-all duration-300 ${
                   selectedTile === tile.id 
-                    ? 'bg-gradient-to-b from-blue-300 to-blue-400 border-4 border-blue-600 transform -translate-y-4 shadow-2xl scale-110 ring-4 ring-blue-300/50' 
-                    : 'bg-gradient-to-b from-white to-gray-100 border-2 border-green-400 hover:bg-gradient-to-b hover:from-green-100 hover:to-green-200 hover:border-green-500 hover:shadow-xl hover:scale-105'
+                    ? 'bg-gradient-to-b from-blue-300 to-blue-400 border-4 border-blue-600 transform -translate-y-6 shadow-2xl scale-125 ring-4 ring-yellow-400/80 animate-pulse' 
+                    : game.currentPlayer === 'player' 
+                      ? 'bg-gradient-to-b from-white to-gray-100 border-3 border-yellow-400 hover:bg-gradient-to-b hover:from-yellow-100 hover:to-yellow-200 hover:border-yellow-500 hover:shadow-2xl hover:scale-110 animate-pulse ring-2 ring-yellow-400/30' 
+                      : 'bg-gradient-to-b from-white to-gray-100 border-2 border-gray-400 opacity-70'
                 }`}
                 onClick={() => handleTileSelect(tile.id)}
               >
@@ -469,8 +491,8 @@ export default function DominoGame2D() {
                   {renderDots(tile.rightDots)}
                 </CardContent>
                 {selectedTile === tile.id && (
-                  <div className="absolute -top-2 left-1/2 transform -translate-x-1/2 bg-yellow-400 text-black text-xs px-2 py-1 rounded-full font-bold animate-bounce">
-                    SELECTED
+                  <div className="absolute -top-3 left-1/2 transform -translate-x-1/2 bg-yellow-400 text-black text-sm px-3 py-1 rounded-full font-bold animate-bounce shadow-lg">
+                    DIPILIH ✓
                   </div>
                 )}
               </Card>
@@ -487,12 +509,15 @@ export default function DominoGame2D() {
                 🚀 PLAY SELECTED TILE
               </Button>
             ) : game.currentPlayer === 'player' ? (
-              <Button
-                disabled
-                className="bg-gradient-to-r from-gray-500 to-gray-600 text-white px-10 py-4 text-xl cursor-not-allowed shadow-xl border-4 border-white/20 rounded-2xl opacity-70"
-              >
-                ⚠️ Select a tile first
-              </Button>
+              <div className="text-center">
+                <div className="text-white text-lg mb-3 animate-pulse">⬇️ KLIK KARTU DULU ⬇️</div>
+                <Button
+                  disabled
+                  className="bg-gradient-to-r from-gray-500 to-gray-600 text-white px-10 py-4 text-xl cursor-not-allowed shadow-xl border-4 border-white/20 rounded-2xl opacity-70"
+                >
+                  ⚠️ Pilih kartu dulu
+                </Button>
+              </div>
             ) : (
               <Button
                 disabled
