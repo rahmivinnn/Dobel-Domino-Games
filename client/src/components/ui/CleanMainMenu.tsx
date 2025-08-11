@@ -7,6 +7,7 @@ import PlayerProfile from "./PlayerProfile";
 import CasualModeSelect from "./CasualModeSelect";
 import RealisticCasualGameBoard from "./RealisticCasualGameBoard";
 import SpinWheelModal from "./SpinWheelModal";
+import BatikDominoCard from "../domino/BatikDominoCard";
 // import XPSystem from "../../lib/domino/xpSystem";
 
 export default function CleanMainMenu() {
@@ -117,70 +118,38 @@ export default function CleanMainMenu() {
                     backgroundImage: `repeating-radial-gradient(circle at 0 0, transparent 0, rgba(34, 197, 94, 0.1) 2px, transparent 4px)`
                   }}></div>
                   
-                  {/* Domino Chain Layout */}
+                  {/* Indonesian Batik Domino Chain Layout */}
                   <div className="relative">
                     {/* Center domino line */}
                     <div className="flex items-center justify-center space-x-1 mb-2">
-                      {/* Domino [6|4] */}
-                      <div className="bg-gradient-to-b from-gray-50 to-gray-200 rounded-lg w-8 h-12 border-2 border-gray-400 flex flex-col items-center justify-between py-1 shadow-lg transform rotate-3">
-                        <div className="flex-1 flex items-center justify-center">
-                          <div className="grid grid-cols-2 gap-0.5">
-                            <div className="w-1 h-1 bg-black rounded-full"></div>
-                            <div className="w-1 h-1 bg-black rounded-full"></div>
-                            <div className="w-1 h-1 bg-black rounded-full"></div>
-                            <div className="w-1 h-1 bg-black rounded-full"></div>
-                            <div className="w-1 h-1 bg-black rounded-full"></div>
-                            <div className="w-1 h-1 bg-black rounded-full"></div>
-                          </div>
-                        </div>
-                        <div className="w-full h-px bg-gray-400"></div>
-                        <div className="flex-1 flex items-center justify-center">
-                          <div className="grid grid-cols-2 gap-0.5">
-                            <div className="w-1 h-1 bg-black rounded-full"></div>
-                            <div className="w-1 h-1 bg-black rounded-full"></div>
-                            <div className="w-1 h-1 bg-black rounded-full"></div>
-                            <div className="w-1 h-1 bg-black rounded-full"></div>
-                          </div>
-                        </div>
+                      {/* Batik Domino [6|4] */}
+                      <div className="transform rotate-3">
+                        <BatikDominoCard
+                          topDots={6}
+                          bottomDots={4}
+                          size="small"
+                          animationDelay={0.2}
+                        />
                       </div>
                       
-                      {/* Domino [4|2] */}
-                      <div className="bg-gradient-to-b from-gray-50 to-gray-200 rounded-lg w-8 h-12 border-2 border-gray-400 flex flex-col items-center justify-between py-1 shadow-lg">
-                        <div className="flex-1 flex items-center justify-center">
-                          <div className="grid grid-cols-2 gap-0.5">
-                            <div className="w-1 h-1 bg-black rounded-full"></div>
-                            <div className="w-1 h-1 bg-black rounded-full"></div>
-                            <div className="w-1 h-1 bg-black rounded-full"></div>
-                            <div className="w-1 h-1 bg-black rounded-full"></div>
-                          </div>
-                        </div>
-                        <div className="w-full h-px bg-gray-400"></div>
-                        <div className="flex-1 flex items-center justify-center">
-                          <div className="grid grid-cols-1 gap-0.5">
-                            <div className="w-1 h-1 bg-black rounded-full"></div>
-                            <div className="w-1 h-1 bg-black rounded-full"></div>
-                          </div>
-                        </div>
+                      {/* Batik Domino [4|2] */}
+                      <div>
+                        <BatikDominoCard
+                          topDots={4}
+                          bottomDots={2}
+                          size="small"
+                          animationDelay={0.4}
+                        />
                       </div>
 
-                      {/* Domino [2|5] */}
-                      <div className="bg-gradient-to-b from-gray-50 to-gray-200 rounded-lg w-8 h-12 border-2 border-gray-400 flex flex-col items-center justify-between py-1 shadow-lg transform -rotate-2">
-                        <div className="flex-1 flex items-center justify-center">
-                          <div className="grid grid-cols-1 gap-0.5">
-                            <div className="w-1 h-1 bg-black rounded-full"></div>
-                            <div className="w-1 h-1 bg-black rounded-full"></div>
-                          </div>
-                        </div>
-                        <div className="w-full h-px bg-gray-400"></div>
-                        <div className="flex-1 flex items-center justify-center">
-                          <div className="grid grid-cols-2 gap-0.5">
-                            <div className="w-1 h-1 bg-black rounded-full"></div>
-                            <div className="w-1 h-1 bg-black rounded-full"></div>
-                            <div className="w-1 h-1 bg-black rounded-full"></div>
-                            <div className="w-1 h-1 bg-black rounded-full"></div>
-                            <div className="w-1 h-1 bg-black rounded-full ml-1"></div>
-                          </div>
-                        </div>
+                      {/* Batik Domino [2|5] */}
+                      <div className="transform -rotate-2">
+                        <BatikDominoCard
+                          topDots={2}
+                          bottomDots={5}
+                          size="small"
+                          animationDelay={0.6}
+                        />
                       </div>
                     </div>
 

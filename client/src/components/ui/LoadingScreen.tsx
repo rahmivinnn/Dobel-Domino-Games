@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import UnityButton from './UnityButton';
 import SpinWheelModal from './SpinWheelModal';
+import BatikDominoCard from '../domino/BatikDominoCard';
 
 interface LoadingScreenProps {
   onComplete: () => void;
@@ -177,8 +178,8 @@ export default function LoadingScreen({ onComplete }: LoadingScreenProps) {
               />
             </motion.div>
             
-            {/* Realistic Domino pieces */}
-            <div className="absolute -bottom-1 lg:-bottom-2 left-1/2 transform -translate-x-1/2 flex space-x-1 z-20">
+            {/* Indonesian Batik Domino Cards */}
+            <div className="absolute -bottom-2 lg:-bottom-4 left-1/2 transform -translate-x-1/2 flex space-x-2 z-20">
               {[
                 { top: 3, bottom: 5 },
                 { top: 1, bottom: 6 },
@@ -186,70 +187,32 @@ export default function LoadingScreen({ onComplete }: LoadingScreenProps) {
               ].map((domino, i) => (
                 <motion.div
                   key={i}
-                  className="w-6 h-9 lg:w-8 lg:h-12 rounded border-2 border-gray-700 shadow-lg flex flex-col relative overflow-hidden"
-                  style={{
-                    background: 'linear-gradient(145deg, #F8F9FA 0%, #E9ECEF 50%, #DEE2E6 100%)',
-                    boxShadow: '0 4px 8px rgba(0,0,0,0.3), inset 0 1px 2px rgba(255,255,255,0.8)'
-                  }}
                   initial={{ 
-                    rotate: -10 + i * 10,
-                    y: i % 2 === 0 ? 2 : -2,
+                    rotate: -15 + i * 15,
+                    y: i % 2 === 0 ? 8 : -8,
                     scale: 0
                   }}
                   animate={{ 
-                    rotate: [-10 + i * 10, -8 + i * 8, -10 + i * 10],
-                    y: i % 2 === 0 ? [2, 0, 2] : [-2, -4, -2],
+                    rotate: [-15 + i * 15, -12 + i * 12, -15 + i * 15],
+                    y: i % 2 === 0 ? [8, 4, 8] : [-8, -12, -8],
                     scale: 1
                   }}
                   transition={{ 
-                    duration: 2 + i * 0.3, 
+                    duration: 3 + i * 0.5, 
                     repeat: Infinity, 
                     ease: "easeInOut",
-                    delay: showLogin ? 0.8 + i * 0.2 : 0
+                    delay: showLogin ? 1.0 + i * 0.3 : 0
+                  }}
+                  style={{
+                    transform: `rotate(${-15 + i * 15}deg)`
                   }}
                 >
-                  {/* Bone texture overlay */}
-                  <div 
-                    className="absolute inset-0 opacity-20"
-                    style={{
-                      backgroundImage: `url("data:image/svg+xml,%3Csvg width='20' height='20' viewBox='0 0 20 20' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23000000' fill-opacity='0.1'%3E%3Ccircle cx='3' cy='3' r='1'/%3E%3Ccircle cx='17' cy='17' r='1'/%3E%3C/g%3E%3C/svg%3E")`
-                    }}
-                  ></div>
-                  
-                  {/* Top half */}
-                  <div className="flex-1 flex items-center justify-center relative">
-                    <div className="flex flex-wrap gap-px max-w-3 lg:max-w-4">
-                      {[...Array(domino.top)].map((_, j) => (
-                        <div 
-                          key={j} 
-                          className="w-0.5 h-0.5 lg:w-1 lg:h-1 rounded-full relative"
-                          style={{
-                            background: 'radial-gradient(circle, #2D3748 0%, #1A202C 100%)',
-                            boxShadow: 'inset 0 1px 1px rgba(0,0,0,0.5), 0 1px 1px rgba(255,255,255,0.3)'
-                          }}
-                        />
-                      ))}
-                    </div>
-                  </div>
-                  
-                  {/* Divider */}
-                  <div className="h-px bg-gray-700 mx-1"></div>
-                  
-                  {/* Bottom half */}
-                  <div className="flex-1 flex items-center justify-center relative">
-                    <div className="flex flex-wrap gap-px max-w-3 lg:max-w-4">
-                      {[...Array(domino.bottom)].map((_, j) => (
-                        <div 
-                          key={j} 
-                          className="w-0.5 h-0.5 lg:w-1 lg:h-1 rounded-full relative"
-                          style={{
-                            background: 'radial-gradient(circle, #2D3748 0%, #1A202C 100%)',
-                            boxShadow: 'inset 0 1px 1px rgba(0,0,0,0.5), 0 1px 1px rgba(255,255,255,0.3)'
-                          }}
-                        />
-                      ))}
-                    </div>
-                  </div>
+                  <BatikDominoCard
+                    topDots={domino.top}
+                    bottomDots={domino.bottom}
+                    size="small"
+                    animationDelay={showLogin ? 1.2 + i * 0.2 : 0}
+                  />
                 </motion.div>
               ))}
             </div>
