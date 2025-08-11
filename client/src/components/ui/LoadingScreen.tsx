@@ -62,17 +62,71 @@ export default function LoadingScreen({ onComplete }: LoadingScreenProps) {
       {/* Main content */}
       <div className="relative h-full flex flex-col items-center justify-center px-6">
         
-        {/* Karakter Higgs */}
+        {/* Karakter dengan Table Domino */}
         <div 
           className={`transition-all duration-1000 mb-8 ${
             showLogin ? 'translate-y-0 opacity-100' : 'translate-y-10 opacity-0'
           }`}
         >
-          <img
-            src="/images/higgs-character.png"
-            alt="Higgs Character"
-            className="w-48 h-60 object-contain drop-shadow-2xl"
-          />
+          <div className="relative">
+            {/* Karakter utama */}
+            <img
+              src="/images/female-character.png"
+              alt="Domino Player"
+              className="w-48 h-60 object-contain drop-shadow-2xl relative z-10"
+            />
+            
+            {/* Table domino coklat di belakang karakter */}
+            <div 
+              className="absolute -bottom-4 left-1/2 transform -translate-x-1/2 w-56 h-32 rounded-2xl shadow-2xl z-0"
+              style={{
+                background: 'linear-gradient(145deg, #8B4513 0%, #A0522D 30%, #CD853F  70%, #8B4513 100%)',
+                border: '3px solid #654321',
+                boxShadow: '0 8px 32px rgba(0,0,0,0.4), inset 0 2px 8px rgba(255,255,255,0.1)'
+              }}
+            >
+              {/* Wood grain texture effect */}
+              <div className="w-full h-full rounded-2xl opacity-30 bg-gradient-to-r from-transparent via-amber-600/20 to-transparent"></div>
+            </div>
+            
+            {/* Domino pieces on table */}
+            <div className="absolute -bottom-2 left-1/2 transform -translate-x-1/2 flex space-x-1 z-20">
+              {[
+                { top: 3, bottom: 5 },
+                { top: 1, bottom: 6 },
+                { top: 4, bottom: 2 }
+              ].map((domino, i) => (
+                <div
+                  key={i}
+                  className="w-8 h-12 bg-gradient-to-b from-gray-100 to-white rounded border-2 border-gray-800 shadow-lg flex flex-col"
+                  style={{
+                    transform: `rotate(${-10 + i * 10}deg) translateY(${i % 2 === 0 ? '2px' : '-2px'})`
+                  }}
+                >
+                  {/* Top half */}
+                  <div className="flex-1 flex items-center justify-center">
+                    <div className="flex flex-wrap gap-px max-w-4">
+                      {[...Array(domino.top)].map((_, j) => (
+                        <div key={j} className="w-1 h-1 bg-gray-800 rounded-full"></div>
+                      ))}
+                    </div>
+                  </div>
+                  
+                  {/* Divider */}
+                  <div className="h-px bg-gray-800"></div>
+                  
+                  {/* Bottom half */}
+                  <div className="flex-1 flex items-center justify-center">
+                    <div className="flex flex-wrap gap-px max-w-4">
+                      {[...Array(domino.bottom)].map((_, j) => (
+                        <div key={j} className="w-1 h-1 bg-gray-800 rounded-full"></div>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
         </div>
 
         {/* Login atau Loading */}
@@ -86,7 +140,7 @@ export default function LoadingScreen({ onComplete }: LoadingScreenProps) {
               DOMINO CHAMPION
             </h1>
             <p className="text-lg text-amber-200 mb-8 drop-shadow-md">
-              Selamat datang di petualangan domino terbaik
+              Selamat datang dan megang table domino warna coklat dan megang domino game
             </p>
             
             {/* Google Login Button */}
