@@ -33,12 +33,12 @@ export default function DobelDominoLoading({ onComplete }: DobelDominoLoadingPro
       setProgress(prev => {
         if (prev >= 100) {
           clearInterval(progressInterval);
-          setTimeout(() => onComplete(), 500);
+          setTimeout(() => onComplete(), 1000);
           return 100;
         }
-        return prev + 2;
+        return prev + 3; // Faster loading
       });
-    }, 100);
+    }, 80); // Faster interval
 
     return () => clearInterval(progressInterval);
   }, [onComplete]);
