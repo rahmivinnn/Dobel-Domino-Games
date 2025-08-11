@@ -1,10 +1,12 @@
 import { useState } from "react";
 import { Button } from "../ui/button";
 import { Card } from "../ui/card";
+import UnityButton from "../ui/UnityButton";
 import { Play, Trophy, Gift, Settings, Star, Coins, Gem, Crown, Zap } from "lucide-react";
 import { useDominoGame } from "../../lib/stores/useDominoGame";
 import { usePlayerData } from "../../lib/stores/usePlayerData";
 import PlayerProfile from "./PlayerProfile";
+import XPSystem from "../../lib/domino/xpSystem";
 
 export default function MainMenu() {
   const { startGame } = useDominoGame();
@@ -16,188 +18,288 @@ export default function MainMenu() {
   };
 
   return (
-    <div 
-      className="w-full h-screen relative overflow-hidden"
-      style={{
-        backgroundImage: 'url(/images/village-background.png)',
-        backgroundSize: 'cover',
-        backgroundPosition: 'center',
-        backgroundRepeat: 'no-repeat'
-      }}
-    >
+    <div className="w-full h-screen relative overflow-hidden bg-gradient-to-b from-stone-800 via-amber-900 to-orange-900">
+      {/* Unity-style wood texture background */}
+      <div 
+        className="absolute inset-0"
+        style={{
+          backgroundImage: `
+            radial-gradient(ellipse at center, rgba(139, 69, 19, 0.3) 0%, transparent 70%),
+            linear-gradient(180deg, rgba(101, 67, 33, 0.6) 0%, rgba(120, 53, 15, 0.4) 50%, rgba(92, 51, 23, 0.7) 100%),
+            repeating-linear-gradient(
+              90deg,
+              rgba(139, 69, 19, 0.1) 0px,
+              rgba(160, 82, 45, 0.1) 3px,
+              rgba(139, 69, 19, 0.1) 6px
+            )
+          `,
+          backgroundBlendMode: 'multiply'
+        }}
+      ></div>
+      
+      {/* Wood grain texture overlay */}
+      <div className="absolute inset-0 opacity-20" 
+        style={{
+          backgroundImage: `repeating-linear-gradient(
+            0deg,
+            rgba(101, 67, 33, 0.2) 0px,
+            rgba(139, 69, 19, 0.1) 1px,
+            rgba(101, 67, 33, 0.2) 2px
+          )`
+        }}
+      ></div>
+
       {/* Profile Modal */}
       {showProfile && (
-        <div className="absolute inset-0 bg-black/50 backdrop-blur-sm z-50 flex items-center justify-center">
+        <div className="absolute inset-0 bg-black/60 backdrop-blur-sm z-50 flex items-center justify-center">
           <PlayerProfile onClose={() => setShowProfile(false)} />
         </div>
       )}
-
-      {/* Unity-style gradient overlay */}
-      <div className="absolute inset-0 bg-gradient-to-b from-black/20 via-transparent to-black/40"></div>
       
-      {/* Top Bar */}
+      {/* Unity-style Top Bar */}
       <div className="absolute top-0 left-0 right-0 p-4 flex justify-between items-center z-40">
         {/* Player Info */}
         <div className="flex items-center space-x-3">
-          <Button
+          <div
             onClick={() => setShowProfile(true)}
-            className="flex items-center bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 text-white px-4 py-3 rounded-2xl shadow-lg border-2 border-white/20 transition-all duration-200 hover:scale-105"
+            className="flex items-center px-4 py-2 cursor-pointer border-3 bg-gradient-to-b from-amber-800 to-amber-900 hover:from-amber-700 hover:to-amber-800 transition-all duration-200"
+            style={{
+              borderColor: '#CD853F',
+              borderStyle: 'ridge',
+              borderRadius: '8px',
+              boxShadow: '0 4px 8px rgba(0,0,0,0.4), inset 0 1px 2px rgba(255,255,255,0.1)'
+            }}
           >
             <div 
-              className="w-12 h-12 mr-3 rounded-xl bg-cover bg-center border-2 border-white/80 shadow-md"
+              className="w-10 h-10 mr-3 rounded border-2 bg-cover bg-center shadow-md"
               style={{
-                backgroundImage: 'url(/images/character-avatar.png)'
+                backgroundColor: '#8B4513',
+                borderColor: '#CD853F'
               }}
-            ></div>
-            <div className="text-left">
-              <div className="font-bold text-lg">{profile.username}</div>
-              <div className="text-xs opacity-80">Level {profile.level}</div>
+            >
+              <div className="w-full h-full rounded bg-gradient-to-br from-amber-600 to-amber-800 flex items-center justify-center text-white font-bold">
+                {profile.username.charAt(0).toUpperCase()}
+              </div>
             </div>
-          </Button>
+            <div className="text-left text-amber-100">
+              <div className="font-bold text-base">{profile.username}</div>
+              <div className="text-xs opacity-80">Level {XPSystem.calculateLevelFromXP(profile.xp)}</div>
+            </div>
+          </div>
         </div>
 
-        {/* Currency Display */}
+        {/* Unity-style Currency Display */}
         <div className="flex items-center space-x-2">
-          <Card className="bg-gradient-to-r from-yellow-500 to-yellow-600 border-2 border-yellow-300/50 px-4 py-2 shadow-lg">
-            <div className="flex items-center space-x-2 text-white">
-              <Coins className="w-5 h-5" />
-              <span className="font-bold text-lg">{profile.coins.toLocaleString()}</span>
-            </div>
-          </Card>
+          <div 
+            className="flex items-center space-x-2 px-3 py-2 border-2"
+            style={{
+              backgroundColor: '#DAA520',
+              borderColor: '#FFD700',
+              borderStyle: 'inset',
+              borderRadius: '6px'
+            }}
+          >
+            <Coins className="w-4 h-4 text-yellow-100" />
+            <span className="font-bold text-yellow-100">{profile.coins.toLocaleString()}</span>
+          </div>
           
-          <Card className="bg-gradient-to-r from-purple-500 to-purple-600 border-2 border-purple-300/50 px-4 py-2 shadow-lg">
-            <div className="flex items-center space-x-2 text-white">
-              <Gem className="w-5 h-5" />
-              <span className="font-bold text-lg">{profile.gems}</span>
-            </div>
-          </Card>
+          <div 
+            className="flex items-center space-x-2 px-3 py-2 border-2"
+            style={{
+              backgroundColor: '#663399',
+              borderColor: '#9966CC',
+              borderStyle: 'inset',
+              borderRadius: '6px'
+            }}
+          >
+            <Gem className="w-4 h-4 text-purple-100" />
+            <span className="font-bold text-purple-100">{profile.gems}</span>
+          </div>
           
-          <Button className="bg-gradient-to-r from-orange-500 to-orange-600 hover:from-orange-600 hover:to-orange-700 text-white p-3 rounded-xl shadow-lg border-2 border-orange-300/50 transition-all duration-200 hover:scale-105">
-            <Settings className="w-5 h-5" />
-          </Button>
+          <UnityButton variant="secondary" size="sm">
+            <Settings className="w-4 h-4" />
+          </UnityButton>
         </div>
       </div>
 
       {/* Main Content */}
       <div className="h-full flex flex-col items-center justify-center px-6 pt-24 pb-8">
         
-        {/* Game Logo */}
+        {/* Unity-style Game Logo */}
         <div className="mb-8">
           <div className="relative">
-            <Card className="bg-gradient-to-br from-amber-400 via-yellow-500 to-orange-600 p-6 rounded-3xl shadow-2xl border-4 border-white/30">
-              <img 
-                src="/images/logo.png"
-                alt="Dobel Domino"
-                className="w-24 h-24 object-contain"
-              />
-            </Card>
-            <div className="absolute -top-2 -right-2 bg-red-500 text-white text-xs px-2 py-1 rounded-full font-bold animate-pulse">
+            <div 
+              className="p-6 border-4 shadow-2xl"
+              style={{
+                background: 'linear-gradient(to bottom, #DAA520 0%, #FFD700 50%, #DAA520 100%)',
+                borderColor: '#CD853F',
+                borderStyle: 'ridge',
+                borderRadius: '16px',
+                boxShadow: '0 8px 16px rgba(0,0,0,0.6), inset 0 2px 4px rgba(255,255,255,0.3)'
+              }}
+            >
+              <div className="w-24 h-24 bg-gradient-to-br from-amber-700 to-amber-900 rounded-lg flex items-center justify-center shadow-inner">
+                <span className="text-4xl font-bold text-yellow-100">🎲</span>
+              </div>
+            </div>
+            <div 
+              className="absolute -top-2 -right-2 px-2 py-1 text-xs font-bold animate-pulse border-2"
+              style={{
+                background: 'linear-gradient(to bottom, #DC143C 0%, #FF6347 50%, #DC143C 100%)',
+                borderColor: '#FFB6C1',
+                color: '#FFF0F5',
+                borderRadius: '12px'
+              }}
+            >
               NEW!
             </div>
           </div>
+          
+          <div className="mt-4 text-center">
+            <h1 className="text-3xl font-bold text-yellow-100 drop-shadow-lg">
+              DOMINO CHAMPION
+            </h1>
+          </div>
         </div>
 
-        {/* Main Menu Buttons */}
+        {/* Unity-style Main Menu Buttons */}
         <div className="w-full max-w-md space-y-4 mb-8">
           
           {/* Play Casual Button */}
-          <Button
+          <UnityButton
             onClick={() => handleStartGame('casual')}
-            className="w-full bg-gradient-to-r from-green-500 to-green-600 hover:from-green-600 hover:to-green-700 text-white py-6 rounded-2xl shadow-xl border-3 border-green-300/50 transition-all duration-200 hover:scale-105 group"
+            variant="success"
+            size="lg"
+            className="w-full flex items-center justify-center space-x-4 group"
           >
-            <div className="flex items-center justify-center space-x-4 text-xl font-bold">
-              <Play className="w-8 h-8 group-hover:animate-pulse" />
-              <div className="text-left">
-                <div>MAIN KASUAL</div>
-                <div className="text-sm opacity-80 font-normal">Berlatih tanpa risiko</div>
-              </div>
+            <Play className="w-8 h-8 group-hover:animate-pulse" />
+            <div className="text-left">
+              <div className="text-xl font-bold">MAIN KASUAL</div>
+              <div className="text-sm opacity-80 font-normal">Berlatih tanpa risiko</div>
             </div>
-          </Button>
+          </UnityButton>
 
           {/* Play Ranked Button */}
-          <Button
+          <UnityButton
             onClick={() => handleStartGame('ranked')}
-            className="w-full bg-gradient-to-r from-red-500 to-red-600 hover:from-red-600 hover:to-red-700 text-white py-6 rounded-2xl shadow-xl border-3 border-red-300/50 transition-all duration-200 hover:scale-105 group"
+            variant="danger"
+            size="lg"
+            className="w-full flex items-center justify-center space-x-4 group"
           >
-            <div className="flex items-center justify-center space-x-4 text-xl font-bold">
-              <Trophy className="w-8 h-8 group-hover:animate-bounce" />
-              <div className="text-left">
-                <div>MAIN RANKED</div>
-                <div className="text-sm opacity-80 font-normal">Kompetisi berhadiah</div>
-              </div>
+            <Trophy className="w-8 h-8 group-hover:animate-bounce" />
+            <div className="text-left">
+              <div className="text-xl font-bold">MAIN RANKED</div>
+              <div className="text-sm opacity-80 font-normal">Kompetisi berhadiah</div>
             </div>
-          </Button>
+          </UnityButton>
           
           {/* Tournament Button */}
-          <Button
-            className="w-full bg-gradient-to-r from-purple-500 to-purple-600 hover:from-purple-600 hover:to-purple-700 text-white py-6 rounded-2xl shadow-xl border-3 border-purple-300/50 transition-all duration-200 hover:scale-105 group"
+          <UnityButton
+            variant="warning"
+            size="lg"
+            className="w-full flex items-center justify-center space-x-4 group"
           >
-            <div className="flex items-center justify-center space-x-4 text-xl font-bold">
-              <Crown className="w-8 h-8 group-hover:animate-pulse" />
-              <div className="text-left">
-                <div>TURNAMEN</div>
-                <div className="text-sm opacity-80 font-normal">Hadiah besar menanti</div>
-              </div>
+            <Crown className="w-8 h-8 group-hover:animate-pulse" />
+            <div className="text-left">
+              <div className="text-xl font-bold">TURNAMEN</div>
+              <div className="text-sm opacity-80 font-normal">Hadiah besar menanti</div>
             </div>
-          </Button>
+          </UnityButton>
         </div>
 
-        {/* Feature Cards */}
+        {/* Unity-style Feature Cards */}
         <div className="w-full max-w-4xl grid grid-cols-2 md:grid-cols-4 gap-3">
           
           {/* Daily Rewards */}
-          <Card className="bg-gradient-to-br from-blue-500 to-blue-600 text-white p-4 rounded-2xl shadow-lg border-2 border-blue-300/50 hover:scale-105 transition-transform cursor-pointer">
-            <div className="text-center">
-              <Gift className="w-8 h-8 mx-auto mb-2" />
-              <div className="font-bold text-sm">HADIAH</div>
-              <div className="text-xs opacity-80">HARIAN</div>
-            </div>
-            <div className="absolute -top-1 -right-1 w-4 h-4 bg-red-500 rounded-full animate-ping"></div>
-          </Card>
+          <div 
+            className="relative p-4 text-center cursor-pointer transition-transform hover:scale-105 border-3"
+            style={{
+              background: 'linear-gradient(to bottom, #4169E1 0%, #6495ED 50%, #4169E1 100%)',
+              borderColor: '#87CEEB',
+              borderStyle: 'ridge',
+              borderRadius: '12px',
+              boxShadow: '0 4px 8px rgba(0,0,0,0.4), inset 0 1px 2px rgba(255,255,255,0.2)'
+            }}
+          >
+            <Gift className="w-8 h-8 mx-auto mb-2 text-white" />
+            <div className="font-bold text-sm text-white">HADIAH</div>
+            <div className="text-xs opacity-80 text-white">HARIAN</div>
+            <div className="absolute -top-1 -right-1 w-4 h-4 bg-red-500 rounded-full animate-ping border border-white"></div>
+          </div>
 
           {/* Leaderboard */}
-          <Card className="bg-gradient-to-br from-orange-500 to-orange-600 text-white p-4 rounded-2xl shadow-lg border-2 border-orange-300/50 hover:scale-105 transition-transform cursor-pointer">
-            <div className="text-center">
-              <Star className="w-8 h-8 mx-auto mb-2" />
-              <div className="font-bold text-sm">PAPAN</div>
-              <div className="text-xs opacity-80">SKOR</div>
-            </div>
-          </Card>
+          <div 
+            className="p-4 text-center cursor-pointer transition-transform hover:scale-105 border-3"
+            style={{
+              background: 'linear-gradient(to bottom, #FF8C00 0%, #FFA500 50%, #FF8C00 100%)',
+              borderColor: '#FFE4B5',
+              borderStyle: 'ridge',
+              borderRadius: '12px',
+              boxShadow: '0 4px 8px rgba(0,0,0,0.4), inset 0 1px 2px rgba(255,255,255,0.2)'
+            }}
+          >
+            <Star className="w-8 h-8 mx-auto mb-2 text-white" />
+            <div className="font-bold text-sm text-white">PAPAN</div>
+            <div className="text-xs opacity-80 text-white">SKOR</div>
+          </div>
 
           {/* Shop */}
-          <Card className="bg-gradient-to-br from-pink-500 to-pink-600 text-white p-4 rounded-2xl shadow-lg border-2 border-pink-300/50 hover:scale-105 transition-transform cursor-pointer">
-            <div className="text-center">
-              <Gem className="w-8 h-8 mx-auto mb-2" />
-              <div className="font-bold text-sm">TOKO</div>
-              <div className="text-xs opacity-80">PREMIUM</div>
-            </div>
-          </Card>
+          <div 
+            className="p-4 text-center cursor-pointer transition-transform hover:scale-105 border-3"
+            style={{
+              background: 'linear-gradient(to bottom, #DA70D6 0%, #FF69B4 50%, #DA70D6 100%)',
+              borderColor: '#FFB6C1',
+              borderStyle: 'ridge',
+              borderRadius: '12px',
+              boxShadow: '0 4px 8px rgba(0,0,0,0.4), inset 0 1px 2px rgba(255,255,255,0.2)'
+            }}
+          >
+            <Gem className="w-8 h-8 mx-auto mb-2 text-white" />
+            <div className="font-bold text-sm text-white">TOKO</div>
+            <div className="text-xs opacity-80 text-white">PREMIUM</div>
+          </div>
 
           {/* Events */}
-          <Card className="bg-gradient-to-br from-cyan-500 to-cyan-600 text-white p-4 rounded-2xl shadow-lg border-2 border-cyan-300/50 hover:scale-105 transition-transform cursor-pointer">
-            <div className="text-center">
-              <Zap className="w-8 h-8 mx-auto mb-2" />
-              <div className="font-bold text-sm">EVENT</div>
-              <div className="text-xs opacity-80">SPESIAL</div>
-            </div>
-            <div className="absolute -top-1 -right-1 w-4 h-4 bg-yellow-400 rounded-full animate-pulse"></div>
-          </Card>
+          <div 
+            className="relative p-4 text-center cursor-pointer transition-transform hover:scale-105 border-3"
+            style={{
+              background: 'linear-gradient(to bottom, #00CED1 0%, #48D1CC 50%, #00CED1 100%)',
+              borderColor: '#AFEEEE',
+              borderStyle: 'ridge',
+              borderRadius: '12px',
+              boxShadow: '0 4px 8px rgba(0,0,0,0.4), inset 0 1px 2px rgba(255,255,255,0.2)'
+            }}
+          >
+            <Zap className="w-8 h-8 mx-auto mb-2 text-white" />
+            <div className="font-bold text-sm text-white">EVENT</div>
+            <div className="text-xs opacity-80 text-white">SPESIAL</div>
+            <div className="absolute -top-1 -right-1 w-4 h-4 bg-yellow-400 rounded-full animate-pulse border border-white"></div>
+          </div>
         </div>
       </div>
 
-      {/* Bottom Banner */}
+      {/* Unity-style Bottom Banner */}
       <div className="absolute bottom-0 left-0 right-0 p-4">
-        <Card className="bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-600 text-white p-4 rounded-2xl shadow-2xl border-2 border-white/20">
-          <div className="flex items-center justify-between">
+        <div 
+          className="p-4 border-3 shadow-2xl"
+          style={{
+            background: 'linear-gradient(to right, #4B0082 0%, #8A2BE2 50%, #FF69B4 100%)',
+            borderColor: '#DDA0DD',
+            borderStyle: 'ridge',
+            borderRadius: '16px',
+            boxShadow: '0 6px 12px rgba(0,0,0,0.6), inset 0 2px 4px rgba(255,255,255,0.2)'
+          }}
+        >
+          <div className="flex items-center justify-between text-white">
             <div>
               <div className="font-bold text-lg">🎉 Event Spesial!</div>
               <div className="text-sm opacity-90">Double XP Weekend - Main sekarang!</div>
             </div>
-            <Button className="bg-white/20 hover:bg-white/30 text-white px-6 py-2 rounded-xl font-bold border border-white/30">
+            <UnityButton variant="secondary" size="md">
               MAIN
-            </Button>
+            </UnityButton>
           </div>
-        </Card>
+        </div>
       </div>
     </div>
   );
