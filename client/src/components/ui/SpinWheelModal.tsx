@@ -59,8 +59,8 @@ export default function SpinWheelModal({ isOpen, onClose, onComplete }: SpinWhee
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-sm">
-      <div className="relative w-80 max-w-xs mx-4">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/90 backdrop-blur-sm">
+      <div className="relative w-96 max-w-sm mx-4 landscape:max-w-md landscape:w-80">
         
         {/* Close Button */}
         <button
@@ -71,7 +71,7 @@ export default function SpinWheelModal({ isOpen, onClose, onComplete }: SpinWhee
         </button>
 
         {/* Modal Content */}
-        <div className="bg-gradient-to-b from-amber-900 via-orange-900 to-red-900 rounded-xl p-4 border-3 border-yellow-500 shadow-2xl relative overflow-hidden">
+        <div className="bg-gradient-to-b from-amber-900 via-orange-900 to-red-900 rounded-2xl p-6 border-4 border-yellow-400 shadow-2xl relative overflow-hidden landscape:p-4">
           
           {/* Indonesian Batik Pattern Background */}
           <div 
@@ -81,21 +81,42 @@ export default function SpinWheelModal({ isOpen, onClose, onComplete }: SpinWhee
             }}
           ></div>
           
-          {/* Title */}
-          <div className="text-center mb-4">
-            <h2 className="text-2xl font-black text-amber-200 mb-1 tracking-wide" style={{fontFamily: 'Impact, Arial Black, sans-serif', textShadow: '2px 2px 0px #8B4513, -1px -1px 0px #8B4513, 1px -1px 0px #8B4513, -1px 1px 0px #8B4513'}}>
+          {/* Unity-style Title */}
+          <div className="text-center mb-6 landscape:mb-4">
+            <h2 
+              className="text-3xl font-black text-yellow-200 mb-2 tracking-wider landscape:text-2xl" 
+              style={{
+                fontFamily: 'Impact, Arial Black, sans-serif', 
+                textShadow: '3px 3px 0px #8B4513, -2px -2px 0px #8B4513, 2px -2px 0px #8B4513, -2px 2px 0px #8B4513, 0 0 10px rgba(251, 191, 36, 0.8)',
+                WebkitTextStroke: '1px #D97706'
+              }}
+            >
               RODA KEBERUNTUNGAN
             </h2>
-            <div className="flex items-center justify-center gap-2 text-yellow-300">
-              <p className="text-sm font-bold" style={{fontFamily: 'Arial, sans-serif'}}>Putar & Menangkan Hadiah Harian!</p>
+            <div className="bg-gradient-to-r from-orange-600 to-yellow-600 rounded-full px-4 py-2 mx-auto max-w-fit border-2 border-yellow-400 shadow-lg">
+              <p 
+                className="text-white text-sm font-bold landscape:text-xs" 
+                style={{
+                  fontFamily: 'Arial Black, sans-serif',
+                  textShadow: '1px 1px 2px rgba(0,0,0,0.8)'
+                }}
+              >
+                Putar & Menangkan Hadiah Harian!
+              </p>
             </div>
           </div>
 
           {/* Spin Wheel Container */}
-          <div className="relative w-48 h-48 mx-auto mb-4">
+          <div className="relative w-56 h-56 mx-auto mb-6 landscape:w-48 landscape:h-48 landscape:mb-4">
             
-            {/* Wheel Base */}
-            <div className="absolute inset-0 rounded-full bg-gradient-to-br from-gray-800 to-gray-900 shadow-2xl border-3 border-yellow-500"></div>
+            {/* Unity-style Wheel Base with metallic effect */}
+            <div 
+              className="absolute inset-0 rounded-full shadow-2xl border-4 border-yellow-400"
+              style={{
+                background: 'radial-gradient(circle at 30% 30%, #4A5568 0%, #2D3748 40%, #1A202C 100%)',
+                boxShadow: '0 0 30px rgba(251, 191, 36, 0.5), inset 0 4px 8px rgba(255,255,255,0.1), inset 0 -4px 8px rgba(0,0,0,0.3)'
+              }}
+            ></div>
             
             {/* Wheel Segments */}
             <div 
@@ -156,18 +177,42 @@ export default function SpinWheelModal({ isOpen, onClose, onComplete }: SpinWhee
               </svg>
             </div>
 
-            {/* Center Hub - Indonesian Style */}
+            {/* Unity-style Center Hub */}
             <div className="absolute inset-0 flex items-center justify-center">
-              <div className="w-12 h-12 bg-gradient-to-br from-amber-600 via-yellow-500 to-orange-600 rounded-full shadow-xl border-3 border-amber-200 flex items-center justify-center relative">
-                <div className="text-xs font-black text-white" style={{fontFamily: 'Arial Black, sans-serif'}}>SPIN</div>
-                {/* Traditional pattern around center */}
-                <div className="absolute inset-1 border-2 border-amber-300 rounded-full opacity-50"></div>
+              <div 
+                className="w-16 h-16 rounded-full shadow-xl border-4 border-yellow-300 flex items-center justify-center relative"
+                style={{
+                  background: 'radial-gradient(circle at 30% 30%, #F59E0B 0%, #D97706 50%, #92400E 100%)',
+                  boxShadow: '0 8px 20px rgba(0,0,0,0.4), inset 0 2px 4px rgba(255,255,255,0.3), inset 0 -2px 4px rgba(0,0,0,0.2)'
+                }}
+              >
+                <div 
+                  className="text-white font-black text-sm tracking-wider"
+                  style={{
+                    fontFamily: 'Impact, Arial Black, sans-serif',
+                    textShadow: '2px 2px 0px #92400E, -1px -1px 0px #92400E, 1px -1px 0px #92400E, -1px 1px 0px #92400E'
+                  }}
+                >
+                  SPIN
+                </div>
+                {/* Unity-style inner ring */}
+                <div className="absolute inset-2 border-2 border-yellow-200 rounded-full opacity-60"></div>
+                {/* Metallic highlight */}
+                <div className="absolute top-1 left-1 w-3 h-3 bg-white/40 rounded-full blur-sm"></div>
               </div>
             </div>
 
-            {/* Pointer */}
-            <div className="absolute top-2 left-1/2 transform -translate-x-1/2 z-10">
-              <div className="w-0 h-0 border-l-4 border-r-4 border-b-8 border-transparent border-b-red-500 drop-shadow-lg"></div>
+            {/* Unity-style Pointer */}
+            <div className="absolute top-1 left-1/2 transform -translate-x-1/2 z-10">
+              <div 
+                className="w-0 h-0 border-l-6 border-r-6 border-b-12 border-transparent border-b-red-600 drop-shadow-xl relative"
+                style={{
+                  filter: 'drop-shadow(0 4px 8px rgba(0,0,0,0.5))',
+                }}
+              >
+                {/* Unity metallic highlight on pointer */}
+                <div className="absolute top-1 left-1/2 w-0 h-0 border-l-2 border-r-2 border-b-4 border-transparent border-b-red-400 transform -translate-x-1/2"></div>
+              </div>
             </div>
 
             {/* Spinning Glow Effect */}
@@ -176,40 +221,59 @@ export default function SpinWheelModal({ isOpen, onClose, onComplete }: SpinWhee
             )}
           </div>
 
-          {/* Result Display - Unity Style */}
+          {/* Unity-style Result Display */}
           {wonReward && (
-            <div className="text-center mb-3 relative">
+            <div className="text-center mb-4 landscape:mb-3 relative">
               {/* Main result container with Unity game style */}
-              <div className="relative p-4 bg-gradient-to-b from-yellow-400 via-orange-500 to-red-600 rounded-xl border-4 border-yellow-300 shadow-2xl overflow-hidden">
+              <div 
+                className="relative p-5 rounded-2xl border-4 border-yellow-300 shadow-2xl overflow-hidden landscape:p-4"
+                style={{
+                  background: 'linear-gradient(135deg, #FBBF24 0%, #F59E0B 25%, #D97706 50%, #B45309 75%, #92400E 100%)',
+                  boxShadow: '0 20px 40px rgba(0,0,0,0.4), inset 0 4px 8px rgba(255,255,255,0.2), inset 0 -4px 8px rgba(0,0,0,0.2)'
+                }}
+              >
                 
-                {/* Unity-style animated background pattern */}
-                <div className="absolute inset-0 bg-gradient-to-tr from-yellow-300/20 via-transparent to-orange-400/20"></div>
+                {/* Unity-style radial glow */}
                 <div 
-                  className="absolute inset-0 opacity-10"
+                  className="absolute inset-0 rounded-2xl"
                   style={{
-                    backgroundImage: `url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23FFFFFF' fill-opacity='0.3'%3E%3Cpath d='M30 30l15-15v30l-15-15zm-15 15l15-15-15-15v30z'/%3E%3C/g%3E%3C/svg%3E")`
+                    background: 'radial-gradient(circle at center, rgba(255,255,255,0.3) 0%, transparent 60%)'
+                  }}
+                ></div>
+                
+                {/* Unity geometric pattern */}
+                <div 
+                  className="absolute inset-0 opacity-15"
+                  style={{
+                    backgroundImage: `url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23FFFFFF' fill-opacity='0.4'%3E%3Cpolygon points='20,5 30,15 20,25 10,15'/%3E%3C/g%3E%3C/svg%3E")`
                   }}
                 ></div>
                 
                 {/* Celebration header with Unity game style */}
                 <div className="relative z-10">
                   <div 
-                    className="text-white text-2xl font-black mb-2 tracking-wider drop-shadow-lg"
+                    className="text-white text-3xl font-black mb-3 tracking-wider drop-shadow-lg landscape:text-2xl landscape:mb-2"
                     style={{
                       fontFamily: 'Impact, Arial Black, sans-serif', 
-                      textShadow: '3px 3px 0px #8B4513, -1px -1px 0px #8B4513, 1px -1px 0px #8B4513, -1px 1px 0px #8B4513, 0 0 10px rgba(255,255,255,0.5)'
+                      textShadow: '4px 4px 0px #8B4513, -2px -2px 0px #8B4513, 2px -2px 0px #8B4513, -2px 2px 0px #8B4513, 0 0 15px rgba(255,255,255,0.7)',
+                      WebkitTextStroke: '2px #D97706'
                     }}
                   >
                     SELAMAT!
                   </div>
                   
                   {/* Reward amount with Unity styling */}
-                  <div className="bg-white/90 rounded-lg px-4 py-2 mb-3 border-2 border-yellow-500 shadow-lg">
+                  <div 
+                    className="bg-white/95 rounded-xl px-6 py-3 mb-4 border-3 border-yellow-500 shadow-xl landscape:px-4 landscape:py-2 landscape:mb-3"
+                    style={{
+                      boxShadow: '0 8px 16px rgba(0,0,0,0.3), inset 0 2px 4px rgba(255,255,255,0.5)'
+                    }}
+                  >
                     <div 
-                      className="text-orange-800 text-xl font-black"
+                      className="text-orange-800 text-2xl font-black landscape:text-xl"
                       style={{
                         fontFamily: 'Arial Black, sans-serif',
-                        textShadow: '1px 1px 2px rgba(0,0,0,0.3)'
+                        textShadow: '2px 2px 4px rgba(0,0,0,0.3)'
                       }}
                     >
                       {wonReward.label}
@@ -218,21 +282,21 @@ export default function SpinWheelModal({ isOpen, onClose, onComplete }: SpinWhee
                   
                   {/* Success message */}
                   <div 
-                    className="text-yellow-100 text-sm font-bold"
+                    className="text-yellow-100 text-base font-bold landscape:text-sm"
                     style={{
-                      fontFamily: 'Arial, sans-serif',
-                      textShadow: '1px 1px 2px rgba(0,0,0,0.7)'
+                      fontFamily: 'Arial Black, sans-serif',
+                      textShadow: '2px 2px 4px rgba(0,0,0,0.8)'
                     }}
                   >
                     Hadiah telah ditambahkan ke akun Anda!
                   </div>
                 </div>
                 
-                {/* Unity-style corner decorations */}
-                <div className="absolute top-1 left-1 w-3 h-3 bg-yellow-200 rounded-full opacity-80"></div>
-                <div className="absolute top-1 right-1 w-3 h-3 bg-yellow-200 rounded-full opacity-80"></div>
-                <div className="absolute bottom-1 left-1 w-3 h-3 bg-yellow-200 rounded-full opacity-80"></div>
-                <div className="absolute bottom-1 right-1 w-3 h-3 bg-yellow-200 rounded-full opacity-80"></div>
+                {/* Unity-style corner gems */}
+                <div className="absolute top-2 left-2 w-4 h-4 bg-gradient-to-br from-yellow-200 to-yellow-400 rounded-full opacity-90 shadow-lg"></div>
+                <div className="absolute top-2 right-2 w-4 h-4 bg-gradient-to-br from-yellow-200 to-yellow-400 rounded-full opacity-90 shadow-lg"></div>
+                <div className="absolute bottom-2 left-2 w-4 h-4 bg-gradient-to-br from-yellow-200 to-yellow-400 rounded-full opacity-90 shadow-lg"></div>
+                <div className="absolute bottom-2 right-2 w-4 h-4 bg-gradient-to-br from-yellow-200 to-yellow-400 rounded-full opacity-90 shadow-lg"></div>
               </div>
             </div>
           )}

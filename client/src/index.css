@@ -28,3 +28,41 @@ canvas {
   height: 100% !important;
   touch-action: none;
 }
+
+/* Landscape Mobile Optimizations for APK */
+@media (orientation: landscape) and (max-height: 500px) {
+  body {
+    overflow-x: auto;
+    overflow-y: hidden;
+  }
+  
+  .landscape\:w-80 {
+    width: 20rem;
+  }
+  
+  .landscape\:h-48 {
+    height: 12rem;
+  }
+  
+  .landscape\:p-4 {
+    padding: 1rem;
+  }
+  
+  .landscape\:mb-4 {
+    margin-bottom: 1rem;
+  }
+  
+  .landscape\:text-2xl {
+    font-size: 1.5rem;
+    line-height: 2rem;
+  }
+  
+  .landscape\:text-xs {
+    font-size: 0.75rem;
+    line-height: 1rem;
+  }
+  
+  .landscape\:max-w-md {
+    max-width: 28rem;
+  }
+}
