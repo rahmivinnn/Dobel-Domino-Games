@@ -199,7 +199,7 @@ export default function CleanMainMenu() {
         </div>
 
         {/* Right Side - Game Options */}
-        <div className="flex-1 text-center max-w-4xl">
+        <div className="flex-1 text-center max-w-5xl pl-4">
           
           {/* Game Title - More Compact for landscape */}
           <div className="mb-4">
@@ -212,16 +212,16 @@ export default function CleanMainMenu() {
           </div>
 
           {/* Main Game Modes - 8 Options in 2 rows */}
-          <div className="grid grid-cols-4 gap-4 mb-6 max-w-6xl mx-auto">
+          <div className="grid grid-cols-4 gap-3 mb-4 w-full">
             
             {/* Casual Play */}
-            <div className="bg-white/10 backdrop-blur-md rounded-2xl p-4 border border-white/20 hover:bg-white/15 transition-all duration-300 shadow-lg">
+            <div className="bg-white/10 backdrop-blur-md rounded-xl p-3 border border-white/20 hover:bg-white/15 transition-all duration-300 shadow-lg">
               <div className="text-center">
-                <div className="w-12 h-12 bg-gradient-to-br from-green-400 to-green-600 rounded-xl flex items-center justify-center mx-auto mb-2 shadow-md">
-                  <Play className="w-6 h-6 text-white" />
+                <div className="w-10 h-10 bg-gradient-to-br from-green-400 to-green-600 rounded-lg flex items-center justify-center mx-auto mb-2 shadow-md">
+                  <Play className="w-5 h-5 text-white" />
                 </div>
-                <h3 className="text-base font-bold text-white mb-1">Casual Play</h3>
-                <p className="text-white/70 text-xs mb-3">Relax and enjoy domino games</p>
+                <h3 className="text-sm font-bold text-white mb-1">Casual Play</h3>
+                <p className="text-white/70 text-xs mb-2">Relax and enjoy</p>
                 <UnityButton
                   onClick={() => handleStartGame('casual')}
                   variant="primary"
@@ -234,13 +234,13 @@ export default function CleanMainMenu() {
             </div>
 
             {/* Ranked Match */}
-            <div className="bg-white/10 backdrop-blur-md rounded-2xl p-4 border border-white/20 hover:bg-white/15 transition-all duration-300 shadow-lg">
+            <div className="bg-white/10 backdrop-blur-md rounded-xl p-3 border border-white/20 hover:bg-white/15 transition-all duration-300 shadow-lg">
               <div className="text-center">
-                <div className="w-12 h-12 bg-gradient-to-br from-orange-400 to-red-500 rounded-xl flex items-center justify-center mx-auto mb-2 shadow-md">
-                  <Trophy className="w-6 h-6 text-white" />
+                <div className="w-10 h-10 bg-gradient-to-br from-orange-400 to-red-500 rounded-lg flex items-center justify-center mx-auto mb-2 shadow-md">
+                  <Trophy className="w-5 h-5 text-white" />
                 </div>
-                <h3 className="text-base font-bold text-white mb-1">Ranked Match</h3>
-                <p className="text-white/70 text-xs mb-3">Compete for XP and climb leaderboards</p>
+                <h3 className="text-sm font-bold text-white mb-1">Ranked Match</h3>
+                <p className="text-white/70 text-xs mb-2">Compete for XP</p>
                 <UnityButton
                   onClick={() => handleStartGame('ranked')}
                   variant="secondary"
@@ -253,13 +253,13 @@ export default function CleanMainMenu() {
             </div>
 
             {/* Tournament */}
-            <div className="bg-white/10 backdrop-blur-md rounded-2xl p-4 border border-white/20 hover:bg-white/15 transition-all duration-300 shadow-lg">
+            <div className="bg-white/10 backdrop-blur-md rounded-xl p-3 border border-white/20 hover:bg-white/15 transition-all duration-300 shadow-lg">
               <div className="text-center">
-                <div className="w-12 h-12 bg-gradient-to-br from-purple-400 to-purple-600 rounded-xl flex items-center justify-center mx-auto mb-2 shadow-md">
-                  <Trophy className="w-6 h-6 text-white" />
+                <div className="w-10 h-10 bg-gradient-to-br from-purple-400 to-purple-600 rounded-lg flex items-center justify-center mx-auto mb-2 shadow-md">
+                  <Trophy className="w-5 h-5 text-white" />
                 </div>
-                <h3 className="text-base font-bold text-white mb-1">Tournament</h3>
-                <p className="text-white/70 text-xs mb-3">Join weekly tournaments</p>
+                <h3 className="text-sm font-bold text-white mb-1">Tournament</h3>
+                <p className="text-white/70 text-xs mb-2">Weekly events</p>
                 <UnityButton
                   variant="primary"
                   size="sm"
@@ -271,13 +271,13 @@ export default function CleanMainMenu() {
             </div>
 
             {/* Mini Games */}
-            <div className="bg-white/10 backdrop-blur-md rounded-2xl p-4 border border-white/20 hover:bg-white/15 transition-all duration-300 shadow-lg">
+            <div className="bg-white/10 backdrop-blur-md rounded-xl p-3 border border-white/20 hover:bg-white/15 transition-all duration-300 shadow-lg">
               <div className="text-center">
-                <div className="w-12 h-12 bg-gradient-to-br from-blue-400 to-cyan-500 rounded-xl flex items-center justify-center mx-auto mb-2 shadow-md">
-                  <Zap className="w-6 h-6 text-white" />
+                <div className="w-10 h-10 bg-gradient-to-br from-blue-400 to-cyan-500 rounded-lg flex items-center justify-center mx-auto mb-2 shadow-md">
+                  <Zap className="w-5 h-5 text-white" />
                 </div>
-                <h3 className="text-base font-bold text-white mb-1">Mini Games</h3>
-                <p className="text-white/70 text-xs mb-3">Quick bonus games</p>
+                <h3 className="text-sm font-bold text-white mb-1">Mini Games</h3>
+                <p className="text-white/70 text-xs mb-2">Quick bonus</p>
                 <UnityButton
                   variant="secondary"
                   size="sm"
@@ -289,13 +289,13 @@ export default function CleanMainMenu() {
             </div>
 
             {/* Practice Mode */}
-            <div className="bg-white/10 backdrop-blur-md rounded-2xl p-4 border border-white/20 hover:bg-white/15 transition-all duration-300 shadow-lg">
+            <div className="bg-white/10 backdrop-blur-md rounded-xl p-3 border border-white/20 hover:bg-white/15 transition-all duration-300 shadow-lg">
               <div className="text-center">
-                <div className="w-12 h-12 bg-gradient-to-br from-yellow-400 to-orange-500 rounded-xl flex items-center justify-center mx-auto mb-2 shadow-md">
-                  <Star className="w-6 h-6 text-white" />
+                <div className="w-10 h-10 bg-gradient-to-br from-yellow-400 to-orange-500 rounded-lg flex items-center justify-center mx-auto mb-2 shadow-md">
+                  <Star className="w-5 h-5 text-white" />
                 </div>
-                <h3 className="text-base font-bold text-white mb-1">Practice</h3>
-                <p className="text-white/70 text-xs mb-3">Improve your skills</p>
+                <h3 className="text-sm font-bold text-white mb-1">Practice</h3>
+                <p className="text-white/70 text-xs mb-2">Improve skills</p>
                 <UnityButton
                   variant="primary"
                   size="sm"
@@ -307,13 +307,13 @@ export default function CleanMainMenu() {
             </div>
 
             {/* Friends */}
-            <div className="bg-white/10 backdrop-blur-md rounded-2xl p-4 border border-white/20 hover:bg-white/15 transition-all duration-300 shadow-lg">
+            <div className="bg-white/10 backdrop-blur-md rounded-xl p-3 border border-white/20 hover:bg-white/15 transition-all duration-300 shadow-lg">
               <div className="text-center">
-                <div className="w-12 h-12 bg-gradient-to-br from-pink-400 to-red-500 rounded-xl flex items-center justify-center mx-auto mb-2 shadow-md">
-                  <Users className="w-6 h-6 text-white" />
+                <div className="w-10 h-10 bg-gradient-to-br from-pink-400 to-red-500 rounded-lg flex items-center justify-center mx-auto mb-2 shadow-md">
+                  <Users className="w-5 h-5 text-white" />
                 </div>
-                <h3 className="text-base font-bold text-white mb-1">Friends</h3>
-                <p className="text-white/70 text-xs mb-3">Play with friends</p>
+                <h3 className="text-sm font-bold text-white mb-1">Friends</h3>
+                <p className="text-white/70 text-xs mb-2">Play with friends</p>
                 <UnityButton
                   variant="secondary"
                   size="sm"
@@ -325,13 +325,13 @@ export default function CleanMainMenu() {
             </div>
 
             {/* Store */}
-            <div className="bg-white/10 backdrop-blur-md rounded-2xl p-4 border border-white/20 hover:bg-white/15 transition-all duration-300 shadow-lg">
+            <div className="bg-white/10 backdrop-blur-md rounded-xl p-3 border border-white/20 hover:bg-white/15 transition-all duration-300 shadow-lg">
               <div className="text-center">
-                <div className="w-12 h-12 bg-gradient-to-br from-emerald-400 to-green-600 rounded-xl flex items-center justify-center mx-auto mb-2 shadow-md">
-                  <Gift className="w-6 h-6 text-white" />
+                <div className="w-10 h-10 bg-gradient-to-br from-emerald-400 to-green-600 rounded-lg flex items-center justify-center mx-auto mb-2 shadow-md">
+                  <Gift className="w-5 h-5 text-white" />
                 </div>
-                <h3 className="text-base font-bold text-white mb-1">Store</h3>
-                <p className="text-white/70 text-xs mb-3">Buy items & upgrades</p>
+                <h3 className="text-sm font-bold text-white mb-1">Store</h3>
+                <p className="text-white/70 text-xs mb-2">Buy items</p>
                 <UnityButton
                   variant="primary"
                   size="sm"
@@ -343,13 +343,13 @@ export default function CleanMainMenu() {
             </div>
 
             {/* Events */}
-            <div className="bg-white/10 backdrop-blur-md rounded-2xl p-4 border border-white/20 hover:bg-white/15 transition-all duration-300 shadow-lg">
+            <div className="bg-white/10 backdrop-blur-md rounded-xl p-3 border border-white/20 hover:bg-white/15 transition-all duration-300 shadow-lg">
               <div className="text-center">
-                <div className="w-12 h-12 bg-gradient-to-br from-indigo-400 to-purple-600 rounded-xl flex items-center justify-center mx-auto mb-2 shadow-md">
-                  <Clock className="w-6 h-6 text-white" />
+                <div className="w-10 h-10 bg-gradient-to-br from-indigo-400 to-purple-600 rounded-lg flex items-center justify-center mx-auto mb-2 shadow-md">
+                  <Clock className="w-5 h-5 text-white" />
                 </div>
-                <h3 className="text-base font-bold text-white mb-1">Events</h3>
-                <p className="text-white/70 text-xs mb-3">Special limited events</p>
+                <h3 className="text-sm font-bold text-white mb-1">Events</h3>
+                <p className="text-white/70 text-xs mb-2">Special events</p>
                 <UnityButton
                   variant="secondary"
                   size="sm"
