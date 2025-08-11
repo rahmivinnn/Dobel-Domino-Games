@@ -6,7 +6,7 @@ import "@fontsource/inter";
 import DominoGame2D from "./components/domino/DominoGame2D";
 import MainMenu from "./components/ui/MainMenu";
 import LoadingScreen from "./components/ui/LoadingScreen";
-import OpeningScreen from "./components/ui/OpeningScreen";
+// OpeningScreen removed as requested
 import { usePlayerData } from "./lib/stores/usePlayerData";
 import { useDominoGame } from "./lib/stores/useDominoGame";
 import { useAudio } from "./lib/stores/useAudio";
@@ -18,7 +18,6 @@ const queryClient = new QueryClient();
 // Main App component
 function App() {
   const [showLoading, setShowLoading] = useState(true);
-  const [showOpening, setShowOpening] = useState(true);
   const { gameState } = useDominoGame();
   const { initializePlayer } = usePlayerData();
   const { initAudio } = useAudio();
@@ -33,17 +32,11 @@ function App() {
     setShowLoading(false);
   };
 
-  const handleOpeningComplete = () => {
-    setShowOpening(false);
-  };
-
   return (
     <QueryClientProvider client={queryClient}>
       <div className="w-full h-screen bg-gradient-to-br from-green-800 via-green-700 to-green-900 overflow-hidden">
         {showLoading ? (
           <LoadingScreen onComplete={handleLoadingComplete} />
-        ) : showOpening ? (
-          <OpeningScreen onComplete={handleOpeningComplete} />
         ) : gameState === 'menu' ? (
           <MainMenu />
         ) : (
