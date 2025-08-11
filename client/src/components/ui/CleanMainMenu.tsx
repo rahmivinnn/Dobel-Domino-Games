@@ -50,22 +50,24 @@ export default function CleanMainMenu() {
             </div>
             <div className="text-left">
               <div className="font-bold text-white text-lg">{profile.username}</div>
-              <div className="text-white/70 text-sm">Level {XPSystem.calculateLevelFromXP(profile.xp)} • {profile.totalWins || 0} Wins</div>
+              <div className="text-white/70 text-sm flex items-center">
+                <XPSystem currentXP={profile.xp} level={profile.level} />
+              </div>
             </div>
           </div>
 
-          {/* Right - Currencies & Settings */}
+          {/* Right - Currency and Settings */}
           <div className="flex items-center space-x-3">
             {/* Coins */}
-            <div className="flex items-center bg-gradient-to-r from-yellow-400/20 to-yellow-600/20 backdrop-blur-md rounded-xl px-4 py-3 border border-yellow-400/30 shadow-lg">
-              <Coins className="w-6 h-6 text-yellow-400 mr-2" />
-              <span className="font-bold text-white text-lg">{profile.coins.toLocaleString()}</span>
+            <div className="flex items-center bg-white/10 backdrop-blur-md rounded-xl px-4 py-2 border border-white/20 shadow-lg">
+              <Coins className="w-5 h-5 text-yellow-400 mr-2" />
+              <span className="font-bold text-white">{profile.coins.toLocaleString()}</span>
             </div>
-            
+
             {/* Gems */}
-            <div className="flex items-center bg-gradient-to-r from-purple-400/20 to-purple-600/20 backdrop-blur-md rounded-xl px-4 py-3 border border-purple-400/30 shadow-lg">
-              <Gem className="w-6 h-6 text-purple-400 mr-2" />
-              <span className="font-bold text-white text-lg">{profile.gems.toLocaleString()}</span>
+            <div className="flex items-center bg-white/10 backdrop-blur-md rounded-xl px-4 py-2 border border-white/20 shadow-lg">
+              <Gem className="w-5 h-5 text-purple-400 mr-2" />
+              <span className="font-bold text-white">{profile.gems.toLocaleString()}</span>
             </div>
 
             {/* Settings */}
@@ -77,11 +79,11 @@ export default function CleanMainMenu() {
       </div>
 
       {/* Main Content - Split Layout for 1600x720 */}
-      <div className="flex items-center justify-between min-h-screen p-4">
+      <div className="flex min-h-screen p-4">
         
-        {/* Left Side - Domino Preview */}
-        <div className="flex-1 flex items-center justify-center pr-4">
-          <div className="relative flex items-center gap-6">
+        {/* Left Side - Domino Preview (Fixed Width) */}
+        <div className="w-96 flex items-center justify-start pl-4">
+          <div className="relative flex items-center gap-4">
             {/* Domino Preview - Realistic Style */}
             <div className="relative">
               {/* Wooden Table Base */}
@@ -197,128 +199,127 @@ export default function CleanMainMenu() {
         </div>
 
         {/* Right Side - Game Options */}
-        <div className="flex-1 text-center pl-4">
-          
-          {/* Game Title - Compact for landscape */}
-          <div className="mb-3">
-            <h1 className="text-2xl font-bold text-white mb-1 drop-shadow-2xl tracking-wider">
-              DOBEL DOMINO
-            </h1>
-            <p className="text-sm text-white/80 font-medium">
-              Master the Classic Domino Game
-            </p>
-          </div>
-
-          {/* Main Game Modes - 4 Options in 2x2 grid, compact size */}
-          <div className="grid grid-cols-2 gap-3 mb-4 max-w-sm mx-auto">
-            
-            {/* Casual Play */}
-            <div className="bg-white/10 backdrop-blur-md rounded-xl p-3 border border-white/20 hover:bg-white/15 transition-all duration-300 shadow-lg">
-              <div className="text-center">
-                <div className="w-12 h-12 bg-gradient-to-br from-green-400 to-green-600 rounded-lg flex items-center justify-center mx-auto mb-2 shadow-md">
-                  <Play className="w-6 h-6 text-white" />
-                </div>
-                <h3 className="text-sm font-bold text-white mb-1">Casual Play</h3>
-                <p className="text-white/70 text-xs mb-2">Relax and enjoy domino games</p>
-                <UnityButton
-                  onClick={() => handleStartGame('casual')}
-                  variant="primary"
-                  size="sm"
-                  className="w-full py-1 text-xs font-bold"
-                >
-                  Play Now
-                </UnityButton>
-              </div>
+        <div className="flex-1 flex flex-col justify-center items-end pr-8">
+          <div className="w-full max-w-lg">
+            {/* Game Title - Compact for landscape */}
+            <div className="mb-4 text-center">
+              <h1 className="text-3xl font-bold text-white mb-2 drop-shadow-2xl tracking-wider">
+                DOBEL DOMINO
+              </h1>
+              <p className="text-base text-white/80 font-medium">
+                Master the Classic Domino Game
+              </p>
             </div>
 
-            {/* Ranked Match */}
-            <div className="bg-white/10 backdrop-blur-md rounded-xl p-3 border border-white/20 hover:bg-white/15 transition-all duration-300 shadow-lg">
-              <div className="text-center">
-                <div className="w-12 h-12 bg-gradient-to-br from-orange-400 to-red-500 rounded-lg flex items-center justify-center mx-auto mb-2 shadow-md">
-                  <Trophy className="w-6 h-6 text-white" />
+            {/* Main Game Modes - 4 Options in 2x2 grid */}
+            <div className="grid grid-cols-2 gap-4 mb-6">
+              {/* Casual Play */}
+              <div className="bg-white/10 backdrop-blur-md rounded-xl p-4 border border-white/20 hover:bg-white/15 transition-all duration-300 shadow-lg">
+                <div className="text-center">
+                  <div className="w-14 h-14 bg-gradient-to-br from-green-400 to-green-600 rounded-lg flex items-center justify-center mx-auto mb-3 shadow-md">
+                    <Play className="w-7 h-7 text-white" />
+                  </div>
+                  <h3 className="text-base font-bold text-white mb-2">Casual Play</h3>
+                  <p className="text-white/70 text-sm mb-3">Relax and enjoy domino games</p>
+                  <UnityButton
+                    onClick={() => handleStartGame('casual')}
+                    variant="primary"
+                    size="sm"
+                    className="w-full py-2 text-sm font-bold"
+                  >
+                    Play Now
+                  </UnityButton>
                 </div>
-                <h3 className="text-sm font-bold text-white mb-1">Ranked Match</h3>
-                <p className="text-white/70 text-xs mb-2">Compete for XP</p>
-                <UnityButton
-                  onClick={() => handleStartGame('ranked')}
-                  variant="secondary"
-                  size="sm"
-                  className="w-full py-1 text-xs font-bold"
-                >
-                  Join Ranked
-                </UnityButton>
               </div>
-            </div>
 
-            {/* Tournament */}
-            <div className="bg-white/10 backdrop-blur-md rounded-xl p-3 border border-white/20 hover:bg-white/15 transition-all duration-300 shadow-lg">
-              <div className="text-center">
-                <div className="w-12 h-12 bg-gradient-to-br from-purple-400 to-purple-600 rounded-lg flex items-center justify-center mx-auto mb-2 shadow-md">
-                  <Trophy className="w-6 h-6 text-white" />
+              {/* Tournament */}
+              <div className="bg-white/10 backdrop-blur-md rounded-xl p-4 border border-white/20 hover:bg-white/15 transition-all duration-300 shadow-lg">
+                <div className="text-center">
+                  <div className="w-14 h-14 bg-gradient-to-br from-purple-400 to-purple-600 rounded-lg flex items-center justify-center mx-auto mb-3 shadow-md">
+                    <Trophy className="w-7 h-7 text-white" />
+                  </div>
+                  <h3 className="text-base font-bold text-white mb-2">Tournament</h3>
+                  <p className="text-white/70 text-sm mb-3">Join weekly tournaments</p>
+                  <UnityButton
+                    variant="primary"
+                    size="sm"
+                    className="w-full py-2 text-sm font-bold"
+                  >
+                    Enter
+                  </UnityButton>
                 </div>
-                <h3 className="text-sm font-bold text-white mb-1">Tournament</h3>
-                <p className="text-white/70 text-xs mb-2">Join weekly tournaments</p>
-                <UnityButton
-                  variant="primary"
-                  size="sm"
-                  className="w-full py-1 text-xs font-bold"
-                >
-                  Enter
-                </UnityButton>
               </div>
-            </div>
 
-            {/* Store */}
-            <div className="bg-white/10 backdrop-blur-md rounded-xl p-3 border border-white/20 hover:bg-white/15 transition-all duration-300 shadow-lg">
-              <div className="text-center">
-                <div className="w-12 h-12 bg-gradient-to-br from-emerald-400 to-green-600 rounded-lg flex items-center justify-center mx-auto mb-2 shadow-md">
-                  <Gift className="w-6 h-6 text-white" />
+              {/* Ranked Match */}
+              <div className="bg-white/10 backdrop-blur-md rounded-xl p-4 border border-white/20 hover:bg-white/15 transition-all duration-300 shadow-lg">
+                <div className="text-center">
+                  <div className="w-14 h-14 bg-gradient-to-br from-orange-400 to-red-500 rounded-lg flex items-center justify-center mx-auto mb-3 shadow-md">
+                    <Trophy className="w-7 h-7 text-white" />
+                  </div>
+                  <h3 className="text-base font-bold text-white mb-2">Ranked Match</h3>
+                  <p className="text-white/70 text-sm mb-3">Compete for XP</p>
+                  <UnityButton
+                    onClick={() => handleStartGame('ranked')}
+                    variant="secondary"
+                    size="sm"
+                    className="w-full py-2 text-sm font-bold"
+                  >
+                    Join Ranked
+                  </UnityButton>
                 </div>
-                <h3 className="text-sm font-bold text-white mb-1">Store</h3>
-                <p className="text-white/70 text-xs mb-2">Buy items & upgrades</p>
-                <UnityButton
-                  variant="primary"
-                  size="sm"
-                  className="w-full py-1 text-xs font-bold"
-                >
-                  Shop
-                </UnityButton>
               </div>
-            </div>
-          </div>
 
-          {/* Bottom Status Bar - Very Compact for landscape */}
-          <div className="flex justify-center items-center space-x-2">
-            
-            {/* Daily Rewards */}
-            <div className="bg-white/10 backdrop-blur-md rounded-lg px-3 py-2 border border-white/20 hover:bg-white/15 transition-all cursor-pointer shadow-lg">
-              <div className="flex items-center">
-                <Gift className="w-4 h-4 text-yellow-400 mr-1" />
-                <div className="text-left">
-                  <div className="font-bold text-white text-xs">Daily Bonus</div>
-                  <div className="text-white/60 text-xs">Ready</div>
+              {/* Store */}
+              <div className="bg-white/10 backdrop-blur-md rounded-xl p-4 border border-white/20 hover:bg-white/15 transition-all duration-300 shadow-lg">
+                <div className="text-center">
+                  <div className="w-14 h-14 bg-gradient-to-br from-emerald-400 to-green-600 rounded-lg flex items-center justify-center mx-auto mb-3 shadow-md">
+                    <Gift className="w-7 h-7 text-white" />
+                  </div>
+                  <h3 className="text-base font-bold text-white mb-2">Store</h3>
+                  <p className="text-white/70 text-sm mb-3">Buy items & upgrades</p>
+                  <UnityButton
+                    variant="primary"
+                    size="sm"
+                    className="w-full py-2 text-sm font-bold"
+                  >
+                    Shop
+                  </UnityButton>
                 </div>
               </div>
             </div>
 
-            {/* Leaderboard */}
-            <div className="bg-white/10 backdrop-blur-md rounded-lg px-3 py-2 border border-white/20 hover:bg-white/15 transition-all cursor-pointer shadow-lg">
-              <div className="flex items-center">
-                <Star className="w-4 h-4 text-purple-400 mr-1" />
-                <div className="text-left">
-                  <div className="font-bold text-white text-xs">Leaderboard</div>
-                  <div className="text-white/60 text-xs">Rank #{profile.totalWins + 1}</div>
+            {/* Bottom Status Bar - Compact for landscape */}
+            <div className="flex justify-center items-center space-x-3 mt-4">
+              {/* Daily Rewards */}
+              <div className="bg-white/10 backdrop-blur-md rounded-lg px-3 py-2 border border-white/20 hover:bg-white/15 transition-all cursor-pointer shadow-lg">
+                <div className="flex items-center">
+                  <Gift className="w-4 h-4 text-yellow-400 mr-1" />
+                  <div className="text-left">
+                    <div className="font-bold text-white text-xs">Daily Bonus</div>
+                    <div className="text-white/60 text-xs">Ready</div>
+                  </div>
                 </div>
               </div>
-            </div>
 
-            {/* Online Players */}
-            <div className="bg-white/10 backdrop-blur-md rounded-lg px-3 py-2 border border-white/20 shadow-lg">
-              <div className="flex items-center">
-                <Users className="w-4 h-4 text-green-400 mr-1" />
-                <div className="text-left">
-                  <div className="font-bold text-white text-xs">Online</div>
-                  <div className="text-white/60 text-xs">1,247 players</div>
+              {/* Leaderboard */}
+              <div className="bg-white/10 backdrop-blur-md rounded-lg px-3 py-2 border border-white/20 hover:bg-white/15 transition-all cursor-pointer shadow-lg">
+                <div className="flex items-center">
+                  <Star className="w-4 h-4 text-purple-400 mr-1" />
+                  <div className="text-left">
+                    <div className="font-bold text-white text-xs">Leaderboard</div>
+                    <div className="text-white/60 text-xs">Rank #{profile.totalWins + 1}</div>
+                  </div>
+                </div>
+              </div>
+
+              {/* Online Players */}
+              <div className="bg-white/10 backdrop-blur-md rounded-lg px-3 py-2 border border-white/20 shadow-lg">
+                <div className="flex items-center">
+                  <Users className="w-4 h-4 text-green-400 mr-1" />
+                  <div className="text-left">
+                    <div className="font-bold text-white text-xs">Online</div>
+                    <div className="text-white/60 text-xs">1,247 players</div>
+                  </div>
                 </div>
               </div>
             </div>
