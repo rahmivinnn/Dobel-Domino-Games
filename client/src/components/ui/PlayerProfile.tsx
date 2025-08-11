@@ -4,7 +4,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "./card";
 import { Badge } from "./badge";
 import { Progress } from "./progress";
 import { usePlayerData } from "../../lib/stores/usePlayerData";
-import { calculateXPForNextLevel, calculateLevel } from "../../lib/domino/xpSystem";
+import XPSystem, { calculateLevel } from "../../lib/domino/xpSystem";
 import { Coins, Gem, Trophy, Star, Calendar, Target, X } from "lucide-react";
 
 interface PlayerProfileProps {
@@ -15,9 +15,10 @@ export default function PlayerProfile({ onClose }: PlayerProfileProps) {
   const { profile } = usePlayerData();
   
   const currentLevel = calculateLevel(profile.xp);
-  const xpForNext = calculateXPForNextLevel(currentLevel);
-  const xpProgress = ((profile.xp - calculateXPForNextLevel(currentLevel - 1)) / 
-                     (xpForNext - calculateXPForNextLevel(currentLevel - 1))) * 100;
+  const xpForCurrentLevel = XPSystem.calculateXPForLevel(currentLevel);
+  const xpStartOfLevel = XPSystem.getTotalXPForLevel(currentLevel - 1);
+  const xpForNext = xpStartOfLevel + xpForCurrentLevel;
+  const xpProgress = ((profile.xp - xpStartOfLevel) / xpForCurrentLevel) * 100;
   
   const winRate = profile.totalGamesPlayed > 0 
     ? Math.round((profile.totalWins / profile.totalGamesPlayed) * 100) 
