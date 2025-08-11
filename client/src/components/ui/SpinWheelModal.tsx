@@ -176,23 +176,63 @@ export default function SpinWheelModal({ isOpen, onClose, onComplete }: SpinWhee
             )}
           </div>
 
-          {/* Result Display - Indonesian Style */}
+          {/* Result Display - Unity Style */}
           {wonReward && (
-            <div className="text-center mb-3 p-3 bg-gradient-to-r from-amber-600/30 to-yellow-600/30 rounded-lg border-2 border-yellow-400/50 relative overflow-hidden">
-              <div 
-                className="absolute inset-0 opacity-20"
-                style={{
-                  backgroundImage: `url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23F59E0B'%3E%3Ccircle cx='20' cy='20' r='3'/%3E%3C/g%3E%3C/svg%3E")`
-                }}
-              ></div>
-              <div className="text-amber-200 text-xl font-black mb-2" style={{fontFamily: 'Impact, Arial Black, sans-serif', textShadow: '2px 2px 0px #8B4513'}}>
-                HORE! BERHASIL!
-              </div>
-              <div className="text-white text-xl font-black mb-2" style={{fontFamily: 'Arial Black, sans-serif', textShadow: '2px 2px 4px rgba(0,0,0,0.8)'}}>
-                {wonReward.label}
-              </div>
-              <div className="text-yellow-200 text-sm font-bold" style={{fontFamily: 'Arial, sans-serif'}}>
-                Hadiah sudah masuk ke akun Anda!
+            <div className="text-center mb-3 relative">
+              {/* Main result container with Unity game style */}
+              <div className="relative p-4 bg-gradient-to-b from-yellow-400 via-orange-500 to-red-600 rounded-xl border-4 border-yellow-300 shadow-2xl overflow-hidden">
+                
+                {/* Unity-style animated background pattern */}
+                <div className="absolute inset-0 bg-gradient-to-tr from-yellow-300/20 via-transparent to-orange-400/20"></div>
+                <div 
+                  className="absolute inset-0 opacity-10"
+                  style={{
+                    backgroundImage: `url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23FFFFFF' fill-opacity='0.3'%3E%3Cpath d='M30 30l15-15v30l-15-15zm-15 15l15-15-15-15v30z'/%3E%3C/g%3E%3C/svg%3E")`
+                  }}
+                ></div>
+                
+                {/* Celebration header with Unity game style */}
+                <div className="relative z-10">
+                  <div 
+                    className="text-white text-2xl font-black mb-2 tracking-wider drop-shadow-lg"
+                    style={{
+                      fontFamily: 'Impact, Arial Black, sans-serif', 
+                      textShadow: '3px 3px 0px #8B4513, -1px -1px 0px #8B4513, 1px -1px 0px #8B4513, -1px 1px 0px #8B4513, 0 0 10px rgba(255,255,255,0.5)'
+                    }}
+                  >
+                    SELAMAT!
+                  </div>
+                  
+                  {/* Reward amount with Unity styling */}
+                  <div className="bg-white/90 rounded-lg px-4 py-2 mb-3 border-2 border-yellow-500 shadow-lg">
+                    <div 
+                      className="text-orange-800 text-xl font-black"
+                      style={{
+                        fontFamily: 'Arial Black, sans-serif',
+                        textShadow: '1px 1px 2px rgba(0,0,0,0.3)'
+                      }}
+                    >
+                      {wonReward.label}
+                    </div>
+                  </div>
+                  
+                  {/* Success message */}
+                  <div 
+                    className="text-yellow-100 text-sm font-bold"
+                    style={{
+                      fontFamily: 'Arial, sans-serif',
+                      textShadow: '1px 1px 2px rgba(0,0,0,0.7)'
+                    }}
+                  >
+                    Hadiah telah ditambahkan ke akun Anda!
+                  </div>
+                </div>
+                
+                {/* Unity-style corner decorations */}
+                <div className="absolute top-1 left-1 w-3 h-3 bg-yellow-200 rounded-full opacity-80"></div>
+                <div className="absolute top-1 right-1 w-3 h-3 bg-yellow-200 rounded-full opacity-80"></div>
+                <div className="absolute bottom-1 left-1 w-3 h-3 bg-yellow-200 rounded-full opacity-80"></div>
+                <div className="absolute bottom-1 right-1 w-3 h-3 bg-yellow-200 rounded-full opacity-80"></div>
               </div>
             </div>
           )}
@@ -200,41 +240,102 @@ export default function SpinWheelModal({ isOpen, onClose, onComplete }: SpinWhee
           {/* Spin Button */}
           <div className="text-center">
             {!hasSpun ? (
-              <UnityButton
-                onClick={handleSpin}
-                disabled={isSpinning}
-                variant="primary"
-                size="lg"
-                className={`
-                  ${isSpinning 
-                    ? 'bg-gray-600 cursor-not-allowed' 
-                    : 'bg-gradient-to-r from-yellow-500 to-yellow-600 hover:from-yellow-400 hover:to-yellow-500 shadow-xl hover:shadow-yellow-500/30'
-                  }
-                  transform transition-all duration-200 hover:scale-105
-                `}
-              >
-                {isSpinning ? (
-                  <div className="flex items-center gap-2" style={{fontFamily: 'Arial Black, sans-serif'}}>
-                    <div className="w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin"></div>
-                    MEMUTAR RODA...
-                  </div>
-                ) : (
-                  <div className="flex items-center gap-2" style={{fontFamily: 'Arial Black, sans-serif'}}>
-                    PUTAR RODA KEBERUNTUNGAN!
+              <div className="relative">
+                <UnityButton
+                  onClick={handleSpin}
+                  disabled={isSpinning}
+                  variant="primary"
+                  size="lg"
+                  className={`
+                    relative border-4 shadow-2xl transform transition-all duration-300 hover:scale-110 active:scale-95
+                    ${isSpinning 
+                      ? 'bg-gradient-to-b from-gray-500 to-gray-700 border-gray-400 cursor-not-allowed' 
+                      : 'bg-gradient-to-b from-yellow-400 via-yellow-500 to-orange-600 border-yellow-300 hover:from-yellow-300 hover:via-yellow-400 hover:to-orange-500 hover:shadow-yellow-400/50'
+                    }
+                  `}
+                  style={{
+                    boxShadow: isSpinning 
+                      ? '0 8px 25px rgba(107, 114, 128, 0.4), inset 0 1px 0 rgba(255,255,255,0.2), inset 0 -1px 0 rgba(0,0,0,0.3)'
+                      : '0 8px 25px rgba(251, 191, 36, 0.4), inset 0 1px 0 rgba(255,255,255,0.3), inset 0 -1px 0 rgba(0,0,0,0.2)'
+                  }}
+                >
+                  {/* Button inner glow effect */}
+                  <div className="absolute inset-1 bg-gradient-to-b from-white/20 to-transparent rounded-lg pointer-events-none"></div>
+                  
+                  {isSpinning ? (
+                    <div 
+                      className="relative flex items-center justify-center gap-2 px-2 py-1"
+                      style={{fontFamily: 'Arial Black, sans-serif'}}
+                    >
+                      <div className="w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin"></div>
+                      <div 
+                        className="text-white font-black text-base tracking-wide"
+                        style={{
+                          textShadow: '2px 2px 0px #374151, -1px -1px 0px #374151, 1px -1px 0px #374151, -1px 1px 0px #374151'
+                        }}
+                      >
+                        MEMUTAR RODA...
+                      </div>
+                    </div>
+                  ) : (
+                    <div 
+                      className="relative flex items-center justify-center gap-2 px-2 py-1"
+                      style={{fontFamily: 'Impact, Arial Black, sans-serif'}}
+                    >
+                      <div 
+                        className="text-white font-black text-base tracking-wide drop-shadow-lg"
+                        style={{
+                          textShadow: '2px 2px 0px #EA580C, -1px -1px 0px #EA580C, 1px -1px 0px #EA580C, -1px 1px 0px #EA580C'
+                        }}
+                      >
+                        PUTAR RODA KEBERUNTUNGAN!
+                      </div>
+                    </div>
+                  )}
+                </UnityButton>
+                
+                {/* Unity-style button shine animation */}
+                {!isSpinning && (
+                  <div className="absolute inset-0 rounded-lg overflow-hidden pointer-events-none">
+                    <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/40 to-transparent transform -skew-x-12 animate-pulse"></div>
                   </div>
                 )}
-              </UnityButton>
+              </div>
             ) : (
-              <UnityButton
-                onClick={handleClaim}
-                variant="primary"
-                size="lg"
-                className="bg-gradient-to-r from-green-500 to-green-600 hover:from-green-400 hover:to-green-500 shadow-xl hover:shadow-green-500/30 transform transition-all duration-200 hover:scale-105"
-              >
-                <div className="flex items-center gap-2" style={{fontFamily: 'Arial Black, sans-serif'}}>
-                  TERIMA HADIAH & MAIN
+              <div className="relative">
+                {/* Unity-style claim button with enhanced styling */}
+                <UnityButton
+                  onClick={handleClaim}
+                  variant="primary"
+                  size="lg"
+                  className="relative bg-gradient-to-b from-green-400 via-green-500 to-green-700 hover:from-green-300 hover:via-green-400 hover:to-green-600 border-4 border-green-300 shadow-2xl hover:shadow-green-400/50 transform transition-all duration-300 hover:scale-110 active:scale-95"
+                  style={{
+                    boxShadow: '0 8px 25px rgba(34, 197, 94, 0.4), inset 0 1px 0 rgba(255,255,255,0.3), inset 0 -1px 0 rgba(0,0,0,0.2)'
+                  }}
+                >
+                  {/* Button inner glow effect */}
+                  <div className="absolute inset-1 bg-gradient-to-b from-white/20 to-transparent rounded-lg pointer-events-none"></div>
+                  
+                  <div 
+                    className="relative flex items-center justify-center gap-2 px-2 py-1"
+                    style={{fontFamily: 'Impact, Arial Black, sans-serif'}}
+                  >
+                    <div 
+                      className="text-white font-black text-lg tracking-wide drop-shadow-lg"
+                      style={{
+                        textShadow: '2px 2px 0px #166534, -1px -1px 0px #166534, 1px -1px 0px #166534, -1px 1px 0px #166534'
+                      }}
+                    >
+                      TERIMA HADIAH & MAIN
+                    </div>
+                  </div>
+                </UnityButton>
+                
+                {/* Unity-style button shine animation */}
+                <div className="absolute inset-0 rounded-lg overflow-hidden pointer-events-none">
+                  <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/30 to-transparent transform -skew-x-12 animate-pulse"></div>
                 </div>
-              </UnityButton>
+              </div>
             )}
           </div>
 
