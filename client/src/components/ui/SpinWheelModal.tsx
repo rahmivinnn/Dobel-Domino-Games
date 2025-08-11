@@ -164,7 +164,7 @@ export default function SpinWheelModal({ isOpen, onClose, onComplete }: SpinWhee
                         textAnchor="middle"
                         dominantBaseline="middle"
                         transform={`rotate(${textAngle} ${textX} ${textY})`}
-                        style={{fontFamily: 'Arial Black, sans-serif', textShadow: '1px 1px 2px rgba(0,0,0,0.8)'}}
+                        style={{fontFamily: 'Arial Black, sans-serif'}}
                       >
                         {segment.label}
                       </text>
@@ -202,10 +202,7 @@ export default function SpinWheelModal({ isOpen, onClose, onComplete }: SpinWhee
             {/* Unity-style Pointer */}
             <div className="absolute top-1 left-1/2 transform -translate-x-1/2 z-10">
               <div 
-                className="w-0 h-0 border-l-6 border-r-6 border-b-12 border-transparent border-b-red-600 drop-shadow-xl relative"
-                style={{
-                  filter: 'drop-shadow(0 4px 8px rgba(0,0,0,0.5))',
-                }}
+                className="w-0 h-0 border-l-6 border-r-6 border-b-12 border-transparent border-b-red-600 relative"
               >
                 {/* Unity metallic highlight on pointer */}
                 <div className="absolute top-1 left-1/2 w-0 h-0 border-l-2 border-r-2 border-b-4 border-transparent border-b-red-400 transform -translate-x-1/2"></div>
