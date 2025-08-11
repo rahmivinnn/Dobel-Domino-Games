@@ -14,16 +14,16 @@ export default function SpinWheelModal({ isOpen, onClose, onComplete }: SpinWhee
   const [hasSpun, setHasSpun] = useState(false);
   const [wonReward, setWonReward] = useState<any>(null);
 
-  // Wheel segments with rewards
+  // Wheel segments with Indonesian themed rewards
   const segments = [
-    { id: 1, label: "100 XP", color: "#3B82F6", reward: { type: "xp", amount: 100 } },
-    { id: 2, label: "50 Koin", color: "#EAB308", reward: { type: "coins", amount: 50 } },
-    { id: 3, label: "10 Gems", color: "#8B5CF6", reward: { type: "gems", amount: 10 } },
-    { id: 4, label: "200 XP", color: "#10B981", reward: { type: "xp", amount: 200 } },
-    { id: 5, label: "100 Koin", color: "#F59E0B", reward: { type: "coins", amount: 100 } },
-    { id: 6, label: "5 Gems", color: "#EC4899", reward: { type: "gems", amount: 5 } },
-    { id: 7, label: "300 XP", color: "#6366F1", reward: { type: "xp", amount: 300 } },
-    { id: 8, label: "25 Gems", color: "#84CC16", reward: { type: "gems", amount: 25 } }
+    { id: 1, label: "500 XP", color: "#DC2626", reward: { type: "xp", amount: 500 } },
+    { id: 2, label: "100 Koin", color: "#F59E0B", reward: { type: "coins", amount: 100 } },
+    { id: 3, label: "25 Berlian", color: "#7C3AED", reward: { type: "gems", amount: 25 } },
+    { id: 4, label: "1000 XP", color: "#059669", reward: { type: "xp", amount: 1000 } },
+    { id: 5, label: "250 Koin", color: "#D97706", reward: { type: "coins", amount: 250 } },
+    { id: 6, label: "10 Berlian", color: "#BE185D", reward: { type: "gems", amount: 10 } },
+    { id: 7, label: "JACKPOT!", color: "#7C2D12", reward: { type: "special", amount: 2000 } },
+    { id: 8, label: "50 Berlian", color: "#1E40AF", reward: { type: "gems", amount: 50 } }
   ];
 
   const segmentAngle = 360 / segments.length; // 45 degrees per segment
@@ -71,16 +71,26 @@ export default function SpinWheelModal({ isOpen, onClose, onComplete }: SpinWhee
         </button>
 
         {/* Modal Content */}
-        <div className="bg-gradient-to-b from-blue-900 via-purple-900 to-blue-900 rounded-2xl p-6 border-4 border-yellow-400 shadow-2xl">
+        <div className="bg-gradient-to-b from-amber-900 via-orange-900 to-red-900 rounded-2xl p-6 border-4 border-yellow-500 shadow-2xl relative overflow-hidden">
+          
+          {/* Indonesian Batik Pattern Background */}
+          <div 
+            className="absolute inset-0 opacity-20"
+            style={{
+              backgroundImage: `url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23D97706' fill-opacity='0.3'%3E%3Cpath d='M40 40c13.807 0 25-11.193 25-25S53.807 0 40 0 15 11.193 15 25s11.193 25 25 25zm0 40c13.807 0 25-11.193 25-25S53.807 40 40 40s-25 11.193-25 25 11.193 25 25 25z'/%3E%3C/g%3E%3C/svg%3E")`
+            }}
+          ></div>
           
           {/* Title */}
           <div className="text-center mb-6">
-            <h2 className="text-2xl font-bold text-white mb-2 flex items-center justify-center gap-2">
-              <Crown className="w-6 h-6 text-yellow-400" />
-              LUCKY SPIN
-              <Crown className="w-6 h-6 text-yellow-400" />
+            <h2 className="text-3xl font-black text-amber-200 mb-2 tracking-wide" style={{fontFamily: 'Impact, Arial Black, sans-serif', textShadow: '3px 3px 0px #8B4513, -1px -1px 0px #8B4513, 1px -1px 0px #8B4513, -1px 1px 0px #8B4513'}}>
+              RODA KEBERUNTUNGAN
             </h2>
-            <p className="text-blue-200 text-sm">Putar roda untuk mendapat hadiah!</p>
+            <div className="flex items-center justify-center gap-2 text-yellow-300">
+              <span className="text-2xl">🎲</span>
+              <p className="text-base font-bold" style={{fontFamily: 'Arial, sans-serif'}}>Putar & Menangkan Hadiah Harian!</p>
+              <span className="text-2xl">🎲</span>
+            </div>
           </div>
 
           {/* Spin Wheel Container */}
@@ -133,11 +143,12 @@ export default function SpinWheelModal({ isOpen, onClose, onComplete }: SpinWhee
                         x={textX}
                         y={textY}
                         fill="white"
-                        fontSize="10"
-                        fontWeight="bold"
+                        fontSize="9"
+                        fontWeight="900"
                         textAnchor="middle"
                         dominantBaseline="middle"
                         transform={`rotate(${textAngle} ${textX} ${textY})`}
+                        style={{fontFamily: 'Arial Black, sans-serif', textShadow: '1px 1px 2px rgba(0,0,0,0.8)'}}
                       >
                         {segment.label}
                       </text>
@@ -147,10 +158,12 @@ export default function SpinWheelModal({ isOpen, onClose, onComplete }: SpinWhee
               </svg>
             </div>
 
-            {/* Center Hub */}
+            {/* Center Hub - Indonesian Style */}
             <div className="absolute inset-0 flex items-center justify-center">
-              <div className="w-16 h-16 bg-gradient-to-br from-yellow-400 to-yellow-600 rounded-full shadow-xl border-4 border-white flex items-center justify-center">
-                <Sparkles className="w-8 h-8 text-white" />
+              <div className="w-16 h-16 bg-gradient-to-br from-amber-600 via-yellow-500 to-orange-600 rounded-full shadow-xl border-4 border-amber-200 flex items-center justify-center relative">
+                <div className="text-2xl">🏛️</div>
+                {/* Traditional pattern around center */}
+                <div className="absolute inset-1 border-2 border-amber-300 rounded-full opacity-50"></div>
               </div>
             </div>
 
@@ -165,12 +178,24 @@ export default function SpinWheelModal({ isOpen, onClose, onComplete }: SpinWhee
             )}
           </div>
 
-          {/* Result Display */}
+          {/* Result Display - Indonesian Style */}
           {wonReward && (
-            <div className="text-center mb-4 p-4 bg-green-600/20 rounded-xl border border-green-400/30">
-              <div className="text-yellow-300 text-lg font-bold mb-2">🎉 SELAMAT! 🎉</div>
-              <div className="text-white text-xl font-bold">{wonReward.label}</div>
-              <div className="text-green-300 text-sm mt-1">Hadiah telah ditambahkan ke akun Anda!</div>
+            <div className="text-center mb-4 p-5 bg-gradient-to-r from-amber-600/30 to-yellow-600/30 rounded-xl border-2 border-yellow-400/50 relative overflow-hidden">
+              <div 
+                className="absolute inset-0 opacity-20"
+                style={{
+                  backgroundImage: `url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23F59E0B'%3E%3Ccircle cx='20' cy='20' r='3'/%3E%3C/g%3E%3C/svg%3E")`
+                }}
+              ></div>
+              <div className="text-amber-200 text-2xl font-black mb-2" style={{fontFamily: 'Impact, Arial Black, sans-serif', textShadow: '2px 2px 0px #8B4513'}}>
+                🎊 HORE! BERHASIL! 🎊
+              </div>
+              <div className="text-white text-2xl font-black mb-2" style={{fontFamily: 'Arial Black, sans-serif', textShadow: '2px 2px 4px rgba(0,0,0,0.8)'}}>
+                {wonReward.label}
+              </div>
+              <div className="text-yellow-200 text-base font-bold" style={{fontFamily: 'Arial, sans-serif'}}>
+                Hadiah sudah masuk ke akun Anda!
+              </div>
             </div>
           )}
 
@@ -191,15 +216,15 @@ export default function SpinWheelModal({ isOpen, onClose, onComplete }: SpinWhee
                 `}
               >
                 {isSpinning ? (
-                  <div className="flex items-center gap-2">
+                  <div className="flex items-center gap-2" style={{fontFamily: 'Arial Black, sans-serif'}}>
                     <div className="w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin"></div>
-                    BERPUTAR...
+                    MEMUTAR RODA...
                   </div>
                 ) : (
-                  <div className="flex items-center gap-2">
-                    <Sparkles className="w-5 h-5" />
-                    PUTAR SEKARANG!
-                    <Sparkles className="w-5 h-5" />
+                  <div className="flex items-center gap-2" style={{fontFamily: 'Arial Black, sans-serif'}}>
+                    <span className="text-xl">🎯</span>
+                    PUTAR RODA KEBERUNTUNGAN!
+                    <span className="text-xl">🎯</span>
                   </div>
                 )}
               </UnityButton>
@@ -210,10 +235,10 @@ export default function SpinWheelModal({ isOpen, onClose, onComplete }: SpinWhee
                 size="lg"
                 className="bg-gradient-to-r from-green-500 to-green-600 hover:from-green-400 hover:to-green-500 shadow-xl hover:shadow-green-500/30 transform transition-all duration-200 hover:scale-105"
               >
-                <div className="flex items-center gap-2">
-                  <Gift className="w-5 h-5" />
-                  KLAIM & LANJUT
-                  <Gift className="w-5 h-5" />
+                <div className="flex items-center gap-2" style={{fontFamily: 'Arial Black, sans-serif'}}>
+                  <span className="text-xl">🎁</span>
+                  TERIMA HADIAH & MAIN
+                  <span className="text-xl">🎁</span>
                 </div>
               </UnityButton>
             )}
