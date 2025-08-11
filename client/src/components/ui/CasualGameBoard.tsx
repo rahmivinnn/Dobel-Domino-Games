@@ -123,7 +123,15 @@ export default function CasualGameBoard() {
   };
 
   if (!currentSession) {
-    return <div>Loading game...</div>;
+    return (
+      <div className="w-full h-screen flex items-center justify-center bg-gradient-to-br from-green-700 to-green-900">
+        <div className="text-center text-white">
+          <div className="text-6xl mb-4">🎲</div>
+          <h2 className="text-2xl font-bold mb-4">Memuat Game Kasual...</h2>
+          <p className="text-green-200">Menyiapkan meja Dobel Domino</p>
+        </div>
+      </div>
+    );
   }
 
   return (

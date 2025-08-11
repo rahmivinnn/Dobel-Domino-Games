@@ -32,8 +32,8 @@ export default function CasualModeSelect({ onBack }: CasualModeSelectProps) {
         
         // Wait for estimated time, then start game
         setTimeout(() => {
-          startNewGame('casual');
           setIsSearching(false);
+          startNewGame('casual');
         }, data.estimatedWaitTime || 2000);
       } else {
         throw new Error('Matchmaking failed');
@@ -42,8 +42,8 @@ export default function CasualModeSelect({ onBack }: CasualModeSelectProps) {
       console.error('Matchmaking error:', error);
       // Fallback to local simulation
       setTimeout(() => {
-        startNewGame('casual');
         setIsSearching(false);
+        startNewGame('casual');
       }, 2000);
     }
   };
@@ -177,6 +177,21 @@ export default function CasualModeSelect({ onBack }: CasualModeSelectProps) {
                   <Play className="w-10 h-10 mr-4" />
                   MULAI MAIN KASUAL
                 </UnityButton>
+                
+                {/* Test Button for Direct Game Access */}
+                <div className="mt-4">
+                  <UnityButton
+                    onClick={() => {
+                      console.log("Starting casual game directly...");
+                      startNewGame('casual');
+                    }}
+                    variant="secondary"
+                    size="sm"
+                    className="text-sm px-8 py-2 bg-amber-600 hover:bg-amber-700 text-white"
+                  >
+                    🎯 Test Game Langsung
+                  </UnityButton>
+                </div>
                 
                 {/* Additional Play Hint */}
                 <div className="mt-4 text-white/80 text-lg animate-pulse">
