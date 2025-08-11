@@ -1,446 +1,406 @@
-import { useState, useEffect, useCallback } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Button } from "../ui/button";
-import { Card, CardContent, CardHeader, CardTitle } from "../ui/card";
+import { Card, CardContent } from "../ui/card";
 import { Badge } from "../ui/badge";
 import { useDominoGame } from "../../lib/stores/useDominoGame";
 import { usePlayerData } from "../../lib/stores/usePlayerData";
-import { Coins, Gem, Trophy, Clock, User, Settings, Home } from "lucide-react";
+import { Coins, Gem, Trophy, Clock, User, Settings, Home, Pause, Play } from "lucide-react";
+import PlayerProfile from "../ui/PlayerProfile";
+import Store from "../ui/Store";
+import Leaderboard from "../ui/Leaderboard";
+import DailyRewards from "../ui/DailyRewards";
 
 // Domino tile interface
 interface DominoTile {
   id: string;
-  topDots: number;
-  bottomDots: number;
-  isPlayable: boolean;
-  position?: { x: number; y: number };
+  leftDots: number;
+  rightDots: number;
+  isSelected: boolean;
+  canPlay: boolean;
 }
 
-// Game board line interface
-interface BoardLine {
-  tiles: DominoTile[];
-  direction: 'horizontal' | 'vertical';
+// Game state interface
+interface GameState2D {
+  playerTiles: DominoTile[];
+  aiTiles: DominoTile[];
+  boardTiles: DominoTile[];
+  currentPlayer: 'player' | 'ai';
+  gameEnded: boolean;
+  winner: string | null;
+  scores: { player: number; ai: number };
 }
 
-// Higgs Domino Island style 2D game implementation
 export default function DominoGame2D() {
-  const { gameState, currentGame, endGame } = useDominoGame();
-  const { profile, updateProfile } = usePlayerData();
+  const { gameState, setGameState, gameMode } = useDominoGame();
+  const { profile } = usePlayerData();
   
   // Game state
-  const [playerTiles, setPlayerTiles] = useState<DominoTile[]>([]);
-  const [aiTiles, setAiTiles] = useState<DominoTile[]>([]);
-  const [boardLines, setBoardLines] = useState<BoardLine[]>([]);
-  const [currentPlayer, setCurrentPlayer] = useState<'player' | 'ai'>('player');
-  const [gameTimer, setGameTimer] = useState(0);
+  const [game, setGame] = useState<GameState2D>({
+    playerTiles: [],
+    aiTiles: [],
+    boardTiles: [],
+    currentPlayer: 'player',
+    gameEnded: false,
+    winner: null,
+    scores: { player: 0, ai: 0 }
+  });
+  
   const [selectedTile, setSelectedTile] = useState<string | null>(null);
-  const [gameStatus, setGameStatus] = useState<'playing' | 'ended' | 'paused'>('playing');
-  const [scores, setScores] = useState({ player: 0, ai: 0 });
+  const [gameTime, setGameTime] = useState(0);
+  const [showProfile, setShowProfile] = useState(false);
+  const [showStore, setShowStore] = useState(false);
+  const [showLeaderboard, setShowLeaderboard] = useState(false);
+  const [showRewards, setShowRewards] = useState(false);
 
-  // Initialize domino tiles
-  const generateDominoSet = useCallback((): DominoTile[] => {
+  // Generate domino set
+  const generateDominoSet = (): DominoTile[] => {
     const tiles: DominoTile[] = [];
     let id = 0;
     
-    // Generate standard domino set (0-6 dots)
     for (let i = 0; i <= 6; i++) {
       for (let j = i; j <= 6; j++) {
         tiles.push({
-          id: `domino-${id++}`,
-          topDots: i,
-          bottomDots: j,
-          isPlayable: true
+          id: `tile-${id++}`,
+          leftDots: i,
+          rightDots: j,
+          isSelected: false,
+          canPlay: true
         });
       }
     }
     
-    return tiles;
-  }, []);
+    return tiles.sort(() => Math.random() - 0.5);
+  };
 
-  // Shuffle and deal tiles
-  const dealTiles = useCallback(() => {
+  // Initialize new game
+  const startNewGame = () => {
     const allTiles = generateDominoSet();
-    const shuffled = [...allTiles].sort(() => Math.random() - 0.5);
+    const playerHand = allTiles.slice(0, 7);
+    const aiHand = allTiles.slice(7, 14);
+    const firstBoardTile = allTiles[14];
     
-    const playerHand = shuffled.slice(0, 7);
-    const aiHand = shuffled.slice(7, 14);
+    setGame({
+      playerTiles: playerHand,
+      aiTiles: aiHand.map(tile => ({ ...tile, leftDots: -1, rightDots: -1 })), // Hide AI tiles
+      boardTiles: [firstBoardTile],
+      currentPlayer: 'player',
+      gameEnded: false,
+      winner: null,
+      scores: { player: 0, ai: 0 }
+    });
     
-    setPlayerTiles(playerHand);
-    setAiTiles(aiHand);
-    
-    // Initialize board with first tile from remaining deck
-    const startTile = shuffled[14];
-    setBoardLines([{
-      tiles: [startTile],
-      direction: 'horizontal'
-    }]);
-  }, [generateDominoSet]);
+    setSelectedTile(null);
+    setGameTime(0);
+  };
 
-  // Initialize game
+  // Timer effect
   useEffect(() => {
-    if (gameState === 'playing') {
-      dealTiles();
-      setGameTimer(0);
-      setGameStatus('playing');
-      setScores({ player: 0, ai: 0 });
-    }
-  }, [gameState, dealTiles]);
-
-  // Game timer
-  useEffect(() => {
-    let interval: NodeJS.Timeout;
-    if (gameStatus === 'playing') {
-      interval = setInterval(() => {
-        setGameTimer(prev => prev + 1);
+    if (gameState === 'playing' && !game.gameEnded) {
+      const timer = setInterval(() => {
+        setGameTime(prev => prev + 1);
       }, 1000);
+      return () => clearInterval(timer);
     }
-    return () => clearInterval(interval);
-  }, [gameStatus]);
+  }, [gameState, game.gameEnded]);
 
-  // Format time display
-  const formatTime = (seconds: number) => {
-    const mins = Math.floor(seconds / 60);
-    const secs = seconds % 60;
-    return `${mins}:${secs.toString().padStart(2, '0')}`;
-  };
-
-  // Check if tile can be played
-  const canPlayTile = (tile: DominoTile): boolean => {
-    if (boardLines.length === 0) return true;
-    
-    const lastLine = boardLines[boardLines.length - 1];
-    if (lastLine.tiles.length === 0) return true;
-    
-    const firstTile = lastLine.tiles[0];
-    const lastTile = lastLine.tiles[lastLine.tiles.length - 1];
-    
-    return (
-      tile.topDots === firstTile.topDots ||
-      tile.bottomDots === firstTile.topDots ||
-      tile.topDots === lastTile.bottomDots ||
-      tile.bottomDots === lastTile.bottomDots
-    );
-  };
+  // Initialize game on mount
+  useEffect(() => {
+    if (gameState === 'playing' && game.playerTiles.length === 0) {
+      startNewGame();
+    }
+  }, [gameState]);
 
   // Handle tile selection
   const handleTileSelect = (tileId: string) => {
-    if (currentPlayer !== 'player' || gameStatus !== 'playing') return;
+    if (game.currentPlayer !== 'player') return;
     setSelectedTile(selectedTile === tileId ? null : tileId);
   };
 
-  // Play selected tile
-  const playTile = (position: 'start' | 'end') => {
-    if (!selectedTile || currentPlayer !== 'player') return;
+  // Handle tile play
+  const handleTilePlay = (tileId: string) => {
+    if (!selectedTile || game.currentPlayer !== 'player') return;
     
-    const tile = playerTiles.find(t => t.id === selectedTile);
-    if (!tile || !canPlayTile(tile)) return;
-
-    // Add tile to board
-    setBoardLines(prev => {
-      const newLines = [...prev];
-      const lastLine = newLines[newLines.length - 1];
+    setGame(prev => {
+      const newPlayerTiles = prev.playerTiles.filter(t => t.id !== selectedTile);
+      const playedTile = prev.playerTiles.find(t => t.id === selectedTile);
       
-      if (position === 'start') {
-        lastLine.tiles.unshift(tile);
-      } else {
-        lastLine.tiles.push(tile);
-      }
+      if (!playedTile) return prev;
       
-      return newLines;
+      const newBoardTiles = [...prev.boardTiles, playedTile];
+      const gameEnded = newPlayerTiles.length === 0;
+      
+      return {
+        ...prev,
+        playerTiles: newPlayerTiles,
+        boardTiles: newBoardTiles,
+        currentPlayer: gameEnded ? 'player' : 'ai',
+        gameEnded,
+        winner: gameEnded ? 'player' : null,
+        scores: gameEnded ? { ...prev.scores, player: prev.scores.player + 10 } : prev.scores
+      };
     });
-
-    // Remove tile from player hand
-    setPlayerTiles(prev => prev.filter(t => t.id !== selectedTile));
+    
     setSelectedTile(null);
     
-    // Check win condition
-    if (playerTiles.length <= 1) {
-      endGameWithWinner('player');
-      return;
+    // Simple AI move after delay
+    if (!game.gameEnded) {
+      setTimeout(() => {
+        setGame(prev => {
+          if (prev.currentPlayer === 'ai' && prev.aiTiles.length > 0) {
+            const aiTile = prev.aiTiles[0];
+            const newAiTiles = prev.aiTiles.slice(1);
+            const newBoardTiles = [...prev.boardTiles, { ...aiTile, leftDots: Math.floor(Math.random() * 7), rightDots: Math.floor(Math.random() * 7) }];
+            const aiGameEnded = newAiTiles.length === 0;
+            
+            return {
+              ...prev,
+              aiTiles: newAiTiles,
+              boardTiles: newBoardTiles,
+              currentPlayer: aiGameEnded ? 'ai' : 'player',
+              gameEnded: aiGameEnded,
+              winner: aiGameEnded ? 'ai' : null,
+              scores: aiGameEnded ? { ...prev.scores, ai: prev.scores.ai + 10 } : prev.scores
+            };
+          }
+          return prev;
+        });
+      }, 1500);
     }
-    
-    // Switch to AI turn
-    setCurrentPlayer('ai');
-    
-    // AI plays after delay
-    setTimeout(() => {
-      playAITurn();
-    }, 1500);
   };
 
-  // AI turn logic
-  const playAITurn = () => {
-    if (currentPlayer !== 'ai' || gameStatus !== 'playing') return;
+  // Render domino dots
+  const renderDots = (count: number) => {
+    if (count === -1) return <div className="w-8 h-8 bg-gray-600 rounded"></div>; // Hidden AI tile
+    if (count === 0) return <div className="w-8 h-8"></div>;
     
-    const playableTiles = aiTiles.filter(canPlayTile);
+    const dotPositions = [
+      [], // 0
+      [[50, 50]], // 1
+      [[25, 25], [75, 75]], // 2
+      [[25, 25], [50, 50], [75, 75]], // 3
+      [[25, 25], [75, 25], [25, 75], [75, 75]], // 4
+      [[25, 25], [75, 25], [50, 50], [25, 75], [75, 75]], // 5
+      [[25, 25], [75, 25], [25, 50], [75, 50], [25, 75], [75, 75]] // 6
+    ];
     
-    if (playableTiles.length > 0) {
-      const randomTile = playableTiles[Math.floor(Math.random() * playableTiles.length)];
-      
-      // Add to board
-      setBoardLines(prev => {
-        const newLines = [...prev];
-        const lastLine = newLines[newLines.length - 1];
-        lastLine.tiles.push(randomTile);
-        return newLines;
-      });
-
-      // Remove from AI hand
-      setAiTiles(prev => prev.filter(t => t.id !== randomTile.id));
-      
-      // Check win condition
-      if (aiTiles.length <= 1) {
-        endGameWithWinner('ai');
-        return;
-      }
-    }
-    
-    // Switch back to player
-    setCurrentPlayer('player');
-  };
-
-  // End game with winner
-  const endGameWithWinner = async (winner: 'player' | 'ai') => {
-    setGameStatus('ended');
-    
-    const isWin = winner === 'player';
-    const xpEarned = isWin ? 50 : 25;
-    const coinsEarned = isWin ? 100 : 50;
-    const rankPointsEarned = currentGame?.gameMode === 'ranked' ? (isWin ? 25 : -10) : 0;
-    
-    // Update player profile
-    await updateProfile({
-      xp: profile.xp + xpEarned,
-      coins: profile.coins + coinsEarned,
-      rankPoints: Math.max(0, profile.rankPoints + rankPointsEarned),
-      totalGamesPlayed: profile.totalGamesPlayed + 1,
-      totalWins: profile.totalWins + (isWin ? 1 : 0),
-      totalLosses: profile.totalLosses + (isWin ? 0 : 1)
-    });
-
-    setScores({
-      player: isWin ? scores.player + 1 : scores.player,
-      ai: isWin ? scores.ai : scores.ai + 1
-    });
-    
-    // End game after delay
-    setTimeout(() => {
-      endGame(winner, scores.player, scores.ai);
-    }, 3000);
-  };
-
-  // Render domino tile with dots
-  const renderDominoTile = (tile: DominoTile, isSelectable: boolean = false, isSelected: boolean = false) => {
-    const renderDots = (count: number, section: 'top' | 'bottom') => {
-      const dots = [];
-      const positions = [
-        [1], [0, 2], [0, 1, 2], [0, 0.5, 1.5, 2], [0, 0.5, 1, 1.5, 2], [0, 0.33, 0.66, 1.33, 1.66, 2]
-      ];
-      
-      for (let i = 0; i < count; i++) {
-        const pos = positions[count - 1]?.[i] || 0;
-        dots.push(
-          <div
-            key={i}
-            className="absolute w-2 h-2 bg-white rounded-full shadow-sm"
-            style={{
-              left: `${15 + (pos % 3) * 25}%`,
-              top: section === 'top' ? `${15 + Math.floor(pos / 3) * 25}%` : `${65 + Math.floor(pos / 3) * 25}%`
-            }}
-          />
-        );
-      }
-      return dots;
-    };
-
     return (
-      <div
-        className={`
-          relative w-16 h-24 bg-gradient-to-b from-gray-100 to-gray-200 
-          border-2 border-gray-300 rounded-lg shadow-lg cursor-pointer
-          transition-all duration-200 hover:scale-105
-          ${isSelectable ? 'hover:border-blue-400' : ''}
-          ${isSelected ? 'border-blue-500 bg-blue-50 scale-105' : ''}
-        `}
-        onClick={() => isSelectable && handleTileSelect(tile.id)}
-      >
-        {/* Top section */}
-        <div className="absolute top-0 left-0 w-full h-1/2 border-b border-gray-300">
-          {renderDots(tile.topDots, 'top')}
-        </div>
-        
-        {/* Bottom section */}
-        <div className="absolute bottom-0 left-0 w-full h-1/2">
-          {renderDots(tile.bottomDots, 'bottom')}
-        </div>
+      <div className="relative w-8 h-8 bg-white border border-gray-300 rounded">
+        {dotPositions[count]?.map((pos, idx) => (
+          <div
+            key={idx}
+            className="absolute w-1.5 h-1.5 bg-black rounded-full"
+            style={{ left: `${pos[0]}%`, top: `${pos[1]}%`, transform: 'translate(-50%, -50%)' }}
+          />
+        ))}
       </div>
     );
   };
 
-  return (
-    <div className="fixed inset-0 bg-gradient-to-br from-green-800 via-green-700 to-green-900 flex flex-col">
-      {/* Header - Higgs Domino style */}
-      <div className="flex justify-between items-center p-4 bg-black bg-opacity-30">
-        {/* Player info */}
-        <div className="flex items-center gap-4">
-          <div className="flex items-center gap-2 bg-black bg-opacity-50 px-3 py-1 rounded-full">
-            <User className="w-4 h-4 text-white" />
-            <span className="text-white font-semibold">{profile.username || 'Player'}</span>
-            <Badge variant="secondary">{profile.rank}</Badge>
-          </div>
-        </div>
+  // Format time
+  const formatTime = (seconds: number) => {
+    const mins = Math.floor(seconds / 60);
+    const secs = seconds % 60;
+    return `${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
+  };
 
-        {/* Game timer and status */}
-        <div className="flex items-center gap-4">
-          <div className="flex items-center gap-2 bg-black bg-opacity-50 px-3 py-1 rounded-full">
-            <Clock className="w-4 h-4 text-white" />
-            <span className="text-white font-mono">{formatTime(gameTimer)}</span>
+  // Show overlays
+  if (showProfile) {
+    return <PlayerProfile onClose={() => setShowProfile(false)} />;
+  }
+  
+  if (showStore) {
+    return <Store onClose={() => setShowStore(false)} />;
+  }
+  
+  if (showLeaderboard) {
+    return <Leaderboard onClose={() => setShowLeaderboard(false)} />;
+  }
+  
+  if (showRewards) {
+    return <DailyRewards onClose={() => setShowRewards(false)} />;
+  }
+
+  return (
+    <div className="w-full h-screen bg-gradient-to-br from-green-800 via-green-700 to-green-900 overflow-hidden relative">
+      {/* Header */}
+      <div className="flex justify-between items-center p-4 bg-black/20 backdrop-blur-sm">
+        {/* Left side - Player info */}
+        <div className="flex items-center space-x-4">
+          <Button
+            onClick={() => setShowProfile(true)}
+            className="bg-blue-600 hover:bg-blue-700 text-white px-3 py-2"
+          >
+            <User className="w-4 h-4 mr-2" />
+            {profile.username}
+          </Button>
+          
+          <div className="flex items-center space-x-2 bg-yellow-600/90 px-3 py-1 rounded-lg">
+            <Coins className="w-4 h-4 text-white" />
+            <span className="text-white font-bold">{profile.coins.toLocaleString()}</span>
           </div>
           
-          <div className="flex items-center gap-3">
-            <div className="flex items-center gap-1 bg-yellow-600 px-2 py-1 rounded">
-              <Coins className="w-4 h-4 text-white" />
-              <span className="text-white font-semibold">{profile.coins}</span>
-            </div>
-            <div className="flex items-center gap-1 bg-purple-600 px-2 py-1 rounded">
-              <Gem className="w-4 h-4 text-white" />
-              <span className="text-white font-semibold">{profile.gems}</span>
-            </div>
+          <div className="flex items-center space-x-2 bg-purple-600/90 px-3 py-1 rounded-lg">
+            <Gem className="w-4 h-4 text-white" />
+            <span className="text-white font-bold">{profile.gems}</span>
           </div>
         </div>
 
-        {/* Control buttons */}
-        <div className="flex gap-2">
+        {/* Center - Game info */}
+        <div className="flex items-center space-x-4">
+          <Badge variant="outline" className="bg-white/10 text-white border-white/30">
+            {gameMode === 'casual' ? 'Casual' : 'Ranked'} Mode
+          </Badge>
+          
+          <div className="flex items-center space-x-2 bg-black/30 px-3 py-1 rounded-lg">
+            <Clock className="w-4 h-4 text-white" />
+            <span className="text-white font-mono">{formatTime(gameTime)}</span>
+          </div>
+          
+          <div className="text-white font-bold">
+            Turn: {game.currentPlayer === 'player' ? 'You' : 'AI'}
+          </div>
+        </div>
+
+        {/* Right side - Controls */}
+        <div className="flex items-center space-x-2">
           <Button
-            variant="outline"
+            onClick={() => setShowRewards(true)}
+            className="bg-orange-600 hover:bg-orange-700 text-white"
             size="sm"
-            onClick={() => endGame('quit')}
-            className="bg-red-600 hover:bg-red-700 text-white border-red-500"
+          >
+            <Trophy className="w-4 h-4" />
+          </Button>
+          
+          <Button
+            onClick={() => setShowLeaderboard(true)}
+            className="bg-red-600 hover:bg-red-700 text-white"
+            size="sm"
+          >
+            <Trophy className="w-4 h-4" />
+          </Button>
+          
+          <Button
+            onClick={() => setShowStore(true)}
+            className="bg-green-600 hover:bg-green-700 text-white"
+            size="sm"
+          >
+            <Coins className="w-4 h-4" />
+          </Button>
+          
+          <Button
+            onClick={() => setGameState('menu')}
+            className="bg-gray-600 hover:bg-gray-700 text-white"
+            size="sm"
           >
             <Home className="w-4 h-4" />
           </Button>
-          <Button
-            variant="outline"
-            size="sm"
-            className="bg-gray-600 hover:bg-gray-700 text-white"
-          >
-            <Settings className="w-4 h-4" />
-          </Button>
         </div>
       </div>
 
-      {/* AI Player Info */}
-      <div className="px-4 py-2 bg-black bg-opacity-20">
-        <div className="flex items-center justify-between">
-          <div className="flex items-center gap-2">
-            <div className="w-8 h-8 bg-red-500 rounded-full flex items-center justify-center">
-              <span className="text-white text-sm font-bold">AI</span>
-            </div>
-            <span className="text-white">AI Opponent</span>
-            <Badge variant="outline" className="text-white border-white">
-              {aiTiles.length} tiles
-            </Badge>
-          </div>
-          <div className={`text-sm font-semibold ${currentPlayer === 'ai' ? 'text-yellow-300' : 'text-gray-300'}`}>
-            {currentPlayer === 'ai' ? 'AI Playing...' : 'AI Waiting'}
+      {/* Main game area */}
+      <div className="flex-1 p-4 space-y-4">
+        {/* AI tiles area */}
+        <div className="text-center">
+          <div className="text-white mb-2">AI Player ({game.aiTiles.length} tiles)</div>
+          <div className="flex justify-center space-x-1">
+            {game.aiTiles.slice(0, 7).map((tile) => (
+              <Card key={tile.id} className="w-16 h-24 bg-red-800/80 border-red-600">
+                <CardContent className="p-1 flex flex-col justify-between h-full">
+                  {renderDots(tile.leftDots)}
+                  <div className="border-t border-red-600 my-1"></div>
+                  {renderDots(tile.rightDots)}
+                </CardContent>
+              </Card>
+            ))}
           </div>
         </div>
-      </div>
 
-      {/* Game Board */}
-      <div className="flex-1 flex items-center justify-center p-4">
-        <div className="relative">
-          {/* Board background */}
-          <div className="bg-green-600 rounded-2xl p-8 border-4 border-yellow-500 shadow-2xl min-w-96 min-h-48">
-            <div className="flex flex-wrap items-center justify-center gap-2">
-              {boardLines[0]?.tiles.map((tile, index) => (
-                <div key={tile.id} className="relative">
-                  {renderDominoTile(tile)}
-                </div>
-              ))}
-            </div>
-            
-            {/* Play positions */}
-            {selectedTile && canPlayTile(playerTiles.find(t => t.id === selectedTile)!) && (
-              <div className="absolute -top-4 left-1/2 transform -translate-x-1/2 flex gap-4">
-                <Button
-                  onClick={() => playTile('start')}
-                  className="bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded-full shadow-lg"
-                  size="sm"
-                >
-                  Play Start
-                </Button>
-                <Button
-                  onClick={() => playTile('end')}
-                  className="bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded-full shadow-lg"
-                  size="sm"
-                >
-                  Play End
-                </Button>
-              </div>
-            )}
+        {/* Board area */}
+        <div className="flex-1 bg-green-600/30 backdrop-blur-sm rounded-lg border-2 border-green-400/50 p-4 min-h-[200px]">
+          <div className="text-white text-center mb-4">Game Board</div>
+          <div className="flex flex-wrap justify-center gap-2">
+            {game.boardTiles.map((tile) => (
+              <Card key={tile.id} className="w-16 h-24 bg-white border-2 border-gray-300">
+                <CardContent className="p-1 flex flex-col justify-between h-full">
+                  {renderDots(tile.leftDots)}
+                  <div className="border-t border-gray-400 my-1"></div>
+                  {renderDots(tile.rightDots)}
+                </CardContent>
+              </Card>
+            ))}
           </div>
         </div>
-      </div>
 
-      {/* Player Hand */}
-      <div className="bg-black bg-opacity-30 p-4">
-        <div className="flex items-center justify-between mb-2">
-          <div className="flex items-center gap-2">
-            <span className="text-white font-semibold">Your Tiles ({playerTiles.length})</span>
-            <div className={`text-sm font-semibold ${currentPlayer === 'player' ? 'text-yellow-300' : 'text-gray-300'}`}>
-              {currentPlayer === 'player' ? 'Your Turn' : 'Wait for AI'}
-            </div>
-          </div>
-        </div>
-        
-        <div className="flex gap-3 overflow-x-auto pb-2">
-          {playerTiles.map((tile) => (
-            <div key={tile.id} className="flex-shrink-0">
-              {renderDominoTile(
-                tile, 
-                currentPlayer === 'player' && gameStatus === 'playing',
-                selectedTile === tile.id
-              )}
-            </div>
-          ))}
-        </div>
-      </div>
-
-      {/* Game Over Modal */}
-      {gameStatus === 'ended' && (
-        <div className="fixed inset-0 bg-black bg-opacity-75 flex items-center justify-center z-50">
-          <Card className="w-96 bg-gradient-to-b from-yellow-400 to-yellow-600 text-black">
-            <CardHeader className="text-center">
-              <CardTitle className="text-2xl">
-                {scores.player > scores.ai ? '🎉 You Won!' : '😞 You Lost!'}
-              </CardTitle>
-            </CardHeader>
-            <CardContent className="text-center space-y-4">
-              <div className="text-lg font-semibold">
-                Final Score: {scores.player} - {scores.ai}
-              </div>
-              
-              <div className="grid grid-cols-2 gap-4">
-                <div className="bg-white bg-opacity-50 rounded p-3">
-                  <div className="text-sm">XP Earned</div>
-                  <div className="font-bold text-lg">+{scores.player > scores.ai ? 50 : 25}</div>
-                </div>
-                <div className="bg-white bg-opacity-50 rounded p-3">
-                  <div className="text-sm">Coins Earned</div>
-                  <div className="font-bold text-lg">+{scores.player > scores.ai ? 100 : 50}</div>
-                </div>
-              </div>
-              
-              <Button
-                onClick={() => endGame('menu')}
-                className="w-full bg-green-600 hover:bg-green-700 text-white font-semibold"
+        {/* Player tiles area */}
+        <div className="text-center">
+          <div className="text-white mb-2">Your Tiles ({game.playerTiles.length})</div>
+          <div className="flex justify-center space-x-1">
+            {game.playerTiles.map((tile) => (
+              <Card 
+                key={tile.id} 
+                className={`w-16 h-24 cursor-pointer transition-all ${
+                  selectedTile === tile.id 
+                    ? 'bg-blue-200 border-blue-500 transform -translate-y-2 shadow-lg' 
+                    : 'bg-white border-gray-300 hover:bg-gray-100'
+                }`}
+                onClick={() => handleTileSelect(tile.id)}
               >
-                Back to Menu
+                <CardContent className="p-1 flex flex-col justify-between h-full">
+                  {renderDots(tile.leftDots)}
+                  <div className="border-t border-gray-400 my-1"></div>
+                  {renderDots(tile.rightDots)}
+                </CardContent>
+              </Card>
+            ))}
+          </div>
+          
+          {/* Play button */}
+          {selectedTile && game.currentPlayer === 'player' && (
+            <div className="mt-4">
+              <Button
+                onClick={() => handleTilePlay(selectedTile)}
+                className="bg-blue-600 hover:bg-blue-700 text-white px-6 py-2"
+              >
+                Play Selected Tile
               </Button>
-            </CardContent>
-          </Card>
+            </div>
+          )}
         </div>
-      )}
+
+        {/* Game over modal */}
+        {game.gameEnded && (
+          <div className="absolute inset-0 bg-black/80 flex items-center justify-center">
+            <Card className="w-96 bg-white">
+              <CardContent className="p-6 text-center">
+                <div className="text-2xl font-bold mb-4">
+                  {game.winner === 'player' ? '🎉 You Won!' : '😞 AI Won!'}
+                </div>
+                
+                <div className="mb-4">
+                  <div>Player: {game.scores.player} points</div>
+                  <div>AI: {game.scores.ai} points</div>
+                </div>
+                
+                <div className="space-x-2">
+                  <Button
+                    onClick={startNewGame}
+                    className="bg-green-600 hover:bg-green-700 text-white"
+                  >
+                    Play Again
+                  </Button>
+                  
+                  <Button
+                    onClick={() => setGameState('menu')}
+                    className="bg-gray-600 hover:bg-gray-700 text-white"
+                  >
+                    Main Menu
+                  </Button>
+                </div>
+              </CardContent>
+            </Card>
+          </div>
+        )}
+      </div>
     </div>
   );
 }
