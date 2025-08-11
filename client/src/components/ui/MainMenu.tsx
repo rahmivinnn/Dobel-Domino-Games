@@ -1,68 +1,23 @@
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { Button } from "../ui/button";
-import { Card, CardContent } from "../ui/card";
-import { Badge } from "../ui/badge";
+import { Card } from "../ui/card";
+import { Play, Trophy, Gift, Settings, Star, Coins, Gem, Crown, Zap } from "lucide-react";
 import { useDominoGame } from "../../lib/stores/useDominoGame";
 import { usePlayerData } from "../../lib/stores/usePlayerData";
 import PlayerProfile from "./PlayerProfile";
-import Store from "./Store";
-import Leaderboard from "./Leaderboard";
-import DailyRewards from "./DailyRewards";
-import { Coins, Gem, Trophy, Gift, Store as StoreIcon, Users } from "lucide-react";
 
 export default function MainMenu() {
-  const { setGameState, startNewGame } = useDominoGame();
-  const { profile, checkDailyLogin } = usePlayerData();
-  const [currentView, setCurrentView] = useState<'main' | 'profile' | 'store' | 'leaderboard' | 'rewards'>('main');
+  const { startGame } = useDominoGame();
+  const { profile } = usePlayerData();
+  const [showProfile, setShowProfile] = useState(false);
 
-  // Check daily login on menu load
-  useEffect(() => {
-    checkDailyLogin();
-  }, [checkDailyLogin]);
-
-  const handlePlayCasual = () => {
-    startNewGame('casual');
+  const handleStartGame = (mode: 'casual' | 'ranked') => {
+    startGame(mode);
   };
-
-  const handlePlayRanked = () => {
-    startNewGame('ranked');
-  };
-
-  if (currentView === 'profile') {
-    return (
-      <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
-        <PlayerProfile onClose={() => setCurrentView('main')} />
-      </div>
-    );
-  }
-
-  if (currentView === 'store') {
-    return (
-      <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
-        <Store onClose={() => setCurrentView('main')} />
-      </div>
-    );
-  }
-
-  if (currentView === 'leaderboard') {
-    return (
-      <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
-        <Leaderboard onClose={() => setCurrentView('main')} />
-      </div>
-    );
-  }
-
-  if (currentView === 'rewards') {
-    return (
-      <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
-        <DailyRewards onClose={() => setCurrentView('main')} />
-      </div>
-    );
-  }
 
   return (
     <div 
-      className="fixed inset-0 flex items-center justify-center"
+      className="w-full h-screen relative overflow-hidden"
       style={{
         backgroundImage: 'url(/images/village-background.png)',
         backgroundSize: 'cover',
@@ -70,195 +25,179 @@ export default function MainMenu() {
         backgroundRepeat: 'no-repeat'
       }}
     >
-      <div className="absolute inset-0 bg-black/50"></div>
-      <div className="relative w-full max-w-6xl mx-4 grid grid-cols-3 gap-8 h-screen p-8">
+      {/* Profile Modal */}
+      {showProfile && (
+        <div className="absolute inset-0 bg-black/50 backdrop-blur-sm z-50 flex items-center justify-center">
+          <PlayerProfile onClose={() => setShowProfile(false)} />
+        </div>
+      )}
+
+      {/* Unity-style gradient overlay */}
+      <div className="absolute inset-0 bg-gradient-to-b from-black/20 via-transparent to-black/40"></div>
+      
+      {/* Top Bar */}
+      <div className="absolute top-0 left-0 right-0 p-4 flex justify-between items-center z-40">
+        {/* Player Info */}
+        <div className="flex items-center space-x-3">
+          <Button
+            onClick={() => setShowProfile(true)}
+            className="flex items-center bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 text-white px-4 py-3 rounded-2xl shadow-lg border-2 border-white/20 transition-all duration-200 hover:scale-105"
+          >
+            <div 
+              className="w-12 h-12 mr-3 rounded-xl bg-cover bg-center border-2 border-white/80 shadow-md"
+              style={{
+                backgroundImage: 'url(/images/character-avatar.png)'
+              }}
+            ></div>
+            <div className="text-left">
+              <div className="font-bold text-lg">{profile.username}</div>
+              <div className="text-xs opacity-80">Level {profile.level}</div>
+            </div>
+          </Button>
+        </div>
+
+        {/* Currency Display */}
+        <div className="flex items-center space-x-2">
+          <Card className="bg-gradient-to-r from-yellow-500 to-yellow-600 border-2 border-yellow-300/50 px-4 py-2 shadow-lg">
+            <div className="flex items-center space-x-2 text-white">
+              <Coins className="w-5 h-5" />
+              <span className="font-bold text-lg">{profile.coins.toLocaleString()}</span>
+            </div>
+          </Card>
+          
+          <Card className="bg-gradient-to-r from-purple-500 to-purple-600 border-2 border-purple-300/50 px-4 py-2 shadow-lg">
+            <div className="flex items-center space-x-2 text-white">
+              <Gem className="w-5 h-5" />
+              <span className="font-bold text-lg">{profile.gems}</span>
+            </div>
+          </Card>
+          
+          <Button className="bg-gradient-to-r from-orange-500 to-orange-600 hover:from-orange-600 hover:to-orange-700 text-white p-3 rounded-xl shadow-lg border-2 border-orange-300/50 transition-all duration-200 hover:scale-105">
+            <Settings className="w-5 h-5" />
+          </Button>
+        </div>
+      </div>
+
+      {/* Main Content */}
+      <div className="h-full flex flex-col items-center justify-center px-6 pt-24 pb-8">
         
-        {/* Left Column - Player Info & Currency */}
-        <div className="flex flex-col gap-4">
-          <Card className="bg-gradient-to-br from-amber-600/80 to-orange-600/80 backdrop-blur-md border-4 border-yellow-400/80 shadow-2xl">
-            <CardContent className="p-6">
-              <div className="text-center mb-6">
-                <div 
-                  className="w-20 h-20 mx-auto mb-4 rounded-full bg-cover bg-center border-4 border-white/80 shadow-lg"
-                  style={{
-                    backgroundImage: 'url(/images/character-avatar.png)'
-                  }}
-                ></div>
-                <h2 className="text-2xl font-bold text-white drop-shadow-lg">{profile.username}</h2>
-                <Badge className="mt-2 bg-yellow-400 text-black font-bold px-4 py-1 text-lg">
-                  Level {profile.level}
-                </Badge>
-              </div>
-              
-              <div className="space-y-2">
-                <div className="flex items-center justify-between text-white">
-                  <div className="flex items-center gap-2">
-                    <Coins className="h-5 w-5 text-yellow-400" />
-                    <span>Coins</span>
-                  </div>
-                  <span className="font-bold">{profile.coins.toLocaleString()}</span>
-                </div>
-                
-                <div className="flex items-center justify-between text-white">
-                  <div className="flex items-center gap-2">
-                    <Gem className="h-5 w-5 text-purple-400" />
-                    <span>Gems</span>
-                  </div>
-                  <span className="font-bold">{profile.gems.toLocaleString()}</span>
-                </div>
-                
-                <div className="flex items-center justify-between text-white">
-                  <div className="flex items-center gap-2">
-                    <Trophy className="h-5 w-5 text-orange-400" />
-                    <span>Rank</span>
-                  </div>
-                  <Badge variant="secondary">{profile.rank}</Badge>
-                </div>
-              </div>
-              
-              <Button 
-                variant="outline" 
-                className="w-full mt-4 border-yellow-400 text-yellow-400 hover:bg-yellow-400 hover:text-black"
-                onClick={() => setCurrentView('profile')}
-              >
-                View Profile
-              </Button>
-            </CardContent>
-          </Card>
-
-          {/* Quick Actions */}
-          <div className="space-y-2">
-            <Button 
-              variant="outline" 
-              className="w-full border-green-400 text-green-400 hover:bg-green-400 hover:text-black"
-              onClick={() => setCurrentView('rewards')}
-            >
-              <Gift className="h-4 w-4 mr-2" />
-              Daily Rewards
-            </Button>
-            
-            <Button 
-              variant="outline" 
-              className="w-full border-blue-400 text-blue-400 hover:bg-blue-400 hover:text-black"
-              onClick={() => setCurrentView('store')}
-            >
-              <StoreIcon className="h-4 w-4 mr-2" />
-              Store
-            </Button>
-            
-            <Button 
-              variant="outline" 
-              className="w-full border-purple-400 text-purple-400 hover:bg-purple-400 hover:text-black"
-              onClick={() => setCurrentView('leaderboard')}
-            >
-              <Users className="h-4 w-4 mr-2" />
-              Leaderboard
-            </Button>
+        {/* Game Logo */}
+        <div className="mb-8">
+          <div className="relative">
+            <Card className="bg-gradient-to-br from-amber-400 via-yellow-500 to-orange-600 p-6 rounded-3xl shadow-2xl border-4 border-white/30">
+              <img 
+                src="/images/logo.png"
+                alt="Dobel Domino"
+                className="w-24 h-24 object-contain"
+              />
+            </Card>
+            <div className="absolute -top-2 -right-2 bg-red-500 text-white text-xs px-2 py-1 rounded-full font-bold animate-pulse">
+              NEW!
+            </div>
           </div>
         </div>
 
-        {/* Center Column - Main Menu */}
-        <div className="flex flex-col items-center justify-center">
-          <div className="text-center mb-8">
-            <h1 className="text-6xl font-bold text-white mb-4 bg-gradient-to-r from-yellow-400 to-orange-500 bg-clip-text text-transparent">
-              DOMINO
-            </h1>
-            <h2 className="text-3xl font-bold text-white mb-2">CHAMPION</h2>
-            <p className="text-xl text-gray-300">Interactive Domino Experience</p>
-          </div>
+        {/* Main Menu Buttons */}
+        <div className="w-full max-w-md space-y-4 mb-8">
+          
+          {/* Play Casual Button */}
+          <Button
+            onClick={() => handleStartGame('casual')}
+            className="w-full bg-gradient-to-r from-green-500 to-green-600 hover:from-green-600 hover:to-green-700 text-white py-6 rounded-2xl shadow-xl border-3 border-green-300/50 transition-all duration-200 hover:scale-105 group"
+          >
+            <div className="flex items-center justify-center space-x-4 text-xl font-bold">
+              <Play className="w-8 h-8 group-hover:animate-pulse" />
+              <div className="text-left">
+                <div>MAIN KASUAL</div>
+                <div className="text-sm opacity-80 font-normal">Berlatih tanpa risiko</div>
+              </div>
+            </div>
+          </Button>
 
-          <div className="space-y-4 w-full max-w-md">
-            <Button 
-              size="lg" 
-              className="w-full h-16 text-xl bg-gradient-to-r from-green-500 to-green-600 hover:from-green-600 hover:to-green-700"
-              onClick={handlePlayCasual}
-            >
-              🎮 Play Casual
-              <span className="block text-sm opacity-80">Earn XP & Level Up</span>
-            </Button>
-            
-            <Button 
-              size="lg" 
-              className="w-full h-16 text-xl bg-gradient-to-r from-red-500 to-red-600 hover:from-red-600 hover:to-red-700"
-              onClick={handlePlayRanked}
-            >
-              🏆 Play Ranked
-              <span className="block text-sm opacity-80">Competitive Mode</span>
-            </Button>
-          </div>
+          {/* Play Ranked Button */}
+          <Button
+            onClick={() => handleStartGame('ranked')}
+            className="w-full bg-gradient-to-r from-red-500 to-red-600 hover:from-red-600 hover:to-red-700 text-white py-6 rounded-2xl shadow-xl border-3 border-red-300/50 transition-all duration-200 hover:scale-105 group"
+          >
+            <div className="flex items-center justify-center space-x-4 text-xl font-bold">
+              <Trophy className="w-8 h-8 group-hover:animate-bounce" />
+              <div className="text-left">
+                <div>MAIN RANKED</div>
+                <div className="text-sm opacity-80 font-normal">Kompetisi berhadiah</div>
+              </div>
+            </div>
+          </Button>
+          
+          {/* Tournament Button */}
+          <Button
+            className="w-full bg-gradient-to-r from-purple-500 to-purple-600 hover:from-purple-600 hover:to-purple-700 text-white py-6 rounded-2xl shadow-xl border-3 border-purple-300/50 transition-all duration-200 hover:scale-105 group"
+          >
+            <div className="flex items-center justify-center space-x-4 text-xl font-bold">
+              <Crown className="w-8 h-8 group-hover:animate-pulse" />
+              <div className="text-left">
+                <div>TURNAMEN</div>
+                <div className="text-sm opacity-80 font-normal">Hadiah besar menanti</div>
+              </div>
+            </div>
+          </Button>
         </div>
 
-        {/* Right Column - Game Stats */}
-        <div className="flex flex-col gap-4">
-          <Card className="bg-black bg-opacity-30 border-blue-500">
-            <CardContent className="p-4">
-              <h3 className="text-lg font-bold text-white mb-4">Game Statistics</h3>
-              
-              <div className="space-y-3 text-white">
-                <div className="flex justify-between">
-                  <span>Games Played</span>
-                  <span className="font-bold">{profile.totalGamesPlayed}</span>
-                </div>
-                
-                <div className="flex justify-between">
-                  <span>Wins</span>
-                  <span className="font-bold text-green-400">{profile.totalWins}</span>
-                </div>
-                
-                <div className="flex justify-between">
-                  <span>Win Rate</span>
-                  <span className="font-bold">
-                    {profile.totalGamesPlayed > 0 
-                      ? `${Math.round((profile.totalWins / profile.totalGamesPlayed) * 100)}%`
-                      : '0%'
-                    }
-                  </span>
-                </div>
-                
-                <div className="flex justify-between">
-                  <span>Login Streak</span>
-                  <span className="font-bold text-yellow-400">{profile.dailyLoginStreak} days</span>
-                </div>
-              </div>
-            </CardContent>
+        {/* Feature Cards */}
+        <div className="w-full max-w-4xl grid grid-cols-2 md:grid-cols-4 gap-3">
+          
+          {/* Daily Rewards */}
+          <Card className="bg-gradient-to-br from-blue-500 to-blue-600 text-white p-4 rounded-2xl shadow-lg border-2 border-blue-300/50 hover:scale-105 transition-transform cursor-pointer">
+            <div className="text-center">
+              <Gift className="w-8 h-8 mx-auto mb-2" />
+              <div className="font-bold text-sm">HADIAH</div>
+              <div className="text-xs opacity-80">HARIAN</div>
+            </div>
+            <div className="absolute -top-1 -right-1 w-4 h-4 bg-red-500 rounded-full animate-ping"></div>
           </Card>
 
-          <Card className="bg-black bg-opacity-30 border-purple-500">
-            <CardContent className="p-4">
-              <h3 className="text-lg font-bold text-white mb-4">Progress</h3>
-              
-              <div className="space-y-3">
-                <div>
-                  <div className="flex justify-between text-white mb-1">
-                    <span>Level Progress</span>
-                    <span>{profile.level}</span>
-                  </div>
-                  <div className="w-full bg-gray-700 rounded-full h-2">
-                    <div 
-                      className="bg-blue-500 h-2 rounded-full" 
-                      style={{ 
-                        width: `${Math.max(0, 100 - (profile.xpToNextLevel / 1000) * 100)}%` 
-                      }}
-                    />
-                  </div>
-                  <p className="text-sm text-gray-400 mt-1">
-                    {Math.max(0, 1000 - profile.xpToNextLevel)} / 1000 XP
-                  </p>
-                </div>
-                
-                <div>
-                  <div className="flex justify-between text-white mb-1">
-                    <span>Rank Points</span>
-                    <span>{profile.rankPoints}</span>
-                  </div>
-                  <Badge variant="outline" className="border-orange-400 text-orange-400">
-                    {profile.rank}
-                  </Badge>
-                </div>
-              </div>
-            </CardContent>
+          {/* Leaderboard */}
+          <Card className="bg-gradient-to-br from-orange-500 to-orange-600 text-white p-4 rounded-2xl shadow-lg border-2 border-orange-300/50 hover:scale-105 transition-transform cursor-pointer">
+            <div className="text-center">
+              <Star className="w-8 h-8 mx-auto mb-2" />
+              <div className="font-bold text-sm">PAPAN</div>
+              <div className="text-xs opacity-80">SKOR</div>
+            </div>
+          </Card>
+
+          {/* Shop */}
+          <Card className="bg-gradient-to-br from-pink-500 to-pink-600 text-white p-4 rounded-2xl shadow-lg border-2 border-pink-300/50 hover:scale-105 transition-transform cursor-pointer">
+            <div className="text-center">
+              <Gem className="w-8 h-8 mx-auto mb-2" />
+              <div className="font-bold text-sm">TOKO</div>
+              <div className="text-xs opacity-80">PREMIUM</div>
+            </div>
+          </Card>
+
+          {/* Events */}
+          <Card className="bg-gradient-to-br from-cyan-500 to-cyan-600 text-white p-4 rounded-2xl shadow-lg border-2 border-cyan-300/50 hover:scale-105 transition-transform cursor-pointer">
+            <div className="text-center">
+              <Zap className="w-8 h-8 mx-auto mb-2" />
+              <div className="font-bold text-sm">EVENT</div>
+              <div className="text-xs opacity-80">SPESIAL</div>
+            </div>
+            <div className="absolute -top-1 -right-1 w-4 h-4 bg-yellow-400 rounded-full animate-pulse"></div>
           </Card>
         </div>
+      </div>
+
+      {/* Bottom Banner */}
+      <div className="absolute bottom-0 left-0 right-0 p-4">
+        <Card className="bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-600 text-white p-4 rounded-2xl shadow-2xl border-2 border-white/20">
+          <div className="flex items-center justify-between">
+            <div>
+              <div className="font-bold text-lg">🎉 Event Spesial!</div>
+              <div className="text-sm opacity-90">Double XP Weekend - Main sekarang!</div>
+            </div>
+            <Button className="bg-white/20 hover:bg-white/30 text-white px-6 py-2 rounded-xl font-bold border border-white/30">
+              MAIN
+            </Button>
+          </div>
+        </Card>
       </div>
     </div>
   );

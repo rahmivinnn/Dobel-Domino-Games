@@ -40,6 +40,7 @@ interface DominoGameState {
   // Game actions
   setGameState: (state: GameState) => void;
   setGameMode: (mode: GameMode) => void;
+  startGame: (mode: GameMode) => void;
   startNewGame: (mode: GameMode) => void;
   endGame: (winner?: string, playerScore?: number, aiScore?: number) => void;
   selectTile: (tileId: string) => void;
@@ -97,6 +98,17 @@ export const useDominoGame = create<DominoGameState>((set, get) => ({
 
   setGameMode: (mode: GameMode) => {
     set({ gameMode: mode });
+  },
+
+  startGame: (mode: GameMode) => {
+    set({ 
+      gameState: 'playing',
+      gameMode: mode,
+      currentGame: { 
+        gameMode: mode, 
+        startTime: new Date() 
+      }
+    });
   },
 
   startNewGame: (mode: GameMode) => {
