@@ -4,7 +4,7 @@ import { Play, Trophy, Gift, Settings, Star, Coins, Gem, Users, Clock, Zap } fro
 import { useDominoGame } from "../../lib/stores/useDominoGame";
 import { usePlayerData } from "../../lib/stores/usePlayerData";
 import PlayerProfile from "./PlayerProfile";
-import XPSystem from "../../lib/domino/xpSystem";
+// import XPSystem from "../../lib/domino/xpSystem";
 
 export default function CleanMainMenu() {
   const { startGame } = useDominoGame();
@@ -51,7 +51,7 @@ export default function CleanMainMenu() {
             <div className="text-left">
               <div className="font-bold text-white text-lg">{profile.username}</div>
               <div className="text-white/70 text-sm flex items-center">
-                <XPSystem currentXP={profile.xp} level={profile.level} />
+                Level {profile.level} • {profile.xp} XP
               </div>
             </div>
           </div>
