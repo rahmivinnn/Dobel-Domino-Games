@@ -60,7 +60,7 @@ export default function SpinWheelModal({ isOpen, onClose, onComplete }: SpinWhee
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-sm">
-      <div className="relative w-96 max-w-sm mx-4">
+      <div className="relative w-80 max-w-xs mx-4">
         
         {/* Close Button */}
         <button
@@ -71,7 +71,7 @@ export default function SpinWheelModal({ isOpen, onClose, onComplete }: SpinWhee
         </button>
 
         {/* Modal Content */}
-        <div className="bg-gradient-to-b from-amber-900 via-orange-900 to-red-900 rounded-2xl p-6 border-4 border-yellow-500 shadow-2xl relative overflow-hidden">
+        <div className="bg-gradient-to-b from-amber-900 via-orange-900 to-red-900 rounded-xl p-4 border-3 border-yellow-500 shadow-2xl relative overflow-hidden">
           
           {/* Indonesian Batik Pattern Background */}
           <div 
@@ -82,22 +82,20 @@ export default function SpinWheelModal({ isOpen, onClose, onComplete }: SpinWhee
           ></div>
           
           {/* Title */}
-          <div className="text-center mb-6">
-            <h2 className="text-3xl font-black text-amber-200 mb-2 tracking-wide" style={{fontFamily: 'Impact, Arial Black, sans-serif', textShadow: '3px 3px 0px #8B4513, -1px -1px 0px #8B4513, 1px -1px 0px #8B4513, -1px 1px 0px #8B4513'}}>
+          <div className="text-center mb-4">
+            <h2 className="text-2xl font-black text-amber-200 mb-1 tracking-wide" style={{fontFamily: 'Impact, Arial Black, sans-serif', textShadow: '2px 2px 0px #8B4513, -1px -1px 0px #8B4513, 1px -1px 0px #8B4513, -1px 1px 0px #8B4513'}}>
               RODA KEBERUNTUNGAN
             </h2>
             <div className="flex items-center justify-center gap-2 text-yellow-300">
-              <span className="text-2xl">🎲</span>
-              <p className="text-base font-bold" style={{fontFamily: 'Arial, sans-serif'}}>Putar & Menangkan Hadiah Harian!</p>
-              <span className="text-2xl">🎲</span>
+              <p className="text-sm font-bold" style={{fontFamily: 'Arial, sans-serif'}}>Putar & Menangkan Hadiah Harian!</p>
             </div>
           </div>
 
           {/* Spin Wheel Container */}
-          <div className="relative w-64 h-64 mx-auto mb-6">
+          <div className="relative w-48 h-48 mx-auto mb-4">
             
             {/* Wheel Base */}
-            <div className="absolute inset-0 rounded-full bg-gradient-to-br from-gray-800 to-gray-900 shadow-2xl border-4 border-yellow-500"></div>
+            <div className="absolute inset-0 rounded-full bg-gradient-to-br from-gray-800 to-gray-900 shadow-2xl border-3 border-yellow-500"></div>
             
             {/* Wheel Segments */}
             <div 
@@ -160,8 +158,8 @@ export default function SpinWheelModal({ isOpen, onClose, onComplete }: SpinWhee
 
             {/* Center Hub - Indonesian Style */}
             <div className="absolute inset-0 flex items-center justify-center">
-              <div className="w-16 h-16 bg-gradient-to-br from-amber-600 via-yellow-500 to-orange-600 rounded-full shadow-xl border-4 border-amber-200 flex items-center justify-center relative">
-                <div className="text-2xl">🏛️</div>
+              <div className="w-12 h-12 bg-gradient-to-br from-amber-600 via-yellow-500 to-orange-600 rounded-full shadow-xl border-3 border-amber-200 flex items-center justify-center relative">
+                <div className="text-xs font-black text-white" style={{fontFamily: 'Arial Black, sans-serif'}}>SPIN</div>
                 {/* Traditional pattern around center */}
                 <div className="absolute inset-1 border-2 border-amber-300 rounded-full opacity-50"></div>
               </div>
@@ -180,20 +178,20 @@ export default function SpinWheelModal({ isOpen, onClose, onComplete }: SpinWhee
 
           {/* Result Display - Indonesian Style */}
           {wonReward && (
-            <div className="text-center mb-4 p-5 bg-gradient-to-r from-amber-600/30 to-yellow-600/30 rounded-xl border-2 border-yellow-400/50 relative overflow-hidden">
+            <div className="text-center mb-3 p-3 bg-gradient-to-r from-amber-600/30 to-yellow-600/30 rounded-lg border-2 border-yellow-400/50 relative overflow-hidden">
               <div 
                 className="absolute inset-0 opacity-20"
                 style={{
                   backgroundImage: `url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23F59E0B'%3E%3Ccircle cx='20' cy='20' r='3'/%3E%3C/g%3E%3C/svg%3E")`
                 }}
               ></div>
-              <div className="text-amber-200 text-2xl font-black mb-2" style={{fontFamily: 'Impact, Arial Black, sans-serif', textShadow: '2px 2px 0px #8B4513'}}>
-                🎊 HORE! BERHASIL! 🎊
+              <div className="text-amber-200 text-xl font-black mb-2" style={{fontFamily: 'Impact, Arial Black, sans-serif', textShadow: '2px 2px 0px #8B4513'}}>
+                HORE! BERHASIL!
               </div>
-              <div className="text-white text-2xl font-black mb-2" style={{fontFamily: 'Arial Black, sans-serif', textShadow: '2px 2px 4px rgba(0,0,0,0.8)'}}>
+              <div className="text-white text-xl font-black mb-2" style={{fontFamily: 'Arial Black, sans-serif', textShadow: '2px 2px 4px rgba(0,0,0,0.8)'}}>
                 {wonReward.label}
               </div>
-              <div className="text-yellow-200 text-base font-bold" style={{fontFamily: 'Arial, sans-serif'}}>
+              <div className="text-yellow-200 text-sm font-bold" style={{fontFamily: 'Arial, sans-serif'}}>
                 Hadiah sudah masuk ke akun Anda!
               </div>
             </div>
@@ -222,9 +220,7 @@ export default function SpinWheelModal({ isOpen, onClose, onComplete }: SpinWhee
                   </div>
                 ) : (
                   <div className="flex items-center gap-2" style={{fontFamily: 'Arial Black, sans-serif'}}>
-                    <span className="text-xl">🎯</span>
                     PUTAR RODA KEBERUNTUNGAN!
-                    <span className="text-xl">🎯</span>
                   </div>
                 )}
               </UnityButton>
@@ -236,9 +232,7 @@ export default function SpinWheelModal({ isOpen, onClose, onComplete }: SpinWhee
                 className="bg-gradient-to-r from-green-500 to-green-600 hover:from-green-400 hover:to-green-500 shadow-xl hover:shadow-green-500/30 transform transition-all duration-200 hover:scale-105"
               >
                 <div className="flex items-center gap-2" style={{fontFamily: 'Arial Black, sans-serif'}}>
-                  <span className="text-xl">🎁</span>
                   TERIMA HADIAH & MAIN
-                  <span className="text-xl">🎁</span>
                 </div>
               </UnityButton>
             )}
