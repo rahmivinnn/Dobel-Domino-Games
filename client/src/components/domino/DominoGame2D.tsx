@@ -293,59 +293,89 @@ export default function DominoGame2D() {
     <div 
       className="w-full h-screen overflow-hidden relative"
       style={{
-        backgroundImage: 'url(/images/village-background.png)',
+        backgroundImage: `
+          linear-gradient(135deg, rgba(59, 130, 246, 0.1) 0%, rgba(147, 51, 234, 0.1) 100%),
+          url(/images/village-background.png)
+        `,
         backgroundSize: 'cover',
         backgroundPosition: 'center',
         backgroundRepeat: 'no-repeat'
       }}
     >
-      {/* Dark overlay for better text visibility */}
-      <div className="absolute inset-0 bg-black/30"></div>
-      {/* Header */}
-      <div className="relative flex justify-between items-center p-4 bg-black/40 backdrop-blur-md border-b border-white/20">
-        {/* Left side - Player info */}
-        <div className="flex items-center space-x-4">
-          <Button
-            onClick={() => setShowProfile(true)}
-            className="bg-gradient-to-r from-amber-600 to-orange-600 hover:from-amber-700 hover:to-orange-700 text-white px-4 py-2 rounded-full shadow-lg border-2 border-white/30 flex items-center"
-          >
-            <div 
-              className="w-8 h-8 mr-2 rounded-full bg-cover bg-center border-2 border-white/50"
-              style={{
-                backgroundImage: 'url(/images/character-avatar.png)'
-              }}
-            ></div>
-            <span className="font-bold">{profile.username}</span>
-          </Button>
-          
-          <div className="flex items-center space-x-2 bg-gradient-to-r from-yellow-500 to-yellow-600 px-4 py-2 rounded-full shadow-lg border-2 border-white/30">
-            <Coins className="w-5 h-5 text-white drop-shadow-md" />
-            <span className="text-white font-bold text-lg drop-shadow-md">{profile.coins.toLocaleString()}</span>
+      {/* Unity-style gradient overlay */}
+      <div className="absolute inset-0 bg-gradient-to-br from-indigo-900/20 via-purple-900/20 to-pink-900/20"></div>
+      <div className="absolute inset-0 bg-black/20"></div>
+      {/* Unity-style Header */}
+      <div className="relative flex justify-between items-center p-6 bg-gradient-to-r from-slate-900/80 via-blue-900/80 to-purple-900/80 backdrop-blur-xl border-b-2 border-gradient-to-r from-blue-400 to-purple-400 shadow-2xl">
+        {/* Left side - Unity-style Player info */}
+        <div className="flex items-center space-x-3">
+          <div className="relative">
+            <Button
+              onClick={() => setShowProfile(true)}
+              className="bg-gradient-to-br from-blue-500 via-purple-500 to-pink-500 hover:from-blue-600 hover:via-purple-600 hover:to-pink-600 text-white px-6 py-3 rounded-2xl shadow-2xl border border-white/20 flex items-center backdrop-blur-sm transition-all duration-300 hover:scale-105"
+            >
+              <div 
+                className="w-10 h-10 mr-3 rounded-full bg-cover bg-center border-2 border-white shadow-lg"
+                style={{
+                  backgroundImage: 'url(/images/character-avatar.png)'
+                }}
+              ></div>
+              <span className="font-bold text-lg">{profile.username}</span>
+            </Button>
+            <div className="absolute -top-1 -right-1 w-4 h-4 bg-green-400 rounded-full border-2 border-white animate-pulse"></div>
           </div>
           
-          <div className="flex items-center space-x-2 bg-gradient-to-r from-purple-500 to-pink-600 px-4 py-2 rounded-full shadow-lg border-2 border-white/30">
-            <Gem className="w-5 h-5 text-white drop-shadow-md" />
-            <span className="text-white font-bold text-lg drop-shadow-md">{profile.gems}</span>
+          <div className="relative group">
+            <div className="flex items-center space-x-3 bg-gradient-to-br from-amber-400 via-yellow-500 to-orange-500 px-5 py-3 rounded-2xl shadow-2xl border border-yellow-300/50 transition-all duration-300 hover:scale-105">
+              <div className="relative">
+                <Coins className="w-6 h-6 text-white drop-shadow-lg" />
+                <div className="absolute -top-1 -right-1 w-2 h-2 bg-white rounded-full animate-ping"></div>
+              </div>
+              <span className="text-white font-black text-xl drop-shadow-lg tracking-wider">{profile.coins.toLocaleString()}</span>
+            </div>
+            <div className="absolute inset-0 bg-gradient-to-br from-yellow-400/20 to-orange-400/20 rounded-2xl animate-pulse"></div>
+          </div>
+          
+          <div className="relative group">
+            <div className="flex items-center space-x-3 bg-gradient-to-br from-purple-500 via-pink-500 to-violet-600 px-5 py-3 rounded-2xl shadow-2xl border border-purple-300/50 transition-all duration-300 hover:scale-105">
+              <div className="relative">
+                <Gem className="w-6 h-6 text-white drop-shadow-lg" />
+                <div className="absolute -top-1 -right-1 w-2 h-2 bg-white rounded-full animate-ping"></div>
+              </div>
+              <span className="text-white font-black text-xl drop-shadow-lg tracking-wider">{profile.gems}</span>
+            </div>
+            <div className="absolute inset-0 bg-gradient-to-br from-purple-400/20 to-pink-400/20 rounded-2xl animate-pulse"></div>
           </div>
         </div>
 
-        {/* Center - Game info */}
+        {/* Center - Unity-style Game info */}
         <div className="flex items-center space-x-4">
-          <div className="bg-gradient-to-r from-blue-600 to-indigo-600 px-4 py-2 rounded-full shadow-lg border-2 border-white/30">
-            <span className="text-white font-bold drop-shadow-md">
-              {gameMode === 'casual' ? '🎮 Casual' : '🏆 Ranked'} Mode
-            </span>
+          <div className="relative">
+            <div className="bg-gradient-to-br from-indigo-600 via-blue-600 to-cyan-600 px-6 py-3 rounded-2xl shadow-2xl border border-blue-300/30 backdrop-blur-sm">
+              <span className="text-white font-black text-lg drop-shadow-lg tracking-wide">
+                {gameMode === 'casual' ? '🎮 CASUAL' : '🏆 RANKED'}
+              </span>
+            </div>
+            <div className="absolute inset-0 bg-gradient-to-br from-blue-400/20 to-cyan-400/20 rounded-2xl animate-pulse"></div>
           </div>
           
-          <div className="flex items-center space-x-2 bg-black/50 px-4 py-2 rounded-full shadow-lg border-2 border-white/20">
-            <Clock className="w-5 h-5 text-white drop-shadow-md" />
-            <span className="text-white font-mono text-lg drop-shadow-md">{formatTime(gameTime)}</span>
+          <div className="relative">
+            <div className="flex items-center space-x-3 bg-gradient-to-br from-slate-800 via-gray-800 to-slate-900 px-5 py-3 rounded-2xl shadow-2xl border border-gray-600/50">
+              <Clock className="w-6 h-6 text-cyan-400 drop-shadow-lg animate-pulse" />
+              <span className="text-cyan-100 font-mono text-xl font-bold drop-shadow-lg tracking-wider">{formatTime(gameTime)}</span>
+            </div>
           </div>
           
-          <div className="bg-gradient-to-r from-green-600 to-emerald-600 px-4 py-2 rounded-full shadow-lg border-2 border-white/30">
-            <span className="text-white font-bold drop-shadow-md">
-              Turn: {game.currentPlayer === 'player' ? '👤 You' : '🤖 AI'}
-            </span>
+          <div className="relative">
+            <div className={`px-6 py-3 rounded-2xl shadow-2xl border transition-all duration-500 ${
+              game.currentPlayer === 'player' 
+                ? 'bg-gradient-to-br from-green-500 via-emerald-500 to-teal-600 border-green-300/50 animate-pulse' 
+                : 'bg-gradient-to-br from-red-500 via-orange-500 to-yellow-600 border-red-300/50'
+            }`}>
+              <span className="text-white font-black text-lg drop-shadow-lg tracking-wide">
+                {game.currentPlayer === 'player' ? '👤 YOUR TURN' : '🤖 AI TURN'}
+              </span>
+            </div>
           </div>
         </div>
 
@@ -413,118 +443,228 @@ export default function DominoGame2D() {
           </div>
         </div>
 
-        {/* Game instructions */}
-        <div className="text-center">
-          <div className="bg-gradient-to-r from-indigo-600/80 to-purple-600/80 backdrop-blur-md rounded-2xl px-6 py-3 inline-block shadow-2xl border-2 border-white/30">
-            <span className="text-white font-bold text-lg drop-shadow-lg">💡 {gameMessage}</span>
+        {/* Unity-style Game instructions */}
+        <div className="text-center relative">
+          <div className="relative inline-block">
+            <div className="bg-gradient-to-br from-indigo-600 via-purple-600 to-pink-600 backdrop-blur-xl rounded-3xl px-8 py-4 shadow-2xl border-2 border-white/20">
+              <div className="flex items-center justify-center space-x-3">
+                <div className="w-3 h-3 bg-yellow-400 rounded-full animate-ping"></div>
+                <span className="text-white font-black text-xl drop-shadow-2xl tracking-wide">{gameMessage}</span>
+                <div className="w-3 h-3 bg-yellow-400 rounded-full animate-ping"></div>
+              </div>
+            </div>
+            <div className="absolute inset-0 bg-gradient-to-br from-purple-400/30 to-pink-400/30 rounded-3xl animate-pulse blur-sm"></div>
           </div>
         </div>
 
-        {/* Board area */}
-        <div className="flex-1 bg-gradient-to-br from-amber-200/20 to-yellow-300/20 backdrop-blur-md rounded-2xl border-4 border-yellow-400/50 p-6 min-h-[200px] shadow-2xl">
-          <div className="text-white text-xl font-bold text-center mb-6 drop-shadow-lg bg-amber-600/80 inline-block px-6 py-2 rounded-full mx-auto">
-            🎯 Game Board - Played Tiles ({game.boardTiles.length})
-          </div>
+        {/* Unity-style Board area */}
+        <div className="flex-1 relative">
+          <div className="bg-gradient-to-br from-slate-800/40 via-blue-900/40 to-purple-900/40 backdrop-blur-xl rounded-3xl border-2 border-gradient-to-r from-blue-400/50 to-purple-400/50 p-8 min-h-[250px] shadow-2xl relative overflow-hidden">
+            {/* Animated background effects */}
+            <div className="absolute inset-0 bg-gradient-to-br from-blue-600/10 via-purple-600/10 to-pink-600/10 animate-pulse"></div>
+            <div className="absolute top-0 left-0 w-full h-full bg-[radial-gradient(circle_at_50%_50%,rgba(59,130,246,0.1),transparent_50%)] animate-pulse"></div>
+            
+            <div className="relative">
+              <div className="text-center mb-8">
+                <div className="inline-block relative">
+                  <div className="bg-gradient-to-br from-amber-500 via-orange-500 to-red-500 px-8 py-4 rounded-2xl shadow-2xl border-2 border-yellow-300/50">
+                    <span className="text-white font-black text-2xl drop-shadow-2xl tracking-wider">
+                      🎯 GAME BOARD ({game.boardTiles.length})
+                    </span>
+                  </div>
+                  <div className="absolute inset-0 bg-gradient-to-br from-yellow-400/20 to-orange-400/20 rounded-2xl animate-pulse blur-sm"></div>
+                </div>
+              </div>
           <div className="flex flex-wrap justify-center gap-2">
             {game.boardTiles.length === 0 ? (
-              <div className="text-white/90 text-center py-12 bg-amber-500/20 rounded-xl border-2 border-dashed border-yellow-400/60">
-                <div className="text-4xl mb-4 animate-bounce">👈</div>
-                <div className="text-xl font-bold drop-shadow-lg">Belum ada kartu yang dimainkan!</div>
-                <div className="text-lg drop-shadow-md mb-4">KLIK kartu di bawah, lalu KLIK tombol hijau!</div>
-                <div className="text-base text-yellow-200 animate-pulse">⬇️ Lihat tangan Anda di bawah ⬇️</div>
+              <div className="relative">
+                <div className="bg-gradient-to-br from-amber-600/30 via-orange-600/30 to-red-600/30 backdrop-blur-md rounded-3xl border-3 border-dashed border-yellow-400/80 p-12 text-center">
+                  <div className="text-8xl mb-6 animate-bounce filter drop-shadow-2xl">🎮</div>
+                  <div className="text-white text-3xl font-black mb-4 drop-shadow-2xl tracking-wide">BOARD KOSONG!</div>
+                  <div className="text-yellow-200 text-2xl font-bold mb-6 drop-shadow-lg">Mainkan kartu pertama Anda!</div>
+                  <div className="flex justify-center items-center space-x-4 text-yellow-300 text-xl font-bold animate-pulse">
+                    <div className="text-4xl animate-bounce">⬇️</div>
+                    <span>PILIH KARTU DI BAWAH</span>
+                    <div className="text-4xl animate-bounce">⬇️</div>
+                  </div>
+                </div>
+                <div className="absolute inset-0 bg-gradient-to-br from-yellow-400/10 to-orange-400/10 rounded-3xl animate-pulse blur-lg"></div>
               </div>
             ) : (
               game.boardTiles.map((tile, index) => (
-                <Card key={tile.id} className="w-16 h-24 bg-gradient-to-b from-white to-gray-100 border-3 border-amber-400 shadow-xl relative transform hover:scale-110 transition-transform">
-                  <CardContent className="p-1 flex flex-col justify-between h-full">
-                    {renderDots(tile.leftDots)}
-                    <div className="border-t-2 border-amber-400 my-1"></div>
-                    {renderDots(tile.rightDots)}
-                  </CardContent>
-                  <div className="absolute -top-3 -right-3 bg-gradient-to-r from-blue-500 to-blue-600 text-white text-sm rounded-full w-7 h-7 flex items-center justify-center font-bold shadow-lg border-2 border-white">
-                    {index + 1}
-                  </div>
-                </Card>
+                <div key={tile.id} className="relative group">
+                  <Card className="w-20 h-28 bg-gradient-to-br from-white via-gray-50 to-gray-100 border-3 border-amber-400 shadow-2xl relative transform transition-all duration-300 hover:scale-125 hover:rotate-3 hover:shadow-3xl">
+                    <CardContent className="p-2 flex flex-col justify-between h-full">
+                      <div className="flex-1 flex items-center justify-center">
+                        {renderDots(tile.leftDots)}
+                      </div>
+                      <div className="border-t-3 border-gradient-to-r from-amber-400 to-orange-400 my-2"></div>
+                      <div className="flex-1 flex items-center justify-center">
+                        {renderDots(tile.rightDots)}
+                      </div>
+                    </CardContent>
+                    
+                    {/* Unity-style number badge */}
+                    <div className="absolute -top-4 -right-4 bg-gradient-to-br from-blue-500 via-blue-600 to-purple-600 text-white text-lg rounded-full w-10 h-10 flex items-center justify-center font-black shadow-2xl border-3 border-white transform rotate-12 animate-pulse">
+                      {index + 1}
+                    </div>
+                    
+                    {/* Glow effect */}
+                    <div className="absolute inset-0 bg-gradient-to-br from-yellow-400/20 to-orange-400/20 rounded-lg opacity-0 group-hover:opacity-100 transition-opacity duration-300 blur-sm"></div>
+                  </Card>
+                </div>
               ))
             )}
+            </div>
+            </div>
           </div>
         </div>
 
-        {/* Player tiles area */}
-        <div className="text-center">
-          <div className="text-white text-xl font-bold drop-shadow-lg mb-3 bg-black/40 inline-block px-4 py-1 rounded-full">
-            👤 Your Tiles ({game.playerTiles.length})
+        {/* Unity-style Player tiles area */}
+        <div className="text-center relative">
+          <div className="relative mb-6">
+            <div className="bg-gradient-to-br from-green-600 via-emerald-600 to-teal-600 px-8 py-4 rounded-2xl shadow-2xl border-2 border-green-300/50 inline-block">
+              <span className="text-white font-black text-2xl drop-shadow-2xl tracking-wider">
+                👤 YOUR TILES ({game.playerTiles.length})
+              </span>
+            </div>
+            <div className="absolute inset-0 bg-gradient-to-br from-green-400/20 to-teal-400/20 rounded-2xl animate-pulse blur-sm"></div>
           </div>
           
-          {/* Step indicator */}
+          {/* Unity-style Step indicators */}
           {!selectedTile && game.currentPlayer === 'player' && (
-            <div className="mb-4">
-              <div className="bg-gradient-to-r from-yellow-400 to-orange-500 text-black px-6 py-3 rounded-full font-bold text-lg animate-pulse shadow-lg">
-                LANGKAH 1: KLIK KARTU DI BAWAH! 👇
+            <div className="mb-6">
+              <div className="relative inline-block">
+                <div className="bg-gradient-to-br from-yellow-400 via-orange-500 to-red-500 text-white px-8 py-4 rounded-3xl font-black text-2xl animate-pulse shadow-2xl border-2 border-yellow-300/50">
+                  <div className="flex items-center space-x-4">
+                    <div className="text-3xl animate-bounce">👆</div>
+                    <span>STEP 1: CLICK CARD BELOW!</span>
+                    <div className="text-3xl animate-bounce">👇</div>
+                  </div>
+                </div>
+                <div className="absolute inset-0 bg-gradient-to-br from-yellow-400/30 to-red-400/30 rounded-3xl animate-pulse blur-lg"></div>
               </div>
             </div>
           )}
           
           {selectedTile && game.currentPlayer === 'player' && (
-            <div className="mb-4">
-              <div className="bg-gradient-to-r from-green-400 to-emerald-500 text-white px-6 py-3 rounded-full font-bold text-lg animate-pulse shadow-lg">
-                LANGKAH 2: KLIK TOMBOL HIJAU DI BAWAH! ⬇️
+            <div className="mb-6">
+              <div className="relative inline-block">
+                <div className="bg-gradient-to-br from-green-400 via-emerald-500 to-teal-600 text-white px-8 py-4 rounded-3xl font-black text-2xl animate-pulse shadow-2xl border-2 border-green-300/50">
+                  <div className="flex items-center space-x-4">
+                    <div className="text-3xl animate-bounce">🚀</div>
+                    <span>STEP 2: CLICK GREEN BUTTON!</span>
+                    <div className="text-3xl animate-bounce">⬇️</div>
+                  </div>
+                </div>
+                <div className="absolute inset-0 bg-gradient-to-br from-green-400/30 to-teal-400/30 rounded-3xl animate-pulse blur-lg"></div>
               </div>
             </div>
           )}
-          <div className="flex justify-center space-x-1">
+          <div className="flex justify-center space-x-2 mb-8">
             {game.playerTiles.map((tile) => (
-              <Card 
-                key={tile.id} 
-                className={`w-16 h-24 cursor-pointer transition-all duration-300 ${
-                  selectedTile === tile.id 
-                    ? 'bg-gradient-to-b from-blue-300 to-blue-400 border-4 border-blue-600 transform -translate-y-6 shadow-2xl scale-125 ring-4 ring-yellow-400/80 animate-pulse' 
-                    : game.currentPlayer === 'player' 
-                      ? 'bg-gradient-to-b from-white to-gray-100 border-3 border-yellow-400 hover:bg-gradient-to-b hover:from-yellow-100 hover:to-yellow-200 hover:border-yellow-500 hover:shadow-2xl hover:scale-110 animate-pulse ring-2 ring-yellow-400/30' 
-                      : 'bg-gradient-to-b from-white to-gray-100 border-2 border-gray-400 opacity-70'
-                }`}
-                onClick={() => handleTileSelect(tile.id)}
-              >
-                <CardContent className="p-1 flex flex-col justify-between h-full">
-                  {renderDots(tile.leftDots)}
-                  <div className={`border-t-2 my-1 ${selectedTile === tile.id ? 'border-blue-600' : 'border-green-400'}`}></div>
-                  {renderDots(tile.rightDots)}
-                </CardContent>
-                {selectedTile === tile.id && (
-                  <div className="absolute -top-3 left-1/2 transform -translate-x-1/2 bg-yellow-400 text-black text-sm px-3 py-1 rounded-full font-bold animate-bounce shadow-lg">
-                    DIPILIH ✓
-                  </div>
-                )}
-              </Card>
+              <div key={tile.id} className="relative group">
+                <Card 
+                  className={`w-20 h-28 cursor-pointer transition-all duration-500 transform ${
+                    selectedTile === tile.id 
+                      ? 'bg-gradient-to-br from-cyan-300 via-blue-400 to-indigo-500 border-4 border-cyan-400 -translate-y-8 shadow-2xl scale-125 ring-4 ring-cyan-400/60 animate-pulse' 
+                      : game.currentPlayer === 'player' 
+                        ? 'bg-gradient-to-br from-white via-gray-50 to-gray-100 border-3 border-yellow-400 hover:border-yellow-500 hover:shadow-2xl hover:scale-110 hover:-translate-y-2 animate-pulse ring-2 ring-yellow-400/40' 
+                        : 'bg-gradient-to-br from-gray-200 to-gray-300 border-2 border-gray-400 opacity-50'
+                  }`}
+                  onClick={() => handleTileSelect(tile.id)}
+                >
+                  <CardContent className="p-2 flex flex-col justify-between h-full relative">
+                    <div className="flex-1 flex items-center justify-center">
+                      {renderDots(tile.leftDots)}
+                    </div>
+                    <div className={`border-t-3 my-2 ${
+                      selectedTile === tile.id 
+                        ? 'border-cyan-500' 
+                        : 'border-gradient-to-r from-yellow-400 to-orange-400'
+                    }`}></div>
+                    <div className="flex-1 flex items-center justify-center">
+                      {renderDots(tile.rightDots)}
+                    </div>
+                    
+                    {/* Glow effect for player tiles */}
+                    <div className={`absolute inset-0 rounded-lg transition-opacity duration-300 ${
+                      selectedTile === tile.id 
+                        ? 'bg-gradient-to-br from-cyan-400/30 to-blue-400/30 opacity-100 blur-sm animate-pulse'
+                        : 'bg-gradient-to-br from-yellow-400/20 to-orange-400/20 opacity-0 group-hover:opacity-100 blur-sm'
+                    }`}></div>
+                  </CardContent>
+                  
+                  {selectedTile === tile.id && (
+                    <>
+                      <div className="absolute -top-4 left-1/2 transform -translate-x-1/2 bg-gradient-to-br from-yellow-400 via-orange-500 to-red-500 text-white text-sm px-4 py-2 rounded-2xl font-black animate-bounce shadow-2xl border-2 border-white">
+                        ✓ SELECTED
+                      </div>
+                      <div className="absolute inset-0 border-4 border-cyan-400 rounded-lg animate-pulse"></div>
+                    </>
+                  )}
+                  
+                  {/* Click indicator for unselected tiles */}
+                  {!selectedTile && game.currentPlayer === 'player' && (
+                    <div className="absolute -bottom-2 left-1/2 transform -translate-x-1/2 bg-yellow-400 text-black text-xs px-2 py-1 rounded-full font-bold animate-bounce">
+                      CLICK
+                    </div>
+                  )}
+                </Card>
+              </div>
             ))}
           </div>
           
-          {/* Play button */}
-          <div className="mt-6">
+          {/* Unity-style Play button */}
+          <div className="relative">
             {selectedTile && game.currentPlayer === 'player' ? (
-              <Button
-                onClick={() => handleTilePlay(selectedTile)}
-                className="bg-gradient-to-r from-green-500 to-emerald-600 hover:from-green-600 hover:to-emerald-700 text-white px-10 py-4 text-xl font-bold animate-pulse shadow-2xl border-4 border-white/30 rounded-2xl transform hover:scale-105 transition-all"
-              >
-                🚀 PLAY SELECTED TILE
-              </Button>
+              <div className="relative inline-block">
+                <Button
+                  onClick={() => handleTilePlay(selectedTile)}
+                  className="bg-gradient-to-br from-green-400 via-emerald-500 to-teal-600 hover:from-green-500 hover:via-emerald-600 hover:to-teal-700 text-white px-12 py-6 text-2xl font-black rounded-3xl shadow-2xl border-4 border-green-300/50 transform hover:scale-110 transition-all duration-300 animate-pulse"
+                >
+                  <div className="flex items-center space-x-4">
+                    <div className="text-3xl animate-bounce">🚀</div>
+                    <span>PLAY SELECTED TILE</span>
+                    <div className="text-3xl animate-bounce">⚡</div>
+                  </div>
+                </Button>
+                <div className="absolute inset-0 bg-gradient-to-br from-green-400/40 to-teal-400/40 rounded-3xl animate-pulse blur-lg"></div>
+              </div>
             ) : game.currentPlayer === 'player' ? (
               <div className="text-center">
-                <div className="text-white text-lg mb-3 animate-pulse">⬇️ KLIK KARTU DULU ⬇️</div>
-                <Button
-                  disabled
-                  className="bg-gradient-to-r from-gray-500 to-gray-600 text-white px-10 py-4 text-xl cursor-not-allowed shadow-xl border-4 border-white/20 rounded-2xl opacity-70"
-                >
-                  ⚠️ Pilih kartu dulu
-                </Button>
+                <div className="mb-4">
+                  <div className="text-yellow-300 text-2xl font-black mb-3 animate-pulse drop-shadow-2xl">
+                    ⚠️ SELECT A CARD FIRST ⚠️
+                  </div>
+                </div>
+                <div className="relative inline-block">
+                  <Button
+                    disabled
+                    className="bg-gradient-to-br from-gray-600 via-slate-600 to-gray-700 text-white px-12 py-6 text-2xl font-black cursor-not-allowed rounded-3xl shadow-2xl border-4 border-gray-500/50 opacity-60"
+                  >
+                    <div className="flex items-center space-x-4">
+                      <div className="text-3xl">❌</div>
+                      <span>SELECT CARD FIRST</span>
+                      <div className="text-3xl">❌</div>
+                    </div>
+                  </Button>
+                </div>
               </div>
             ) : (
-              <Button
-                disabled
-                className="bg-gradient-to-r from-red-500 to-red-600 text-white px-10 py-4 text-xl cursor-not-allowed shadow-xl border-4 border-white/20 rounded-2xl opacity-70 animate-pulse"
-              >
-                🤖 AI's turn...
-              </Button>
+              <div className="relative inline-block">
+                <Button
+                  disabled
+                  className="bg-gradient-to-br from-red-500 via-orange-500 to-yellow-600 text-white px-12 py-6 text-2xl font-black cursor-not-allowed rounded-3xl shadow-2xl border-4 border-red-400/50 animate-pulse"
+                >
+                  <div className="flex items-center space-x-4">
+                    <div className="text-3xl animate-spin">⚙️</div>
+                    <span>AI THINKING...</span>
+                    <div className="text-3xl animate-spin">🤖</div>
+                  </div>
+                </Button>
+                <div className="absolute inset-0 bg-gradient-to-br from-red-400/30 to-yellow-400/30 rounded-3xl animate-pulse blur-lg"></div>
+              </div>
             )}
           </div>
         </div>
