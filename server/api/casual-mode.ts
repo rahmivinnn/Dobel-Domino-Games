@@ -281,7 +281,7 @@ export const getCasualLeaderboard = async (req: Request, res: Response) => {
       },
       { 
         rank: 4, 
-        username: 'Nusantara_Champion', 
+        username: 'DobelDomino_Champion', 
         level: 39, 
         xp: 108000, 
         wins: 654,
@@ -309,10 +309,10 @@ export const getCasualLeaderboard = async (req: Request, res: Response) => {
         rewards: [
           'Avatar Garuda (Rank 1-3)',
           'Skin Batik Premium (Rank 1-10)', 
-          'Background Nusantara (Rank 1-50)'
+          'Background Dobel Domino (Rank 1-50)'
         ]
       },
-      message: 'Leaderboard Mode Kasual Indonesia'
+      message: 'Leaderboard Mode Kasual Dobel Domino'
     });
 
   } catch (error) {

@@ -90,7 +90,7 @@ export default function CasualModeSelect({ onBack }: CasualModeSelectProps) {
                 MODE KASUAL
               </h1>
               <div className="bg-gradient-to-r from-red-700 to-amber-600 text-white px-6 py-2 rounded-full text-lg font-medium shadow-lg">
-                🇮🇩 Domino Nusantara 🇮🇩
+                🇮🇩 Dobel Domino 🇮🇩
               </div>
               <p className="text-white/80 text-xl mt-4 max-w-2xl mx-auto">
                 Mainkan domino santai tanpa tekanan rank. Kumpulkan XP untuk membuka skin dan fitur baru!
@@ -135,7 +135,7 @@ export default function CasualModeSelect({ onBack }: CasualModeSelectProps) {
                   <h3 className="text-white font-bold text-lg mb-2">Unlock Items</h3>
                   <div className="text-white/80 space-y-1">
                     <div>🎨 Skin Domino Batik</div>
-                    <div>🖼️ Background Nusantara</div>
+                    <div>🖼️ Background Dobel Domino</div>
                     <div>👤 Avatar Tradisional</div>
                   </div>
                 </div>

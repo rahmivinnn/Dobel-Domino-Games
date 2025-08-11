@@ -84,7 +84,7 @@ export default function XPAnimationComponent({
         <div className="text-center mt-6 text-white/60">
           <div className="flex items-center justify-center gap-2">
             <span>🇮🇩</span>
-            <span>Domino Nusantara</span>
+            <span>Dobel Domino</span>
             <span>🇮🇩</span>
           </div>
         </div>

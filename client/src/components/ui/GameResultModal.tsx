@@ -225,7 +225,7 @@ export default function GameResultModal({ result, onClose, onPlayAgain }: GameRe
           <div className="text-center mt-6 text-white/60 text-sm">
             <div className="flex items-center justify-center gap-2">
               <span>🇮🇩</span>
-              <span>Terima kasih telah bermain Domino Nusantara!</span>
+              <span>Terima kasih telah bermain Dobel Domino!</span>
               <span>🇮🇩</span>
             </div>
           </div>

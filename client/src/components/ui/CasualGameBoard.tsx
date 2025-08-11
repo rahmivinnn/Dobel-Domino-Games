@@ -243,7 +243,7 @@ export default function CasualGameBoard() {
           {/* Table Center */}
           <div className="relative z-10">
             <div className="text-center mb-8">
-              <h2 className="text-2xl font-bold text-green-100 mb-2">🇮🇩 Meja Domino Nusantara 🇮🇩</h2>
+              <h2 className="text-2xl font-bold text-green-100 mb-2">🇮🇩 Meja Dobel Domino 🇮🇩</h2>
               <div className="text-green-300 text-sm">Klik domino untuk memainkannya</div>
             </div>
 
