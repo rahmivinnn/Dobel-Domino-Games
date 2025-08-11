@@ -36,25 +36,37 @@ canvas {
     overflow-y: hidden;
   }
   
-  .landscape\:w-80 {
-    width: 20rem;
+  .landscape\:w-72 {
+    width: 18rem;
   }
   
-  .landscape\:h-48 {
-    height: 12rem;
+  .landscape\:w-40 {
+    width: 10rem;
   }
   
-  .landscape\:p-4 {
-    padding: 1rem;
+  .landscape\:w-10 {
+    width: 2.5rem;
   }
   
-  .landscape\:mb-4 {
-    margin-bottom: 1rem;
+  .landscape\:h-40 {
+    height: 10rem;
   }
   
-  .landscape\:text-2xl {
-    font-size: 1.5rem;
-    line-height: 2rem;
+  .landscape\:h-10 {
+    height: 2.5rem;
+  }
+  
+  .landscape\:p-3 {
+    padding: 0.75rem;
+  }
+  
+  .landscape\:mb-3 {
+    margin-bottom: 0.75rem;
+  }
+  
+  .landscape\:text-xl {
+    font-size: 1.25rem;
+    line-height: 1.75rem;
   }
   
   .landscape\:text-xs {
@@ -62,7 +74,12 @@ canvas {
     line-height: 1rem;
   }
   
-  .landscape\:max-w-md {
-    max-width: 28rem;
+  .landscape\:max-w-sm {
+    max-width: 24rem;
+  }
+  
+  .landscape\:px-2 {
+    padding-left: 0.5rem;
+    padding-right: 0.5rem;
   }
 }

@@ -60,7 +60,7 @@ export default function SpinWheelModal({ isOpen, onClose, onComplete }: SpinWhee
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/90 backdrop-blur-sm">
-      <div className="relative w-96 max-w-sm mx-4 landscape:max-w-md landscape:w-80">
+      <div className="relative w-80 max-w-xs mx-2 landscape:w-72 landscape:max-w-sm">
         
         {/* Close Button */}
         <button
@@ -71,7 +71,7 @@ export default function SpinWheelModal({ isOpen, onClose, onComplete }: SpinWhee
         </button>
 
         {/* Modal Content */}
-        <div className="bg-gradient-to-b from-amber-900 via-orange-900 to-red-900 rounded-2xl p-6 border-4 border-yellow-400 shadow-2xl relative overflow-hidden landscape:p-4">
+        <div className="bg-gradient-to-b from-amber-900 via-orange-900 to-red-900 rounded-xl p-4 border-3 border-yellow-400 shadow-2xl relative overflow-hidden landscape:p-3">
           
           {/* Indonesian Batik Pattern Background */}
           <div 
@@ -82,20 +82,20 @@ export default function SpinWheelModal({ isOpen, onClose, onComplete }: SpinWhee
           ></div>
           
           {/* Unity-style Title */}
-          <div className="text-center mb-6 landscape:mb-4">
+          <div className="text-center mb-4 landscape:mb-3">
             <h2 
-              className="text-3xl font-black text-yellow-200 mb-2 tracking-wider landscape:text-2xl" 
+              className="text-2xl font-black text-yellow-200 mb-2 tracking-wider landscape:text-xl" 
               style={{
                 fontFamily: 'Impact, Arial Black, sans-serif', 
-                textShadow: '3px 3px 0px #8B4513, -2px -2px 0px #8B4513, 2px -2px 0px #8B4513, -2px 2px 0px #8B4513, 0 0 10px rgba(251, 191, 36, 0.8)',
+                textShadow: '2px 2px 0px #8B4513, -1px -1px 0px #8B4513, 1px -1px 0px #8B4513, -1px 1px 0px #8B4513, 0 0 8px rgba(251, 191, 36, 0.8)',
                 WebkitTextStroke: '1px #D97706'
               }}
             >
               RODA KEBERUNTUNGAN
             </h2>
-            <div className="bg-gradient-to-r from-orange-600 to-yellow-600 rounded-full px-4 py-2 mx-auto max-w-fit border-2 border-yellow-400 shadow-lg">
+            <div className="bg-gradient-to-r from-orange-600 to-yellow-600 rounded-full px-3 py-1 mx-auto max-w-fit border-2 border-yellow-400 shadow-lg landscape:px-2">
               <p 
-                className="text-white text-sm font-bold landscape:text-xs" 
+                className="text-white text-xs font-bold landscape:text-xs" 
                 style={{
                   fontFamily: 'Arial Black, sans-serif',
                   textShadow: '1px 1px 2px rgba(0,0,0,0.8)'
@@ -107,7 +107,7 @@ export default function SpinWheelModal({ isOpen, onClose, onComplete }: SpinWhee
           </div>
 
           {/* Spin Wheel Container */}
-          <div className="relative w-56 h-56 mx-auto mb-6 landscape:w-48 landscape:h-48 landscape:mb-4">
+          <div className="relative w-48 h-48 mx-auto mb-4 landscape:w-40 landscape:h-40 landscape:mb-3">
             
             {/* Unity-style Wheel Base with metallic effect */}
             <div 
@@ -180,25 +180,25 @@ export default function SpinWheelModal({ isOpen, onClose, onComplete }: SpinWhee
             {/* Unity-style Center Hub */}
             <div className="absolute inset-0 flex items-center justify-center">
               <div 
-                className="w-16 h-16 rounded-full shadow-xl border-4 border-yellow-300 flex items-center justify-center relative"
+                className="w-12 h-12 rounded-full shadow-xl border-3 border-yellow-300 flex items-center justify-center relative landscape:w-10 landscape:h-10"
                 style={{
                   background: 'radial-gradient(circle at 30% 30%, #F59E0B 0%, #D97706 50%, #92400E 100%)',
-                  boxShadow: '0 8px 20px rgba(0,0,0,0.4), inset 0 2px 4px rgba(255,255,255,0.3), inset 0 -2px 4px rgba(0,0,0,0.2)'
+                  boxShadow: '0 6px 15px rgba(0,0,0,0.4), inset 0 2px 4px rgba(255,255,255,0.3), inset 0 -2px 4px rgba(0,0,0,0.2)'
                 }}
               >
                 <div 
-                  className="text-white font-black text-sm tracking-wider"
+                  className="text-white font-black text-xs tracking-wider landscape:text-xs"
                   style={{
                     fontFamily: 'Impact, Arial Black, sans-serif',
-                    textShadow: '2px 2px 0px #92400E, -1px -1px 0px #92400E, 1px -1px 0px #92400E, -1px 1px 0px #92400E'
+                    textShadow: '1px 1px 0px #92400E, -1px -1px 0px #92400E, 1px -1px 0px #92400E, -1px 1px 0px #92400E'
                   }}
                 >
                   SPIN
                 </div>
                 {/* Unity-style inner ring */}
-                <div className="absolute inset-2 border-2 border-yellow-200 rounded-full opacity-60"></div>
+                <div className="absolute inset-1 border border-yellow-200 rounded-full opacity-60"></div>
                 {/* Metallic highlight */}
-                <div className="absolute top-1 left-1 w-3 h-3 bg-white/40 rounded-full blur-sm"></div>
+                <div className="absolute top-0.5 left-0.5 w-2 h-2 bg-white/40 rounded-full blur-sm"></div>
               </div>
             </div>
 
