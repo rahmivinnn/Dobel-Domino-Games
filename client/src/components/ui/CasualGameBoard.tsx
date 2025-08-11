@@ -305,6 +305,10 @@ export default function CasualGameBoard() {
     return `${mins}:${secs.toString().padStart(2, '0')}`;
   };
 
+  // Test untuk memastikan game board muncul
+  console.log("DEBUG: CasualGameBoard component mounting...");
+  console.log("DEBUG: currentSession:", !!currentSession);
+
   if (!currentSession) {
     return (
       <div className="w-full h-screen flex items-center justify-center bg-gradient-to-br from-green-700 to-green-900">
@@ -312,10 +316,13 @@ export default function CasualGameBoard() {
           <div className="text-6xl mb-4">🎲</div>
           <h2 className="text-2xl font-bold mb-4">Memuat Game Kasual...</h2>
           <p className="text-green-200">Menyiapkan meja Dobel Domino</p>
+          <div className="mt-4 text-yellow-300 text-sm">DEBUG: currentSession is null</div>
         </div>
       </div>
     );
   }
+
+  console.log("🎮 CasualGameBoard rendered with currentSession:", currentSession);
 
   return (
     <div 
@@ -531,15 +538,18 @@ export default function CasualGameBoard() {
                   { left: 6, right: 4 },
                   { left: 4, right: 2 },
                   { left: 2, right: 5 }
-                ].map((tile, index) => (
-                  <DominoCard
-                    key={index}
-                    left={tile.left}
-                    right={tile.right}
-                    size="normal"
-                    className={tile.starter ? 'border-yellow-400 shadow-yellow-400/50' : ''}
-                  />
-                ))}
+                ].map((tile, index) => {
+                  console.log("DEBUG: Rendering domino tile:", tile);
+                  return (
+                    <DominoCard
+                      key={index}
+                      left={tile.left}
+                      right={tile.right}
+                      size="normal"
+                      className={tile.starter ? 'border-yellow-400 shadow-yellow-400/50' : ''}
+                    />
+                  );
+                })}
               </div>
             </div>
           </div>
@@ -552,17 +562,20 @@ export default function CasualGameBoard() {
                 {[
                   { left: 3, right: 6 }, { left: 1, right: 1 }, { left: 4, right: 5 }, 
                   { left: 2, right: 2 }, { left: 6, right: 0 }, { left: 3, right: 4 }
-                ].map((tile, index) => (
-                  <DominoCard
-                    key={index}
-                    left={tile.left}
-                    right={tile.right}
-                    index={index}
-                    size="normal"
-                    isInHand={true}
-                    isDraggable={true}
-                  />
-                ))}
+                ].map((tile, index) => {
+                  console.log("DEBUG: Rendering player hand tile:", tile, "index:", index);
+                  return (
+                    <DominoCard
+                      key={index}
+                      left={tile.left}
+                      right={tile.right}
+                      index={index}
+                      size="normal"
+                      isInHand={true}
+                      isDraggable={true}
+                    />
+                  );
+                })}
               </div>
             </div>
           </div>
