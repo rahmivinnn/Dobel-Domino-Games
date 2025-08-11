@@ -247,8 +247,10 @@ export default function RealisticCasualGameBoard() {
     <div 
       className="w-full h-screen relative overflow-hidden"
       style={{
-        backgroundImage: 'linear-gradient(135deg, #2D5016 0%, #3D6B1F 50%, #4F7F2A 100%)',
-        backgroundSize: '100% 100%'
+        backgroundImage: 'url(/images/village-background.png)',
+        backgroundSize: 'cover',
+        backgroundPosition: 'center',
+        backgroundRepeat: 'no-repeat'
       }}
     >
       {/* Game Result Modal */}
@@ -304,162 +306,111 @@ export default function RealisticCasualGameBoard() {
         </div>
       </div>
 
-      {/* Player Avatars */}
-      <div className="absolute inset-0 pointer-events-none">
+      {/* AI Player Section - Top */}
+      <div className="absolute top-8 left-1/2 transform -translate-x-1/2">
+        <div className="bg-red-600/90 backdrop-blur-md rounded-xl px-6 py-3 border border-red-400/50 shadow-xl">
+          <div className="flex items-center gap-3">
+            <div className="w-10 h-10 rounded-full bg-gradient-to-br from-red-500 to-red-700 flex items-center justify-center border-2 border-red-300">
+              <Bot className="w-5 h-5 text-white" />
+            </div>
+            <div>
+              <div className="text-white font-bold text-sm">AI Player</div>
+              <div className="text-red-200 text-xs">5 Cards Remain</div>
+            </div>
+          </div>
+        </div>
         
-        {/* Top Player */}
-        <div className="absolute top-16 left-1/2 transform -translate-x-1/2 pointer-events-auto">
-          <div className="bg-black/40 backdrop-blur-md rounded-2xl p-4 border border-white/20">
-            <div className="flex flex-col items-center text-center">
-              <div className="w-14 h-14 rounded-full bg-gradient-to-br from-red-400 to-red-600 flex items-center justify-center text-white text-lg font-bold border-2 border-red-300 mb-2">
-                B
+        {/* AI Cards - Hidden/Back side */}
+        <div className="flex justify-center gap-1 mt-3">
+          {Array.from({length: 5}).map((_, i) => (
+            <div 
+              key={i} 
+              className="w-8 h-12 bg-gradient-to-b from-red-600 to-red-800 rounded-lg border-2 border-red-400 shadow-lg relative overflow-hidden"
+            >
+              {/* Card back pattern */}
+              <div className="absolute inset-0 bg-gradient-to-br from-red-500/30 to-transparent"></div>
+              <div className="absolute inset-0 flex items-center justify-center">
+                <div className="w-4 h-4 border border-red-300 rounded rotate-45"></div>
               </div>
-              <div className="text-white font-bold text-sm">Budi_Jakarta</div>
-              <div className="text-red-300 text-xs">Level 23</div>
-              
-              <div className="flex gap-1 mt-2">
-                {Array.from({length: 5}).map((_, i) => (
-                  <div key={i} className="w-3 h-5 bg-blue-600 rounded border border-blue-400 transform rotate-180"></div>
-                ))}
-              </div>
-              <div className="text-white/70 text-xs mt-1">5 kartu</div>
             </div>
-          </div>
+          ))}
         </div>
-
-        {/* Left Player */}
-        <div className="absolute left-4 top-1/2 transform -translate-y-1/2 pointer-events-auto">
-          <div className="bg-black/40 backdrop-blur-md rounded-2xl p-3 border border-white/20">
-            <div className="flex flex-col items-center">
-              <div className="w-12 h-12 rounded-full bg-gradient-to-br from-yellow-400 to-yellow-600 flex items-center justify-center text-white font-bold border-2 border-yellow-300 mb-2">
-                S
-              </div>
-              <div className="text-white font-bold text-xs">Siti_Bandung</div>
-              <div className="text-yellow-300 text-xs">Level 18</div>
-              
-              <div className="flex flex-col gap-1 mt-2">
-                {Array.from({length: 6}).map((_, i) => (
-                  <div key={i} className="w-5 h-3 bg-blue-600 rounded border border-blue-400 transform rotate-90"></div>
-                ))}
-              </div>
-              <div className="text-white/70 text-xs mt-1">6</div>
-            </div>
-          </div>
-        </div>
-
-        {/* Right Player */}
-        <div className="absolute right-4 top-1/2 transform -translate-y-1/2 pointer-events-auto">
-          <div className="bg-black/40 backdrop-blur-md rounded-2xl p-3 border border-white/20">
-            <div className="flex flex-col items-center">
-              <div className="w-12 h-12 rounded-full bg-gradient-to-br from-purple-400 to-purple-600 flex items-center justify-center text-white font-bold border-2 border-purple-300 mb-2">
-                A
-              </div>
-              <div className="text-white font-bold text-xs">Ahmad_Medan</div>
-              <div className="text-purple-300 text-xs">Level 31</div>
-              
-              <div className="flex flex-col gap-1 mt-2">
-                {Array.from({length: 4}).map((_, i) => (
-                  <div key={i} className="w-5 h-3 bg-blue-600 rounded border border-blue-400 transform -rotate-90"></div>
-                ))}
-              </div>
-              <div className="text-white/70 text-xs mt-1">4</div>
-            </div>
-          </div>
-        </div>
-
-        {/* Bottom Player (You) */}
-        <div className="absolute bottom-32 left-1/2 transform -translate-x-1/2 pointer-events-auto">
-          <div className="bg-black/40 backdrop-blur-md rounded-2xl p-4 border border-green-400/30">
-            <div className="flex flex-col items-center text-center">
-              <div className="w-14 h-14 rounded-full bg-gradient-to-br from-green-400 to-green-600 flex items-center justify-center text-white text-lg font-bold border-2 border-green-300 mb-2">
-                {profile.username.charAt(0).toUpperCase()}
-              </div>
-              <div className="text-white font-bold text-sm">{profile.username}</div>
-              <div className="text-green-300 text-xs">Level {profile.level}</div>
-              <div className="text-green-200 text-xs animate-pulse">🎯 Giliran Anda</div>
-            </div>
-          </div>
-        </div>
-
       </div>
 
-      {/* Center Table & Cards */}
+      {/* Center Playing Area */}
       <div className="absolute inset-0 flex items-center justify-center">
-        <div className="relative">
+        
+        {/* Center Domino Chain */}
+        <div className="bg-green-800/20 backdrop-blur-sm rounded-2xl p-6 border border-green-600/30 domino-drop-zone">
+          <div className="flex items-center gap-2">
+            <RealisticDominoCard left={6} right={6} size="medium" />
+            <RealisticDominoCard left={6} right={4} size="medium" />
+          </div>
+        </div>
+      </div>
+
+      {/* Your Hand Section - Bottom */}
+      <div className="absolute bottom-8 left-1/2 transform -translate-x-1/2">
+        <div className="bg-green-600/90 backdrop-blur-md rounded-xl px-6 py-3 border border-green-400/50 shadow-xl mb-3">
+          <div className="flex items-center gap-3">
+            <div className="w-10 h-10 rounded-full bg-gradient-to-br from-green-500 to-green-700 flex items-center justify-center border-2 border-green-300">
+              <User className="w-5 h-5 text-white" />
+            </div>
+            <div>
+              <div className="text-white font-bold text-sm">Your Hand</div>
+              <div className="text-green-200 text-xs">7 Cards Remaining</div>
+            </div>
+          </div>
+        </div>
+        
+        {/* Your Domino Cards */}
+        <div className="flex items-center gap-2 bg-brown-800/30 backdrop-blur-sm rounded-xl p-4 border border-amber-600/40">
+          {[
+            { left: 3, right: 6 }, { left: 1, right: 1 }, { left: 4, right: 5 }, 
+            { left: 2, right: 2 }, { left: 6, right: 0 }, { left: 3, right: 4 }, { left: 5, right: 5 }
+          ].map((tile, index) => (
+            <RealisticDominoCard
+              key={index}
+              left={tile.left}
+              right={tile.right}
+              index={index}
+              size="medium"
+              isInHand={true}
+              isDraggable={true}
+            />
+          ))}
+        </div>
+      </div>
+
+      {/* Game Controls */}
+      <div className="absolute bottom-2 right-4">
+        <div className="flex gap-2">
+          <UnityButton
+            onClick={handleMove}
+            variant="primary"
+            size="sm"
+            className="bg-yellow-600 hover:bg-yellow-700 text-xs px-3 py-1"
+          >
+            PASS
+          </UnityButton>
           
-          {/* Main Table */}
-          <div className="w-80 h-80 bg-gradient-to-br from-green-600 via-green-700 to-green-800 rounded-full border-8 border-amber-500 shadow-2xl relative">
-            
-            {/* Table felt texture */}
-            <div className="absolute inset-4 rounded-full opacity-60" style={{
-              background: 'radial-gradient(circle, rgba(34, 197, 94, 0.3) 0%, transparent 70%)'
-            }}></div>
-
-            {/* Center Domino Chain */}
-            <div className="absolute inset-0 flex items-center justify-center domino-drop-zone">
-              <div className="flex items-center gap-2">
-                <RealisticDominoCard left={6} right={6} size="medium" />
-                <RealisticDominoCard left={6} right={4} size="medium" />
-                <RealisticDominoCard left={4} right={2} size="medium" />
-                <RealisticDominoCard left={2} right={5} size="medium" />
-              </div>
-            </div>
-          </div>
-
-          {/* Player Hand */}
-          <div className="absolute -bottom-24 left-1/2 transform -translate-x-1/2">
-            <div className="bg-black/50 backdrop-blur-md rounded-2xl p-4 border border-white/20">
-              <div className="text-center text-white text-sm mb-3 font-bold">KARTU ANDA - SERET KE MEJA</div>
-              <div className="flex items-center gap-3">
-                {[
-                  { left: 3, right: 6 }, { left: 1, right: 1 }, { left: 4, right: 5 }, 
-                  { left: 2, right: 2 }, { left: 6, right: 0 }, { left: 3, right: 4 }
-                ].map((tile, index) => (
-                  <RealisticDominoCard
-                    key={index}
-                    left={tile.left}
-                    right={tile.right}
-                    index={index}
-                    size="medium"
-                    isInHand={true}
-                    isDraggable={true}
-                  />
-                ))}
-              </div>
-            </div>
-          </div>
-
-          {/* Game Controls */}
-          <div className="absolute -bottom-36 left-1/2 transform -translate-x-1/2">
-            <div className="flex gap-3">
-              <UnityButton
-                onClick={handleMove}
-                variant="primary"
-                size="sm"
-                className="bg-yellow-600 hover:bg-yellow-700"
-              >
-                PASS
-              </UnityButton>
-              
-              <UnityButton
-                onClick={() => handleGameEnd(true, 28, 15)}
-                variant="secondary"
-                size="sm"
-                className="bg-green-600 hover:bg-green-700"
-              >
-                ✓ TEST MENANG
-              </UnityButton>
-              
-              <UnityButton
-                onClick={() => handleGameEnd(false, 12, 28)}
-                variant="secondary"
-                size="sm"
-                className="bg-red-600 hover:bg-red-700"
-              >
-                ✗ TEST KALAH
-              </UnityButton>
-            </div>
-          </div>
+          <UnityButton
+            onClick={() => handleGameEnd(true, 28, 15)}
+            variant="secondary"
+            size="sm"
+            className="bg-green-600 hover:bg-green-700 text-xs px-3 py-1"
+          >
+            WIN
+          </UnityButton>
+          
+          <UnityButton
+            onClick={() => handleGameEnd(false, 12, 28)}
+            variant="secondary"
+            size="sm"
+            className="bg-red-600 hover:bg-red-700 text-xs px-3 py-1"
+          >
+            LOSE
+          </UnityButton>
         </div>
       </div>
     </div>
