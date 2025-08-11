@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import UnityButton from './UnityButton';
+import SpinWheelModal from './SpinWheelModal';
 
 interface LoadingScreenProps {
   onComplete: () => void;
@@ -11,6 +12,7 @@ export default function LoadingScreen({ onComplete }: LoadingScreenProps) {
   const [showLogin, setShowLogin] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
   const [loadingText, setLoadingText] = useState('');
+  const [showSpinWheel, setShowSpinWheel] = useState(false);
 
   useEffect(() => {
     // Show login after a brief delay
@@ -43,7 +45,11 @@ export default function LoadingScreen({ onComplete }: LoadingScreenProps) {
         currentStep++;
       } else {
         clearInterval(interval);
-        setTimeout(() => onComplete(), 800);
+        // Show spin wheel after loading completes
+        setTimeout(() => {
+          setIsLoading(false);
+          setShowSpinWheel(true);
+        }, 800);
       }
     }, 600);
   };
@@ -387,6 +393,20 @@ export default function LoadingScreen({ onComplete }: LoadingScreenProps) {
           </AnimatePresence>
         </motion.div>
       </div>
+
+      {/* Spin Wheel Modal - Shows after login */}
+      <SpinWheelModal
+        isOpen={showSpinWheel}
+        onClose={() => {
+          setShowSpinWheel(false);
+          onComplete();
+        }}
+        onComplete={(reward) => {
+          console.log("Welcome spin reward:", reward);
+          setShowSpinWheel(false);
+          onComplete();
+        }}
+      />
     </div>
   );
 }

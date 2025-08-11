@@ -239,7 +239,7 @@ export default function RealisticCasualGameBoard() {
   if (isLoading) {
     return <DobelDominoLoading onComplete={() => {
       setIsLoading(false);
-      setShowSpinWheel(true); // Show spin wheel after loading
+      // Tidak perlu spin wheel lagi karena sudah ada di login
     }} />;
   }
 

@@ -6,6 +6,7 @@ import { usePlayerData } from "../../lib/stores/usePlayerData";
 import PlayerProfile from "./PlayerProfile";
 import CasualModeSelect from "./CasualModeSelect";
 import RealisticCasualGameBoard from "./RealisticCasualGameBoard";
+import SpinWheelModal from "./SpinWheelModal";
 // import XPSystem from "../../lib/domino/xpSystem";
 
 export default function CleanMainMenu() {
@@ -13,6 +14,7 @@ export default function CleanMainMenu() {
   const { profile } = usePlayerData();
   const [showProfile, setShowProfile] = useState(false);
   const [currentView, setCurrentView] = useState<'menu' | 'casual-select' | 'playing'>('menu');
+  const [showSpinWheel, setShowSpinWheel] = useState(false);
 
   const handleStartGame = (mode: 'casual' | 'ranked') => {
     if (mode === 'casual') {
@@ -342,6 +344,28 @@ export default function CleanMainMenu() {
           </div>
         </div>
         
+      </div>
+
+      {/* Spin Wheel Modal */}
+      <SpinWheelModal
+        isOpen={showSpinWheel}
+        onClose={() => setShowSpinWheel(false)}
+        onComplete={(reward) => {
+          console.log("Daily spin reward:", reward);
+          setShowSpinWheel(false);
+        }}
+      />
+
+      {/* Test Spin Button - Temporary untuk demo */}
+      <div className="absolute bottom-4 left-4">
+        <UnityButton
+          onClick={() => setShowSpinWheel(true)}
+          variant="primary"
+          size="sm"
+          className="bg-gradient-to-r from-orange-500 to-red-600 hover:from-orange-400 hover:to-red-500"
+        >
+          🎡 Demo Spin Wheel
+        </UnityButton>
       </div>
     </div>
   );
