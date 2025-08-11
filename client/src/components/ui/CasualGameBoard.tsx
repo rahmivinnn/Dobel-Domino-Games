@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { useDominoGame } from "../../lib/stores/useDominoGame";
 import { usePlayerData } from "../../lib/stores/usePlayerData";
 import UnityButton from "./UnityButton";
@@ -25,6 +25,10 @@ export default function CasualGameBoard() {
   const [afkWarning, setAfkWarning] = useState(false);
   const [lastMoveTime, setLastMoveTime] = useState(Date.now());
   const [penalties, setPenalties] = useState<string[]>([]);
+  const [draggedCard, setDraggedCard] = useState<number | null>(null);
+  const [dragPosition, setDragPosition] = useState({ x: 0, y: 0 });
+  const [dragOffset, setDragOffset] = useState({ x: 0, y: 0 });
+  const boardRef = useRef<HTMLDivElement>(null);
 
   // Game timer
   useEffect(() => {
@@ -65,6 +69,185 @@ export default function CasualGameBoard() {
     setLastMoveTime(Date.now());
     setAfkWarning(false);
   };
+
+  // Domino Card Component with realistic design
+  const DominoCard = ({ 
+    left, 
+    right, 
+    index, 
+    isInHand = false, 
+    isDraggable = false,
+    size = "normal",
+    className = ""
+  }: {
+    left: number;
+    right: number;
+    index?: number;
+    isInHand?: boolean;
+    isDraggable?: boolean;
+    size?: "small" | "normal" | "large";
+    className?: string;
+  }) => {
+    const sizeClasses = {
+      small: "w-6 h-10",
+      normal: "w-10 h-16", 
+      large: "w-12 h-20"
+    };
+
+    const dotSizeClasses = {
+      small: "w-0.5 h-0.5",
+      normal: "w-1 h-1",
+      large: "w-1.5 h-1.5"
+    };
+
+    const renderDots = (pips: number, size: string) => {
+      if (pips === 0) return null;
+      
+      const dotPositions = {
+        1: ['center'],
+        2: ['top-left', 'bottom-right'],
+        3: ['top-left', 'center', 'bottom-right'],
+        4: ['top-left', 'top-right', 'bottom-left', 'bottom-right'],
+        5: ['top-left', 'top-right', 'center', 'bottom-left', 'bottom-right'],
+        6: ['top-left', 'top-right', 'middle-left', 'middle-right', 'bottom-left', 'bottom-right']
+      };
+
+      const positions = dotPositions[pips as keyof typeof dotPositions] || [];
+      
+      return (
+        <div className="relative w-full h-full flex items-center justify-center">
+          <div className="grid grid-cols-2 gap-1 w-full h-full">
+            {positions.map((pos, i) => {
+              const dotClass = `${dotSizeClasses[size as keyof typeof dotSizeClasses]} bg-black rounded-full absolute`;
+              let positionClass = '';
+              
+              switch(pos) {
+                case 'top-left': positionClass = 'top-0.5 left-0.5'; break;
+                case 'top-right': positionClass = 'top-0.5 right-0.5'; break;
+                case 'center': positionClass = 'top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2'; break;
+                case 'middle-left': positionClass = 'top-1/2 left-0.5 transform -translate-y-1/2'; break;
+                case 'middle-right': positionClass = 'top-1/2 right-0.5 transform -translate-y-1/2'; break;
+                case 'bottom-left': positionClass = 'bottom-0.5 left-0.5'; break;
+                case 'bottom-right': positionClass = 'bottom-0.5 right-0.5'; break;
+              }
+              
+              return <div key={i} className={`${dotClass} ${positionClass}`} />;
+            })}
+          </div>
+        </div>
+      );
+    };
+
+    const handleMouseDown = (e: React.MouseEvent) => {
+      if (!isDraggable || typeof index !== 'number') return;
+      
+      const rect = e.currentTarget.getBoundingClientRect();
+      const offsetX = e.clientX - rect.left;
+      const offsetY = e.clientY - rect.top;
+      
+      setDraggedCard(index);
+      setDragOffset({ x: offsetX, y: offsetY });
+      setDragPosition({ x: e.clientX - offsetX, y: e.clientY - offsetY });
+      
+      // Play pick up sound effect
+      console.log("🎵 Card pickup sound effect");
+    };
+
+    const isBeingDragged = draggedCard === index;
+
+    return (
+      <div 
+        className={`
+          ${sizeClasses[size]} 
+          ${className}
+          bg-gradient-to-b from-gray-50 via-white to-gray-100 
+          rounded-lg border-2 border-gray-400 
+          flex flex-col items-center justify-between 
+          shadow-lg relative overflow-hidden
+          ${isDraggable ? 'cursor-grab hover:cursor-grab active:cursor-grabbing' : ''}
+          ${isInHand ? 'hover:scale-110 hover:shadow-xl hover:border-amber-400 hover:-translate-y-2' : ''}
+          ${isBeingDragged ? 'opacity-50 z-50' : ''}
+          transition-all duration-200
+        `}
+        onMouseDown={handleMouseDown}
+        style={isBeingDragged ? {
+          position: 'fixed',
+          left: dragPosition.x,
+          top: dragPosition.y,
+          zIndex: 1000,
+          pointerEvents: 'none'
+        } : {}}
+      >
+        {/* Card shine effect */}
+        <div className="absolute inset-0 bg-gradient-to-tr from-transparent via-white/20 to-transparent"></div>
+        
+        {/* Top section */}
+        <div className="flex-1 flex items-center justify-center p-1 relative">
+          {renderDots(left, size)}
+        </div>
+        
+        {/* Middle divider */}
+        <div className="w-full h-px bg-gray-400 shadow-sm"></div>
+        
+        {/* Bottom section */}
+        <div className="flex-1 flex items-center justify-center p-1 relative">
+          {renderDots(right, size)}
+        </div>
+
+        {/* Subtle border highlight */}
+        <div className="absolute inset-0 rounded-lg border border-white/50 pointer-events-none"></div>
+      </div>
+    );
+  };
+
+  // Mouse move handler for dragging
+  useEffect(() => {
+    const handleMouseMove = (e: MouseEvent) => {
+      if (draggedCard !== null) {
+        setDragPosition({
+          x: e.clientX - dragOffset.x,
+          y: e.clientY - dragOffset.y
+        });
+      }
+    };
+
+    const handleMouseUp = () => {
+      if (draggedCard !== null) {
+        // Check if dropped on valid area (center table)
+        const centerTable = document.querySelector('.domino-drop-zone');
+        if (centerTable) {
+          const rect = centerTable.getBoundingClientRect();
+          const isOverTable = 
+            dragPosition.x >= rect.left && 
+            dragPosition.x <= rect.right &&
+            dragPosition.y >= rect.top && 
+            dragPosition.y <= rect.bottom;
+          
+          if (isOverTable) {
+            console.log("✨ Card played successfully!");
+            console.log("🎵 Card place sound effect");
+            handleMove(); // Play the card
+          } else {
+            console.log("❌ Invalid drop location - card returned to hand");
+          }
+        }
+        
+        setDraggedCard(null);
+        setDragPosition({ x: 0, y: 0 });
+        setDragOffset({ x: 0, y: 0 });
+      }
+    };
+
+    if (draggedCard !== null) {
+      document.addEventListener('mousemove', handleMouseMove);
+      document.addEventListener('mouseup', handleMouseUp);
+    }
+
+    return () => {
+      document.removeEventListener('mousemove', handleMouseMove);
+      document.removeEventListener('mouseup', handleMouseUp);
+    };
+  }, [draggedCard, dragOffset, dragPosition]);
 
   const handleGameEnd = async (playerWon: boolean, playerScore: number, opponentScore: number) => {
     const isMVP = playerWon && (playerScore >= opponentScore + 10);
@@ -223,7 +406,9 @@ export default function CasualGameBoard() {
               {/* Cards in hand */}
               <div className="flex gap-1 mt-2">
                 {Array.from({length: 5}).map((_, i) => (
-                  <div key={i} className="w-4 h-6 bg-blue-600 rounded border border-blue-400 shadow-sm transform rotate-180"></div>
+                  <div key={i} className="w-4 h-6 bg-gradient-to-b from-white to-gray-100 rounded border border-gray-400 shadow-sm transform rotate-180">
+                    <div className="w-full h-full bg-red-600 rounded opacity-80"></div>
+                  </div>
                 ))}
               </div>
               <div className="text-white/70 text-xs mt-1">5 kartu</div>
@@ -249,7 +434,9 @@ export default function CasualGameBoard() {
               
               <div className="flex flex-col gap-1 mt-2">
                 {Array.from({length: 6}).map((_, i) => (
-                  <div key={i} className="w-6 h-4 bg-blue-600 rounded border border-blue-400 shadow-sm transform rotate-90"></div>
+                  <div key={i} className="w-6 h-4 bg-gradient-to-b from-white to-gray-100 rounded border border-gray-400 shadow-sm transform rotate-90">
+                    <div className="w-full h-full bg-yellow-600 rounded opacity-80"></div>
+                  </div>
                 ))}
               </div>
               <div className="text-white/70 text-xs mt-1">6 kartu</div>
@@ -275,7 +462,9 @@ export default function CasualGameBoard() {
               
               <div className="flex flex-col gap-1 mt-2">
                 {Array.from({length: 4}).map((_, i) => (
-                  <div key={i} className="w-6 h-4 bg-blue-600 rounded border border-blue-400 shadow-sm transform -rotate-90"></div>
+                  <div key={i} className="w-6 h-4 bg-gradient-to-b from-white to-gray-100 rounded border border-gray-400 shadow-sm transform -rotate-90">
+                    <div className="w-full h-full bg-purple-600 rounded opacity-80"></div>
+                  </div>
                 ))}
               </div>
               <div className="text-white/70 text-xs mt-1">4 kartu</div>
@@ -311,7 +500,7 @@ export default function CasualGameBoard() {
       <div className="absolute inset-0 flex items-center justify-center">
         <div className="relative">
           {/* Main Table Surface */}
-          <div className="w-96 h-96 bg-gradient-to-br from-green-700 via-green-800 to-green-900 rounded-full border-8 border-amber-600 shadow-2xl">
+          <div className="w-96 h-96 bg-gradient-to-br from-green-700 via-green-800 to-green-900 rounded-full border-8 border-amber-600 shadow-2xl relative overflow-hidden">
             
             {/* Felt Pattern */}
             <div 
@@ -321,6 +510,11 @@ export default function CasualGameBoard() {
               }}
             ></div>
 
+            {/* Table wood grain effect */}
+            <div className="absolute inset-0 rounded-full opacity-20">
+              <div className="w-full h-full bg-gradient-to-r from-amber-800/20 via-amber-600/30 to-amber-800/20 rounded-full"></div>
+            </div>
+
             {/* Center Logo */}
             <div className="absolute inset-0 flex items-center justify-center">
               <div className="bg-amber-600/20 rounded-full p-4 border-2 border-amber-500/50">
@@ -329,7 +523,7 @@ export default function CasualGameBoard() {
             </div>
 
             {/* Domino Chain in Center */}
-            <div className="absolute inset-0 flex items-center justify-center">
+            <div className="absolute inset-0 flex items-center justify-center domino-drop-zone">
               <div className="flex items-center gap-1">
                 {/* Realistic domino chain */}
                 {[
@@ -338,30 +532,13 @@ export default function CasualGameBoard() {
                   { left: 4, right: 2 },
                   { left: 2, right: 5 }
                 ].map((tile, index) => (
-                  <div 
-                    key={index} 
-                    className={`bg-gradient-to-b from-white to-gray-100 rounded-lg w-8 h-12 border-2 border-gray-400 flex flex-col items-center justify-between py-1 shadow-lg ${tile.starter ? 'border-yellow-400 shadow-yellow-400/50' : ''}`}
-                  >
-                    {/* Top dots */}
-                    <div className="flex-1 flex items-center justify-center">
-                      <div className="grid grid-cols-2 gap-0.5">
-                        {Array.from({length: tile.left}).map((_, i) => (
-                          <div key={i} className="w-1 h-1 bg-black rounded-full"></div>
-                        ))}
-                      </div>
-                    </div>
-                    
-                    <div className="w-full h-px bg-gray-400"></div>
-                    
-                    {/* Bottom dots */}
-                    <div className="flex-1 flex items-center justify-center">
-                      <div className="grid grid-cols-2 gap-0.5">
-                        {Array.from({length: tile.right}).map((_, i) => (
-                          <div key={i} className="w-1 h-1 bg-black rounded-full"></div>
-                        ))}
-                      </div>
-                    </div>
-                  </div>
+                  <DominoCard
+                    key={index}
+                    left={tile.left}
+                    right={tile.right}
+                    size="normal"
+                    className={tile.starter ? 'border-yellow-400 shadow-yellow-400/50' : ''}
+                  />
                 ))}
               </div>
             </div>
@@ -370,35 +547,21 @@ export default function CasualGameBoard() {
           {/* Player Hand Area */}
           <div className="absolute -bottom-20 left-1/2 transform -translate-x-1/2">
             <div className="bg-slate-800/80 backdrop-blur-md rounded-xl p-4 border border-white/20">
-              <div className="text-center text-white text-sm mb-2">Kartu Anda</div>
+              <div className="text-center text-white text-sm mb-2">Kartu Anda - Seret ke tengah meja</div>
               <div className="flex items-center gap-2">
                 {[
                   { left: 3, right: 6 }, { left: 1, right: 1 }, { left: 4, right: 5 }, 
                   { left: 2, right: 2 }, { left: 6, right: 0 }, { left: 3, right: 4 }
                 ].map((tile, index) => (
-                  <div 
-                    key={index} 
-                    className="bg-gradient-to-b from-white to-gray-100 rounded-lg w-8 h-12 border-2 border-gray-400 flex flex-col items-center justify-between py-1 shadow-lg cursor-pointer hover:scale-110 hover:shadow-xl hover:border-green-400 transition-all duration-200"
-                    onClick={handleMove}
-                  >
-                    <div className="flex-1 flex items-center justify-center">
-                      <div className="grid grid-cols-2 gap-0.5">
-                        {Array.from({length: tile.left}).map((_, i) => (
-                          <div key={i} className="w-1 h-1 bg-black rounded-full"></div>
-                        ))}
-                      </div>
-                    </div>
-                    
-                    <div className="w-full h-px bg-gray-400"></div>
-                    
-                    <div className="flex-1 flex items-center justify-center">
-                      <div className="grid grid-cols-2 gap-0.5">
-                        {Array.from({length: tile.right}).map((_, i) => (
-                          <div key={i} className="w-1 h-1 bg-black rounded-full"></div>
-                        ))}
-                      </div>
-                    </div>
-                  </div>
+                  <DominoCard
+                    key={index}
+                    left={tile.left}
+                    right={tile.right}
+                    index={index}
+                    size="normal"
+                    isInHand={true}
+                    isDraggable={true}
+                  />
                 ))}
               </div>
             </div>
