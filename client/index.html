@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1, user-scalable=no" />
+    <title>Domino Champion - Interactive Domino Game</title>
+    <style>
+      body {
+        margin: 0;
+        padding: 0;
+        overflow: hidden;
+        background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+        font-family: 'Inter', sans-serif;
+      }
+      
+      /* Landscape orientation styles */
+      @media screen and (orientation: portrait) {
+        .landscape-notice {
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          position: fixed;
+          top: 0;
+          left: 0;
+          right: 0;
+          bottom: 0;
+          background: rgba(0,0,0,0.9);
+          color: white;
+          font-size: 18px;
+          text-align: center;
+          z-index: 10000;
+        }
+      }
+      
+      @media screen and (orientation: landscape) {
+        .landscape-notice {
+          display: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="landscape-notice">
+      <div>
+        <h2>🔄 Please rotate your device</h2>
+        <p>This game is best played in landscape mode</p>
+      </div>
+    </div>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
