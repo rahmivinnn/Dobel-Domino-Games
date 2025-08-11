@@ -200,107 +200,152 @@ export default function CasualGameBoard() {
         </div>
       </div>
 
-      {/* Player Areas */}
-      <div className="absolute top-20 left-4 right-4 flex justify-between">
+      {/* Realistic Player Avatars and Info */}
+      <div className="absolute inset-0 pointer-events-none">
         
-        {/* Opponent */}
-        <div className="bg-red-600/20 backdrop-blur-md rounded-xl p-4 border border-red-500/30">
-          <div className="flex items-center gap-3">
-            <div className="w-10 h-10 bg-gradient-to-br from-red-500 to-red-600 rounded-full flex items-center justify-center">
-              <Bot className="w-5 h-5 text-white" />
-            </div>
-            <div>
-              <div className="text-white font-bold">Budi_Player</div>
-              <div className="text-red-400 text-sm">🔴 Online</div>
-            </div>
-          </div>
-          <div className="mt-2 text-white/80 text-sm">
-            Sisa: <span className="font-bold">5 kartu</span>
-          </div>
-        </div>
-
-        {/* Player */}
-        <div className="bg-green-600/20 backdrop-blur-md rounded-xl p-4 border border-green-500/30">
-          <div className="flex items-center gap-3">
-            <div className="w-10 h-10 bg-gradient-to-br from-green-500 to-green-600 rounded-full flex items-center justify-center">
-              <User className="w-5 h-5 text-white" />
-            </div>
-            <div>
-              <div className="text-white font-bold">{profile.username}</div>
-              <div className="text-green-400 text-sm">🟢 Giliran Anda</div>
-            </div>
-          </div>
-          <div className="mt-2 text-white/80 text-sm">
-            Sisa: <span className="font-bold">6 kartu</span>
-          </div>
-        </div>
-      </div>
-
-      {/* Game Table */}
-      <div className="absolute inset-0 flex items-center justify-center">
-        <div className="bg-gradient-to-br from-green-700 via-green-800 to-green-900 rounded-3xl p-8 border-4 border-amber-600 shadow-2xl max-w-4xl w-full mx-4">
-          
-          {/* Felt Texture */}
-          <div 
-            className="absolute inset-4 rounded-2xl opacity-40"
-            style={{
-              backgroundImage: `repeating-radial-gradient(circle at 0 0, transparent 0, rgba(34, 197, 94, 0.1) 2px, transparent 4px)`
-            }}
-          ></div>
-
-          {/* Table Center */}
-          <div className="relative z-10">
-            <div className="text-center mb-8">
-              <h2 className="text-2xl font-bold text-green-100 mb-2">🇮🇩 Meja Dobel Domino 🇮🇩</h2>
-              <div className="text-green-300 text-sm">Klik domino untuk memainkannya</div>
-            </div>
-
-            {/* Domino Chain (Simplified Visual) */}
-            <div className="flex items-center justify-center gap-1 mb-8">
-              {/* Sample domino chain */}
-              {[
-                [6, 4], [4, 2], [2, 5], [5, 1], [1, 3]
-              ].map((tile, index) => (
-                <div key={index} className="bg-gradient-to-b from-gray-50 to-gray-200 rounded-lg w-12 h-20 border-2 border-gray-400 flex flex-col items-center justify-between py-2 shadow-lg transform hover:scale-105 transition-transform">
-                  {/* Top pips */}
-                  <div className="flex-1 flex items-center justify-center">
-                    <div className="grid grid-cols-2 gap-1">
-                      {Array.from({length: tile[0]}).map((_, i) => (
-                        <div key={i} className="w-1.5 h-1.5 bg-black rounded-full"></div>
-                      ))}
-                    </div>
-                  </div>
-                  
-                  <div className="w-full h-px bg-gray-400"></div>
-                  
-                  {/* Bottom pips */}
-                  <div className="flex-1 flex items-center justify-center">
-                    <div className="grid grid-cols-2 gap-1">
-                      {Array.from({length: tile[1]}).map((_, i) => (
-                        <div key={i} className="w-1.5 h-1.5 bg-black rounded-full"></div>
-                      ))}
-                    </div>
+        {/* Top Opponent */}
+        <div className="absolute top-6 left-1/2 transform -translate-x-1/2 pointer-events-auto">
+          <div className="bg-gradient-to-br from-slate-800/90 to-slate-900/90 backdrop-blur-md rounded-2xl p-4 border border-white/20 shadow-xl">
+            <div className="flex flex-col items-center text-center">
+              {/* Opponent Avatar */}
+              <div className="relative mb-3">
+                <div className="w-16 h-16 rounded-full overflow-hidden border-4 border-red-400 shadow-lg">
+                  <div className="w-full h-full bg-gradient-to-br from-red-400 to-red-600 flex items-center justify-center text-white text-xl font-bold">
+                    B
                   </div>
                 </div>
-              ))}
+                <div className="absolute -top-1 -right-1 w-5 h-5 bg-green-500 rounded-full border-2 border-white"></div>
+              </div>
+              
+              <div className="text-white font-bold text-sm">Budi_Jakarta</div>
+              <div className="text-red-400 text-xs">Level 23</div>
+              
+              {/* Cards in hand */}
+              <div className="flex gap-1 mt-2">
+                {Array.from({length: 5}).map((_, i) => (
+                  <div key={i} className="w-4 h-6 bg-blue-600 rounded border border-blue-400 shadow-sm transform rotate-180"></div>
+                ))}
+              </div>
+              <div className="text-white/70 text-xs mt-1">5 kartu</div>
+            </div>
+          </div>
+        </div>
+
+        {/* Left Player */}
+        <div className="absolute left-6 top-1/2 transform -translate-y-1/2 pointer-events-auto">
+          <div className="bg-gradient-to-br from-slate-800/90 to-slate-900/90 backdrop-blur-md rounded-2xl p-4 border border-white/20 shadow-xl">
+            <div className="flex flex-col items-center text-center">
+              <div className="relative mb-3">
+                <div className="w-14 h-14 rounded-full overflow-hidden border-4 border-yellow-400 shadow-lg">
+                  <div className="w-full h-full bg-gradient-to-br from-yellow-400 to-yellow-600 flex items-center justify-center text-white text-lg font-bold">
+                    S
+                  </div>
+                </div>
+                <div className="absolute -top-1 -right-1 w-4 h-4 bg-green-500 rounded-full border-2 border-white"></div>
+              </div>
+              
+              <div className="text-white font-bold text-xs">Siti_Bandung</div>
+              <div className="text-yellow-400 text-xs">Level 18</div>
+              
+              <div className="flex flex-col gap-1 mt-2">
+                {Array.from({length: 6}).map((_, i) => (
+                  <div key={i} className="w-6 h-4 bg-blue-600 rounded border border-blue-400 shadow-sm transform rotate-90"></div>
+                ))}
+              </div>
+              <div className="text-white/70 text-xs mt-1">6 kartu</div>
+            </div>
+          </div>
+        </div>
+
+        {/* Right Player */}
+        <div className="absolute right-6 top-1/2 transform -translate-y-1/2 pointer-events-auto">
+          <div className="bg-gradient-to-br from-slate-800/90 to-slate-900/90 backdrop-blur-md rounded-2xl p-4 border border-white/20 shadow-xl">
+            <div className="flex flex-col items-center text-center">
+              <div className="relative mb-3">
+                <div className="w-14 h-14 rounded-full overflow-hidden border-4 border-purple-400 shadow-lg">
+                  <div className="w-full h-full bg-gradient-to-br from-purple-400 to-purple-600 flex items-center justify-center text-white text-lg font-bold">
+                    A
+                  </div>
+                </div>
+                <div className="absolute -top-1 -right-1 w-4 h-4 bg-green-500 rounded-full border-2 border-white"></div>
+              </div>
+              
+              <div className="text-white font-bold text-xs">Ahmad_Medan</div>
+              <div className="text-purple-400 text-xs">Level 31</div>
+              
+              <div className="flex flex-col gap-1 mt-2">
+                {Array.from({length: 4}).map((_, i) => (
+                  <div key={i} className="w-6 h-4 bg-blue-600 rounded border border-blue-400 shadow-sm transform -rotate-90"></div>
+                ))}
+              </div>
+              <div className="text-white/70 text-xs mt-1">4 kartu</div>
+            </div>
+          </div>
+        </div>
+
+        {/* Bottom Player (You) */}
+        <div className="absolute bottom-6 left-1/2 transform -translate-x-1/2 pointer-events-auto">
+          <div className="bg-gradient-to-br from-green-800/90 to-green-900/90 backdrop-blur-md rounded-2xl p-4 border border-green-400/50 shadow-xl">
+            <div className="flex flex-col items-center text-center">
+              <div className="relative mb-3">
+                <div className="w-16 h-16 rounded-full overflow-hidden border-4 border-green-400 shadow-lg">
+                  <div className="w-full h-full bg-gradient-to-br from-green-400 to-green-600 flex items-center justify-center text-white text-xl font-bold">
+                    {profile.username.charAt(0).toUpperCase()}
+                  </div>
+                </div>
+                <div className="absolute -top-1 -right-1 w-5 h-5 bg-green-500 rounded-full border-2 border-white animate-pulse"></div>
+              </div>
+              
+              <div className="text-white font-bold text-sm">{profile.username}</div>
+              <div className="text-green-400 text-xs">Level {profile.level}</div>
+              <div className="text-green-300 text-xs">🎯 Giliran Anda</div>
+              
+              <div className="text-white/70 text-xs mt-2">Klik kartu untuk bermain</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      {/* Realistic Domino Table */}
+      <div className="absolute inset-0 flex items-center justify-center">
+        <div className="relative">
+          {/* Main Table Surface */}
+          <div className="w-96 h-96 bg-gradient-to-br from-green-700 via-green-800 to-green-900 rounded-full border-8 border-amber-600 shadow-2xl">
+            
+            {/* Felt Pattern */}
+            <div 
+              className="absolute inset-4 rounded-full opacity-30"
+              style={{
+                backgroundImage: `radial-gradient(circle at 50% 50%, rgba(34, 197, 94, 0.3) 0%, transparent 70%)`
+              }}
+            ></div>
+
+            {/* Center Logo */}
+            <div className="absolute inset-0 flex items-center justify-center">
+              <div className="bg-amber-600/20 rounded-full p-4 border-2 border-amber-500/50">
+                <div className="text-amber-300 text-xl font-bold">DD</div>
+              </div>
             </div>
 
-            {/* Player Hand */}
-            <div className="text-center">
-              <div className="text-green-200 text-sm mb-3">Kartu Anda:</div>
-              <div className="flex items-center justify-center gap-2">
+            {/* Domino Chain in Center */}
+            <div className="absolute inset-0 flex items-center justify-center">
+              <div className="flex items-center gap-1">
+                {/* Realistic domino chain */}
                 {[
-                  [3, 6], [1, 1], [4, 5], [2, 2], [6, 0], [3, 4]
+                  { left: 6, right: 6, starter: true },
+                  { left: 6, right: 4 },
+                  { left: 4, right: 2 },
+                  { left: 2, right: 5 }
                 ].map((tile, index) => (
                   <div 
                     key={index} 
-                    className="bg-gradient-to-b from-gray-100 to-gray-300 rounded-lg w-10 h-16 border-2 border-gray-400 flex flex-col items-center justify-between py-1 shadow-lg cursor-pointer hover:scale-110 hover:shadow-xl transition-all duration-200"
-                    onClick={handleMove}
+                    className={`bg-gradient-to-b from-white to-gray-100 rounded-lg w-8 h-12 border-2 border-gray-400 flex flex-col items-center justify-between py-1 shadow-lg ${tile.starter ? 'border-yellow-400 shadow-yellow-400/50' : ''}`}
                   >
-                    {/* Top pips */}
+                    {/* Top dots */}
                     <div className="flex-1 flex items-center justify-center">
                       <div className="grid grid-cols-2 gap-0.5">
-                        {Array.from({length: tile[0]}).map((_, i) => (
+                        {Array.from({length: tile.left}).map((_, i) => (
                           <div key={i} className="w-1 h-1 bg-black rounded-full"></div>
                         ))}
                       </div>
@@ -308,10 +353,10 @@ export default function CasualGameBoard() {
                     
                     <div className="w-full h-px bg-gray-400"></div>
                     
-                    {/* Bottom pips */}
+                    {/* Bottom dots */}
                     <div className="flex-1 flex items-center justify-center">
                       <div className="grid grid-cols-2 gap-0.5">
-                        {Array.from({length: tile[1]}).map((_, i) => (
+                        {Array.from({length: tile.right}).map((_, i) => (
                           <div key={i} className="w-1 h-1 bg-black rounded-full"></div>
                         ))}
                       </div>
@@ -320,31 +365,73 @@ export default function CasualGameBoard() {
                 ))}
               </div>
             </div>
+          </div>
 
-            {/* Game Actions */}
-            <div className="flex justify-center gap-4 mt-8">
+          {/* Player Hand Area */}
+          <div className="absolute -bottom-20 left-1/2 transform -translate-x-1/2">
+            <div className="bg-slate-800/80 backdrop-blur-md rounded-xl p-4 border border-white/20">
+              <div className="text-center text-white text-sm mb-2">Kartu Anda</div>
+              <div className="flex items-center gap-2">
+                {[
+                  { left: 3, right: 6 }, { left: 1, right: 1 }, { left: 4, right: 5 }, 
+                  { left: 2, right: 2 }, { left: 6, right: 0 }, { left: 3, right: 4 }
+                ].map((tile, index) => (
+                  <div 
+                    key={index} 
+                    className="bg-gradient-to-b from-white to-gray-100 rounded-lg w-8 h-12 border-2 border-gray-400 flex flex-col items-center justify-between py-1 shadow-lg cursor-pointer hover:scale-110 hover:shadow-xl hover:border-green-400 transition-all duration-200"
+                    onClick={handleMove}
+                  >
+                    <div className="flex-1 flex items-center justify-center">
+                      <div className="grid grid-cols-2 gap-0.5">
+                        {Array.from({length: tile.left}).map((_, i) => (
+                          <div key={i} className="w-1 h-1 bg-black rounded-full"></div>
+                        ))}
+                      </div>
+                    </div>
+                    
+                    <div className="w-full h-px bg-gray-400"></div>
+                    
+                    <div className="flex-1 flex items-center justify-center">
+                      <div className="grid grid-cols-2 gap-0.5">
+                        {Array.from({length: tile.right}).map((_, i) => (
+                          <div key={i} className="w-1 h-1 bg-black rounded-full"></div>
+                        ))}
+                      </div>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+
+          {/* Game Controls */}
+          <div className="absolute -bottom-32 left-1/2 transform -translate-x-1/2">
+            <div className="flex gap-3">
               <UnityButton
                 onClick={handleMove}
                 variant="primary"
-                className="bg-green-600 hover:bg-green-700"
+                size="sm"
+                className="bg-yellow-600 hover:bg-yellow-700 text-xs px-4 py-2"
               >
-                Pass Giliran
+                Pass
               </UnityButton>
               
               <UnityButton
                 onClick={() => handleGameEnd(true, 28, 15)}
                 variant="secondary"
-                className="bg-blue-600 hover:bg-blue-700"
+                size="sm"
+                className="bg-green-600 hover:bg-green-700 text-xs px-4 py-2"
               >
-                Simulasi Menang
+                ✓ Menang
               </UnityButton>
               
               <UnityButton
                 onClick={() => handleGameEnd(false, 12, 28)}
                 variant="secondary"
-                className="bg-red-600 hover:bg-red-700"
+                size="sm"
+                className="bg-red-600 hover:bg-red-700 text-xs px-4 py-2"
               >
-                Simulasi Kalah
+                ✗ Kalah
               </UnityButton>
             </div>
           </div>
