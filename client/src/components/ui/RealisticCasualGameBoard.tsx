@@ -3,6 +3,7 @@ import { useDominoGame } from "../../lib/stores/useDominoGame";
 import { usePlayerData } from "../../lib/stores/usePlayerData";
 import UnityButton from "./UnityButton";
 import GameResultModal from "./GameResultModal";
+import DobelDominoLoading from "./DobelDominoLoading";
 import { 
   Clock, 
   User, 
@@ -28,6 +29,7 @@ export default function RealisticCasualGameBoard() {
   const [draggedCard, setDraggedCard] = useState<number | null>(null);
   const [dragPosition, setDragPosition] = useState({ x: 0, y: 0 });
   const [dragOffset, setDragOffset] = useState({ x: 0, y: 0 });
+  const [isLoading, setIsLoading] = useState(true);
 
   // Realistic Domino Card Component
   const RealisticDominoCard = ({ 
@@ -231,6 +233,11 @@ export default function RealisticCasualGameBoard() {
     return `${mins}:${secs.toString().padStart(2, '0')}`;
   };
 
+  // Show loading screen
+  if (isLoading) {
+    return <DobelDominoLoading onComplete={() => setIsLoading(false)} />;
+  }
+
   if (!currentSession) {
     return (
       <div className="w-full h-screen flex items-center justify-center bg-gradient-to-br from-green-700 to-green-900">
@@ -279,8 +286,12 @@ export default function RealisticCasualGameBoard() {
             </div>
           </div>
           
-          <div className="bg-gradient-to-r from-green-500/20 to-green-600/20 backdrop-blur-md rounded-xl px-4 py-2 border border-green-500/30">
-            <div className="text-green-300 font-bold text-sm">DOBEL DOMINO KASUAL</div>
+          <div className="bg-gradient-to-r from-blue-500/20 to-purple-600/20 backdrop-blur-md rounded-xl px-4 py-2 border border-blue-500/30">
+            <div className="text-blue-300 font-bold text-sm flex items-center gap-2">
+              <span className="text-yellow-400">👑</span>
+              DOBEL DOMINO - MODE KASUAL
+              <span className="text-green-400">🎯</span>
+            </div>
           </div>
         </div>
 
