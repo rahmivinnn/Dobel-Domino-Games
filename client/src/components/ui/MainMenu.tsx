@@ -157,7 +157,7 @@ export default function MainMenu() {
           
           <div className="mt-4 text-center">
             <h1 className="text-3xl font-bold text-yellow-100 drop-shadow-lg">
-              DOMINO CHAMPION
+              DOBEL DOMINO
             </h1>
           </div>
         </div>

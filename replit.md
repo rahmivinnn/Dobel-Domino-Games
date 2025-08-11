@@ -1,6 +1,6 @@
 # Overview
 
-Domino Champion is an interactive 3D domino game built with React, Three.js, and Express. The application features a comprehensive game engine with real-time 3D graphics, player progression systems, virtual economies, and competitive gameplay elements. Players can engage in casual or ranked matches against AI opponents while earning XP, climbing leaderboards, and customizing their gaming experience through an in-game store.
+Dobel Domino is an interactive 2D domino game built with React, Three.js, and Express. The application features a comprehensive game engine with real-time graphics, player progression systems, virtual economies, and competitive gameplay elements. Players can engage in casual or ranked matches against AI opponents while earning XP, climbing leaderboards, and customizing their gaming experience through an in-game store.
 
 # User Preferences
 

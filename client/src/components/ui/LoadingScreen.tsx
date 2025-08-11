@@ -278,7 +278,7 @@ export default function LoadingScreen({ onComplete }: LoadingScreenProps) {
                   }}
                   transition={{ duration: 2, repeat: Infinity }}
                 >
-                  DOMINO CHAMPION
+                  DOBEL DOMINO
                 </motion.h1>
                 
                 <motion.p 
