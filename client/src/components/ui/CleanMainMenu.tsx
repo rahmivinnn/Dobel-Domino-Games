@@ -211,22 +211,22 @@ export default function CleanMainMenu() {
             </p>
           </div>
 
-          {/* Main Game Modes - 8 Options in 2 rows */}
-          <div className="grid grid-cols-4 gap-3 mb-4 w-full">
+          {/* Main Game Modes - 4 Options like Higgs Domino */}
+          <div className="grid grid-cols-2 gap-4 mb-6 max-w-md mx-auto">
             
             {/* Casual Play */}
-            <div className="bg-white/10 backdrop-blur-md rounded-xl p-3 border border-white/20 hover:bg-white/15 transition-all duration-300 shadow-lg">
+            <div className="bg-white/10 backdrop-blur-md rounded-2xl p-6 border border-white/20 hover:bg-white/15 transition-all duration-300 shadow-lg">
               <div className="text-center">
-                <div className="w-10 h-10 bg-gradient-to-br from-green-400 to-green-600 rounded-lg flex items-center justify-center mx-auto mb-2 shadow-md">
-                  <Play className="w-5 h-5 text-white" />
+                <div className="w-16 h-16 bg-gradient-to-br from-green-400 to-green-600 rounded-xl flex items-center justify-center mx-auto mb-3 shadow-md">
+                  <Play className="w-8 h-8 text-white" />
                 </div>
-                <h3 className="text-sm font-bold text-white mb-1">Casual Play</h3>
-                <p className="text-white/70 text-xs mb-2">Relax and enjoy</p>
+                <h3 className="text-lg font-bold text-white mb-2">Casual Play</h3>
+                <p className="text-white/70 text-sm mb-4">Relax and enjoy domino games</p>
                 <UnityButton
                   onClick={() => handleStartGame('casual')}
                   variant="primary"
                   size="sm"
-                  className="w-full py-1 text-xs font-bold"
+                  className="w-full py-2 text-sm font-bold"
                 >
                   Play Now
                 </UnityButton>
@@ -234,18 +234,18 @@ export default function CleanMainMenu() {
             </div>
 
             {/* Ranked Match */}
-            <div className="bg-white/10 backdrop-blur-md rounded-xl p-3 border border-white/20 hover:bg-white/15 transition-all duration-300 shadow-lg">
+            <div className="bg-white/10 backdrop-blur-md rounded-2xl p-6 border border-white/20 hover:bg-white/15 transition-all duration-300 shadow-lg">
               <div className="text-center">
-                <div className="w-10 h-10 bg-gradient-to-br from-orange-400 to-red-500 rounded-lg flex items-center justify-center mx-auto mb-2 shadow-md">
-                  <Trophy className="w-5 h-5 text-white" />
+                <div className="w-16 h-16 bg-gradient-to-br from-orange-400 to-red-500 rounded-xl flex items-center justify-center mx-auto mb-3 shadow-md">
+                  <Trophy className="w-8 h-8 text-white" />
                 </div>
-                <h3 className="text-sm font-bold text-white mb-1">Ranked Match</h3>
-                <p className="text-white/70 text-xs mb-2">Compete for XP</p>
+                <h3 className="text-lg font-bold text-white mb-2">Ranked Match</h3>
+                <p className="text-white/70 text-sm mb-4">Compete for XP and climb leaderboards</p>
                 <UnityButton
                   onClick={() => handleStartGame('ranked')}
                   variant="secondary"
                   size="sm"
-                  className="w-full py-1 text-xs font-bold"
+                  className="w-full py-2 text-sm font-bold"
                 >
                   Join Ranked
                 </UnityButton>
@@ -253,109 +253,37 @@ export default function CleanMainMenu() {
             </div>
 
             {/* Tournament */}
-            <div className="bg-white/10 backdrop-blur-md rounded-xl p-3 border border-white/20 hover:bg-white/15 transition-all duration-300 shadow-lg">
+            <div className="bg-white/10 backdrop-blur-md rounded-2xl p-6 border border-white/20 hover:bg-white/15 transition-all duration-300 shadow-lg">
               <div className="text-center">
-                <div className="w-10 h-10 bg-gradient-to-br from-purple-400 to-purple-600 rounded-lg flex items-center justify-center mx-auto mb-2 shadow-md">
-                  <Trophy className="w-5 h-5 text-white" />
+                <div className="w-16 h-16 bg-gradient-to-br from-purple-400 to-purple-600 rounded-xl flex items-center justify-center mx-auto mb-3 shadow-md">
+                  <Trophy className="w-8 h-8 text-white" />
                 </div>
-                <h3 className="text-sm font-bold text-white mb-1">Tournament</h3>
-                <p className="text-white/70 text-xs mb-2">Weekly events</p>
+                <h3 className="text-lg font-bold text-white mb-2">Tournament</h3>
+                <p className="text-white/70 text-sm mb-4">Join weekly tournaments</p>
                 <UnityButton
                   variant="primary"
                   size="sm"
-                  className="w-full py-1 text-xs font-bold"
+                  className="w-full py-2 text-sm font-bold"
                 >
                   Enter
                 </UnityButton>
               </div>
             </div>
 
-            {/* Mini Games */}
-            <div className="bg-white/10 backdrop-blur-md rounded-xl p-3 border border-white/20 hover:bg-white/15 transition-all duration-300 shadow-lg">
-              <div className="text-center">
-                <div className="w-10 h-10 bg-gradient-to-br from-blue-400 to-cyan-500 rounded-lg flex items-center justify-center mx-auto mb-2 shadow-md">
-                  <Zap className="w-5 h-5 text-white" />
-                </div>
-                <h3 className="text-sm font-bold text-white mb-1">Mini Games</h3>
-                <p className="text-white/70 text-xs mb-2">Quick bonus</p>
-                <UnityButton
-                  variant="secondary"
-                  size="sm"
-                  className="w-full py-1 text-xs font-bold"
-                >
-                  Play
-                </UnityButton>
-              </div>
-            </div>
-
-            {/* Practice Mode */}
-            <div className="bg-white/10 backdrop-blur-md rounded-xl p-3 border border-white/20 hover:bg-white/15 transition-all duration-300 shadow-lg">
-              <div className="text-center">
-                <div className="w-10 h-10 bg-gradient-to-br from-yellow-400 to-orange-500 rounded-lg flex items-center justify-center mx-auto mb-2 shadow-md">
-                  <Star className="w-5 h-5 text-white" />
-                </div>
-                <h3 className="text-sm font-bold text-white mb-1">Practice</h3>
-                <p className="text-white/70 text-xs mb-2">Improve skills</p>
-                <UnityButton
-                  variant="primary"
-                  size="sm"
-                  className="w-full py-1 text-xs font-bold"
-                >
-                  Train
-                </UnityButton>
-              </div>
-            </div>
-
-            {/* Friends */}
-            <div className="bg-white/10 backdrop-blur-md rounded-xl p-3 border border-white/20 hover:bg-white/15 transition-all duration-300 shadow-lg">
-              <div className="text-center">
-                <div className="w-10 h-10 bg-gradient-to-br from-pink-400 to-red-500 rounded-lg flex items-center justify-center mx-auto mb-2 shadow-md">
-                  <Users className="w-5 h-5 text-white" />
-                </div>
-                <h3 className="text-sm font-bold text-white mb-1">Friends</h3>
-                <p className="text-white/70 text-xs mb-2">Play with friends</p>
-                <UnityButton
-                  variant="secondary"
-                  size="sm"
-                  className="w-full py-1 text-xs font-bold"
-                >
-                  Invite
-                </UnityButton>
-              </div>
-            </div>
-
             {/* Store */}
-            <div className="bg-white/10 backdrop-blur-md rounded-xl p-3 border border-white/20 hover:bg-white/15 transition-all duration-300 shadow-lg">
+            <div className="bg-white/10 backdrop-blur-md rounded-2xl p-6 border border-white/20 hover:bg-white/15 transition-all duration-300 shadow-lg">
               <div className="text-center">
-                <div className="w-10 h-10 bg-gradient-to-br from-emerald-400 to-green-600 rounded-lg flex items-center justify-center mx-auto mb-2 shadow-md">
-                  <Gift className="w-5 h-5 text-white" />
+                <div className="w-16 h-16 bg-gradient-to-br from-emerald-400 to-green-600 rounded-xl flex items-center justify-center mx-auto mb-3 shadow-md">
+                  <Gift className="w-8 h-8 text-white" />
                 </div>
-                <h3 className="text-sm font-bold text-white mb-1">Store</h3>
-                <p className="text-white/70 text-xs mb-2">Buy items</p>
+                <h3 className="text-lg font-bold text-white mb-2">Store</h3>
+                <p className="text-white/70 text-sm mb-4">Buy items & upgrades</p>
                 <UnityButton
                   variant="primary"
                   size="sm"
-                  className="w-full py-1 text-xs font-bold"
+                  className="w-full py-2 text-sm font-bold"
                 >
                   Shop
-                </UnityButton>
-              </div>
-            </div>
-
-            {/* Events */}
-            <div className="bg-white/10 backdrop-blur-md rounded-xl p-3 border border-white/20 hover:bg-white/15 transition-all duration-300 shadow-lg">
-              <div className="text-center">
-                <div className="w-10 h-10 bg-gradient-to-br from-indigo-400 to-purple-600 rounded-lg flex items-center justify-center mx-auto mb-2 shadow-md">
-                  <Clock className="w-5 h-5 text-white" />
-                </div>
-                <h3 className="text-sm font-bold text-white mb-1">Events</h3>
-                <p className="text-white/70 text-xs mb-2">Special events</p>
-                <UnityButton
-                  variant="secondary"
-                  size="sm"
-                  className="w-full py-1 text-xs font-bold"
-                >
-                  Join
                 </UnityButton>
               </div>
             </div>
