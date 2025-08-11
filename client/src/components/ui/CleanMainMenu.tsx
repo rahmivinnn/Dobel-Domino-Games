@@ -200,7 +200,7 @@ export default function CleanMainMenu() {
 
         {/* Center - Game Options */}
         <div className="flex-1 flex flex-col justify-center items-center px-16">
-          <div className="w-full max-w-lg mx-auto" style={{marginLeft: '2rem'}}>
+          <div className="w-full max-w-lg mx-auto" style={{marginLeft: '4rem'}}>
             {/* Game Title - Compact for landscape */}
             <div className="mb-4 text-center">
               <h1 className="text-3xl font-bold text-white mb-2 drop-shadow-2xl tracking-wider">
