@@ -4,16 +4,32 @@ import { Play, Trophy, Gift, Settings, Star, Coins, Gem, Users, Clock, Zap } fro
 import { useDominoGame } from "../../lib/stores/useDominoGame";
 import { usePlayerData } from "../../lib/stores/usePlayerData";
 import PlayerProfile from "./PlayerProfile";
+import CasualModeSelect from "./CasualModeSelect";
+import CasualGameBoard from "./CasualGameBoard";
 // import XPSystem from "../../lib/domino/xpSystem";
 
 export default function CleanMainMenu() {
-  const { startGame } = useDominoGame();
+  const { gameState, startGame } = useDominoGame();
   const { profile } = usePlayerData();
   const [showProfile, setShowProfile] = useState(false);
+  const [currentView, setCurrentView] = useState<'menu' | 'casual-select' | 'playing'>('menu');
 
   const handleStartGame = (mode: 'casual' | 'ranked') => {
-    startGame(mode);
+    if (mode === 'casual') {
+      setCurrentView('casual-select');
+    } else {
+      startGame(mode);
+    }
   };
+
+  // Handle game state changes
+  if (gameState === 'playing') {
+    return <CasualGameBoard />;
+  }
+
+  if (currentView === 'casual-select') {
+    return <CasualModeSelect onBack={() => setCurrentView('menu')} />;
+  }
 
   return (
     <div 
@@ -213,21 +229,21 @@ export default function CleanMainMenu() {
 
             {/* Main Game Modes - 4 Options in 2x2 grid */}
             <div className="grid grid-cols-2 gap-4 mb-6">
-              {/* Casual Play */}
-              <div className="bg-white/10 backdrop-blur-md rounded-xl p-4 border border-white/20 hover:bg-white/15 transition-all duration-300 shadow-lg">
+              {/* Casual Play - Indonesian Theme */}
+              <div className="bg-gradient-to-br from-red-700/20 to-amber-700/20 backdrop-blur-md rounded-xl p-4 border border-amber-500/30 hover:from-red-700/30 hover:to-amber-700/30 transition-all duration-300 shadow-lg">
                 <div className="text-center">
-                  <div className="w-14 h-14 bg-gradient-to-br from-green-400 to-green-600 rounded-lg flex items-center justify-center mx-auto mb-3 shadow-md">
+                  <div className="w-14 h-14 bg-gradient-to-br from-red-500 to-amber-600 rounded-lg flex items-center justify-center mx-auto mb-3 shadow-md">
                     <Play className="w-7 h-7 text-white" />
                   </div>
-                  <h3 className="text-base font-bold text-white mb-2">Casual Play</h3>
-                  <p className="text-white/70 text-sm mb-3">Relax and enjoy domino games</p>
+                  <h3 className="text-base font-bold text-white mb-2">🇮🇩 Mode Kasual</h3>
+                  <p className="text-white/70 text-sm mb-3">Domino santai khas Nusantara</p>
                   <UnityButton
                     onClick={() => handleStartGame('casual')}
                     variant="primary"
                     size="sm"
-                    className="w-full py-2 text-sm font-bold"
+                    className="w-full py-2 text-sm font-bold bg-gradient-to-r from-red-600 to-amber-600 hover:from-red-700 hover:to-amber-700"
                   >
-                    Play Now
+                    Main Sekarang
                   </UnityButton>
                 </div>
               </div>

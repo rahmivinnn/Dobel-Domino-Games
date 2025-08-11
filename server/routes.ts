@@ -2,6 +2,7 @@ import type { Express } from "express";
 import { createServer, type Server } from "http";
 import { z } from "zod";
 import { storage } from "./storage";
+import { startCasualMatchmaking, submitCasualResult, getCasualHistory, getCasualLeaderboard } from "./api/casual-mode";
 
 export async function registerRoutes(app: Express): Promise<Server> {
   
@@ -272,6 +273,12 @@ export async function registerRoutes(app: Express): Promise<Server> {
       res.status(500).json({ error: "Failed to log in user" });
     }
   });
+
+  // Casual Mode API Routes
+  app.post("/api/casual/matchmaking", startCasualMatchmaking);
+  app.post("/api/casual/submit-result", submitCasualResult);
+  app.get("/api/casual/history/:playerId", getCasualHistory);
+  app.get("/api/casual/leaderboard", getCasualLeaderboard);
 
   const httpServer = createServer(app);
 
