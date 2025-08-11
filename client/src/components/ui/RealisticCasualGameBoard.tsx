@@ -4,6 +4,7 @@ import { usePlayerData } from "../../lib/stores/usePlayerData";
 import UnityButton from "./UnityButton";
 import GameResultModal from "./GameResultModal";
 import DobelDominoLoading from "./DobelDominoLoading";
+import SpinWheelModal from "./SpinWheelModal";
 import { 
   Clock, 
   User, 
@@ -30,6 +31,7 @@ export default function RealisticCasualGameBoard() {
   const [dragPosition, setDragPosition] = useState({ x: 0, y: 0 });
   const [dragOffset, setDragOffset] = useState({ x: 0, y: 0 });
   const [isLoading, setIsLoading] = useState(true);
+  const [showSpinWheel, setShowSpinWheel] = useState(false);
 
   // Realistic Domino Card Component
   const RealisticDominoCard = ({ 
@@ -235,7 +237,10 @@ export default function RealisticCasualGameBoard() {
 
   // Show loading screen
   if (isLoading) {
-    return <DobelDominoLoading onComplete={() => setIsLoading(false)} />;
+    return <DobelDominoLoading onComplete={() => {
+      setIsLoading(false);
+      setShowSpinWheel(true); // Show spin wheel after loading
+    }} />;
   }
 
   if (!currentSession) {
@@ -274,6 +279,16 @@ export default function RealisticCasualGameBoard() {
           }}
         />
       )}
+
+      {/* Spin Wheel Modal */}
+      <SpinWheelModal
+        isOpen={showSpinWheel}
+        onClose={() => setShowSpinWheel(false)}
+        onComplete={(reward) => {
+          console.log("Spin reward:", reward);
+          setShowSpinWheel(false);
+        }}
+      />
 
       {/* Top UI Bar */}
       <div className="absolute top-4 left-4 right-4 z-50 flex justify-between items-center">
