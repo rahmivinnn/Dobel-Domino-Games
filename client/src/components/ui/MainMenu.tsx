@@ -18,36 +18,17 @@ export default function MainMenu() {
   };
 
   return (
-    <div className="w-full h-screen relative overflow-hidden bg-gradient-to-b from-stone-800 via-amber-900 to-orange-900">
-      {/* Unity-style wood texture background */}
-      <div 
-        className="absolute inset-0"
-        style={{
-          backgroundImage: `
-            radial-gradient(ellipse at center, rgba(139, 69, 19, 0.3) 0%, transparent 70%),
-            linear-gradient(180deg, rgba(101, 67, 33, 0.6) 0%, rgba(120, 53, 15, 0.4) 50%, rgba(92, 51, 23, 0.7) 100%),
-            repeating-linear-gradient(
-              90deg,
-              rgba(139, 69, 19, 0.1) 0px,
-              rgba(160, 82, 45, 0.1) 3px,
-              rgba(139, 69, 19, 0.1) 6px
-            )
-          `,
-          backgroundBlendMode: 'multiply'
-        }}
-      ></div>
-      
-      {/* Wood grain texture overlay */}
-      <div className="absolute inset-0 opacity-20" 
-        style={{
-          backgroundImage: `repeating-linear-gradient(
-            0deg,
-            rgba(101, 67, 33, 0.2) 0px,
-            rgba(139, 69, 19, 0.1) 1px,
-            rgba(101, 67, 33, 0.2) 2px
-          )`
-        }}
-      ></div>
+    <div 
+      className="w-full h-screen relative overflow-hidden flex"
+      style={{
+        backgroundImage: 'url(/images/village-background.png)',
+        backgroundSize: 'cover',
+        backgroundPosition: 'center',
+        backgroundRepeat: 'no-repeat'
+      }}
+    >
+      {/* Clean overlay */}
+      <div className="absolute inset-0 bg-black/20"></div>
 
       {/* Profile Modal */}
       {showProfile && (

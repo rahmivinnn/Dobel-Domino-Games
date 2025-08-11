@@ -4,7 +4,7 @@ import "@fontsource/inter";
 
 // Import game components
 import DominoGame2D from "./components/domino/DominoGame2D";
-import MainMenu from "./components/ui/MainMenu";
+import MainMenu from "./components/ui/CleanMainMenu";
 import LoadingScreen from "./components/ui/LoadingScreen";
 // OpeningScreen removed as requested
 import { usePlayerData } from "./lib/stores/usePlayerData";
