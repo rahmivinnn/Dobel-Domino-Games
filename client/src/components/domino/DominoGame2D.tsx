@@ -288,43 +288,62 @@ export default function DominoGame2D() {
   );
 
   return (
-    <div className="w-full h-screen bg-gradient-to-br from-green-800 via-green-700 to-green-900 overflow-hidden relative">
+    <div 
+      className="w-full h-screen overflow-hidden relative"
+      style={{
+        backgroundImage: 'url(/images/village-background.png)',
+        backgroundSize: 'cover',
+        backgroundPosition: 'center',
+        backgroundRepeat: 'no-repeat'
+      }}
+    >
+      {/* Dark overlay for better text visibility */}
+      <div className="absolute inset-0 bg-black/30"></div>
       {/* Header */}
-      <div className="flex justify-between items-center p-4 bg-black/20 backdrop-blur-sm">
+      <div className="relative flex justify-between items-center p-4 bg-black/40 backdrop-blur-md border-b border-white/20">
         {/* Left side - Player info */}
         <div className="flex items-center space-x-4">
           <Button
             onClick={() => setShowProfile(true)}
-            className="bg-blue-600 hover:bg-blue-700 text-white px-3 py-2"
+            className="bg-gradient-to-r from-amber-600 to-orange-600 hover:from-amber-700 hover:to-orange-700 text-white px-4 py-2 rounded-full shadow-lg border-2 border-white/30 flex items-center"
           >
-            <User className="w-4 h-4 mr-2" />
-            {profile.username}
+            <div 
+              className="w-8 h-8 mr-2 rounded-full bg-cover bg-center border-2 border-white/50"
+              style={{
+                backgroundImage: 'url(/images/character-avatar.png)'
+              }}
+            ></div>
+            <span className="font-bold">{profile.username}</span>
           </Button>
           
-          <div className="flex items-center space-x-2 bg-yellow-600/90 px-3 py-1 rounded-lg">
-            <Coins className="w-4 h-4 text-white" />
-            <span className="text-white font-bold">{profile.coins.toLocaleString()}</span>
+          <div className="flex items-center space-x-2 bg-gradient-to-r from-yellow-500 to-yellow-600 px-4 py-2 rounded-full shadow-lg border-2 border-white/30">
+            <Coins className="w-5 h-5 text-white drop-shadow-md" />
+            <span className="text-white font-bold text-lg drop-shadow-md">{profile.coins.toLocaleString()}</span>
           </div>
           
-          <div className="flex items-center space-x-2 bg-purple-600/90 px-3 py-1 rounded-lg">
-            <Gem className="w-4 h-4 text-white" />
-            <span className="text-white font-bold">{profile.gems}</span>
+          <div className="flex items-center space-x-2 bg-gradient-to-r from-purple-500 to-pink-600 px-4 py-2 rounded-full shadow-lg border-2 border-white/30">
+            <Gem className="w-5 h-5 text-white drop-shadow-md" />
+            <span className="text-white font-bold text-lg drop-shadow-md">{profile.gems}</span>
           </div>
         </div>
 
         {/* Center - Game info */}
         <div className="flex items-center space-x-4">
-          <Badge variant="outline" className="bg-white/10 text-white border-white/30">
-            {gameMode === 'casual' ? 'Casual' : 'Ranked'} Mode
-          </Badge>
-          
-          <div className="flex items-center space-x-2 bg-black/30 px-3 py-1 rounded-lg">
-            <Clock className="w-4 h-4 text-white" />
-            <span className="text-white font-mono">{formatTime(gameTime)}</span>
+          <div className="bg-gradient-to-r from-blue-600 to-indigo-600 px-4 py-2 rounded-full shadow-lg border-2 border-white/30">
+            <span className="text-white font-bold drop-shadow-md">
+              {gameMode === 'casual' ? '🎮 Casual' : '🏆 Ranked'} Mode
+            </span>
           </div>
           
-          <div className="text-white font-bold">
-            Turn: {game.currentPlayer === 'player' ? 'You' : 'AI'}
+          <div className="flex items-center space-x-2 bg-black/50 px-4 py-2 rounded-full shadow-lg border-2 border-white/20">
+            <Clock className="w-5 h-5 text-white drop-shadow-md" />
+            <span className="text-white font-mono text-lg drop-shadow-md">{formatTime(gameTime)}</span>
+          </div>
+          
+          <div className="bg-gradient-to-r from-green-600 to-emerald-600 px-4 py-2 rounded-full shadow-lg border-2 border-white/30">
+            <span className="text-white font-bold drop-shadow-md">
+              Turn: {game.currentPlayer === 'player' ? '👤 You' : '🤖 AI'}
+            </span>
           </div>
         </div>
 
@@ -332,15 +351,15 @@ export default function DominoGame2D() {
         <div className="flex items-center space-x-2">
           <Button
             onClick={() => setShowTutorial(true)}
-            className="bg-blue-600 hover:bg-blue-700 text-white"
+            className="bg-gradient-to-r from-blue-600 to-cyan-600 hover:from-blue-700 hover:to-cyan-700 text-white px-3 py-2 rounded-full shadow-lg border-2 border-white/30"
             size="sm"
           >
-            Help
+            ❓ Help
           </Button>
           
           <Button
             onClick={() => setShowRewards(true)}
-            className="bg-orange-600 hover:bg-orange-700 text-white"
+            className="bg-gradient-to-r from-orange-600 to-red-600 hover:from-orange-700 hover:to-red-700 text-white p-2 rounded-full shadow-lg border-2 border-white/30"
             size="sm"
           >
             <Trophy className="w-4 h-4" />
@@ -348,15 +367,15 @@ export default function DominoGame2D() {
           
           <Button
             onClick={() => setShowLeaderboard(true)}
-            className="bg-red-600 hover:bg-red-700 text-white"
+            className="bg-gradient-to-r from-red-600 to-pink-600 hover:from-red-700 hover:to-pink-700 text-white p-2 rounded-full shadow-lg border-2 border-white/30"
             size="sm"
           >
-            <Trophy className="w-4 h-4" />
+            🏆
           </Button>
           
           <Button
             onClick={() => setShowStore(true)}
-            className="bg-green-600 hover:bg-green-700 text-white"
+            className="bg-gradient-to-r from-green-600 to-emerald-600 hover:from-green-700 hover:to-emerald-700 text-white p-2 rounded-full shadow-lg border-2 border-white/30"
             size="sm"
           >
             <Coins className="w-4 h-4" />
@@ -364,7 +383,7 @@ export default function DominoGame2D() {
           
           <Button
             onClick={() => setGameState('menu')}
-            className="bg-gray-600 hover:bg-gray-700 text-white"
+            className="bg-gradient-to-r from-gray-600 to-slate-600 hover:from-gray-700 hover:to-slate-700 text-white p-2 rounded-full shadow-lg border-2 border-white/30"
             size="sm"
           >
             <Home className="w-4 h-4" />
@@ -373,16 +392,18 @@ export default function DominoGame2D() {
       </div>
 
       {/* Main game area */}
-      <div className="flex-1 p-4 space-y-4">
+      <div className="relative flex-1 p-4 space-y-4">
         {/* AI tiles area */}
         <div className="text-center">
-          <div className="text-white mb-2">AI Player ({game.aiTiles.length} tiles)</div>
+          <div className="text-white text-xl font-bold drop-shadow-lg mb-3 bg-black/40 inline-block px-4 py-1 rounded-full">
+            🤖 AI Player ({game.aiTiles.length} tiles)
+          </div>
           <div className="flex justify-center space-x-1">
             {game.aiTiles.slice(0, 7).map((tile) => (
-              <Card key={tile.id} className="w-16 h-24 bg-red-800/80 border-red-600">
+              <Card key={tile.id} className="w-16 h-24 bg-gradient-to-b from-red-800 to-red-900 border-2 border-red-400 shadow-xl transform hover:scale-105 transition-transform">
                 <CardContent className="p-1 flex flex-col justify-between h-full">
                   {renderDots(tile.leftDots)}
-                  <div className="border-t border-red-600 my-1"></div>
+                  <div className="border-t border-red-400 my-1"></div>
                   {renderDots(tile.rightDots)}
                 </CardContent>
               </Card>
@@ -392,28 +413,32 @@ export default function DominoGame2D() {
 
         {/* Game instructions */}
         <div className="text-center">
-          <div className="bg-black/40 backdrop-blur-sm rounded-lg px-4 py-2 inline-block">
-            <span className="text-white font-medium">{gameMessage}</span>
+          <div className="bg-gradient-to-r from-indigo-600/80 to-purple-600/80 backdrop-blur-md rounded-2xl px-6 py-3 inline-block shadow-2xl border-2 border-white/30">
+            <span className="text-white font-bold text-lg drop-shadow-lg">💡 {gameMessage}</span>
           </div>
         </div>
 
         {/* Board area */}
-        <div className="flex-1 bg-green-600/30 backdrop-blur-sm rounded-lg border-2 border-green-400/50 p-4 min-h-[200px]">
-          <div className="text-white text-center mb-4">Game Board - Played Tiles ({game.boardTiles.length})</div>
+        <div className="flex-1 bg-gradient-to-br from-amber-200/20 to-yellow-300/20 backdrop-blur-md rounded-2xl border-4 border-yellow-400/50 p-6 min-h-[200px] shadow-2xl">
+          <div className="text-white text-xl font-bold text-center mb-6 drop-shadow-lg bg-amber-600/80 inline-block px-6 py-2 rounded-full mx-auto">
+            🎯 Game Board - Played Tiles ({game.boardTiles.length})
+          </div>
           <div className="flex flex-wrap justify-center gap-2">
             {game.boardTiles.length === 0 ? (
-              <div className="text-white/70 text-center py-8">
-                No tiles played yet. Start by playing your first tile!
+              <div className="text-white/90 text-center py-12 bg-amber-500/20 rounded-xl border-2 border-dashed border-yellow-400/60">
+                <div className="text-2xl mb-2">🎮</div>
+                <div className="text-lg font-bold drop-shadow-lg">No tiles played yet!</div>
+                <div className="text-base drop-shadow-md">Start by playing your first tile!</div>
               </div>
             ) : (
               game.boardTiles.map((tile, index) => (
-                <Card key={tile.id} className="w-16 h-24 bg-white border-2 border-gray-300 relative">
+                <Card key={tile.id} className="w-16 h-24 bg-gradient-to-b from-white to-gray-100 border-3 border-amber-400 shadow-xl relative transform hover:scale-110 transition-transform">
                   <CardContent className="p-1 flex flex-col justify-between h-full">
                     {renderDots(tile.leftDots)}
-                    <div className="border-t border-gray-400 my-1"></div>
+                    <div className="border-t-2 border-amber-400 my-1"></div>
                     {renderDots(tile.rightDots)}
                   </CardContent>
-                  <div className="absolute -top-2 -right-2 bg-blue-500 text-white text-xs rounded-full w-5 h-5 flex items-center justify-center">
+                  <div className="absolute -top-3 -right-3 bg-gradient-to-r from-blue-500 to-blue-600 text-white text-sm rounded-full w-7 h-7 flex items-center justify-center font-bold shadow-lg border-2 border-white">
                     {index + 1}
                   </div>
                 </Card>
@@ -424,49 +449,56 @@ export default function DominoGame2D() {
 
         {/* Player tiles area */}
         <div className="text-center">
-          <div className="text-white mb-2">Your Tiles ({game.playerTiles.length})</div>
+          <div className="text-white text-xl font-bold drop-shadow-lg mb-3 bg-black/40 inline-block px-4 py-1 rounded-full">
+            👤 Your Tiles ({game.playerTiles.length})
+          </div>
           <div className="flex justify-center space-x-1">
             {game.playerTiles.map((tile) => (
               <Card 
                 key={tile.id} 
-                className={`w-16 h-24 cursor-pointer transition-all ${
+                className={`w-16 h-24 cursor-pointer transition-all duration-300 ${
                   selectedTile === tile.id 
-                    ? 'bg-blue-200 border-blue-500 transform -translate-y-2 shadow-lg' 
-                    : 'bg-white border-gray-300 hover:bg-gray-100'
+                    ? 'bg-gradient-to-b from-blue-300 to-blue-400 border-4 border-blue-600 transform -translate-y-4 shadow-2xl scale-110 ring-4 ring-blue-300/50' 
+                    : 'bg-gradient-to-b from-white to-gray-100 border-2 border-green-400 hover:bg-gradient-to-b hover:from-green-100 hover:to-green-200 hover:border-green-500 hover:shadow-xl hover:scale-105'
                 }`}
                 onClick={() => handleTileSelect(tile.id)}
               >
                 <CardContent className="p-1 flex flex-col justify-between h-full">
                   {renderDots(tile.leftDots)}
-                  <div className="border-t border-gray-400 my-1"></div>
+                  <div className={`border-t-2 my-1 ${selectedTile === tile.id ? 'border-blue-600' : 'border-green-400'}`}></div>
                   {renderDots(tile.rightDots)}
                 </CardContent>
+                {selectedTile === tile.id && (
+                  <div className="absolute -top-2 left-1/2 transform -translate-x-1/2 bg-yellow-400 text-black text-xs px-2 py-1 rounded-full font-bold animate-bounce">
+                    SELECTED
+                  </div>
+                )}
               </Card>
             ))}
           </div>
           
           {/* Play button */}
-          <div className="mt-4">
+          <div className="mt-6">
             {selectedTile && game.currentPlayer === 'player' ? (
               <Button
                 onClick={() => handleTilePlay(selectedTile)}
-                className="bg-blue-600 hover:bg-blue-700 text-white px-8 py-3 text-lg font-bold animate-pulse"
+                className="bg-gradient-to-r from-green-500 to-emerald-600 hover:from-green-600 hover:to-emerald-700 text-white px-10 py-4 text-xl font-bold animate-pulse shadow-2xl border-4 border-white/30 rounded-2xl transform hover:scale-105 transition-all"
               >
-                🎯 Play Selected Tile
+                🚀 PLAY SELECTED TILE
               </Button>
             ) : game.currentPlayer === 'player' ? (
               <Button
                 disabled
-                className="bg-gray-400 text-gray-600 px-8 py-3 text-lg cursor-not-allowed"
+                className="bg-gradient-to-r from-gray-500 to-gray-600 text-white px-10 py-4 text-xl cursor-not-allowed shadow-xl border-4 border-white/20 rounded-2xl opacity-70"
               >
-                Select a tile first
+                ⚠️ Select a tile first
               </Button>
             ) : (
               <Button
                 disabled
-                className="bg-red-400 text-white px-8 py-3 text-lg cursor-not-allowed"
+                className="bg-gradient-to-r from-red-500 to-red-600 text-white px-10 py-4 text-xl cursor-not-allowed shadow-xl border-4 border-white/20 rounded-2xl opacity-70 animate-pulse"
               >
-                AI's turn...
+                🤖 AI's turn...
               </Button>
             )}
           </div>

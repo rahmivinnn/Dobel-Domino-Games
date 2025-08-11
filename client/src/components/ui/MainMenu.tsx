@@ -61,16 +61,31 @@ export default function MainMenu() {
   }
 
   return (
-    <div className="fixed inset-0 flex items-center justify-center bg-gradient-to-br from-blue-900 via-purple-900 to-indigo-900">
-      <div className="w-full max-w-6xl mx-4 grid grid-cols-3 gap-8 h-screen p-8">
+    <div 
+      className="fixed inset-0 flex items-center justify-center"
+      style={{
+        backgroundImage: 'url(/images/village-background.png)',
+        backgroundSize: 'cover',
+        backgroundPosition: 'center',
+        backgroundRepeat: 'no-repeat'
+      }}
+    >
+      <div className="absolute inset-0 bg-black/50"></div>
+      <div className="relative w-full max-w-6xl mx-4 grid grid-cols-3 gap-8 h-screen p-8">
         
         {/* Left Column - Player Info & Currency */}
         <div className="flex flex-col gap-4">
-          <Card className="bg-black bg-opacity-30 border-yellow-500">
-            <CardContent className="p-4">
-              <div className="text-center mb-4">
-                <h2 className="text-xl font-bold text-white">{profile.username}</h2>
-                <Badge variant="outline" className="mt-2 border-yellow-400 text-yellow-400">
+          <Card className="bg-gradient-to-br from-amber-600/80 to-orange-600/80 backdrop-blur-md border-4 border-yellow-400/80 shadow-2xl">
+            <CardContent className="p-6">
+              <div className="text-center mb-6">
+                <div 
+                  className="w-20 h-20 mx-auto mb-4 rounded-full bg-cover bg-center border-4 border-white/80 shadow-lg"
+                  style={{
+                    backgroundImage: 'url(/images/character-avatar.png)'
+                  }}
+                ></div>
+                <h2 className="text-2xl font-bold text-white drop-shadow-lg">{profile.username}</h2>
+                <Badge className="mt-2 bg-yellow-400 text-black font-bold px-4 py-1 text-lg">
                   Level {profile.level}
                 </Badge>
               </div>
