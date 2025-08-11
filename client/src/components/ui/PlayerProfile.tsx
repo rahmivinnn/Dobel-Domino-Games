@@ -15,10 +15,10 @@ export default function PlayerProfile({ onClose }: PlayerProfileProps) {
   const { profile } = usePlayerData();
   
   const currentLevel = calculateLevel(profile.xp);
-  const xpForCurrentLevel = XPSystem.calculateXPForLevel(currentLevel);
+  const xpRequired = XPSystem.calculateXPForLevel(currentLevel);
   const xpStartOfLevel = XPSystem.getTotalXPForLevel(currentLevel - 1);
-  const xpForNext = xpStartOfLevel + xpForCurrentLevel;
-  const xpProgress = ((profile.xp - xpStartOfLevel) / xpForCurrentLevel) * 100;
+  const xpForNext = xpStartOfLevel + xpRequired;
+  const xpProgress = ((profile.xp - xpStartOfLevel) / xpRequired) * 100;
   
   const winRate = profile.totalGamesPlayed > 0 
     ? Math.round((profile.totalWins / profile.totalGamesPlayed) * 100) 
