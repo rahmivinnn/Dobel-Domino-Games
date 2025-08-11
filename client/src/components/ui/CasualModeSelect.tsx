@@ -80,7 +80,7 @@ export default function CasualModeSelect({ onBack }: CasualModeSelectProps) {
         </UnityButton>
       </div>
 
-      <div className="flex flex-col items-center justify-center min-h-screen p-8">
+      <div className="flex flex-col items-center justify-center min-h-screen p-8 pb-20">
         
         {!isSearching ? (
           <>
@@ -163,16 +163,27 @@ export default function CasualModeSelect({ onBack }: CasualModeSelectProps) {
               </div>
             </div>
 
-            {/* Start Button */}
-            <UnityButton
-              onClick={handleStartCasual}
-              variant="primary"
-              size="lg"
-              className="text-2xl px-12 py-4 bg-gradient-to-r from-green-500 to-green-600 hover:from-green-600 hover:to-green-700 shadow-xl transform hover:scale-105 transition-all duration-200"
-            >
-              <Play className="w-8 h-8 mr-3" />
-              MULAI MAIN KASUAL
-            </UnityButton>
+            {/* Start Button - Made More Prominent */}
+            <div className="text-center mt-8">
+              <div className="bg-gradient-to-r from-red-600/20 to-amber-600/20 rounded-2xl p-6 border border-amber-500/50 mb-6">
+                <h3 className="text-white text-xl font-bold mb-4">Siap untuk bermain?</h3>
+                
+                <UnityButton
+                  onClick={handleStartCasual}
+                  variant="primary"
+                  size="lg"
+                  className="text-3xl px-16 py-6 bg-gradient-to-r from-green-500 to-green-600 hover:from-green-600 hover:to-green-700 shadow-2xl transform hover:scale-105 transition-all duration-200 border-4 border-white/20 w-full max-w-md mx-auto"
+                >
+                  <Play className="w-10 h-10 mr-4" />
+                  MULAI MAIN KASUAL
+                </UnityButton>
+                
+                {/* Additional Play Hint */}
+                <div className="mt-4 text-white/80 text-lg animate-pulse">
+                  👆 Klik untuk mulai bermain domino!
+                </div>
+              </div>
+            </div>
 
           </>
         ) : (
