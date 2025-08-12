@@ -1257,6 +1257,7 @@ export default function DominoGameLive({ mode, onBack }: DominoGameLiveProps) {
       
       {/* Game Content Area */}
       <div className={getGameAreaClass()}>
+      <div className="w-full h-full flex flex-col">
       {/* Mobile-Optimized Compact Header */}
       <div className="bg-gradient-to-r from-green-800/90 via-emerald-700/90 to-green-800/90 backdrop-blur-md border-b-2 border-yellow-400/40 p-1 sm:p-2 flex-shrink-0">
         
@@ -1314,16 +1315,15 @@ export default function DominoGameLive({ mode, onBack }: DominoGameLiveProps) {
 
       {/* Mobile-Optimized Game Screen */}
       {gameState.gameStarted && (
-        <div className="flex-1 p-1 w-full" style={{ height: 'calc(100dvh - 80px)' }}>
-          {/* Game Layout */}
-          <div className="bg-white/10 backdrop-blur-md rounded-xl p-1 border border-white/20 mb-1 flex flex-col">
-
+        <div className="flex-1 w-full relative" style={{ height: 'calc(100dvh - 80px)' }}>
+          {/* Higgs Domino Style Game Area - Full Screen */}
+          <div className="absolute inset-0 flex flex-col">
             
-            {/* Players Table - Clean */}
-            <div data-game-area className="relative bg-black/20 rounded-xl p-1 h-[240px] sm:h-[260px] flex-1">
-              {/* Center Table Area with Board - Drop Zone - Smaller */}
+            {/* Main Game Table - Full Height */}
+            <div data-game-area className="flex-1 relative">
+              {/* Higgs Domino Center Board Area */}
               <div 
-                className="absolute inset-8 sm:inset-12 bg-gradient-to-br from-green-800 via-green-700 to-green-900 rounded-full shadow-2xl border-2 sm:border-3 border-amber-600 flex items-center justify-center"
+                className="absolute inset-0 flex items-center justify-center"
                 onDragOver={(e) => e.preventDefault()}
                 onDrop={(e) => {
                   e.preventDefault();
@@ -1347,85 +1347,60 @@ export default function DominoGameLive({ mode, onBack }: DominoGameLiveProps) {
                   }
                 }}
               >
-                <div className="text-center text-white relative w-full h-full">
-                  {/* Game Board in Center */}
+                {/* Horizontal Domino Chain - Higgs Style */}
+                <div className="flex items-center justify-center gap-1 px-4">
                   {gameState.board.length > 0 ? (
-                    <div className="absolute inset-2 flex items-center justify-center">
-                      <div className="flex flex-wrap items-center justify-center gap-1 max-w-full overflow-hidden p-1">
-                        {gameState.board.map((tile, index) => (
-                          <div
-                            key={index}
-                            className={`
-                              relative transition-all duration-500 transform w-6 h-12 sm:w-7 sm:h-14
-                              ${justPlacedTileIndex === index ? 'animate-bounce scale-110' : ''}
-                              ${animatingTiles.has(index) ? 'animate-pulse shadow-lg shadow-yellow-400/50' : ''}
-                              ${index > 0 && gameState.board[index-1][1] === tile[0] ? '' : 'rotate-90'}
-                            `}
-                            style={{
-                              transformOrigin: 'center'
-                            }}
-                          >
-                            <div className="w-full h-full bg-gradient-to-br from-amber-900 via-orange-800 to-amber-900 rounded-lg border-2 border-amber-700 shadow-lg flex flex-col items-center justify-center relative overflow-hidden">
-                              {/* Batik pattern background */}
-                              <div className="absolute inset-0 opacity-30" style={{
-                                backgroundImage: `url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23D2691E' fill-opacity='0.4'%3E%3Cpath d='M20 20c0 0 8-12 8-12s8 12 8 12-8 12-8 12-8-12-8-12zm0 0c0 0-8-12-8-12s-8 12-8 12 8 12 8 12 8-12 8-12z'/%3E%3C/g%3E%3C/svg%3E")`,
-                                backgroundSize: '20px 20px'
-                              }}></div>
-                              
-                              {/* Top half dots */}
-                              <div className="flex-1 flex items-center justify-center relative z-10">
-                                <div className="grid grid-cols-3 gap-0.5">
-                                  {Array.from({ length: tile[0] }, (_, i) => (
-                                    <div key={i} className="w-1.5 h-1.5 sm:w-2 sm:h-2 bg-yellow-200 rounded-full shadow-sm"></div>
-                                  ))}
-                                </div>
-                              </div>
-                              
-                              {/* Divider */}
-                              <div className="w-full h-px bg-amber-600 relative z-10"></div>
-                              
-                              {/* Bottom half dots */}
-                              <div className="flex-1 flex items-center justify-center relative z-10">
-                                <div className="grid grid-cols-3 gap-0.5">
-                                  {Array.from({ length: tile[1] }, (_, i) => (
-                                    <div key={i} className="w-1.5 h-1.5 sm:w-2 sm:h-2 bg-yellow-200 rounded-full shadow-sm"></div>
-                                  ))}
-                                </div>
-                              </div>
+                    gameState.board.map((tile, index) => (
+                      <div
+                        key={index}
+                        className={`
+                          relative transition-all duration-500 transform w-8 h-16 flex-shrink-0
+                          ${justPlacedTileIndex === index ? 'animate-bounce scale-110' : ''}
+                          ${animatingTiles.has(index) ? 'animate-pulse shadow-lg shadow-yellow-400/50' : ''}
+                        `}
+                      >
+                        <div className="w-full h-full bg-gradient-to-br from-amber-900 via-orange-800 to-amber-900 rounded-lg border-2 border-amber-700 shadow-lg flex flex-col items-center justify-center relative overflow-hidden">
+                          {/* Top half dots */}
+                          <div className="flex-1 flex items-center justify-center">
+                            <div className="grid grid-cols-3 gap-0.5">
+                              {Array.from({ length: tile[0] }, (_, i) => (
+                                <div key={i} className="w-2 h-2 bg-yellow-200 rounded-full shadow-sm"></div>
+                              ))}
                             </div>
                           </div>
-                        ))}
-                      </div>
-                    </div>
-                  ) : (
-                    <div className="absolute inset-0 flex items-center justify-center">
-                      <div className="text-center">
-                        <div className="text-yellow-400 font-bold text-lg sm:text-xl mb-2">DOMINO</div>
-                        <div className="bg-black/50 rounded-lg px-2 py-1 text-xs sm:text-sm">
-                          Papan Kosong
+                          
+                          {/* Divider */}
+                          <div className="w-full h-px bg-amber-600"></div>
+                          
+                          {/* Bottom half dots */}
+                          <div className="flex-1 flex items-center justify-center">
+                            <div className="grid grid-cols-3 gap-0.5">
+                              {Array.from({ length: tile[1] }, (_, i) => (
+                                <div key={i} className="w-2 h-2 bg-yellow-200 rounded-full shadow-sm"></div>
+                              ))}
+                            </div>
+                          </div>
                         </div>
                       </div>
+                    ))
+                  ) : (
+                    <div className="text-center text-white/70">
+                      <div className="text-sm">Papan Kosong</div>
                     </div>
                   )}
-                  
-                  {/* Boneyard Info */}
-                  <div className="absolute bottom-2 right-2 bg-black/70 rounded-lg px-2 py-1 text-xs">
-                    Boneyard: {gameState.boneyardCount}
-                  </div>
-                </div>
               </div>
 
-              {/* Player Avatars Around Table */}
+              {/* Higgs Domino Style Player Positions */}
               {gameState.players.map((player, index) => {
                 const isCurrentPlayer = player.id === playerData?.id;
                 const avatarImages = ['/images/karakterr.png', '/images/karakterr1.png', '/images/karakterr4.png', '/images/karakterr5.png'];
                 
-                // Higgs Domino style - 4 pemain positioning
+                // Higgs Domino exact positioning - clean corners
                 const positions = [
-                  { bottom: '5px', left: '50%', transform: 'translateX(-50%)' }, // Bottom (You)
-                  { top: '5px', left: '50%', transform: 'translateX(-50%)' },    // Top  
-                  { top: '50%', right: '5px', transform: 'translateY(-50%)' },   // Right
-                  { top: '50%', left: '5px', transform: 'translateY(-50%)' }     // Left
+                  { bottom: '20px', left: '20px' },     // Bottom-Left (You)
+                  { top: '20px', left: '50%', transform: 'translateX(-50%)' },      // Top-Center
+                  { bottom: '20px', right: '20px' },    // Bottom-Right  
+                  { top: '20px', right: '20px' }        // Top-Right
                 ];
                 
                 const position = positions[index] || positions[0];
@@ -1436,151 +1411,31 @@ export default function DominoGameLive({ mode, onBack }: DominoGameLiveProps) {
                     className="absolute"
                     style={position}
                   >
-                    {/* Higgs Domino Style Player Card */}
-                    <div className="flex flex-col items-center">
-                      <div className="relative">
-                        {/* Player Avatar with Higgs Style */}
-                        <div className="relative bg-gradient-to-b from-amber-400 to-orange-600 rounded-lg p-1 shadow-lg border-2 border-yellow-300">
+                    {/* Higgs Domino Player Card */}
+                    <div className="bg-gradient-to-b from-amber-400 to-orange-500 rounded-lg p-2 shadow-xl border-2 border-yellow-300">
+                      <div className="flex flex-col items-center space-y-1">
+                        {/* Avatar */}
+                        <div className="relative">
                           <img 
                             src={isCurrentPlayer ? '/images/karakterr.png' : avatarImages[index % avatarImages.length]}
-                            alt={isCurrentPlayer ? "Your Avatar" : player.name}
-                            className={`w-12 h-12 rounded-md object-cover transition-all duration-300 ${
-                              isCurrentPlayer ? 'ring-2 ring-yellow-400' : 
-                              aiThinkingStates[player.id]?.thinking ? 'ring-2 ring-orange-400 animate-pulse' :
-                              playerGestures[player.id] === 'satisfied' ? 'ring-2 ring-green-400' :
-                              'ring-1 ring-white/50'
-                            }`}
-                          style={{ 
-                            objectPosition: 'center 30%',
-                            background: isCurrentPlayer ? 
-                              'linear-gradient(135deg, #fef3c7, #f59e0b)' : 
-                              `linear-gradient(135deg, #dbeafe, ${index % 2 === 0 ? '#3b82f6' : '#8b5cf6'})`
-                          }}
-                          onError={(e) => {
-                            e.currentTarget.src = isCurrentPlayer ? "/images/female-character.png" : "/images/male-character.png";
-                          }}
-                        />
-                          {/* Turn Indicator - Higgs Style */}
+                            alt={player.name}
+                            className="w-12 h-12 rounded-lg object-cover border-2 border-white shadow-md"
+                          />
+                          {/* Turn Indicator */}
                           {(isCurrentPlayer ? gameState.isMyTurn : gameState.currentPlayer === player.id) && (
                             <div className="absolute -top-1 -right-1 w-4 h-4 bg-green-400 rounded-full border border-white animate-pulse"></div>
                           )}
-                        </div>
-                        
-                        {/* Player Name - Higgs Style */}
-                        <div className="mt-1 text-center">
-                          <div className={`text-xs font-bold px-2 py-1 rounded-lg shadow-md ${
-                            isCurrentPlayer ? 'bg-yellow-400 text-black' : 'bg-white/90 text-gray-800'
-                          }`}>
-                            {isCurrentPlayer ? 'YOU' : player.name}
+                          {/* Card Count Badge */}
+                          <div className="absolute -bottom-1 -right-1 bg-red-500 text-white text-xs font-bold rounded-full w-5 h-5 flex items-center justify-center border border-white">
+                            {isCurrentPlayer ? gameState.myHand.length : (gameState.handsCount[player.id] || 7)}
                           </div>
                         </div>
                         
-                        {/* Card Count - Higgs Style */}
-                        <div className="absolute -bottom-1 -right-1 bg-red-500 text-white text-xs font-bold rounded-full w-6 h-6 flex items-center justify-center border-2 border-white shadow-lg">
-                          {isCurrentPlayer ? gameState.myHand.length : (gameState.handsCount[player.id] || 7)}
-                        </div>
-                      </div>
-                      <div className="text-white text-center">
-                        <div className={`text-sm font-bold mb-1 ${isCurrentPlayer ? 'text-yellow-300' : 'text-blue-300'}`}>
+                        {/* Player Name */}
+                        <div className={`text-xs font-bold px-2 py-1 rounded ${
+                          isCurrentPlayer ? 'bg-yellow-300 text-black' : 'bg-white text-gray-800'
+                        }`}>
                           {isCurrentPlayer ? 'ANDA' : player.name}
-                        </div>
-                        <div className="text-xs">
-                          {/* Enhanced AI Interactive Status */}
-                          {!isCurrentPlayer && (
-                            <>
-                              {/* Brown Themed Player Actions */}
-                              {recentPlayerActions[player.id] === 'analyzing' && (
-                                <div className="bg-amber-800/90 px-2 py-1 rounded-full border border-amber-600 animate-pulse mb-1">
-                                  <span className="text-yellow-200">🎮 Cari Strategi</span>
-                                </div>
-                              )}
-                              {recentPlayerActions[player.id] === 'calculating' && (
-                                <div className="bg-orange-800/90 px-2 py-1 rounded-full border border-orange-600 animate-pulse mb-1">
-                                  <span className="text-yellow-200">⚡ Kalkulasi</span>
-                                </div>
-                              )}
-                              {recentPlayerActions[player.id] === 'thinking' && (
-                                <div className="bg-amber-900/90 px-2 py-1 rounded-full border border-amber-700 animate-pulse mb-1">
-                                  <span className="text-yellow-200">🎯 Fokus</span>
-                                </div>
-                              )}
-                              {recentPlayerActions[player.id] === 'selecting' && (
-                                <div className="bg-yellow-800/90 px-2 py-1 rounded-full border border-yellow-600 animate-bounce mb-1">
-                                  <span className="text-yellow-200">🔥 Siap Attack!</span>
-                                </div>
-                              )}
-                              {recentPlayerActions[player.id] === 'placing' && (
-                                <div className="bg-orange-900/90 px-2 py-1 rounded-full border border-orange-700 animate-pulse mb-1">
-                                  <span className="text-yellow-200">💥 Execute!</span>
-                                </div>
-                              )}
-                              {recentPlayerActions[player.id] === 'placed' && (
-                                <div className="bg-amber-700/90 px-2 py-1 rounded-full border border-amber-500 mb-1">
-                                  <span className="text-yellow-200">🚀 Perfect!</span>
-                                </div>
-                              )}
-                              {recentPlayerActions[player.id] === 'drawing' && (
-                                <div className="bg-amber-900/90 px-2 py-1 rounded-full border border-amber-700 animate-pulse mb-1">
-                                  <span className="text-yellow-200">⭐ Power Up</span>
-                                </div>
-                              )}
-                              {recentPlayerActions[player.id] === 'drew' && (
-                                <div className="bg-orange-800/90 px-2 py-1 rounded-full border border-orange-600 mb-1">
-                                  <span className="text-yellow-200">🎊 Reload!</span>
-                                </div>
-                              )}
-                              
-                              {/* Gaming Style Gestures */}
-                              {playerGestures[player.id] === 'looking-cards' && (
-                                <div className="bg-amber-800/80 px-2 py-1 rounded-full border border-amber-600 animate-pulse mb-1">
-                                  <span className="text-yellow-200">👀 Scan Hand</span>
-                                </div>
-                              )}
-                              {playerGestures[player.id] === 'studying-board' && (
-                                <div className="bg-orange-900/80 px-2 py-1 rounded-full border border-orange-700 animate-pulse mb-1">
-                                  <span className="text-yellow-200">🎯 Read Field</span>
-                                </div>
-                              )}
-                              {playerGestures[player.id] === 'deciding' && (
-                                <div className="bg-amber-900/80 px-2 py-1 rounded-full border border-amber-700 animate-pulse mb-1">
-                                  <span className="text-yellow-200">⚡ Combo Time</span>
-                                </div>
-                              )}
-                              {playerGestures[player.id] === 'satisfied' && (
-                                <div className="bg-yellow-800/80 px-2 py-1 rounded-full border border-yellow-600 animate-bounce mb-1">
-                                  <span className="text-yellow-200">🏆 Victory!</span>
-                                </div>
-                              )}
-                              {playerGestures[player.id] === 'reaching-boneyard' && (
-                                <div className="bg-amber-800/80 px-2 py-1 rounded-full border border-amber-600 animate-pulse mb-1">
-                                  <span className="text-yellow-200">🎲 Draw Card</span>
-                                </div>
-                              )}
-                              {playerGestures[player.id] === 'got-card' && (
-                                <div className="bg-orange-700/80 px-2 py-1 rounded-full border border-orange-500 animate-bounce mb-1">
-                                  <span className="text-yellow-200">✨ Bonus!</span>
-                                </div>
-                              )}
-                              
-                              {/* Brown Card Transition */}
-                              {cardTransitions[player.id]?.show && cardTransitions[player.id]?.tileData && (
-                                <div className="bg-red-900/90 px-2 py-1 rounded-full border border-red-700 animate-bounce mb-1">
-                                  <span className="text-yellow-200">
-                                    🃏 {cardTransitions[player.id].tileData![0]}-{cardTransitions[player.id].tileData![1]}
-                                  </span>
-                                </div>
-                              )}
-                            </>
-                          )}
-                          
-                          <span className={
-                            (isCurrentPlayer ? gameState.isMyTurn : gameState.currentPlayer === player.id) ? 
-                            'text-green-300 bg-green-900/70 px-2 py-1 rounded-full border border-green-500 animate-pulse' : 
-                            'text-orange-300 bg-orange-900/70 px-2 py-1 rounded-full border border-orange-500'
-                          }>
-                            {(isCurrentPlayer ? gameState.isMyTurn : gameState.currentPlayer === player.id) ? 
-                              '🎯 MAIN' : '⏳ TUNGGU'}
-                          </span>
                         </div>
                       </div>
                     </div>
@@ -1589,129 +1444,95 @@ export default function DominoGameLive({ mode, onBack }: DominoGameLiveProps) {
               })}
             </div>
 
-            {/* Turn Indicator */}
-            <div className="text-center py-2">
-              {gameState.isMyTurn ? (
-                <div className="text-yellow-400 font-bold text-lg animate-pulse">🎯 GILIRAN ANDA!</div>
-              ) : gameState.currentPlayer ? (
-                <div className="text-orange-300 font-bold text-base animate-pulse">⏳ TUNGGU - {gameState.players.find(p => p.id === gameState.currentPlayer)?.name || 'Player'} sedang bermain</div>
-              ) : (
-                <div className="text-white/50">Permainan berlangsung...</div>
-              )}
-            </div>
-          </div>
-
-          {/* Player Hand - Mobile Optimized */}
-          <div className="bg-white/10 backdrop-blur-md rounded-xl p-1 sm:p-2 border border-white/20 relative flex-shrink-0">
-            {/* Overlay saat bukan giliran */}
-            {!gameState.isMyTurn && (
-              <div className="absolute inset-0 bg-red-900/70 backdrop-blur-sm rounded-xl z-20 flex items-center justify-center border-2 border-red-500">
-                <div className="text-center text-white">
-                  <div className="text-6xl mb-3">🚫</div>
-                  <div className="font-bold text-xl mb-2">BUKAN GILIRAN ANDA</div>
-                  <div className="text-sm opacity-80">Tunggu giliran untuk bermain kartu</div>
+            {/* Bottom UI Area - Higgs Style */}
+            <div className="absolute bottom-0 left-0 right-0 p-4">
+              {/* Current Turn Indicator */}
+              {gameState.isMyTurn && (
+                <div className="text-center mb-2">
+                  <div className="bg-yellow-400 text-black font-bold px-4 py-2 rounded-lg shadow-lg animate-pulse">
+                    GILIRAN ANDA!
+                  </div>
                 </div>
-              </div>
-            )}
-            
-            <h3 className="text-white font-bold mb-1 text-xs">Kartu Anda ({gameState.myHand.length})</h3>
-            <div className="flex gap-1 justify-center items-center h-[60px] overflow-x-auto scrollbar-thin scrollbar-thumb-white/20">
-              {gameState.myHand.map((tile, index) => (
-                <div
-                  key={index}
-                  className={`
-                    relative transition-all duration-300 transform w-7 h-12 cursor-pointer hover:scale-110 hover:-translate-y-1 flex-shrink-0
-                    ${selectedTile === index ? 'scale-110 -translate-y-1 ring-2 ring-yellow-400' : ''}
-                  `}
-                  draggable={gameState.isMyTurn}
-                  onDragStart={(e) => {
-                    e.dataTransfer.setData('text/plain', index.toString());
-                    setSelectedTile(index);
-                  }}
-                  onClick={() => gameState.isMyTurn && setSelectedTile(selectedTile === index ? null : index)}
-                >
-                  <div className="w-full h-full bg-gradient-to-br from-amber-900 via-orange-800 to-amber-900 rounded-lg border-2 border-amber-700 shadow-lg flex flex-col items-center justify-center relative overflow-hidden">
-                    {/* Batik pattern background */}
-                    <div className="absolute inset-0 opacity-30" style={{
-                      backgroundImage: `url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23D2691E' fill-opacity='0.4'%3E%3Cpath d='M20 20c0 0 8-12 8-12s8 12 8 12-8 12-8 12-8-12-8-12zm0 0c0 0-8-12-8-12s-8 12-8 12 8 12 8 12 8-12 8-12z'/%3E%3C/g%3E%3C/svg%3E")`,
-                      backgroundSize: '20px 20px'
-                    }}></div>
-                    
-                    {/* Top half dots */}
-                    <div className="flex-1 flex items-center justify-center relative z-10">
-                      <div className="grid grid-cols-3 gap-0.5">
-                        {Array.from({ length: tile[0] }, (_, i) => (
-                          <div key={i} className="w-1.5 h-1.5 sm:w-2 sm:h-2 bg-yellow-200 rounded-full shadow-sm"></div>
-                        ))}
+              )}
+              
+              {/* Player Hand */}
+              <div className="flex justify-center gap-1 mb-3">
+                {gameState.myHand.map((tile, index) => (
+                  <div
+                    key={index}
+                    className={`
+                      relative transition-all duration-300 transform w-8 h-16 cursor-pointer hover:scale-105 hover:-translate-y-2 flex-shrink-0
+                      ${selectedTile === index ? 'scale-105 -translate-y-2 ring-2 ring-yellow-400' : ''}
+                    `}
+                    draggable={gameState.isMyTurn}
+                    onDragStart={(e) => {
+                      e.dataTransfer.setData('text/plain', index.toString());
+                      setSelectedTile(index);
+                    }}
+                    onClick={() => gameState.isMyTurn && setSelectedTile(selectedTile === index ? null : index)}
+                  >
+                    <div className="w-full h-full bg-gradient-to-br from-amber-900 via-orange-800 to-amber-900 rounded-lg border-2 border-amber-700 shadow-lg flex flex-col items-center justify-center">
+                      {/* Top dots */}
+                      <div className="flex-1 flex items-center justify-center">
+                        <div className="grid grid-cols-3 gap-0.5">
+                          {Array.from({ length: tile[0] }, (_, i) => (
+                            <div key={i} className="w-1.5 h-1.5 bg-yellow-200 rounded-full"></div>
+                          ))}
+                        </div>
                       </div>
-                    </div>
-                    
-                    {/* Divider */}
-                    <div className="w-full h-px bg-amber-600 relative z-10"></div>
-                    
-                    {/* Bottom half dots */}
-                    <div className="flex-1 flex items-center justify-center relative z-10">
-                      <div className="grid grid-cols-3 gap-0.5">
-                        {Array.from({ length: tile[1] }, (_, i) => (
-                          <div key={i} className="w-1.5 h-1.5 sm:w-2 sm:h-2 bg-yellow-200 rounded-full shadow-sm"></div>
-                        ))}
+                      
+                      {/* Divider */}
+                      <div className="w-full h-px bg-amber-600"></div>
+                      
+                      {/* Bottom dots */}
+                      <div className="flex-1 flex items-center justify-center">
+                        <div className="grid grid-cols-3 gap-0.5">
+                          {Array.from({ length: tile[1] }, (_, i) => (
+                            <div key={i} className="w-1.5 h-1.5 bg-yellow-200 rounded-full"></div>
+                          ))}
+                        </div>
                       </div>
                     </div>
                   </div>
-                </div>
-              ))}
-            </div>
-            
-            {/* Higgs Domino Style Action Buttons */}
-            <div className="mt-2 flex justify-center gap-2">
+                ))}
+              </div>
+              
+              {/* Action Buttons */}
               {gameState.isMyTurn && (
-                <>
-                {selectedTile !== null && gameState.board.length > 0 && (
-                  <>
-                    {/* Left Button - Higgs Style */}
+                <div className="flex justify-center gap-3">
+                  {selectedTile !== null && gameState.board.length > 0 && (
+                    <>
+                      <button
+                        onClick={() => playTile(selectedTile, 'left')}
+                        className="bg-gradient-to-b from-blue-400 to-blue-600 hover:from-blue-500 hover:to-blue-700 text-white font-bold px-6 py-3 rounded-lg shadow-xl border-2 border-blue-300 transition-all active:scale-95"
+                      >
+                        KIRI
+                      </button>
+                      <button
+                        onClick={() => playTile(selectedTile, 'right')}
+                        className="bg-gradient-to-b from-blue-400 to-blue-600 hover:from-blue-500 hover:to-blue-700 text-white font-bold px-6 py-3 rounded-lg shadow-xl border-2 border-blue-300 transition-all active:scale-95"
+                      >
+                        KANAN
+                      </button>
+                    </>
+                  )}
+                  {selectedTile !== null && gameState.board.length === 0 && (
                     <button
                       onClick={() => playTile(selectedTile, 'left')}
-                      className="bg-gradient-to-b from-blue-400 to-blue-600 hover:from-blue-500 hover:to-blue-700 text-white font-bold px-4 py-2 rounded-lg shadow-lg border-2 border-blue-300 transition-all duration-200 active:scale-95"
+                      className="bg-gradient-to-b from-green-400 to-green-600 hover:from-green-500 hover:to-green-700 text-white font-bold px-8 py-3 rounded-lg shadow-xl border-2 border-green-300 transition-all active:scale-95"
                     >
-                      KIRI
+                      LETAKKAN
                     </button>
-                    {/* Right Button - Higgs Style */}
-                    <button
-                      onClick={() => playTile(selectedTile, 'right')}
-                      className="bg-gradient-to-b from-blue-400 to-blue-600 hover:from-blue-500 hover:to-blue-700 text-white font-bold px-4 py-2 rounded-lg shadow-lg border-2 border-blue-300 transition-all duration-200 active:scale-95"
-                    >
-                      KANAN
-                    </button>
-                  </>
-                )}
-                {selectedTile !== null && gameState.board.length === 0 && (
+                  )}
                   <button
-                    onClick={() => playTile(selectedTile, 'left')}
-                    className="bg-gradient-to-b from-green-400 to-green-600 hover:from-green-500 hover:to-green-700 text-white font-bold px-6 py-2 rounded-lg shadow-lg border-2 border-green-300 transition-all duration-200 active:scale-95"
+                    onClick={drawTile}
+                    disabled={gameState.boneyardCount === 0}
+                    className="bg-gradient-to-b from-gray-500 to-gray-700 hover:from-gray-600 hover:to-gray-800 disabled:opacity-50 text-white font-bold px-6 py-3 rounded-lg shadow-xl border-2 border-gray-400 transition-all active:scale-95"
                   >
-                    LETAKKAN
+                    AMBIL ({gameState.boneyardCount})
                   </button>
-                )}
-                {/* Draw Button - Higgs Style */}
-                <button
-                  onClick={drawTile}
-                  disabled={gameState.boneyardCount === 0}
-                  className="bg-gradient-to-b from-orange-400 to-orange-600 hover:from-orange-500 hover:to-orange-700 disabled:from-gray-400 disabled:to-gray-600 text-white font-bold px-4 py-2 rounded-lg shadow-lg border-2 border-orange-300 disabled:border-gray-400 transition-all duration-200 active:scale-95 disabled:active:scale-100"
-                >
-                  AMBIL ({gameState.boneyardCount})
-                </button>
-              </>
+                </div>
               )}
-            </div>
-          </div>
-
-          {/* Game Log - Compact for Mobile */}
-          <div className="bg-white/10 backdrop-blur-md rounded-xl p-2 sm:p-3 border border-white/20 flex-shrink-0">
-            <h4 className="text-white font-bold mb-1 sm:mb-2 text-xs sm:text-sm">Log Game</h4>
-            <div className="text-white/70 text-xs space-y-0.5 sm:space-y-1 max-h-24 sm:max-h-32 overflow-y-auto scrollbar-thin scrollbar-thumb-white/20 scrollbar-track-transparent">
-              {logs.slice(-6).map((log, index) => (
-                <div key={index} className="break-words leading-relaxed">{log}</div>
-              ))}
             </div>
           </div>
         </div>
@@ -1833,10 +1654,11 @@ export default function DominoGameLive({ mode, onBack }: DominoGameLiveProps) {
               {/* Status - Compact */}
               <div className="text-center">
                 <div className="text-yellow-200 font-bold text-sm">
-                  {aiActionPopup.action === 'place' ? '🚀 Perfect!' : 
-                   aiActionPopup.action === 'draw' ? '⭐ Reload!' :
-                   aiActionPopup.action === 'victory' ? '🎉 Victory!' :
-                   aiActionPopup.action === 'waiting' ? '⏳ Waiting!' : '🚀 Perfect!'}
+                  {aiActionPopup.action === 'place' && '🚀 Perfect!'}
+                  {aiActionPopup.action === 'draw' && '⭐ Reload!'}
+                  {aiActionPopup.action === 'victory' && '🎉 Victory!'}
+                  {aiActionPopup.action === 'waiting' && '⏳ Waiting!'}
+                  {!['place', 'draw', 'victory', 'waiting'].includes(aiActionPopup.action) && '🚀 Perfect!'}
                 </div>
               </div>
             </div>
