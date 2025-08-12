@@ -153,13 +153,9 @@ export default function CleanMainMenu() {
             </div>
           </div>
 
-          {/* Center - Logo */}
+          {/* Center - Empty Space */}
           <div className="flex-1 flex justify-center">
-            <img 
-              src="/images/domino-santai-logo.png" 
-              alt="Domino Santai"
-              className="h-8 lg:h-16 object-contain drop-shadow-2xl"
-            />
+            {/* Logo removed per user request */}
           </div>
 
           {/* Right - Currency */}
