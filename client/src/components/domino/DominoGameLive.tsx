@@ -513,6 +513,14 @@ export default function DominoGameLive({ mode, onBack }: DominoGameLiveProps) {
         const isMVP = Math.random() < 0.3; // 30% chance MVP
         const rewards = calculateRewards(mode, true, isMVP);
         
+        // Show victory popup with better styling
+        setAiActionPopup({ 
+          show: true, 
+          player: { name: 'VICTORY' }, 
+          action: 'victory', 
+          card: null 
+        });
+        
         addLog('🏆 SELAMAT! Anda menang dalam permainan domino!');
         addLog(`💰 Reward: +${rewards.xp} XP`);
         addLog(`🪙 Koin: +${rewards.coins} (${rewards.sources.join(', ')})`);
@@ -1592,60 +1600,86 @@ export default function DominoGameLive({ mode, onBack }: DominoGameLiveProps) {
 
             <div className="relative z-10">
               {/* AI Player Header */}
-              <div className="text-center mb-4">
-                <div className="inline-flex items-center justify-center w-12 h-12 bg-yellow-400/20 rounded-full mb-2 border-2 border-yellow-400/30">
-                  {aiActionPopup.action === 'place' && <span className="text-yellow-200 text-2xl">🎯</span>}
-                  {aiActionPopup.action === 'draw' && <span className="text-yellow-200 text-2xl">🃏</span>}
+              <div className="text-center mb-6">
+                <div className="text-6xl mb-4">
+                  {aiActionPopup.action === 'place' ? '🎯' : 
+                   aiActionPopup.action === 'draw' ? '🃏' : 
+                   aiActionPopup.action === 'victory' ? '🏆' : '🎯'}
                 </div>
-                <h2 className="text-xl font-black text-yellow-200 mb-2 drop-shadow-lg">
+                <h2 className="text-3xl font-black text-yellow-200 mb-3 drop-shadow-lg tracking-wider">
                   {aiActionPopup.player.name.toUpperCase()}
                 </h2>
-                <p className="text-yellow-100/90 text-sm font-bold">
-                  {aiActionPopup.action === 'place' ? 'Cari Strategi!' : 'Power Up!'}
+                <p className="text-xl font-bold text-yellow-100/90 tracking-wide">
+                  {aiActionPopup.action === 'place' ? 'CARI STRATEGI!' : 
+                   aiActionPopup.action === 'draw' ? 'POWER UP!' :
+                   aiActionPopup.action === 'victory' ? 'SELAMAT!' : 'CARI STRATEGI!'}
                 </p>
               </div>
 
-              {/* Action Details */}
-              <div className="bg-black/30 backdrop-blur-sm rounded-lg p-3 mb-4 border border-yellow-400/30">
+              {/* Action Details with bigger font */}
+              <div className="bg-black/30 backdrop-blur-sm rounded-lg p-4 mb-6 border border-yellow-400/30">
                 {aiActionPopup.action === 'place' && aiActionPopup.card && (
                   <>
-                    <div className="text-yellow-100 text-xs mb-1 flex items-center">
-                      <div className="w-1.5 h-1.5 bg-yellow-400 rounded-full mr-2"></div>
-                      Kartu: {aiActionPopup.card[0]}-{aiActionPopup.card[1]}
+                    <div className="text-yellow-100 text-lg mb-3 flex items-center justify-center font-bold">
+                      <div className="w-3 h-3 bg-yellow-400 rounded-full mr-3"></div>
+                      KARTU: {aiActionPopup.card[0]}-{aiActionPopup.card[1]}
                     </div>
-                    <div className="text-yellow-100 text-xs mb-1 flex items-center">
-                      <div className="w-1.5 h-1.5 bg-yellow-400 rounded-full mr-2"></div>
-                      Aksi: Execute!
+                    <div className="text-green-300 text-xl mb-2 flex items-center justify-center font-black tracking-wider">
+                      <div className="w-3 h-3 bg-green-400 rounded-full mr-3"></div>
+                      EXECUTE!
                     </div>
                   </>
                 )}
                 {aiActionPopup.action === 'draw' && (
                   <>
-                    <div className="text-yellow-100 text-xs mb-1 flex items-center">
-                      <div className="w-1.5 h-1.5 bg-yellow-400 rounded-full mr-2"></div>
-                      No matching cards
+                    <div className="text-orange-200 text-lg mb-3 flex items-center justify-center font-bold">
+                      <div className="w-3 h-3 bg-orange-400 rounded-full mr-3"></div>
+                      NO MATCHING CARDS
                     </div>
-                    <div className="text-yellow-100 text-xs mb-1 flex items-center">
-                      <div className="w-1.5 h-1.5 bg-yellow-400 rounded-full mr-2"></div>
-                      Reload strategy!
+                    <div className="text-blue-300 text-xl mb-2 flex items-center justify-center font-black tracking-wider">
+                      <div className="w-3 h-3 bg-blue-400 rounded-full mr-3"></div>
+                      RELOAD STRATEGY!
+                    </div>
+                  </>
+                )}
+                {aiActionPopup.action === 'victory' && (
+                  <>
+                    <div className="text-yellow-100 text-2xl mb-3 flex items-center justify-center font-black tracking-widest">
+                      <div className="w-4 h-4 bg-yellow-400 rounded-full mr-3 animate-bounce"></div>
+                      ANDA MENANG!
+                    </div>
+                    <div className="text-green-300 text-lg mb-2 flex items-center justify-center font-bold">
+                      <div className="w-3 h-3 bg-green-400 rounded-full mr-3"></div>
+                      +500 XP BONUS!
                     </div>
                   </>
                 )}
               </div>
 
               {/* Character Display */}
-              <div className="flex justify-center mb-4">
+              <div className="flex justify-center mb-6">
                 <img 
                   src="/images/karakterr1.png"
                   alt={aiActionPopup.player.name}
-                  className="w-16 h-20 object-contain drop-shadow-lg rounded-full border-2 border-yellow-400/50"
+                  className="w-20 h-24 object-contain drop-shadow-2xl rounded-full border-4 border-yellow-400/70 bg-yellow-400/20"
                 />
               </div>
 
-              {/* Status */}
+              {/* Status with bigger font */}
               <div className="text-center">
-                <div className="text-yellow-200 font-bold text-sm">
-                  {aiActionPopup.action === 'place' ? '🚀 Perfect!' : '⭐ Reload!'}
+                <div className="text-yellow-200 font-black text-2xl tracking-widest animate-pulse">
+                  {aiActionPopup.action === 'place' ? '🚀 PERFECT!' : 
+                   aiActionPopup.action === 'draw' ? '⭐ RELOAD!' :
+                   aiActionPopup.action === 'victory' ? '🎉 VICTORY!' : '🚀 PERFECT!'}
+                </div>
+              </div>
+
+              {/* Indonesian Decoration */}
+              <div className="text-center mt-4 text-yellow-100/60">
+                <div className="flex items-center justify-center gap-2 text-sm">
+                  <span>🇮🇩</span>
+                  <span className="font-bold">Dobel Domino</span>
+                  <span>🇮🇩</span>
                 </div>
               </div>
             </div>
