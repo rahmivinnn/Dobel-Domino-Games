@@ -1,0 +1,178 @@
+const socket = io();
+let myId = null;
+let myName = null;
+let currentRoom = null;
+let myHand = [];
+let currentMode = null;
+
+function tileStr(t) { return `${t[0]}-${t[1]}`; }
+
+const login = document.getElementById('login');
+const nameInput = document.getElementById('name');
+const btnLogin = document.getElementById('btnLogin');
+const profile = document.getElementById('profile');
+const profileInfo = document.getElementById('profileInfo');
+const btnJoinPractice = document.getElementById('btnJoinPractice');
+const btnJoinCasual = document.getElementById('btnJoinCasual');
+const btnJoinRanked = document.getElementById('btnJoinRanked');
+const btnJoinTournament = document.getElementById('btnJoinTournament');
+const btnJoinElite = document.getElementById('btnJoinElite');
+const btnLeaderboard = document.getElementById('btnLeaderboard');
+const lobby = document.getElementById('lobby');
+const btnLeave = document.getElementById('btnLeave');
+const game = document.getElementById('game');
+const boardEl = document.getElementById('board');
+const handEl = document.getElementById('hand');
+const btnDraw = document.getElementById('btnDraw');
+const btnPass = document.getElementById('btnPass');
+const infoEl = document.getElementById('info');
+const logEl = document.getElementById('log');
+const status = document.getElementById('status');
+const leaderboard = document.getElementById('leaderboard');
+const leaderboardList = document.getElementById('leaderboardList');
+const btnBack = document.getElementById('btnBack');
+
+btnLogin.onclick = () => {
+  myName = nameInput.value || `Player_${Math.floor(Math.random() * 999)}`;
+  socket.emit('login', { name: myName }, (res) => {
+    if (res.ok) {
+      myId = res.id;
+      myName = res.name;
+      nameInput.disabled = true;
+      btnLogin.disabled = true;
+      login.classList.add('hidden');
+      profile.classList.remove('hidden');
+      profileInfo.innerText = `Name: ${res.name} | Level: ${res.level} | XP: ${res.xp} | Rank: ${res.rankTier} (${res.rankPoints}) | Coins: ${res.coins} | Gems: ${res.gems}`;
+      log(`Logged in as ${myName}`);
+    }
+  });
+};
+
+btnJoinPractice.onclick = () => {
+  currentMode = 'practice';
+  socket.emit('joinQueue', { mode: 'practice' }, (res) => {
+    if (res.ok) {
+      if (res.started) {
+        log('Practice mode started directly!');
+      } else {
+        profile.classList.add('hidden');
+        lobby.classList.remove('hidden');
+        status.innerText = 'Joined practice — starting...';
+      }
+    } else {
+      alert(res.err);
+    }
+  });
+};
+
+btnJoinCasual.onclick = () => {
+  currentMode = 'casual';
+  socket.emit('joinQueue', { mode: 'casual' }, (res) => {
+    if (res.ok) {
+      profile.classList.add('hidden');
+      lobby.classList.remove('hidden');
+      status.innerText = 'Joined casual queue — menunggu pemain...';
+    } else {
+      alert(res.err);
+    }
+  });
+};
+
+btnJoinRanked.onclick = () => {
+  currentMode = 'ranked';
+  socket.emit('joinQueue', { mode: 'ranked' }, (res) => {
+    if (res.ok) {
+      profile.classList.add('hidden');
+      lobby.classList.remove('hidden');
+      status.innerText = 'Joined ranked queue — menunggu pemain...';
+    } else {
+      alert(res.err);
+    }
+  });
+};
+
+btnJoinTournament.onclick = () => {
+  currentMode = 'tournament';
+  socket.emit('joinQueue', { mode: 'tournament' }, (res) => {
+    if (res.ok) {
+      profile.classList.add('hidden');
+      lobby.classList.remove('hidden');
+      status.innerText = 'Joined tournament queue — menunggu pemain...';
+    } else {
+      alert(res.err);
+    }
+  });
+};
+
+btnJoinElite.onclick = () => {
+  currentMode = 'elite_tournament';
+  socket.emit('joinQueue', { mode: 'elite_tournament' }, (res) => {
+    if (res.ok) {
+      profile.classList.add('hidden');
+      lobby.classList.remove('hidden');
+      status.innerText = 'Joined elite tournament queue — menunggu pemain...';
+    } else {
+      alert(res.err);
+    }
+  });
+};
+
+btnLeaderboard.onclick = () => {
+  profile.classList.add('hidden');
+  leaderboard.classList.remove('hidden');
+  socket.emit('getLeaderboard', {}, (res) => {
+    leaderboardList.innerHTML = res.leaderboard.map((p, i) => `<div class="leaderboard-entry">${i + 1}. ${p.name}: ${p.rankPoints}</div>`).join('');
+  });
+};
+
+btnBack.onclick = () => {
+  leaderboard.classList.add('hidden');
+  profile.classList.remove('hidden');
+};
+
+btnLeave.onclick = () => {
+  socket.emit('leaveQueue', { mode: currentMode }, (res) => {
+    status.innerText = 'Left queue';
+    lobby.classList.add('hidden');
+    profile.classList.remove('hidden');
+  });
+};
+
+socket.on('startGame', (data) => {
+  currentRoom = data.roomId;
+  game.classList.remove('hidden');
+  lobby.classList.add('hidden');
+  myHand = [];
+  renderBoard(data.board || []);
+  infoEl.innerText = `Room: ${data.roomId} | Current: ${data.currentPlayer}`;
+  log('Game started. Waiting for your tiles...');
+});
+
+socket.on('update', (data) => {
+  if (data.board) renderBoard(data.board);
+  if (data.action === 'draw' && data.playerId === myId) {
+  } else if (data.action === 'afk') {
+    log(`${data.playerId} is AFK`);
+  }
+  log(`Event: ${data.action || 'update'} by ${data.playerId || ''}`);
+});
+
+socket.on('turn', (data) => {
+  infoEl.innerText = `Room: ${currentRoom} | Current: ${data.currentPlayer}`;
+  btnDraw.disabled = btnPass.disabled = data.currentPlayer !== myId;
+});
+
+socket.on('gameOver', (data) => {
+  log(`Game Over. Winner: ${data.winner}`);
+  const myRewards = data.rewards.find(r => r.id === myId);
+  profileInfo.innerText = `Name: ${myRewards.name} | Level: ${myRewards.level} | XP: ${myRewards.xp} | Rank: ${myRewards.rankTier} (${myRewards.rankPoints}) | Coins: ${myRewards.coins} | Gems: ${myRewards.gems}`;
+  infoEl.innerText = `Winner: ${data.winner}`;
+  game.classList.add('hidden');
+  profile.classList.remove('hidden');
+  currentRoom = null;
+});
+
+btnDraw.onclick = () => {
+  if (!currentRoom) return;
+  socket.emit('drawTile', { roomId: currentRoom }, (res) => {
+    if (res.ok && res.tile

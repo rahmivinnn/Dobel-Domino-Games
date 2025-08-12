@@ -3,14 +3,31 @@ import UnityButton from "../ui/UnityButton";
 import { Play, Trophy, Gift, Settings, Star, Coins, Gem, Users, Clock, Zap } from "lucide-react";
 import { usePlayerData } from "../../lib/stores/usePlayerData";
 import PlayerProfile from "./PlayerProfile";
+import DominoGameLive from "../domino/DominoGameLive";
 
 export default function CleanMainMenu() {
   const { profile } = usePlayerData();
   const [showProfile, setShowProfile] = useState(false);
+  const [currentGameMode, setCurrentGameMode] = useState<string | null>(null);
 
-  const handleNewGame = () => {
-    alert("Game baru akan dibuat! Siap untuk permainan yang seru!");
+  const handleGameMode = (mode: 'casual' | 'ranked' | 'tournament' | 'training') => {
+    console.log(`Starting ${mode} mode...`);
+    setCurrentGameMode(mode);
   };
+
+  const handleBackToMenu = () => {
+    setCurrentGameMode(null);
+  };
+
+  // Show game component if mode is selected
+  if (currentGameMode) {
+    return (
+      <DominoGameLive 
+        mode={currentGameMode as 'casual' | 'ranked' | 'tournament' | 'training'} 
+        onBack={handleBackToMenu} 
+      />
+    );
+  }
 
   return (
     <div 
@@ -170,59 +187,59 @@ export default function CleanMainMenu() {
 
             {/* Game Mode Selection - New Game Types */}
             <div className="grid grid-cols-2 gap-4 mb-6">
-              {/* Mode Kasual - New Game Type */}
+              {/* Mode Kasual - Live Domino */}
               <div 
                 className="bg-white/5 backdrop-blur-md rounded-xl p-4 border border-white/10 cursor-pointer hover:bg-white/10 transition-colors"
-                onClick={handleNewGame}
+                onClick={() => handleGameMode('casual')}
               >
                 <div className="text-center">
                   <div className="w-14 h-14 rounded-lg flex items-center justify-center mx-auto mb-3 shadow-md">
                     <img src="/images/pairing-icon.png" alt="Casual Mode" className="w-12 h-12 object-contain" />
                   </div>
                   <h3 className="text-base font-bold text-white mb-2">Mode Kasual</h3>
-                  <p className="text-orange-400 text-sm mb-3">Game Baru</p>
+                  <p className="text-green-400 text-sm mb-3">Live Domino</p>
                 </div>
               </div>
 
-              {/* Tournament - New Game Type */}
+              {/* Tournament - Live Domino */}
               <div 
                 className="bg-white/5 backdrop-blur-md rounded-xl p-4 border border-white/10 cursor-pointer hover:bg-white/10 transition-colors"
-                onClick={handleNewGame}
+                onClick={() => handleGameMode('tournament')}
               >
                 <div className="text-center">
                   <div className="w-14 h-14 rounded-lg flex items-center justify-center mx-auto mb-3 shadow-md">
                     <img src="/images/tournament-icon.png" alt="Tournament" className="w-12 h-12 object-contain" />
                   </div>
                   <h3 className="text-base font-bold text-white mb-2">Tournament</h3>
-                  <p className="text-orange-400 text-sm mb-3">Game Baru</p>
+                  <p className="text-green-400 text-sm mb-3">Live Domino</p>
                 </div>
               </div>
 
-              {/* Ranked Match - New Game Type */}
+              {/* Ranked Match - Live Domino */}
               <div 
                 className="bg-white/5 backdrop-blur-md rounded-xl p-4 border border-white/10 cursor-pointer hover:bg-white/10 transition-colors"
-                onClick={handleNewGame}
+                onClick={() => handleGameMode('ranked')}
               >
                 <div className="text-center">
                   <div className="w-14 h-14 rounded-lg flex items-center justify-center mx-auto mb-3 shadow-md">
                     <img src="/images/ranked-icon.png" alt="Ranked Match" className="w-12 h-12 object-contain" />
                   </div>
                   <h3 className="text-base font-bold text-white mb-2">Ranked Match</h3>
-                  <p className="text-orange-400 text-sm mb-3">Game Baru</p>
+                  <p className="text-green-400 text-sm mb-3">Live Domino</p>
                 </div>
               </div>
 
-              {/* Training - New Game Type */}
+              {/* Training - Live Domino */}
               <div 
                 className="bg-white/5 backdrop-blur-md rounded-xl p-4 border border-white/10 cursor-pointer hover:bg-white/10 transition-colors"
-                onClick={handleNewGame}
+                onClick={() => handleGameMode('training')}
               >
                 <div className="text-center">
                   <div className="w-14 h-14 rounded-lg flex items-center justify-center mx-auto mb-3 shadow-md">
                     <img src="/images/training-icon.png" alt="Training" className="w-12 h-12 object-contain" />
                   </div>
                   <h3 className="text-base font-bold text-white mb-2">Training</h3>
-                  <p className="text-orange-400 text-sm mb-3">Game Baru</p>
+                  <p className="text-green-400 text-sm mb-3">Live Domino</p>
                 </div>
               </div>
             </div>

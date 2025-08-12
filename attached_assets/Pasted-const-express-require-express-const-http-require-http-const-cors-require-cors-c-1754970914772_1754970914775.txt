@@ -1,0 +1,135 @@
+const express = require('express');
+const http = require('http');
+const cors = require('cors');
+const { Server } = require('socket.io');
+
+const app = express();
+app.use(cors());
+app.use(express.static('public'));
+
+const server = http.createServer(app);
+const io = new Server(server, { cors: { origin: '*' } });
+
+const PORT = process.env.PORT || 3000;
+
+// -------------------- Player Data --------------------
+const players = {}; // id -> {name, xp, level, rankPoints, rankTier, coins, gems}
+const leaderboards = { ranked: [] }; // top 100 by rankPoints
+const seasonDuration = 30 * 24 * 60 * 60 * 1000; // 30 days
+let seasonEnd = Date.now() + seasonDuration;
+
+const tiers = [
+  { name: 'Bronze', min: 0, max: 499 },
+  { name: 'Silver', min: 500, max: 999 },
+  { name: 'Gold', min: 1000, max: 1499 },
+  { name: 'Platinum', min: 1500, max: 1999 },
+  { name: 'Diamond', min: 2000, max: 2499 },
+  { name: 'Master', min: 2500, max: 2999 },
+  { name: 'Legend', min: 3000, max: Infinity },
+];
+
+function getTier(rankPoints) {
+  return tiers.find(t => rankPoints >= t.min && rankPoints <= t.max).name;
+}
+
+function updateLeaderboard() {
+  leaderboards.ranked = Object.entries(players)
+    .map(([id, p]) => ({ id, name: p.name, rankPoints: p.rankPoints }))
+    .sort((a, b) => b.rankPoints - a.rankPoints)
+    .slice(0, 100);
+}
+
+// -------------------- Domino Engine Helpers --------------------
+function generateFullSet(maxDouble = 6) {
+  const tiles = [];
+  for (let a = 0; a <= maxDouble; a++) {
+    for (let b = a; b <= maxDouble; b++) {
+      tiles.push([a, b]);
+    }
+  }
+  return tiles;
+}
+
+function shuffle(array) {
+  for (let i = array.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [array[i], array[j]] = [array[j], array[i]];
+  }
+  return array;
+}
+
+function tileToStr(t) { return `${t[0]}-${t[1]}`; }
+
+function tileFits(tile, endValue) {
+  return tile[0] === endValue || tile[1] === endValue;
+}
+
+function orientTile(tile, endValue) {
+  if (tile[1] === endValue) return [tile[1], tile[0]];
+  return tile;
+}
+
+// -------------------- Game State --------------------
+let waitingQueues = { casual: [], ranked: [], tournament: [], elite_tournament: [] };
+let rooms = {};
+
+function createRoom(players, mode = 'casual') {
+  const id = `room_${Date.now()}_${Math.floor(Math.random() * 1000)}`;
+  let deck = shuffle(generateFullSet(6));
+  const handSize = 7;
+  const hands = {};
+  const tilesPlayed = {};
+  players.forEach(p => {
+    hands[p.id] = deck.splice(0, handSize);
+    tilesPlayed[p.id] = 0;
+  });
+
+  const room = {
+    id,
+    mode,
+    players: players.map(p => ({ id: p.id, name: p.name })),
+    hands,
+    tilesPlayed,
+    deck,
+    board: [],
+    currentIndex: 0,
+    startedAt: Date.now(),
+    lastActionAt: Date.now(),
+    finished: false,
+    afkFlags: {},
+  };
+
+  rooms[id] = room;
+  return room;
+}
+
+function findValidPlays(hand, board) {
+  if (board.length === 0) return hand.slice();
+  const left = board[0][0];
+  const right = board[board.length - 1][1];
+  return hand.filter(t => tileFits(t, left) || tileFits(t, right));
+}
+
+// -------------------- Reward Logic --------------------
+function applyRewards(room) {
+  const winner = room.players.find(p => (room.hands[p.id] || []).length === 0);
+  const mvp = Object.entries(room.tilesPlayed).reduce((a, b) => a[1] > b[1] ? a : b)[0];
+  let multiplier = room.mode === 'practice' ? 0 : room.mode === 'tournament' ? 2 : room.mode === 'elite_tournament' ? 3 : 1;
+
+  room.players.forEach(p => {
+    const player = players[p.id];
+    if (!player || p.id.startsWith('bot_')) return;
+    let xpGain = 0, coinGain = 0, rankGain = 0;
+    if (room.mode === 'casual' || room.mode === 'tournament' || room.mode === 'elite_tournament') {
+      if (p.id === winner?.id) {
+        xpGain += 100 * multiplier;
+        coinGain += 500 * multiplier;
+      } else {
+        xpGain += 30 * multiplier;
+        coinGain += 150 * multiplier;
+      }
+      if (p.id === mvp) {
+        xpGain += 50 * multiplier;
+        coinGain += 200 * multiplier;
+      }
+    } else if (room
