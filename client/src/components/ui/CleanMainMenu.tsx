@@ -230,64 +230,18 @@ export default function CleanMainMenu() {
             <div className="bg-gradient-to-br from-gray-800 via-gray-900 to-black rounded-xl p-2 shadow-xl border-2 border-gray-700">
               {/* TV Screen - Smaller */}
               <div className="bg-black rounded-lg p-1 shadow-inner border border-gray-600">
-                {/* TV Content - Proper DOMINO SANTAI Display */}
-                <div className="relative rounded" style={{ width: '180px', height: '120px', background: 'linear-gradient(135deg, #8B4513 0%, #CD853F 30%, #DEB887 70%, #F4A460 100%)' }}>
-                  {/* Background Pattern */}
-                  <div className="absolute inset-0 opacity-20" style={{
-                    backgroundImage: 'repeating-linear-gradient(45deg, transparent, transparent 8px, rgba(139, 69, 19, 0.3) 8px, rgba(139, 69, 19, 0.3) 16px)'
-                  }}></div>
-                  
-                  {/* Main Logo Panel */}
-                  <div className="absolute top-2 left-2 right-2 bg-gradient-to-br from-amber-700 to-orange-800 rounded-lg p-2 shadow-lg border-2 border-yellow-400">
-                    {/* Domino Tiles Grid */}
-                    <div className="grid grid-cols-2 gap-1 mb-2">
-                      <div className="bg-amber-900 rounded p-1 flex flex-col">
-                        <div className="flex justify-between">
-                          <div className="w-1 h-1 bg-white rounded-full"></div>
-                          <div className="w-1 h-1 bg-white rounded-full"></div>
-                        </div>
-                        <div className="w-full h-px bg-amber-700 my-1"></div>
-                        <div className="flex justify-between">
-                          <div className="w-1 h-1 bg-white rounded-full"></div>
-                          <div className="w-1 h-1 bg-white rounded-full"></div>
-                        </div>
-                      </div>
-                      <div className="bg-amber-900 rounded p-1 flex flex-col">
-                        <div className="flex justify-center">
-                          <div className="w-1 h-1 bg-white rounded-full"></div>
-                        </div>
-                        <div className="w-full h-px bg-amber-700 my-1"></div>
-                        <div className="flex justify-between">
-                          <div className="w-1 h-1 bg-white rounded-full"></div>
-                          <div className="w-1 h-1 bg-white rounded-full"></div>
-                          <div className="w-1 h-1 bg-white rounded-full"></div>
-                        </div>
-                      </div>
-                    </div>
-                    
-                    {/* Title Text */}
-                    <div className="bg-gradient-to-r from-red-700 to-red-800 rounded px-2 py-1">
-                      <div className="text-yellow-300 font-bold text-xs text-center leading-none">
-                        DOMINO SANTAI
-                      </div>
-                    </div>
-                  </div>
-                  
-                  {/* Character */}
-                  <div className="absolute bottom-0 right-1">
-                    <img 
-                      src="/images/female-character.png"
-                      alt="Game Host"
-                      className="w-12 h-16 object-contain"
-                    />
-                  </div>
-                  
-                  {/* Live Indicator */}
-                  <div className="absolute top-1 right-1 bg-red-600 rounded px-1 py-0.5 flex items-center">
-                    <div className="w-1 h-1 bg-white rounded-full animate-pulse mr-1"></div>
-                    <span className="text-white text-xs font-bold">LIVE</span>
-                  </div>
-                </div>
+                {/* TV Content - Use Actual Image */}
+                <img 
+                  src="/attached_assets/ChatGPT Image Aug 12, 2025, 01_16_02 PM_1754982835539.png"
+                  alt="Domino Santai TV Display"
+                  className="w-full h-full object-cover rounded"
+                  style={{ 
+                    width: '180px', 
+                    height: '120px',
+                    objectFit: 'cover',
+                    objectPosition: 'center'
+                  }}
+                />
               </div>
               
               {/* TV Stand - Smaller */}
