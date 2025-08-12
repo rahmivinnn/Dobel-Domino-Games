@@ -1341,7 +1341,7 @@ export default function DominoGameLive({ mode, onBack }: DominoGameLiveProps) {
             </div>
             
             {/* Expanded Players Table */}
-            <div className="relative bg-black/30 rounded-2xl p-2 min-h-[320px] sm:min-h-[380px] flex-1">
+            <div data-game-area className="relative bg-black/30 rounded-2xl p-2 min-h-[320px] sm:min-h-[380px] flex-1">
               {/* Center Table Area with Board */}
               <div className="absolute inset-2 sm:inset-4 lg:inset-8 bg-gradient-to-br from-green-800 via-green-700 to-green-900 rounded-full shadow-2xl border-2 sm:border-4 lg:border-8 border-amber-600 flex items-center justify-center">
                 <div className="text-center text-white relative w-full h-full">
@@ -1649,8 +1649,23 @@ export default function DominoGameLive({ mode, onBack }: DominoGameLiveProps) {
             </div>
             
             {/* Action Buttons */}
-            {gameState.isMyTurn && (
-              <div className="mt-4 flex justify-center space-x-4">
+            <div className="mt-3 flex justify-center space-x-2 flex-wrap gap-2">
+              {/* Focus to Game Button - Always visible */}
+              <UnityButton
+                onClick={() => {
+                  const gameArea = document.querySelector('[data-game-area]');
+                  if (gameArea) {
+                    gameArea.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                  }
+                }}
+                size="sm"
+                className="bg-purple-600/80 hover:bg-purple-700 border border-purple-400/50"
+              >
+                🎯 Focus Game
+              </UnityButton>
+              
+              {gameState.isMyTurn && (
+                <>
                 {selectedTile !== null && gameState.board.length > 0 && (
                   <>
                     <UnityButton
@@ -1686,8 +1701,9 @@ export default function DominoGameLive({ mode, onBack }: DominoGameLiveProps) {
                 >
                   Ambil Kartu ({gameState.boneyardCount})
                 </UnityButton>
-              </div>
-            )}
+              </>
+              )}
+            </div>
           </div>
 
           {/* Game Log */}
