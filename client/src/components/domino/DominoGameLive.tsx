@@ -791,24 +791,74 @@ export default function DominoGameLive({ mode, onBack }: DominoGameLiveProps) {
               </div>
             </div>
             
-            {/* Players Info */}
-            <div className="flex justify-between items-center mb-4">
-              <div className="flex space-x-4">
-                {gameState.players.map((player, index) => (
-                  <div
-                    key={player.id}
-                    className={`px-3 py-2 rounded-lg text-sm font-medium ${
-                      player.id === gameState.currentPlayer
-                        ? 'bg-yellow-500 text-black'
-                        : 'bg-white/20 text-white'
-                    }`}
-                  >
-                    {player.name.substring(0, 8)} ({gameState.handsCount[player.id] || 0} kartu)
+            {/* Players Avatar Section - Higgs Style */}
+            <div className="bg-black/30 rounded-lg p-4 mb-4">
+              <div className="flex justify-between items-center">
+                {/* Player Avatar */}
+                <div className="flex items-center gap-3">
+                  <div className="relative">
+                    <img 
+                      src="/images/karakterr.png" 
+                      alt="Your Avatar"
+                      className="w-14 h-14 rounded-full border-3 border-yellow-400 object-cover shadow-lg"
+                      style={{ 
+                        objectPosition: 'center 20%',
+                        background: 'linear-gradient(135deg, #fef3c7, #f59e0b)'
+                      }}
+                    />
+                    {gameState.isMyTurn && (
+                      <div className="absolute -top-1 -right-1 w-5 h-5 bg-green-500 rounded-full border-2 border-white animate-pulse flex items-center justify-center">
+                        <span className="text-xs text-white font-bold">!</span>
+                      </div>
+                    )}
+                    <div className="absolute -bottom-2 left-1/2 transform -translate-x-1/2 bg-yellow-500 text-black text-xs px-2 py-0.5 rounded-full font-bold">
+                      {gameState.myHand.length}
+                    </div>
                   </div>
-                ))}
-              </div>
-              <div className="text-white text-sm">
-                Boneyard: {gameState.boneyardCount} kartu
+                  <div className="text-white">
+                    <div className="text-sm font-bold">Anda</div>
+                    <div className="text-xs text-green-400">
+                      {gameState.isMyTurn ? '🎯 Giliran Anda!' : '⏳ Tunggu...'}
+                    </div>
+                  </div>
+                </div>
+
+                {/* VS Text */}
+                <div className="text-center">
+                  <div className="text-yellow-400 font-bold text-xl">VS</div>
+                  <div className="text-xs text-gray-400 mt-1">
+                    Boneyard: {gameState.boneyardCount}
+                  </div>
+                </div>
+
+                {/* Opponent Avatar */}
+                <div className="flex items-center gap-3">
+                  <div className="text-white text-right">
+                    <div className="text-sm font-bold">Lawan</div>
+                    <div className="text-xs text-blue-400">
+                      {!gameState.isMyTurn && gameState.gameStarted ? '🤔 Berpikir...' : '😴 Idle'}
+                    </div>
+                  </div>
+                  <div className="relative">
+                    <img 
+                      src="/images/karakterr4.png" 
+                      alt="Opponent Avatar"
+                      className="w-14 h-14 rounded-full border-3 border-blue-400 object-cover shadow-lg"
+                      style={{ 
+                        objectPosition: 'center 20%',
+                        background: 'linear-gradient(135deg, #dbeafe, #3b82f6)'
+                      }}
+                    />
+                    {!gameState.isMyTurn && gameState.gameStarted && (
+                      <div className="absolute -top-1 -right-1 w-5 h-5 bg-blue-500 rounded-full border-2 border-white animate-spin flex items-center justify-center">
+                        <span className="text-xs text-white font-bold">🔄</span>
+                      </div>
+                    )}
+                    <div className="absolute -bottom-2 left-1/2 transform -translate-x-1/2 bg-blue-500 text-white text-xs px-2 py-0.5 rounded-full font-bold">
+                      {Object.values(gameState.handsCount).filter((count, i) => Object.keys(gameState.handsCount)[i] !== playerData?.id)[0] || 0}
+                    </div>
+                  </div>
+                </div>
               </div>
             </div>
 
