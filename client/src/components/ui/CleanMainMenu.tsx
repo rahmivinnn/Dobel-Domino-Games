@@ -102,7 +102,8 @@ export default function CleanMainMenu() {
         backgroundPosition: 'center',
         backgroundRepeat: 'no-repeat',
         minWidth: '1600px',
-        aspectRatio: '1600/720'
+        minHeight: '720px',
+        maxHeight: '100vh'
       }}
     >
 
@@ -159,36 +160,36 @@ export default function CleanMainMenu() {
         </div>
       </div>
 
-      {/* Main Content - Mobile Landscape Layout */}
-      <div className="flex min-h-screen p-2 lg:p-4 pt-16 lg:pt-20">
+      {/* Main Content - Ultra Mobile Fit */}
+      <div className="flex h-screen p-1 lg:p-4 pt-12 lg:pt-20">
         
-        {/* Left Side - Domino Preview - Mobile Compact */}
-        <div className="w-32 lg:w-64 flex items-center justify-start pl-1 lg:pl-2">
+        {/* Left Side - Ultra Compact */}
+        <div className="w-20 lg:w-64 flex items-center justify-start pl-1 lg:pl-2">
           <div className="relative flex items-center gap-2 lg:gap-3">
             {/* Domino Preview - Realistic Style */}
             <div className="relative">
-              {/* Wooden Table Base */}
-              <div className="bg-gradient-to-br from-amber-700 to-amber-900 rounded-xl lg:rounded-2xl p-2 lg:p-4 border-2 lg:border-4 shadow-2xl" style={{ borderColor: '#8B4513' }}>
-                <div className="text-center mb-2 lg:mb-3">
-                  <h3 className="text-amber-100 font-bold text-sm lg:text-base mb-1 lg:mb-2 drop-shadow-lg">Live Domino</h3>
+              {/* Wooden Table Base - Ultra Compact */}
+              <div className="bg-gradient-to-br from-amber-700 to-amber-900 rounded-lg lg:rounded-2xl p-1 lg:p-4 border lg:border-4 shadow-2xl" style={{ borderColor: '#8B4513' }}>
+                <div className="text-center mb-1 lg:mb-3">
+                  <h3 className="text-amber-100 font-bold text-xs lg:text-base mb-0 lg:mb-2 drop-shadow-lg">Live</h3>
                 </div>
                 
-                {/* Green Felt Table */}
-                <div className="bg-gradient-to-br from-green-700 via-green-800 to-green-900 rounded-lg lg:rounded-xl p-2 lg:p-4 relative overflow-hidden shadow-inner border-2 border-green-600">
+                {/* Green Felt Table - Ultra Compact */}
+                <div className="bg-gradient-to-br from-green-700 via-green-800 to-green-900 rounded-lg lg:rounded-xl p-1 lg:p-4 relative overflow-hidden shadow-inner border border-green-600">
                   {/* Felt texture overlay */}
                   <div className="absolute inset-0 opacity-30" style={{
                     backgroundImage: `repeating-radial-gradient(circle at 0 0, transparent 0, rgba(34, 197, 94, 0.1) 2px, transparent 4px)`
                   }}></div>
                   
-                  {/* Authentic Indonesian Batik Domino Chain Layout */}
+                  {/* Authentic Indonesian Batik Domino Chain Layout - Compact */}
                   <div className="relative">
-                    {/* Center domino line */}
-                    <div className="flex items-center justify-center space-x-1 mb-2">
-                      {/* Batik Domino Cards - No Dots */}
+                    {/* Center domino line - Ultra Small */}
+                    <div className="flex items-center justify-center space-x-0 lg:space-x-1 mb-1 lg:mb-2">
+                      {/* Batik Domino Cards - Tiny for Mobile */}
                       {[0, 1, 2].map((i) => (
                         <div 
                           key={i}
-                          className={`w-8 h-12 ${i === 0 ? 'transform rotate-3' : i === 2 ? 'transform -rotate-2' : ''}`}
+                          className={`w-3 lg:w-8 h-5 lg:h-12 ${i === 0 ? 'transform rotate-3' : i === 2 ? 'transform -rotate-2' : ''}`}
                         >
                           <img 
                             src="/images/batik-domino-card.png"
@@ -199,8 +200,8 @@ export default function CleanMainMenu() {
                       ))}
                     </div>
 
-                    {/* Player's hand preview */}
-                    <div className="flex items-center justify-center space-x-1 mt-3">
+                    {/* Player's hand preview - Hidden on mobile */}
+                    <div className="hidden lg:flex items-center justify-center space-x-1 mt-3">
                       <div className="text-xs text-green-200 opacity-75">Your Hand:</div>
                       {/* Mini dominos */}
                       {[1,2,3,4].map((i) => (
@@ -216,8 +217,8 @@ export default function CleanMainMenu() {
               </div>
             </div>
             
-            {/* Character on the Right */}
-            <div className="relative">
+            {/* Character on the Right - Hidden on mobile */}
+            <div className="relative hidden lg:block">
               <img 
                 src="/images/character-brown-female.png"
                 alt="Character"
@@ -231,13 +232,13 @@ export default function CleanMainMenu() {
           </div>
         </div>
 
-        {/* Center - Game Options - Optimized for mobile landscape */}
-        <div className="flex-1 flex flex-col justify-center items-center px-4 lg:px-16">
-          <div className="w-full max-w-lg mx-auto lg:ml-16">
-            {/* Game Title - Ultra Compact for Mobile */}
-            <div className="mb-2 lg:mb-4 text-center">
+        {/* Center - Ultra Compact Mobile */}
+        <div className="flex-1 flex flex-col justify-center items-center px-2 lg:px-16">
+          <div className="w-full max-w-md lg:max-w-lg mx-auto lg:ml-16">
+            {/* Game Title - Minimal Mobile */}
+            <div className="mb-1 lg:mb-4 text-center">
               <h1 
-                className="text-2xl lg:text-6xl font-black mb-1 lg:mb-2 tracking-wider text-white"
+                className="text-xl lg:text-6xl font-black mb-0 lg:mb-2 tracking-wider text-white"
                 style={{
                   fontFamily: 'Impact, Arial Black, sans-serif',
                   textShadow: '4px 4px 8px rgba(0,0,0,0.8)'
@@ -252,71 +253,71 @@ export default function CleanMainMenu() {
 
 
 
-            {/* Game Mode Selection - Ultra Compact Mobile */}
-            <div className="grid grid-cols-2 gap-2 lg:gap-4 mb-2 lg:mb-6">
-              {/* Mode Kasual - Mobile Compact */}
+            {/* Game Mode Selection - Perfect Mobile Fit */}
+            <div className="grid grid-cols-2 gap-1 lg:gap-4 mb-1 lg:mb-6">
+              {/* Mode Kasual - Ultra Compact */}
               <div 
-                className="bg-white/20 backdrop-blur-md rounded-lg lg:rounded-xl p-2 lg:p-3 border border-orange-400/50 cursor-pointer hover:bg-white/30 transition-colors shadow-xl"
+                className="bg-white/20 backdrop-blur-md rounded-lg lg:rounded-xl p-1 lg:p-3 border border-orange-400/50 cursor-pointer hover:bg-white/30 transition-colors shadow-xl"
                 onClick={() => handleGameMode('casual')}
               >
                 <div className="text-center">
-                  <div className="w-8 lg:w-14 h-8 lg:h-14 rounded-lg flex items-center justify-center mx-auto mb-1 lg:mb-3 shadow-md">
-                    <img src="/images/pairing-icon.png" alt="Casual Mode" className="w-6 lg:w-12 h-6 lg:h-12 object-contain" />
+                  <div className="w-6 lg:w-14 h-6 lg:h-14 rounded-lg flex items-center justify-center mx-auto mb-1 lg:mb-3 shadow-md">
+                    <img src="/images/pairing-icon.png" alt="Casual Mode" className="w-4 lg:w-12 h-4 lg:h-12 object-contain" />
                   </div>
-                  <h3 className="text-xs lg:text-base font-bold text-amber-900 mb-1 lg:mb-2">Casual</h3>
+                  <h3 className="text-xs lg:text-base font-bold text-amber-900 mb-0 lg:mb-2 leading-tight">Casual</h3>
                   <p className="text-green-800 text-xs mb-1 font-semibold hidden lg:block">Entry: Gratis • +100 XP</p>
                   <p className="text-orange-800 text-xs font-medium hidden lg:block">Farming XP tanpa risiko</p>
                 </div>
               </div>
 
-              {/* Tournament - Mobile Compact */}
+              {/* Tournament - Ultra Compact */}
               <div 
-                className="bg-white/20 backdrop-blur-md rounded-lg lg:rounded-xl p-2 lg:p-3 border border-purple-400/50 cursor-pointer hover:bg-white/30 transition-colors shadow-xl"
+                className="bg-white/20 backdrop-blur-md rounded-lg lg:rounded-xl p-1 lg:p-3 border border-purple-400/50 cursor-pointer hover:bg-white/30 transition-colors shadow-xl"
                 onClick={() => handleGameMode('tournament')}
               >
                 <div className="text-center">
-                  <div className="w-8 lg:w-14 h-8 lg:h-14 rounded-lg flex items-center justify-center mx-auto mb-1 lg:mb-3 shadow-md">
-                    <img src="/images/tournament-icon.png" alt="Tournament" className="w-6 lg:w-12 h-6 lg:h-12 object-contain" />
+                  <div className="w-6 lg:w-14 h-6 lg:h-14 rounded-lg flex items-center justify-center mx-auto mb-1 lg:mb-3 shadow-md">
+                    <img src="/images/tournament-icon.png" alt="Tournament" className="w-4 lg:w-12 h-4 lg:h-12 object-contain" />
                   </div>
-                  <h3 className="text-xs lg:text-base font-bold text-amber-900 mb-1 lg:mb-2">Tournament</h3>
+                  <h3 className="text-xs lg:text-base font-bold text-amber-900 mb-0 lg:mb-2 leading-tight">Tournament</h3>
                   <p className="text-orange-800 text-xs mb-1 font-semibold hidden lg:block">Entry: Koin/Permata</p>
                   <p className="text-purple-800 text-xs font-medium hidden lg:block">Hadiah: Permata + Badge</p>
                 </div>
               </div>
 
-              {/* Ranked Match - Mobile Compact */}
+              {/* Ranked Match - Ultra Compact */}
               <div 
-                className="bg-white/20 backdrop-blur-md rounded-lg lg:rounded-xl p-2 lg:p-3 border border-red-400/50 cursor-pointer hover:bg-white/30 transition-colors shadow-xl"
+                className="bg-white/20 backdrop-blur-md rounded-lg lg:rounded-xl p-1 lg:p-3 border border-red-400/50 cursor-pointer hover:bg-white/30 transition-colors shadow-xl"
                 onClick={() => handleGameMode('ranked')}
               >
                 <div className="text-center">
-                  <div className="w-8 lg:w-14 h-8 lg:h-14 rounded-lg flex items-center justify-center mx-auto mb-1 lg:mb-3 shadow-md">
-                    <img src="/images/ranked-icon.png" alt="Ranked Match" className="w-6 lg:w-12 h-6 lg:h-12 object-contain" />
+                  <div className="w-6 lg:w-14 h-6 lg:h-14 rounded-lg flex items-center justify-center mx-auto mb-1 lg:mb-3 shadow-md">
+                    <img src="/images/ranked-icon.png" alt="Ranked Match" className="w-4 lg:w-12 h-4 lg:h-12 object-contain" />
                   </div>
-                  <h3 className="text-xs lg:text-base font-bold text-amber-900 mb-1 lg:mb-2">Ranked</h3>
+                  <h3 className="text-xs lg:text-base font-bold text-amber-900 mb-0 lg:mb-2 leading-tight">Ranked</h3>
                   <p className="text-red-800 text-xs mb-1 font-semibold hidden lg:block">Entry: Koin • ±25 Rank</p>
                   <p className="text-orange-800 text-xs font-medium hidden lg:block">Matchmaking MMR</p>
                 </div>
               </div>
 
-              {/* Training - Mobile Compact */}
+              {/* Training - Ultra Compact */}
               <div 
-                className="bg-white/20 backdrop-blur-md rounded-lg lg:rounded-xl p-2 lg:p-3 border border-green-400/50 cursor-pointer hover:bg-white/30 transition-colors shadow-xl"
+                className="bg-white/20 backdrop-blur-md rounded-lg lg:rounded-xl p-1 lg:p-3 border border-green-400/50 cursor-pointer hover:bg-white/30 transition-colors shadow-xl"
                 onClick={() => handleGameMode('training')}
               >
                 <div className="text-center">
-                  <div className="w-8 lg:w-14 h-8 lg:h-14 rounded-lg flex items-center justify-center mx-auto mb-1 lg:mb-3 shadow-md">
-                    <img src="/images/training-icon.png" alt="Training" className="w-6 lg:w-12 h-6 lg:h-12 object-contain" />
+                  <div className="w-6 lg:w-14 h-6 lg:h-14 rounded-lg flex items-center justify-center mx-auto mb-1 lg:mb-3 shadow-md">
+                    <img src="/images/training-icon.png" alt="Training" className="w-4 lg:w-12 h-4 lg:h-12 object-contain" />
                   </div>
-                  <h3 className="text-xs lg:text-base font-bold text-amber-900 mb-1 lg:mb-2">Training</h3>
+                  <h3 className="text-xs lg:text-base font-bold text-amber-900 mb-0 lg:mb-2 leading-tight">Training</h3>
                   <p className="text-green-800 text-xs mb-1 font-semibold hidden lg:block">Entry: Gratis • 1 vs AI</p>
                   <p className="text-cyan-800 text-xs font-medium hidden lg:block">Latihan skill • 50% XP</p>
                 </div>
               </div>
             </div>
 
-            {/* Bottom Status Bar - Ultra Mobile Compact */}
-            <div className="flex justify-center items-center space-x-2 mt-1 lg:mt-4">
+            {/* Bottom Status Bar - Minimal Space */}
+            <div className="flex justify-center items-center space-x-1 mt-0 lg:mt-4">
               {/* Daily - Compact */}
               <div className="bg-white/10 backdrop-blur-md rounded-lg px-2 py-1 border border-white/20 hover:bg-white/15 transition-all cursor-pointer shadow-lg">
                 <div className="flex items-center">
@@ -343,6 +344,9 @@ export default function CleanMainMenu() {
             </div>
           </div>
         </div>
+        
+        {/* Right Side - Hidden on mobile to save space */}
+        <div className="hidden lg:block w-20 lg:w-64"></div>
         
       </div>
 
