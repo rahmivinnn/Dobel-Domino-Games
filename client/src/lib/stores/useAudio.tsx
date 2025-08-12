@@ -69,13 +69,13 @@ export const useAudio = create<AudioState>((set, get) => ({
     bgMusic.volume = get().backgroundVolume;
     set({ backgroundMusic: bgMusic });
 
-    // Load sound effects
+    // Load sound effects with new custom sounds
     set({
-      hitSound: initializeAudio('/sounds/hit.mp3'),
+      hitSound: initializeAudio('/sounds/card-drop.mp3'),
       successSound: initializeAudio('/sounds/success.mp3'),
-      buttonClickSound: initializeAudio('/sounds/hit.mp3'), // Reuse hit sound for buttons
-      dominoPlaceSound: initializeAudio('/sounds/hit.mp3'),  // Reuse hit sound for domino placement
-      gameWinSound: initializeAudio('/sounds/success.mp3')   // Reuse success sound for wins
+      buttonClickSound: initializeAudio('/sounds/button-click.mp3'), // New button sound
+      dominoPlaceSound: initializeAudio('/sounds/card-drop.mp3'),  // New card drop sound
+      gameWinSound: initializeAudio('/sounds/success.mp3')   // Keep success sound for wins
     });
   },
   

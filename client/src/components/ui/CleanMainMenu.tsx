@@ -349,8 +349,8 @@ export default function CleanMainMenu() {
       {/* Game-Style Mode Selection Popup - Fit 1600x720 */}
       {showModePopup && (
         <div className="fixed inset-0 bg-black/80 backdrop-blur-md flex items-center justify-center z-50" style={{ width: '1600px', height: '720px' }}>
-          {/* Main Popup Container - Optimized for 1600x720 */}
-          <div className={`relative bg-gradient-to-br ${getModeInfo(showModePopup).bgColor} rounded-2xl w-[1400px] h-[600px] shadow-2xl border-4 border-yellow-300 overflow-hidden animate-in zoom-in-95 duration-300`}>
+          {/* Main Popup Container - Smaller and More Compact */}
+          <div className={`relative bg-gradient-to-br ${getModeInfo(showModePopup).bgColor} rounded-xl w-[800px] h-[400px] shadow-2xl border-3 border-yellow-300 overflow-hidden animate-in zoom-in-95 duration-300`}>
             
             {/* Decorative Header Border */}
             <div className="absolute top-0 left-0 right-0 h-2 bg-gradient-to-r from-yellow-300 via-yellow-400 to-yellow-300 animate-pulse"></div>
@@ -375,73 +375,65 @@ export default function CleanMainMenu() {
               <div className="absolute top-1/2 left-1/4 w-8 h-8 bg-white rounded-full animate-pulse delay-500"></div>
             </div>
 
-            {/* Main Content - Landscape Layout */}
-            <div className="relative p-6 h-full flex">
-              {/* Left Side - Character and Title */}
-              <div className="w-1/3 flex flex-col items-center justify-center">
-                {/* Mode Icon */}
-                <div className="inline-flex items-center justify-center w-16 h-16 bg-white/20 rounded-full mb-4 border-4 border-white/30 shadow-2xl">
-                  {showModePopup === 'casual' && <Zap className="w-8 h-8 text-white" />}
-                  {showModePopup === 'ranked' && <Trophy className="w-8 h-8 text-white" />}
-                  {showModePopup === 'tournament' && <Star className="w-8 h-8 text-white" />}
-                  {showModePopup === 'training' && <Play className="w-8 h-8 text-white" />}
+            {/* Main Content - Compact Layout */}
+            <div className="relative p-4 h-full flex flex-col">
+              {/* Header Section */}
+              <div className="flex items-center mb-4">
+                <div className="flex items-center justify-center w-12 h-12 bg-white/20 rounded-full mr-4 border-3 border-white/30">
+                  {showModePopup === 'casual' && <Zap className="w-6 h-6 text-white" />}
+                  {showModePopup === 'ranked' && <Trophy className="w-6 h-6 text-white" />}
+                  {showModePopup === 'tournament' && <Star className="w-6 h-6 text-white" />}
+                  {showModePopup === 'training' && <Play className="w-6 h-6 text-white" />}
                 </div>
-                
-                {/* Character Display */}
-                <div className="relative mb-4">
+                <div className="flex-1">
+                  <h2 className="text-xl font-black text-white mb-1 drop-shadow-lg">
+                    {getModeInfo(showModePopup).title.toUpperCase()}
+                  </h2>
+                  <p className="text-white/80 text-sm font-medium drop-shadow">
+                    {getModeInfo(showModePopup).description}
+                  </p>
+                </div>
+                <div className="ml-4">
                   <img 
                     src={getModeInfo(showModePopup).character}
                     alt="Character"
-                    className="w-24 h-32 object-contain drop-shadow-2xl animate-bounce"
-                    style={{ animationDuration: '3s' }}
+                    className="w-16 h-20 object-contain drop-shadow-xl"
                   />
-                  <div className="absolute -bottom-1 left-1/2 transform -translate-x-1/2 w-16 h-3 bg-black/20 rounded-full blur-sm"></div>
                 </div>
-
-                {/* Title */}
-                <h2 className="text-2xl font-black text-white mb-2 drop-shadow-2xl tracking-wide text-center">
-                  {getModeInfo(showModePopup).title.toUpperCase()}
-                </h2>
-                <p className="text-white/90 text-sm font-bold drop-shadow-lg text-center">
-                  {getModeInfo(showModePopup).description}
-                </p>
               </div>
 
-              {/* Right Side - Info and Buttons */}
-              <div className="w-2/3 flex flex-col justify-center pl-8">
-                {/* Game-Style Info Cards */}
-                <div className="grid grid-cols-2 gap-3 mb-6">
-                  {getModeInfo(showModePopup).details.map((detail, index) => (
-                    <div key={index} className="bg-black/30 backdrop-blur-sm rounded-lg p-3 border-2 border-white/20 shadow-lg hover:bg-black/40 transition-all duration-200">
-                      <p className="text-white font-bold text-sm flex items-center">
-                        <div className="w-2 h-2 bg-yellow-400 rounded-full mr-2 animate-pulse flex-shrink-0"></div>
-                        <span className="leading-tight">{detail.replace('•', '').trim()}</span>
-                      </p>
-                    </div>
-                  ))}
-                </div>
+              {/* Info Cards - Compact Grid */}
+              <div className="grid grid-cols-2 gap-2 mb-4 flex-1">
+                {getModeInfo(showModePopup).details.map((detail, index) => (
+                  <div key={index} className="bg-black/30 backdrop-blur-sm rounded-lg p-2 border border-white/20">
+                    <p className="text-white font-medium text-sm flex items-center">
+                      <div className="w-1.5 h-1.5 bg-yellow-400 rounded-full mr-2 flex-shrink-0"></div>
+                      <span className="leading-tight">{detail.replace('•', '').trim()}</span>
+                    </p>
+                  </div>
+                ))}
+              </div>
 
-                {/* Action Buttons - Horizontal Layout */}
-                <div className="flex gap-4 justify-center">
-                  <button
-                    onClick={() => {
-                      playButtonClick();
-                      setShowModePopup(null);
-                    }}
-                    className="px-6 py-3 bg-gray-600 hover:bg-gray-700 text-white font-bold rounded-xl transition-all duration-200 shadow-xl border-2 border-gray-400 transform hover:scale-105"
-                  >
-                    ❌ BATAL
-                  </button>
-                  <button
-                    onClick={() => {
-                      playButtonClick();
-                      handleStartGame(showModePopup as 'casual' | 'ranked' | 'tournament' | 'training');
-                    }}
-                    className="px-6 py-3 bg-yellow-500 hover:bg-yellow-400 text-black font-black rounded-xl transition-all duration-200 shadow-2xl border-2 border-yellow-300 transform hover:scale-105 animate-pulse"
-                  >
-                    🚀 {getModeInfo(showModePopup).buttonText.toUpperCase()}
-                  </button>
-                </div>
+              {/* Action Buttons - Bottom */}
+              <div className="flex gap-3 justify-center">
+                <button
+                  onClick={() => {
+                    playButtonClick();
+                    setShowModePopup(null);
+                  }}
+                  className="px-4 py-2 bg-gray-600 hover:bg-gray-700 text-white font-bold rounded-lg transition-all duration-200 border-2 border-gray-400 text-sm"
+                >
+                  ❌ BATAL
+                </button>
+                <button
+                  onClick={() => {
+                    playButtonClick();
+                    handleStartGame(showModePopup as 'casual' | 'ranked' | 'tournament' | 'training');
+                  }}
+                  className="px-4 py-2 bg-yellow-500 hover:bg-yellow-400 text-black font-black rounded-lg transition-all duration-200 border-2 border-yellow-300 text-sm"
+                >
+                  🚀 {getModeInfo(showModePopup).buttonText.toUpperCase()}
+                </button>
               </div>
             </div>
           </div>
