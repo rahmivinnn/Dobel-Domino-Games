@@ -7,44 +7,44 @@ interface BatikDominoWithDotsProps {
   animationDelay?: number;
 }
 
-// Create dot patterns for domino numbers
+// Create dot patterns for domino numbers - adjusted for new image
 const createDotPattern = (number: number, isTop: boolean = true) => {
   const positions: { x: number; y: number }[] = [];
-  const yOffset = isTop ? 15 : 65;
+  const yOffset = isTop ? 18 : 68;
   
   switch (number) {
     case 1:
-      positions.push({ x: 50, y: yOffset + 10 });
+      positions.push({ x: 50, y: yOffset + 8 });
       break;
     case 2:
-      positions.push({ x: 35, y: yOffset + 5 });
-      positions.push({ x: 65, y: yOffset + 15 });
+      positions.push({ x: 38, y: yOffset + 3 });
+      positions.push({ x: 62, y: yOffset + 13 });
       break;
     case 3:
-      positions.push({ x: 35, y: yOffset + 5 });
-      positions.push({ x: 50, y: yOffset + 10 });
-      positions.push({ x: 65, y: yOffset + 15 });
+      positions.push({ x: 38, y: yOffset + 3 });
+      positions.push({ x: 50, y: yOffset + 8 });
+      positions.push({ x: 62, y: yOffset + 13 });
       break;
     case 4:
-      positions.push({ x: 35, y: yOffset + 5 });
-      positions.push({ x: 65, y: yOffset + 5 });
-      positions.push({ x: 35, y: yOffset + 15 });
-      positions.push({ x: 65, y: yOffset + 15 });
+      positions.push({ x: 38, y: yOffset + 3 });
+      positions.push({ x: 62, y: yOffset + 3 });
+      positions.push({ x: 38, y: yOffset + 13 });
+      positions.push({ x: 62, y: yOffset + 13 });
       break;
     case 5:
-      positions.push({ x: 35, y: yOffset + 5 });
-      positions.push({ x: 65, y: yOffset + 5 });
-      positions.push({ x: 50, y: yOffset + 10 });
-      positions.push({ x: 35, y: yOffset + 15 });
-      positions.push({ x: 65, y: yOffset + 15 });
+      positions.push({ x: 38, y: yOffset + 3 });
+      positions.push({ x: 62, y: yOffset + 3 });
+      positions.push({ x: 50, y: yOffset + 8 });
+      positions.push({ x: 38, y: yOffset + 13 });
+      positions.push({ x: 62, y: yOffset + 13 });
       break;
     case 6:
-      positions.push({ x: 35, y: yOffset + 3 });
-      positions.push({ x: 65, y: yOffset + 3 });
-      positions.push({ x: 35, y: yOffset + 10 });
-      positions.push({ x: 65, y: yOffset + 10 });
-      positions.push({ x: 35, y: yOffset + 17 });
-      positions.push({ x: 65, y: yOffset + 17 });
+      positions.push({ x: 38, y: yOffset + 1 });
+      positions.push({ x: 62, y: yOffset + 1 });
+      positions.push({ x: 38, y: yOffset + 8 });
+      positions.push({ x: 62, y: yOffset + 8 });
+      positions.push({ x: 38, y: yOffset + 15 });
+      positions.push({ x: 62, y: yOffset + 15 });
       break;
   }
   
@@ -104,7 +104,7 @@ export default function BatikDominoWithDots({
 
         {/* Center divider line */}
         <div 
-          className="absolute left-1/2 w-0.5 h-2 bg-amber-800 opacity-60"
+          className="absolute left-1/2 w-0.5 h-1.5 bg-amber-900 opacity-80"
           style={{
             top: '48%',
             transform: 'translateX(-50%)'
