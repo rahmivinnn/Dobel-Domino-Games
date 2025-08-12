@@ -71,7 +71,7 @@ export default function SpinWheelModal({ isOpen, onClose, onComplete }: SpinWhee
         }}
       ></div>
       
-      <div className="relative w-80 max-w-sm mx-4 landscape:w-72 landscape:max-w-lg z-10">
+      <div className="relative w-80 max-w-sm mx-4 landscape:w-72 landscape:max-w-lg z-10 max-h-[90vh] overflow-y-auto">
         
         {/* Enhanced Close Button */}
         <button
@@ -83,7 +83,7 @@ export default function SpinWheelModal({ isOpen, onClose, onComplete }: SpinWhee
 
         {/* Enhanced Modal Content with Batik Background */}
         <div 
-          className="rounded-2xl p-6 border-4 border-yellow-400 shadow-2xl relative overflow-hidden landscape:p-4"
+          className="rounded-2xl p-4 border-4 border-yellow-400 shadow-2xl relative overflow-hidden landscape:p-3"
           style={{
             background: `linear-gradient(135deg, rgba(146, 64, 14, 0.95) 0%, rgba(180, 83, 9, 0.95) 50%, rgba(124, 45, 18, 0.95) 100%), url('/attached_assets/ChatGPT_Image_Aug_11__2025__07_25_49_PM-removebg-preview_1755003893289.png')`,
             backgroundSize: 'cover',
@@ -121,7 +121,7 @@ export default function SpinWheelModal({ isOpen, onClose, onComplete }: SpinWhee
 
           {/* Enhanced Interactive Spin Wheel Container */}
           <div 
-            className={`relative w-48 h-48 mx-auto mb-4 landscape:w-40 landscape:h-40 landscape:mb-3 transform transition-all duration-500 
+            className={`relative w-40 h-40 mx-auto mb-3 landscape:w-32 landscape:h-32 landscape:mb-2 transform transition-all duration-500 
               ${!hasSpun && !isSpinning ? 'hover:scale-110 cursor-pointer animate-bounce' : ''}
               ${isSpinning ? 'animate-pulse' : ''}
             `}
@@ -263,7 +263,7 @@ export default function SpinWheelModal({ isOpen, onClose, onComplete }: SpinWhee
 
           {/* Enhanced Interactive Result Display */}
           {wonReward && (
-            <div className="text-center mb-6 landscape:mb-4 relative animate-in zoom-in-95 duration-500">
+            <div className="text-center mb-3 landscape:mb-2 relative animate-in zoom-in-95 duration-500">
               {/* Confetti Effect */}
               <div className="absolute -inset-8 flex items-center justify-center pointer-events-none">
                 {[...Array(12)].map((_, i) => (
@@ -282,7 +282,7 @@ export default function SpinWheelModal({ isOpen, onClose, onComplete }: SpinWhee
               
               {/* Enhanced Result Container with Batik Background */}
               <div 
-                className="relative p-6 rounded-2xl border-4 border-yellow-300 shadow-2xl overflow-hidden landscape:p-4 transform hover:scale-105 transition-all duration-300"
+                className="relative p-3 rounded-xl border-3 border-yellow-300 shadow-xl overflow-hidden landscape:p-2 transform hover:scale-105 transition-all duration-300"
                 style={{
                   background: `linear-gradient(135deg, rgba(251, 191, 36, 0.95) 0%, rgba(245, 158, 11, 0.95) 50%, rgba(217, 119, 6, 0.95) 100%), url('/attached_assets/ChatGPT_Image_Aug_11__2025__07_25_49_PM-removebg-preview_1755003893289.png')`,
                   backgroundSize: 'cover',
@@ -298,9 +298,9 @@ export default function SpinWheelModal({ isOpen, onClose, onComplete }: SpinWhee
                 
                 <div className="relative z-10 text-center">
                   {/* Victory Banner */}
-                  <div className="mb-4">
+                  <div className="mb-2">
                     <h3 
-                      className="text-white font-black text-2xl mb-2 landscape:text-xl tracking-wider"
+                      className="text-white font-black text-lg mb-1 landscape:text-base tracking-wider"
                       style={{
                         fontFamily: 'Impact, Arial Black, sans-serif',
                         textShadow: '0 0 15px rgba(255, 255, 255, 0.8), 0 2px 4px rgba(0,0,0,0.8)'
@@ -308,43 +308,31 @@ export default function SpinWheelModal({ isOpen, onClose, onComplete }: SpinWhee
                     >
                       🎉 SELAMAT! 🎉
                     </h3>
-                    <div className="w-16 h-1 bg-gradient-to-r from-yellow-300 to-orange-400 mx-auto rounded-full"></div>
+                    <div className="w-12 h-0.5 bg-gradient-to-r from-yellow-300 to-orange-400 mx-auto rounded-full"></div>
                   </div>
                   
                   {/* Reward Display */}
-                  <div className="flex items-center justify-center space-x-4 mb-4">
-                    {/* Enhanced Reward Icon */}
+                  <div className="flex items-center justify-center space-x-2 mb-2">
+                    {/* Compact Reward Icon */}
                     <div className="flex-shrink-0 relative">
-                      <div className="w-16 h-16 rounded-full flex items-center justify-center relative overflow-hidden"
+                      <div className="w-10 h-10 rounded-full flex items-center justify-center relative overflow-hidden"
                         style={{
                           background: 'linear-gradient(135deg, rgba(255,255,255,0.2) 0%, rgba(255,255,255,0.1) 100%)',
                           backdropFilter: 'blur(10px)',
-                          border: '3px solid rgba(255,255,255,0.3)'
+                          border: '2px solid rgba(255,255,255,0.3)'
                         }}
                       >
-                        {wonReward.reward.type === 'coins' && <Coins className="w-8 h-8 text-yellow-300 animate-spin" />}
-                        {wonReward.reward.type === 'gems' && <Sparkles className="w-8 h-8 text-blue-300 animate-pulse" />}
-                        {wonReward.reward.type === 'xp' && <Crown className="w-8 h-8 text-purple-300 animate-bounce" />}
-                        {wonReward.reward.type === 'special' && <Gift className="w-8 h-8 text-red-300 animate-ping" />}
-                        
-                        {/* Icon glow effect */}
-                        <div className="absolute inset-0 rounded-full border-2 border-white/20 animate-pulse"></div>
+                        {wonReward.reward.type === 'coins' && <Coins className="w-5 h-5 text-yellow-300 animate-spin" />}
+                        {wonReward.reward.type === 'gems' && <Sparkles className="w-5 h-5 text-blue-300 animate-pulse" />}
+                        {wonReward.reward.type === 'xp' && <Crown className="w-5 h-5 text-purple-300 animate-bounce" />}
+                        {wonReward.reward.type === 'special' && <Gift className="w-5 h-5 text-red-300 animate-ping" />}
                       </div>
                     </div>
                     
-                    {/* Enhanced Reward Text */}
-                    <div className="text-left">
+                    {/* Compact Reward Text */}
+                    <div className="text-center">
                       <p 
-                        className="text-white font-bold text-lg mb-1 landscape:text-base"
-                        style={{
-                          fontFamily: 'Arial Black, sans-serif',
-                          textShadow: '0 1px 3px rgba(0,0,0,0.8)'
-                        }}
-                      >
-                        Anda Mendapat:
-                      </p>
-                      <p 
-                        className="text-yellow-200 font-black text-xl landscape:text-lg"
+                        className="text-yellow-200 font-black text-lg landscape:text-base"
                         style={{
                           fontFamily: 'Impact, Arial Black, sans-serif',
                           textShadow: '0 0 10px rgba(255, 193, 7, 0.8), 0 2px 4px rgba(0,0,0,0.8)'
@@ -384,12 +372,12 @@ export default function SpinWheelModal({ isOpen, onClose, onComplete }: SpinWhee
                   <div className="absolute inset-0 rounded-lg border-2 border-green-200/30 pointer-events-none"></div>
                   
                   <div 
-                    className="relative flex items-center justify-center gap-3 px-6 py-3"
+                    className="relative flex items-center justify-center gap-2 px-4 py-2"
                     style={{fontFamily: 'Impact, Arial Black, sans-serif'}}
                   >
-                    <Gift className="w-6 h-6 text-white animate-bounce" />
+                    <Gift className="w-4 h-4 text-white animate-bounce" />
                     <div 
-                      className="text-white font-bold text-xl tracking-wide"
+                      className="text-white font-bold text-sm tracking-wide landscape:text-xs"
                       style={{
                         fontFamily: 'Arial Black, sans-serif',
                         textShadow: '0 0 10px rgba(255,255,255,0.5), 0 2px 4px rgba(0,0,0,0.8)'
@@ -397,7 +385,7 @@ export default function SpinWheelModal({ isOpen, onClose, onComplete }: SpinWhee
                     >
                       TERIMA HADIAH & MAIN
                     </div>
-                    <Sparkles className="w-6 h-6 text-yellow-300 animate-pulse" />
+                    <Sparkles className="w-4 h-4 text-yellow-300 animate-pulse" />
                   </div>
                 </UnityButton>
                 
