@@ -1,5 +1,4 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { io, Socket } from 'socket.io-client';
 import { ArrowLeft, Users, Crown, Trophy, Star } from 'lucide-react';
 import UnityButton from '../ui/UnityButton';
 
@@ -34,7 +33,6 @@ interface DominoGameLiveProps {
 }
 
 export default function DominoGameLive({ mode, onBack }: DominoGameLiveProps) {
-  const [socket, setSocket] = useState<Socket | null>(null);
   const [gameState, setGameState] = useState<GameState>({
     roomId: null,
     players: [],
@@ -52,7 +50,9 @@ export default function DominoGameLive({ mode, onBack }: DominoGameLiveProps) {
   const [logs, setLogs] = useState<string[]>([]);
   const [playerData, setPlayerData] = useState<any>(null);
   const [selectedTile, setSelectedTile] = useState<number | null>(null);
-  const socketRef = useRef<Socket | null>(null);
+  const [loading, setLoading] = useState(false);
+  
+  const DOMINO_API = 'http://localhost:3001/api/domino';
 
   const addLog = (message: string) => {
     setLogs(prev => [...prev.slice(-9), `${new Date().toLocaleTimeString()}: ${message}`]);
@@ -88,176 +88,303 @@ export default function DominoGameLive({ mode, onBack }: DominoGameLiveProps) {
     }
   };
 
-  useEffect(() => {
-    const newSocket = io(':3001'); // Domino server port - relative to current host
-    setSocket(newSocket);
-    socketRef.current = newSocket;
-
-    // Login automatically
-    newSocket.emit('login', { name: `Player_${Math.floor(Math.random() * 9999)}` }, (res: any) => {
-      if (res.ok) {
-        setPlayerData(res);
-        addLog(`Logged in as ${res.name}`);
-        
-        // Join queue immediately
-        const queueMode = mode === 'training' ? 'practice' : mode;
-        newSocket.emit('joinQueue', { mode: queueMode }, (queueRes: any) => {
-          if (queueRes.ok) {
-            if (queueRes.started) {
-              addLog(`${getModeDisplayName(mode)} started!`);
-            } else {
-              setGameState(prev => ({ ...prev, inQueue: true }));
-              addLog(`Joined ${getModeDisplayName(mode)} queue...`);
-            }
-          } else {
-            addLog(`Error: ${queueRes.err}`);
-          }
-        });
-      }
-    });
-
-    newSocket.on('yourHand', (data: { hand: Tile[] }) => {
-      setGameState(prev => ({ ...prev, myHand: data.hand }));
-      addLog(`Received ${data.hand.length} tiles`);
-    });
-
-    newSocket.on('startGame', (data: any) => {
-      setGameState(prev => ({
-        ...prev,
-        roomId: data.roomId,
-        players: data.players,
-        board: data.board || [],
-        currentPlayer: data.currentPlayer,
-        handsCount: data.handsCount,
-        boneyardCount: data.boneyardCount,
-        gameStarted: true,
-        inQueue: false,
-        isMyTurn: data.currentPlayer === newSocket.id,
-      }));
-      addLog('Game started!');
-    });
-
-    newSocket.on('update', (data: any) => {
-      setGameState(prev => ({
-        ...prev,
-        board: data.board || prev.board,
-        handsCount: data.handsCount || prev.handsCount,
-        boneyardCount: data.boneyardCount !== undefined ? data.boneyardCount : prev.boneyardCount,
-      }));
-      
-      if (data.action === 'play') {
-        addLog(`${data.playerId.substring(0, 8)} played a tile`);
-      } else if (data.action === 'draw') {
-        addLog(`${data.playerId.substring(0, 8)} drew a tile`);
-      }
-    });
-
-    newSocket.on('turn', (data: { currentPlayer: string }) => {
-      setGameState(prev => ({
-        ...prev,
-        currentPlayer: data.currentPlayer,
-        isMyTurn: data.currentPlayer === newSocket.id,
-      }));
-      if (data.currentPlayer === newSocket.id) {
-        addLog('Your turn!');
-      }
-    });
-
-    newSocket.on('gameOver', (data: any) => {
-      setGameState(prev => ({ ...prev, winner: data.winner, gameStarted: false }));
-      const isWinner = data.winner === newSocket.id;
-      addLog(`Game Over! ${isWinner ? 'You won!' : 'You lost!'}`);
-      
-      // Update player data from rewards
-      const myReward = data.rewards.find((r: any) => r.id === newSocket.id);
-      if (myReward) {
-        setPlayerData(myReward);
-      }
-    });
-
-    return () => {
-      newSocket.disconnect();
-    };
-  }, [mode]);
-
-  const playTile = (tileIndex: number, side: 'left' | 'right') => {
-    if (!socket || !gameState.roomId || !gameState.isMyTurn) return;
-    
-    const tile = gameState.myHand[tileIndex];
-    socket.emit('playTile', { 
-      roomId: gameState.roomId, 
-      tile: [tile[0], tile[1]], 
-      side 
-    }, (res: any) => {
-      if (res.ok) {
-        setGameState(prev => ({
-          ...prev,
-          myHand: prev.myHand.filter((_, i) => i !== tileIndex),
-        }));
-        setSelectedTile(null);
-        addLog('Tile played successfully');
-      } else {
-        addLog(`Error: ${res.err}`);
-      }
-    });
+  // API helper functions
+  const apiCall = async (endpoint: string, data?: any) => {
+    try {
+      const response = await fetch(`${DOMINO_API}${endpoint}`, {
+        method: data ? 'POST' : 'GET',
+        headers: { 'Content-Type': 'application/json' },
+        body: data ? JSON.stringify(data) : undefined,
+      });
+      return await response.json();
+    } catch (error) {
+      console.error('API call failed:', error);
+      return { ok: false, error: String(error) };
+    }
   };
 
-  const drawTile = () => {
-    if (!socket || !gameState.roomId || !gameState.isMyTurn) return;
+  const loginAndStartGame = async () => {
+    setLoading(true);
+    addLog('Connecting to game server...');
     
-    socket.emit('drawTile', { roomId: gameState.roomId }, (res: any) => {
-      if (res.ok) {
-        addLog('Drew a tile');
-      } else {
-        addLog(`Error: ${res.err}`);
+    try {
+      // Login to get player data
+      const loginRes = await apiCall('/login', { 
+        name: `Player_${Math.floor(Math.random() * 9999)}` 
+      });
+      
+      if (!loginRes.ok) {
+        addLog(`Login failed: ${loginRes.error}`);
+        setLoading(false);
+        return;
       }
-    });
+      
+      setPlayerData(loginRes.player);
+      addLog(`Logged in as ${loginRes.player.name}`);
+      
+      // Join game immediately (creates bot game)
+      const joinRes = await apiCall('/join', { 
+        playerId: loginRes.player.id, 
+        mode: mode === 'training' ? 'practice' : mode 
+      });
+      
+      if (!joinRes.ok) {
+        addLog(`Failed to join game: ${joinRes.error}`);
+        setLoading(false);
+        return;
+      }
+      
+      // Set up game state
+      const room = joinRes.room;
+      setGameState(prev => ({
+        ...prev,
+        roomId: room.id,
+        players: [{ id: loginRes.player.id, name: loginRes.player.name }],
+        myHand: room.hand,
+        board: room.board,
+        currentPlayer: room.currentPlayer,
+        gameStarted: true,
+        inQueue: false,
+        isMyTurn: room.isYourTurn,
+        handsCount: { [loginRes.player.id]: room.hand.length },
+        boneyardCount: 20, // estimated
+      }));
+      
+      addLog(`${getModeDisplayName(mode)} game started!`);
+      addLog(`Received ${room.hand.length} tiles`);
+      
+      if (room.isYourTurn) {
+        addLog('Your turn!');
+      }
+      
+    } catch (error) {
+      addLog(`Connection failed: ${String(error)}`);
+    }
+    
+    setLoading(false);
+  };
+
+  useEffect(() => {
+    loginAndStartGame();
+  }, [mode]);
+
+  const playTile = async (tileIndex: number, side: 'left' | 'right') => {
+    if (!playerData || !gameState.roomId || !gameState.isMyTurn || loading) return;
+    
+    const tile = gameState.myHand[tileIndex];
+    setLoading(true);
+    
+    try {
+      const result = await apiCall('/play', {
+        playerId: playerData.id,
+        roomId: gameState.roomId,
+        tile: [tile[0], tile[1]],
+        side
+      });
+      
+      if (result.ok) {
+        setGameState(prev => ({
+          ...prev,
+          myHand: result.hand || prev.myHand.filter((_, i) => i !== tileIndex),
+          board: result.board || prev.board,
+          currentPlayer: result.currentPlayer,
+          isMyTurn: result.isYourTurn || false,
+        }));
+        
+        setSelectedTile(null);
+        addLog('Tile played successfully');
+        
+        if (result.won) {
+          addLog('🏆 MENANG! Selamat!');
+          if (result.player) setPlayerData(result.player);
+          setGameState(prev => ({ ...prev, winner: playerData?.id || 'player', gameStarted: false }));
+        }
+      } else {
+        addLog(`Error: ${result.error}`);
+      }
+    } catch (error) {
+      addLog(`Failed to play tile: ${String(error)}`);
+    }
+    
+    setLoading(false);
+  };
+
+  const drawTile = async () => {
+    if (!playerData || !gameState.roomId || !gameState.isMyTurn || loading) return;
+    
+    setLoading(true);
+    
+    try {
+      const result = await apiCall('/draw', {
+        playerId: playerData.id,
+        roomId: gameState.roomId
+      });
+      
+      if (result.ok) {
+        addLog('Drew a tile');
+        setGameState(prev => ({
+          ...prev,
+          myHand: [...prev.myHand, result.tile],
+          boneyardCount: Math.max(0, prev.boneyardCount - 1),
+        }));
+      } else {
+        addLog(`Error: ${result.error}`);
+      }
+    } catch (error) {
+      addLog(`Failed to draw tile: ${String(error)}`);
+    }
+    
+    setLoading(false);
+  };
+
+  // Fungsi untuk mendapatkan gambar kartu domino yang sesuai berdasarkan dots
+  const getDominoCardImage = (left: number, right: number) => {
+    // Mapping berdasarkan analisis visual gambar d1-d16
+    const dominoMap: Record<string, string> = {
+      // Berdasarkan analisis visual gambar:
+      '0-1': 'd1', // d1 = 1 dot atas, kosong bawah
+      '1-2': 'd2', // d2 = 5 dots total (1 atas + 4 bawah)
+      '2-4': 'd3', // d3 = 10 dots (4+6 pattern)
+      '3-3': 'd4', // d4 = 12 dots (6+6 double pattern)
+      '0-2': 'd5', // d5 = 4 dots (2 atas, 2 bawah diagonal)
+      '1-3': 'd6', // d6 = 8 dots (3+5 pattern)
+      '2-3': 'd7', // d7 = 10 dots (4+6 even pattern)
+      '4-4': 'd8', // d8 = 12 dots (6+6 symmetric)
+      '0-3': 'd9', // d9 = 4 dots minimal (1+3)
+      '1-4': 'd10', // d10 = 6 dots (2+4 uneven)
+      '2-5': 'd11', // d11 = 10 dots (4+6 pattern)
+      '3-5': 'd12', // d12 = 12 dots (6+6 pattern)
+      '0-5': 'd13', // d13 = 6 dots (single side)
+      '4-5': 'd14', // d14 = 12 dots (6+6 even)
+      '3-6': 'd15', // d15 = 12 dots (6+6 mixed)
+      '6-6': 'd16', // d16 = 16 dots (8+8 double)
+      // Tambahan untuk variasi yang mungkin
+      '0-0': 'd1', // blank-blank menggunakan d1
+      '1-1': 'd2', // double 1
+      '2-2': 'd4', // double 2
+      '5-5': 'd11', // double 5
+      '0-4': 'd9', // blank-4
+      '0-6': 'd13', // blank-6
+      '1-5': 'd10', // 1-5
+      '1-6': 'd15', // 1-6
+      '2-6': 'd14', // 2-6
+      '3-4': 'd7', // 3-4
+      '4-6': 'd16', // 4-6
+      '5-6': 'd16', // 5-6
+    };
+
+    const key1 = `${left}-${right}`;
+    const key2 = `${right}-${left}`;
+    
+    return dominoMap[key1] || dominoMap[key2] || 'd1';
   };
 
   const renderTile = (tile: Tile, index?: number, clickable = false) => {
     const isSelected = selectedTile === index;
+    const cardImage = getDominoCardImage(tile[0], tile[1]);
+    
     return (
       <div
         key={index !== undefined ? `tile-${index}` : `board-${tile[0]}-${tile[1]}`}
         className={`
-          relative w-16 h-10 bg-gradient-to-br from-amber-100 to-amber-200 
-          border-2 border-amber-800 rounded-lg flex items-center justify-center
-          font-bold text-amber-900 shadow-md
-          ${clickable ? 'cursor-pointer hover:shadow-lg hover:scale-105 transition-all' : ''}
-          ${isSelected ? 'ring-2 ring-blue-500 scale-105' : ''}
+          relative w-20 h-12 cursor-pointer transition-all duration-200
+          ${clickable ? 'hover:shadow-lg hover:scale-105' : ''}
+          ${isSelected ? 'ring-3 ring-yellow-400 scale-110' : ''}
         `}
         onClick={() => clickable && setSelectedTile(isSelected ? null : index!)}
       >
-        <span className="text-sm">{tile[0]}|{tile[1]}</span>
+        <img 
+          src={`/images/${cardImage}.png`}
+          alt={`Domino ${tile[0]}-${tile[1]}`}
+          className="w-full h-full object-contain rounded-lg shadow-md"
+          draggable={false}
+        />
         {clickable && gameState.isMyTurn && (
-          <div className="absolute -top-2 -right-2 w-4 h-4 bg-green-500 rounded-full border border-white"></div>
+          <div className="absolute -top-1 -right-1 w-3 h-3 bg-green-500 rounded-full border border-white shadow-sm"></div>
         )}
       </div>
     );
   };
 
   if (gameState.winner) {
-    const isWinner = gameState.winner === socket?.id;
+    const isWinner = gameState.winner === playerData?.id;
     return (
       <div className="min-h-screen bg-gradient-to-br from-green-800 via-green-700 to-green-900 flex items-center justify-center p-4">
-        <div className="bg-white/10 backdrop-blur-md rounded-2xl p-8 border border-white/20 text-center max-w-md w-full">
-          <div className={`w-20 h-20 rounded-full mx-auto mb-6 flex items-center justify-center ${isWinner ? 'bg-yellow-500' : 'bg-gray-500'}`}>
-            {isWinner ? <Crown className="w-10 h-10 text-white" /> : <Star className="w-10 h-10 text-white" />}
+        <div className="bg-white/10 backdrop-blur-md rounded-2xl p-8 border border-white/20 text-center max-w-lg w-full">
+          <div className={`w-24 h-24 rounded-full mx-auto mb-6 flex items-center justify-center ${isWinner ? 'bg-gradient-to-r from-yellow-400 to-yellow-600' : 'bg-gradient-to-r from-blue-400 to-blue-600'}`}>
+            {isWinner ? <Crown className="w-12 h-12 text-white" /> : <Star className="w-12 h-12 text-white" />}
           </div>
-          <h2 className="text-2xl font-bold text-white mb-4">
-            {isWinner ? 'MENANG!' : 'KALAH!'}
+          
+          <h2 className="text-3xl font-bold text-white mb-2">
+            {isWinner ? 'SELAMAT MENANG!' : 'PERMAINAN SELESAI'}
           </h2>
-          <p className="text-white/80 mb-6">
-            {isWinner ? 'Selamat! Anda berhasil menang!' : 'Jangan menyerah, coba lagi!'}
+          <p className="text-lg text-white/80 mb-2">
+            {getModeDisplayName(mode)}
           </p>
+          <p className="text-white/70 mb-6">
+            {isWinner ? 'Kemenangan yang luar biasa!' : 'Tetap semangat untuk permainan berikutnya!'}
+          </p>
+          
           {playerData && (
-            <div className="bg-white/10 rounded-lg p-4 mb-6 text-sm text-white">
-              <div>Level: {playerData.level} | XP: {playerData.xp}</div>
-              <div>Coins: {playerData.coins} | Gems: {playerData.gems}</div>
-              {mode === 'ranked' && <div>Rank: {playerData.rankTier} ({playerData.rankPoints})</div>}
+            <div className="space-y-4 mb-6">
+              {/* Player Stats */}
+              <div className="bg-white/10 rounded-xl p-4">
+                <h3 className="text-white font-bold mb-3 text-lg">Status Pemain</h3>
+                <div className="grid grid-cols-2 gap-3 text-sm">
+                  <div className="bg-amber-500/20 rounded-lg p-2">
+                    <div className="text-amber-300 font-bold">Level</div>
+                    <div className="text-white text-xl">{playerData.level}</div>
+                  </div>
+                  <div className="bg-blue-500/20 rounded-lg p-2">
+                    <div className="text-blue-300 font-bold">XP</div>
+                    <div className="text-white text-xl">{playerData.xp}</div>
+                  </div>
+                  <div className="bg-yellow-500/20 rounded-lg p-2">
+                    <div className="text-yellow-300 font-bold">Coins</div>
+                    <div className="text-white text-xl">{playerData.coins}</div>
+                  </div>
+                  <div className="bg-purple-500/20 rounded-lg p-2">
+                    <div className="text-purple-300 font-bold">Gems</div>
+                    <div className="text-white text-xl">{playerData.gems || 0}</div>
+                  </div>
+                </div>
+              </div>
+              
+              {/* Ranked Stats */}
+              {mode === 'ranked' && (
+                <div className="bg-white/10 rounded-xl p-4">
+                  <h3 className="text-white font-bold mb-3">Peringkat</h3>
+                  <div className="flex justify-center items-center space-x-4">
+                    <div className="text-center">
+                      <div className="text-2xl font-bold text-yellow-400">{playerData.rankTier}</div>
+                      <div className="text-sm text-white/70">{playerData.rankPoints} Points</div>
+                    </div>
+                  </div>
+                </div>
+              )}
+              
+              {/* Game Statistics */}
+              <div className="bg-white/10 rounded-xl p-4">
+                <h3 className="text-white font-bold mb-3">Statistik</h3>
+                <div className="grid grid-cols-3 gap-2 text-sm">
+                  <div className="text-center">
+                    <div className="text-white/70">Total</div>
+                    <div className="text-white font-bold">{(playerData.gamesPlayed || 0)}</div>
+                  </div>
+                  <div className="text-center">
+                    <div className="text-green-300">Menang</div>
+                    <div className="text-white font-bold">{(playerData.wins || 0)}</div>
+                  </div>
+                  <div className="text-center">
+                    <div className="text-red-300">Kalah</div>
+                    <div className="text-white font-bold">{(playerData.losses || 0)}</div>
+                  </div>
+                </div>
+              </div>
             </div>
           )}
-          <UnityButton onClick={onBack} className="w-full">
+          
+          <UnityButton onClick={onBack} className="w-full bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800">
             <ArrowLeft className="w-5 h-5 mr-2" />
             Kembali ke Menu
           </UnityButton>
@@ -290,13 +417,13 @@ export default function DominoGameLive({ mode, onBack }: DominoGameLiveProps) {
         </div>
       </div>
 
-      {/* Queue Screen */}
-      {gameState.inQueue && (
+      {/* Loading/Queue Screen */}
+      {loading && (
         <div className="flex-1 flex items-center justify-center p-4">
           <div className="bg-white/10 backdrop-blur-md rounded-2xl p-8 border border-white/20 text-center">
             <div className="w-16 h-16 border-4 border-white/30 border-t-white rounded-full animate-spin mx-auto mb-6"></div>
-            <h2 className="text-xl font-bold text-white mb-4">Mencari Pemain...</h2>
-            <p className="text-white/70">Menunggu pemain lain bergabung ke {getModeDisplayName(mode)}</p>
+            <h2 className="text-xl font-bold text-white mb-4">Menghubungkan...</h2>
+            <p className="text-white/70">Menyiapkan permainan {getModeDisplayName(mode)}</p>
           </div>
         </div>
       )}

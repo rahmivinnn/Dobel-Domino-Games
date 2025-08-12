@@ -1,7 +1,7 @@
-const express = require('express');
-const http = require('http');
-const cors = require('cors');
-const { Server } = require('socket.io');
+import express from 'express';
+import http from 'http';
+import cors from 'cors';
+import { Server } from 'socket.io';
 
 const app = express();
 app.use(cors());
@@ -13,10 +13,36 @@ const io = new Server(server, { cors: { origin: '*' } });
 const PORT = process.env.PORT || 3001; // Different port from main server
 
 // -------------------- Player Data --------------------
-const players = {}; // id -> {name, xp, level, rankPoints, rankTier, coins, gems}
+const players = {}; // id -> {name, xp, level, rankPoints, rankTier, coins, gems, gamesPlayed, wins, losses, dailyStreak, lastLogin}
 const leaderboards = { ranked: [] }; // top 100 by rankPoints
 const seasonDuration = 30 * 24 * 60 * 60 * 1000; // 30 days
 let seasonEnd = Date.now() + seasonDuration;
+
+// Reward System - based on PDF specifications
+const REWARDS = {
+  XP: {
+    WIN: { casual: 100, ranked: 80, tournament: 120, training: 50 },
+    LOSE: { casual: 30, ranked: 20, tournament: 40, training: 10 },
+    MVP: 50
+  },
+  RANKED_POINTS: {
+    WIN: 25,
+    LOSE: -15,
+    MVP_BONUS: 10,
+    AFK_PENALTY: -50
+  },
+  COINS: {
+    WIN: { casual: 50, ranked: 75, tournament: 100, training: 25 },
+    LOSE: { casual: 15, ranked: 25, tournament: 35, training: 10 },
+    DAILY_LOGIN: [10, 20, 30, 40, 50, 75, 100], // streak bonus
+    LEVEL_UP: 200
+  },
+  GEMS: {
+    WIN_TOURNAMENT: 5,
+    WEEKLY_MISSION: 10,
+    SEASON_REWARD: { Bronze: 25, Silver: 50, Gold: 100, Platinum: 150, Diamond: 200, Master: 300, Legend: 500 }
+  }
+};
 
 const tiers = [
   { name: 'Bronze', min: 0, max: 499 },
@@ -189,57 +215,124 @@ function handleBotTurn(roomId, botId) {
   }
 }
 
+// -------------------- Daily Login & Missions --------------------
+function checkDailyLogin(playerId) {
+  const player = players[playerId];
+  if (!player) return;
+  
+  const today = new Date().toDateString();
+  if (player.lastLoginDate === today) return; // Already logged in today
+  
+  const yesterday = new Date();
+  yesterday.setDate(yesterday.getDate() - 1);
+  const wasYesterday = player.lastLoginDate === yesterday.toDateString();
+  
+  if (wasYesterday) {
+    player.dailyStreak = Math.min(7, (player.dailyStreak || 0) + 1);
+  } else {
+    player.dailyStreak = 1;
+  }
+  
+  player.lastLoginDate = today;
+  const streakBonus = REWARDS.COINS.DAILY_LOGIN[player.dailyStreak - 1] || 100;
+  player.coins += streakBonus;
+  
+  console.log(`Player ${player.name} daily login: ${player.dailyStreak} streak, +${streakBonus} coins`);
+}
+
+function calculateLevelFromXP(xp) {
+  // Setiap level butuh 1000 XP seperti dalam PDF
+  return Math.floor(xp / 1000) + 1;
+}
+
 // -------------------- Reward Logic --------------------
 function applyRewards(room) {
   const winner = room.players.find(p => (room.hands[p.id] || []).length === 0);
   const mvp = Object.entries(room.tilesPlayed).reduce((a, b) => a[1] > b[1] ? a : b)[0];
-  let multiplier = room.mode === 'practice' ? 0 : room.mode === 'tournament' ? 2 : room.mode === 'elite_tournament' ? 3 : 1;
-
+  
   room.players.forEach(p => {
     const player = players[p.id];
     if (!player || p.id.startsWith('bot_')) return;
-    let xpGain = 0, coinGain = 0, rankGain = 0;
     
-    if (room.mode === 'casual' || room.mode === 'tournament' || room.mode === 'elite_tournament') {
-      if (p.id === winner?.id) {
-        xpGain += 100 * multiplier;
-        coinGain += 500 * multiplier;
+    let xpGain = 0, coinGain = 0, rankGain = 0, gemGain = 0;
+    const isWinner = p.id === winner?.id;
+    const isMVP = p.id === mvp;
+    const mode = room.mode === 'practice' ? 'training' : room.mode;
+    
+    // Update games played & wins/losses
+    player.gamesPlayed = (player.gamesPlayed || 0) + 1;
+    if (isWinner) {
+      player.wins = (player.wins || 0) + 1;
+    } else {
+      player.losses = (player.losses || 0) + 1;
+    }
+    
+    // XP Rewards based on PDF
+    if (isWinner) {
+      xpGain += REWARDS.XP.WIN[mode] || REWARDS.XP.WIN.casual;
+    } else {
+      xpGain += REWARDS.XP.LOSE[mode] || REWARDS.XP.LOSE.casual;
+    }
+    
+    if (isMVP) {
+      xpGain += REWARDS.XP.MVP;
+    }
+    
+    // Coin Rewards
+    if (isWinner) {
+      coinGain += REWARDS.COINS.WIN[mode] || REWARDS.COINS.WIN.casual;
+    } else {
+      coinGain += REWARDS.COINS.LOSE[mode] || REWARDS.COINS.LOSE.casual;
+    }
+    
+    // Ranked Point System
+    if (room.mode === 'ranked') {
+      if (isWinner) {
+        rankGain += REWARDS.RANKED_POINTS.WIN;
       } else {
-        xpGain += 30 * multiplier;
-        coinGain += 150 * multiplier;
+        rankGain += REWARDS.RANKED_POINTS.LOSE;
+        // Bronze tidak bisa turun lebih rendah (sesuai PDF)
+        if (player.rankPoints === 0) rankGain = Math.max(0, rankGain);
       }
-      if (p.id === mvp) {
-        xpGain += 50 * multiplier;
-        coinGain += 200 * multiplier;
-      }
-    } else if (room.mode === 'ranked') {
-      if (p.id === winner?.id) {
-        rankGain += 25;
-        xpGain += 80;
-        coinGain += 500;
-      } else {
-        rankGain -= (player.rankPoints > 0 ? 15 : 0);
-        xpGain += 20;
-        coinGain += 150;
-      }
-      if (p.id === mvp) {
-        rankGain += 10;
-        xpGain += 50;
-        coinGain += 200;
+      
+      if (isMVP) {
+        rankGain += REWARDS.RANKED_POINTS.MVP_BONUS;
       }
     }
     
+    // Tournament Gem Rewards
+    if (room.mode === 'tournament' && isWinner) {
+      gemGain += REWARDS.GEMS.WIN_TOURNAMENT;
+    }
+    
+    // Apply rewards
+    const oldLevel = calculateLevelFromXP(player.xp);
     player.xp += xpGain;
     player.coins += coinGain;
-    player.rankPoints = Math.max(0, player.rankPoints + rankGain);
+    player.gems = (player.gems || 0) + gemGain;
+    player.rankPoints = Math.max(0, (player.rankPoints || 0) + rankGain);
     
-    while (player.xp >= 500 * (player.level + 1)) {
-      player.level += 1;
-      player.coins += 200;
-      if (player.level % 5 === 0) player.coins += 500;
+    // Level up rewards
+    const newLevel = calculateLevelFromXP(player.xp);
+    if (newLevel > oldLevel) {
+      player.level = newLevel;
+      const levelUpCoins = REWARDS.COINS.LEVEL_UP;
+      player.coins += levelUpCoins;
+      
+      // Setiap 5 level dapat bonus (sesuai PDF)
+      if (newLevel % 5 === 0) {
+        player.coins += 500; // Peti hadiah bonus
+        player.gems = (player.gems || 0) + 25; // Bonus gems
+      }
+      
+      console.log(`Player ${player.name} leveled up to ${newLevel}! +${levelUpCoins} coins`);
     }
+    
     player.rankTier = getTier(player.rankPoints);
+    
+    console.log(`Rewards for ${player.name}: XP+${xpGain}, Coins+${coinGain}, Rank+${rankGain}, Gems+${gemGain}`);
   });
+  
   updateLeaderboard();
 }
 
@@ -251,18 +344,39 @@ io.on('connection', (socket) => {
   socket.on('login', (payload, cb) => {
     const name = payload?.name || socket.data.name;
     socket.data.name = name;
-    players[socket.id] = players[socket.id] || {
-      name,
-      xp: 0,
-      level: 0,
-      rankPoints: 0,
-      rankTier: 'Bronze',
-      coins: 1000,
-      gems: 0,
-      lastAction: Date.now(),
-    };
+    
+    // Initialize new player or load existing
+    if (!players[socket.id]) {
+      players[socket.id] = {
+        name,
+        xp: 0,
+        level: 1,
+        rankPoints: 0,
+        rankTier: 'Bronze',
+        coins: 1000, // Starting coins
+        gems: 50,    // Starting gems
+        gamesPlayed: 0,
+        wins: 0,
+        losses: 0,
+        dailyStreak: 0,
+        lastLoginDate: '',
+        lastAction: Date.now(),
+      };
+    }
+    
+    const player = players[socket.id];
+    player.name = name; // Update name if changed
+    player.lastAction = Date.now();
+    
+    // Calculate level from XP
+    player.level = calculateLevelFromXP(player.xp);
+    player.rankTier = getTier(player.rankPoints);
+    
+    // Check daily login reward
+    checkDailyLogin(socket.id);
+    
     updateLeaderboard();
-    cb({ ok: true, id: socket.id, ...players[socket.id] });
+    cb({ ok: true, id: socket.id, ...player });
   });
 
   socket.on('joinQueue', ({ mode }, cb) => {

@@ -1,0 +1,181 @@
+# Resume Sistem Game Domino - Detail 4 Mode Game
+
+## Mode 1: Casual/XP Mode (Mode Biasa)
+
+### Gameplay:
+- **Jumlah Pemain**: 2-4 pemain per meja (seperti Higgs Domino)
+- **Distribusi Kartu**: Setiap pemain dapat 7 kartu dari deck 28 kartu domino
+- **Sistem Permainan**: 
+  - Pemain dengan double tertinggi (6-6, 5-5, dst) main pertama
+  - Kartu harus connect dengan ujung yang tersedia di meja
+  - Jika tidak bisa main, player harus pass/skip
+  - Game berakhir jika ada yang habis kartu atau semua player pass
+  - Pemenang: Yang habis kartu duluan atau total pips terendah
+- **Interface**: Drag & drop kartu, animasi smooth, sound effects seperti Higgs
+
+### Detail Sistem:
+- **Matchmaking**: Random, tidak berdasarkan skill (MMR tidak digunakan)
+- **Tujuan Utama**: Farming XP dan naik level
+- **Reward System**:
+  - Menang: +100 XP
+  - Kalah: +30 XP (partisipasi)
+  - MVP: +50 XP bonus
+- **Biaya Entry**: Gratis atau menggunakan koin
+- **Durasi**: 5-15 menit per game
+
+---
+
+## Mode 2: Ranked/Kompetitif Mode
+
+### Gameplay:
+- **Jumlah Pemain**: 2-4 pemain (seperti Higgs Domino)
+- **Sistem Permainan**: Identik dengan Mode Casual, tapi dengan matchmaking ketat
+- **Visual**: Interface premium dengan efek partikel dan animasi kemenangan
+- **Anti-Cheat**: 
+  - Deteksi player AFK (auto-kick setelah 30 detik)
+  - Monitor pattern suspicious (win trading)
+  - Sistem report player
+
+### Detail Sistem:
+- **Matchmaking**: Berdasarkan peringkat/MMR yang sama
+- **Tier System**:
+  ```
+  Bronze:   0-499 poin
+  Silver:   500-999 poin  
+  Gold:     1000-1499 poin
+  Platinum: 1500-1999 poin
+  Diamond:  2000-2499 poin
+  Master:   2500-2999 poin
+  Legend:   3000+ poin
+  ```
+- **Reward System**:
+  - Menang: +25 Rank Point, +80 XP
+  - Kalah: -15 Rank Point, +20 XP
+  - MVP: +10 bonus Rank Point, +50 XP
+- **Season**: Reset setiap 30 hari
+- **Penalty**: AFK = -50 XP, 0 Rank Point
+
+---
+
+## Mode 3: Tournament Mode (Event Turnamen)
+
+### Gameplay:
+- **Jumlah Pemain**: 8-64 pemain (sistem bracket seperti Higgs)
+- **Format**: Single elimination dengan best of 3
+- **Sistem Permainan**: Aturan domino standar dengan pressure timer
+- **Spectator**: Bisa nonton pertandingan dari bracket viewer
+
+### Detail Sistem:
+- **Entry Fee**: 
+  - Turnamen Biasa: Koin
+  - Turnamen Premium: Permata
+- **Struktur**:
+  - Babak Penyisihan: 4 pemain per meja
+  - Semifinal: 4 pemain terbaik
+  - Final: 2 pemain terakhir
+- **Reward**:
+  - Juara 1: Permata + Badge eksklusif + Koin besar
+  - Top 3: Permata + Koin
+  - Partisipasi: XP + Koin kecil
+- **Jadwal**: Event mingguan/bulanan
+
+---
+
+## Mode 4: Training/Practice Mode
+
+### Gameplay:
+- **Jumlah Pemain**: 1 vs AI atau 2-4 pemain private room
+- **AI Levels**: 
+  - Pemula: AI main random, banyak hint
+  - Menengah: AI paham strategi dasar
+  - Ahli: AI blok player, hitung kartu sisa
+  - Master: AI seperti pro player Higgs Domino
+- **Private Room**: Room code untuk main sama teman
+- **Tutorial Mode**: Step-by-step guide untuk newbie
+
+### Detail Sistem:
+- **Tujuan**: Latihan skill tanpa risiko rank
+- **Reward**: XP minimal (50% dari casual mode)
+- **Fitur**:
+  - Replay system untuk review
+  - Hint system untuk pemula
+  - Statistics tracking
+- **Biaya**: Gratis
+- **Private Room**: Bisa invite teman dengan room code
+
+---
+
+## Sistem Ekonomi Game
+
+### Mata Uang:
+1. **Koin (Mata Uang Dasar)**
+   - Sumber: Login harian, menang game, mini game, referral, ads
+   - Kegunaan: Entry fee turnamen biasa, beli item biasa, avatar
+
+2. **Permata (Mata Uang Premium)**
+   - Sumber: Top up, hadiah event, misi mingguan
+   - Kegunaan: Item premium, turnamen elite, booster XP, membership card
+
+### Sistem Level & Rewards:
+- **Level**: Naik berdasarkan akumulasi XP
+- **Rewards per Level**: Koin, avatar, skin kartu
+- **Milestone**: Setiap 5 level dapat peti hadiah
+- **Membership Card**: Akses turnamen offline dan event eksklusif
+
+---
+
+## Implementasi untuk Replit
+
+### Database Structure:
+```sql
+-- Tabel Pemain
+Players: id, username, xp, level, rank_points, tier, coins, gems
+
+-- Tabel Game History  
+Games: id, mode, players[], winner, duration, rewards
+
+-- Tabel Tournaments
+Tournaments: id, type, entry_fee, participants[], bracket, status
+
+-- Tabel Inventory
+Inventory: player_id, item_type, item_id, quantity
+```
+
+### Core Functions:
+1. `matchmaking()` - Cari lawan sesuai mode
+2. `calculateRewards()` - Hitung XP dan rank point
+3. `updatePlayerStats()` - Update database pemain
+4. `manageTournament()` - Kelola sistem turnamen
+5. `economySystem()` - Kelola koin dan permata
+
+### Real-time Features:
+- WebSocket untuk multiplayer real-time
+- Leaderboard update otomatis
+- Notification system untuk event
+- Anti-cheat monitoring
+
+---
+
+## Spesifikasi Teknis untuk Replit
+
+### Kartu Domino (Sudah Tersedia):
+- **Total Kartu**: 28 kartu domino standar (0-0 sampai 6-6)
+- **Format Kartu**: Setiap kartu memiliki 2 sisi dengan dots (0-6 per sisi)
+- **Representasi**: Kartu sudah ada dalam bentuk visual dengan berbagai dots
+- **Sistem**: Kartu akan ditampilkan seperti Higgs Domino (visual menarik + animasi)
+
+### Gameplay Real seperti Higgs Domino:
+1. **Distribusi Kartu**: Setiap pemain dapat 7 kartu random dari 28 kartu
+2. **Kartu Pertama**: Kartu dengan double tertinggi (6-6, 5-5, dst) main duluan
+3. **Aturan Main**: 
+   - Kartu harus connect dengan salah satu ujung di meja
+   - Jika tidak bisa main, harus pass/skip
+   - Jika semua pass, yang pips terendah menang
+4. **UI/UX**: Drag & drop kartu, smooth animation, sound effects
+5. **Real-time**: Multiplayer dengan WebSocket, chat system, emoji reactions
+
+### Game Flow Implementation:
+- **Room System**: Buat/join room dengan kode
+- **Spectator Mode**: Bisa nonton game orang lain
+- **Reconnection**: Auto-reconnect jika disconnect
+- **Mobile Responsive**: Touch-friendly untuk semua device
