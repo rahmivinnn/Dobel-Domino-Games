@@ -123,41 +123,30 @@ export default function DominoGameLive({ mode, onBack }: DominoGameLiveProps) {
     let totalPlayers = 2; // default 2 players
     let aiPlayers: Player[] = [];
     
+    // Set player count based on mode
     switch (mode) {
       case 'casual':
-        // 2-4 pemain per meja (random matchmaking)
-        totalPlayers = Math.floor(Math.random() * 3) + 2; // 2-4 players
-        aiPlayers = Array.from({length: totalPlayers - 1}, (_, i) => ({
-          id: `casual_ai_${i+1}`,
-          name: `Player ${i+2}`
-        }));
+        totalPlayers = 2; // 1v1 for casual
         break;
-        
       case 'ranked':
-        // 2-4 pemain per meja berdasarkan MMR
-        totalPlayers = Math.floor(Math.random() * 3) + 2; // 2-4 players
-        aiPlayers = Array.from({length: totalPlayers - 1}, (_, i) => ({
-          id: `ranked_ai_${i+1}`,
-          name: `Rank${Math.floor(Math.random() * 2000) + 500}`
-        }));
+        totalPlayers = 3; // 1v2 for ranked
         break;
-        
       case 'tournament':
-        // Tournament bracket (4 players per table)
-        totalPlayers = 4;
-        aiPlayers = [
-          { id: 'tournament_1', name: 'Semifinalis A' },
-          { id: 'tournament_2', name: 'Semifinalis B' },  
-          { id: 'tournament_3', name: 'Semifinalis C' }
-        ];
+        totalPlayers = 4; // 1v3 for tournament
         break;
-        
       case 'training':
-        // 1 vs AI training
-        totalPlayers = 2;
-        aiPlayers = [{ id: 'training_ai', name: 'Training Bot' }];
+        totalPlayers = 2; // 1v1 for training
         break;
+      default:
+        totalPlayers = 2;
     }
+    
+    // Generate AI players with proper names
+    const aiNames = ['TUNGGU', 'Bot', 'Clara', 'Alex', 'Maya', 'Rian'];
+    aiPlayers = Array.from({length: totalPlayers - 1}, (_, i) => ({
+      id: `${mode}_ai_${i+1}`,
+      name: aiNames[i] || `Player ${i+2}`
+    }));
     
     // Get detailed mode description
     const getModeDescription = (mode: string) => {
@@ -677,7 +666,12 @@ export default function DominoGameLive({ mode, onBack }: DominoGameLiveProps) {
           ${isSelected ? 'ring-4 ring-yellow-400 scale-115 shadow-2xl' : ''}
           ${animationClass}
         `}
-        onClick={() => clickable && gameState.isMyTurn && setSelectedTile(isSelected ? null : index!)}
+        onClick={() => {
+          if (clickable && gameState.isMyTurn && index !== undefined) {
+            setSelectedTile(isSelected ? null : index);
+            console.log('Tile clicked:', tile, 'Index:', index);
+          }
+        }}
         style={{
           filter: clickable && isSelected ? 'brightness(1.1) saturate(1.2)' : 'none',
           zIndex: clickable && isSelected ? 10 : 1,
@@ -1118,7 +1112,7 @@ export default function DominoGameLive({ mode, onBack }: DominoGameLiveProps) {
                       animationClass = 'domino-tile-placed';
                     }
                     
-                    // Hanya kartu ke-2, ke-4, ke-6 dst yang rotasi (pattern alternatif)
+                    // Auto-rotate pattern Higgs style: setiap kartu ke-2 rotasi 90°
                     if (index % 2 === 1) {
                       shouldRotate = true;
                     }
