@@ -59,21 +59,14 @@ export default function LoadingScreen({ onComplete }: LoadingScreenProps) {
 
   return (
     <div 
-      className="z-50 overflow-hidden"
+      className="fixed inset-0 z-50 overflow-hidden"
       style={{
         backgroundImage: 'url(/images/village-background.png)',
         backgroundSize: 'cover',
         backgroundPosition: 'center',
         backgroundRepeat: 'no-repeat',
-        width: '1600px',
-        height: '720px',
-        minWidth: '1600px',
-        minHeight: '720px',
-        maxWidth: '1600px',
-        maxHeight: '720px',
-        position: 'fixed',
-        top: '0',
-        left: '0'
+        minHeight: '100vh',
+        minWidth: '100vw'
       }}
     >
       {/* Animated overlay with subtle movement */}
