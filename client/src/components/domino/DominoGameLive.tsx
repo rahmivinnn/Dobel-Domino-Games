@@ -882,90 +882,87 @@ export default function DominoGameLive({ mode, onBack }: DominoGameLiveProps) {
               </div>
             </div>
             
-            {/* Players Avatar Section - All Players Display */}
-            <div className="bg-black/30 rounded-lg p-4 mb-4">
-              <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 items-center">
-                {/* Your Avatar - Always First */}
-                <div className="flex flex-col items-center">
-                  <div className="relative mb-2">
-                    <img 
-                      src="/images/character-wave.png" 
-                      alt="Your Avatar"
-                      className="w-16 h-16 rounded-full border-3 border-yellow-400 object-cover shadow-lg"
-                      style={{ 
-                        objectPosition: 'center 20%',
-                        background: 'linear-gradient(135deg, #fef3c7, #f59e0b)'
-                      }}
-                      onError={(e) => {
-                        e.currentTarget.src = "/images/female-character.png";
-                      }}
-                    />
-                    {gameState.isMyTurn && (
-                      <div className="absolute -top-1 -right-1 w-5 h-5 bg-green-500 rounded-full border-2 border-white animate-pulse flex items-center justify-center">
-                        <span className="text-xs text-white font-bold">!</span>
-                      </div>
-                    )}
-                    <div className="absolute -bottom-2 left-1/2 transform -translate-x-1/2 bg-yellow-500 text-black text-xs px-2 py-0.5 rounded-full font-bold">
-                      {gameState.myHand.length}
-                    </div>
-                  </div>
-                  <div className="text-white text-center">
-                    <div className="text-sm font-bold text-yellow-300">Anda</div>
-                    <div className="text-xs font-semibold">
-                      <span className={gameState.isMyTurn ? 'text-green-300 bg-green-900/50 px-2 py-1 rounded-full' : 'text-gray-300 bg-gray-800/50 px-2 py-1 rounded-full'}>
-                        {gameState.isMyTurn ? '🎯 Giliran!' : '⏳ Tunggu'}
-                      </span>
-                    </div>
-                  </div>
-                </div>
-
-                {/* All Other Players */}
-                {gameState.players.slice(1).map((player, index) => (
-                  <div key={player.id} className="flex flex-col items-center">
-                    <div className="relative mb-2">
-                      <img 
-                        src={`/images/character-thinking.png`}
-                        alt={player.name}
-                        className="w-16 h-16 rounded-full border-3 border-blue-400 object-cover shadow-lg"
-                        style={{ 
-                          objectPosition: 'center 20%',
-                          background: `linear-gradient(135deg, ${index % 2 === 0 ? '#dbeafe' : '#e0e7ff'}, ${index % 2 === 0 ? '#3b82f6' : '#8b5cf6'})`
-                        }}
-                        onError={(e) => {
-                          e.currentTarget.src = "/images/male-character.png";
-                        }}
-                      />
-                      {gameState.currentPlayer === player.id && (
-                        <div className="absolute -top-1 -right-1 w-5 h-5 bg-orange-500 rounded-full border-2 border-white animate-pulse flex items-center justify-center">
-                          <span className="text-xs text-white font-bold">!</span>
-                        </div>
-                      )}
-                      <div className="absolute -bottom-2 left-1/2 transform -translate-x-1/2 bg-blue-500 text-white text-xs px-2 py-0.5 rounded-full font-bold">
-                        {gameState.handsCount[player.id] || 7}
-                      </div>
-                    </div>
-                    <div className="text-white text-center">
-                      <div className="text-sm font-bold text-blue-300">{player.name}</div>
-                      <div className="text-xs">
-                        <span className={gameState.currentPlayer === player.id ? 'text-orange-300 bg-orange-900/50 px-2 py-1 rounded-full' : 'text-gray-300 bg-gray-800/50 px-2 py-1 rounded-full'}>
-                          {gameState.currentPlayer === player.id ? '🤖 Bermain' : '⏳ Tunggu'}
-                        </span>
-                      </div>
-                    </div>
-                  </div>
-                ))}
-
-                
-                {/* Game Status Info */}
-                <div className="col-span-2 lg:col-span-4 text-center mt-4">
-                  <div className="bg-black/50 rounded-lg p-3">
-                    <div className="text-yellow-400 font-bold text-lg mb-1">DOMINOES GAME</div>
-                    <div className="text-xs text-white bg-black/60 px-3 py-1 rounded-full font-semibold">
-                      Boneyard: {gameState.boneyardCount} kartu tersisa
-                    </div>
+            {/* Higgs Style Layout - Players Around Table */}
+            <div className="relative bg-black/30 rounded-2xl p-8 mb-4 min-h-[400px]">
+              {/* Center Table Area */}
+              <div className="absolute inset-8 bg-gradient-to-br from-green-800 via-green-700 to-green-900 rounded-full shadow-2xl border-8 border-amber-600 flex items-center justify-center">
+                <div className="text-center text-white">
+                  <div className="text-yellow-400 font-bold text-xl mb-2">DOMINO</div>
+                  <div className="text-xs bg-black/60 px-3 py-1 rounded-full">
+                    Boneyard: {gameState.boneyardCount}
                   </div>
                 </div>
               </div>
+
+              {/* Player Avatars Around Table */}
+              {gameState.players.map((player, index) => {
+                const isCurrentPlayer = player.id === playerData?.id;
+                const avatarImages = ['/images/karakterr.png', '/images/karakterr1.png', '/images/karakterr4.png', '/images/karakterr5.png'];
+                
+                // Position players around the table (like Higgs Domino)
+                const positions = [
+                  { bottom: '20px', left: '50%', transform: 'translateX(-50%)' }, // Bottom (You)
+                  { top: '20px', left: '50%', transform: 'translateX(-50%)' },    // Top
+                  { top: '50%', right: '20px', transform: 'translateY(-50%)' },   // Right
+                  { top: '50%', left: '20px', transform: 'translateY(-50%)' }     // Left
+                ];
+                
+                const position = positions[index] || positions[0];
+                
+                return (
+                  <div 
+                    key={player.id}
+                    className="absolute"
+                    style={position}
+                  >
+                    <div className="flex flex-col items-center">
+                      <div className="relative mb-2">
+                        <img 
+                          src={isCurrentPlayer ? '/images/karakterr.png' : avatarImages[index % avatarImages.length]}
+                          alt={isCurrentPlayer ? "Your Avatar" : player.name}
+                          className={`w-20 h-20 rounded-full object-cover shadow-2xl border-4 ${
+                            isCurrentPlayer ? 'border-yellow-400' : 'border-blue-400'
+                          }`}
+                          style={{ 
+                            objectPosition: 'center 30%',
+                            background: isCurrentPlayer ? 
+                              'linear-gradient(135deg, #fef3c7, #f59e0b)' : 
+                              `linear-gradient(135deg, #dbeafe, ${index % 2 === 0 ? '#3b82f6' : '#8b5cf6'})`
+                          }}
+                          onError={(e) => {
+                            e.currentTarget.src = isCurrentPlayer ? "/images/female-character.png" : "/images/male-character.png";
+                          }}
+                        />
+                        {(isCurrentPlayer ? gameState.isMyTurn : gameState.currentPlayer === player.id) && (
+                          <div className="absolute -top-2 -right-2 w-6 h-6 bg-green-500 rounded-full border-2 border-white animate-pulse flex items-center justify-center">
+                            <span className="text-xs text-white font-bold">!</span>
+                          </div>
+                        )}
+                        <div className={`absolute -bottom-3 left-1/2 transform -translate-x-1/2 text-white text-sm px-3 py-1 rounded-full font-bold shadow-lg ${
+                          isCurrentPlayer ? 'bg-yellow-500 text-black' : 'bg-blue-500'
+                        }`}>
+                          {isCurrentPlayer ? gameState.myHand.length : (gameState.handsCount[player.id] || 7)}
+                        </div>
+                      </div>
+                      <div className="text-white text-center">
+                        <div className={`text-sm font-bold mb-1 ${isCurrentPlayer ? 'text-yellow-300' : 'text-blue-300'}`}>
+                          {isCurrentPlayer ? 'ANDA' : player.name}
+                        </div>
+                        <div className="text-xs">
+                          <span className={
+                            (isCurrentPlayer ? gameState.isMyTurn : gameState.currentPlayer === player.id) ? 
+                            'text-green-300 bg-green-900/70 px-2 py-1 rounded-full border border-green-500' : 
+                            'text-gray-300 bg-gray-800/70 px-2 py-1 rounded-full border border-gray-600'
+                          }>
+                            {(isCurrentPlayer ? gameState.isMyTurn : gameState.currentPlayer === player.id) ? 
+                              '🎯 GILIRAN' : '⏳ TUNGGU'}
+                          </span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                );
+              })}
             </div>
 
             {/* Board - Higgs Domino Style Layout */}
