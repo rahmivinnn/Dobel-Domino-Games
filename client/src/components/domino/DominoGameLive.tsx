@@ -676,24 +676,30 @@ export default function DominoGameLive({ mode, onBack }: DominoGameLiveProps) {
     const randomAI = aiPlayers[Math.floor(Math.random() * aiPlayers.length)];
     setAiPlayingAnimation(randomAI.id);
     
-    // Advanced AI interaction sequence
-    addLog(`🤖 ${randomAI.name} mulai menganalisis kartu...`);
+    // Gaming-style AI interaction sequence
+    addLog(`🎮 ${randomAI.name} memulai turn...`);
     
-    // Phase 1: Looking at own cards
+    // Update current player in state
+    setGameState(prev => ({
+      ...prev,
+      currentPlayer: randomAI.id
+    }));
+    
+    // Phase 1: Scan hand
     setAiThinkingStates(prev => ({ ...prev, [randomAI.id]: { thinking: true, cardInHand: true, lookingAtBoard: false } }));
     setPlayerGestures(prev => ({ ...prev, [randomAI.id]: 'looking-cards' }));
     setRecentPlayerActions(prev => ({ ...prev, [randomAI.id]: 'analyzing' }));
     
     setTimeout(() => {
-      // Phase 2: Looking at board
-      addLog(`🧠 ${randomAI.name} memeriksa papan permainan...`);
+      // Phase 2: Read field
+      addLog(`⚡ ${randomAI.name} scanning field...`);
       setAiThinkingStates(prev => ({ ...prev, [randomAI.id]: { thinking: true, cardInHand: false, lookingAtBoard: true } }));
       setPlayerGestures(prev => ({ ...prev, [randomAI.id]: 'studying-board' }));
       setRecentPlayerActions(prev => ({ ...prev, [randomAI.id]: 'calculating' }));
       
       setTimeout(() => {
         // Phase 3: Decision making
-        addLog(`💭 ${randomAI.name} sedang membuat keputusan...`);
+        addLog(`🎯 ${randomAI.name} preparing combo...`);
         setPlayerGestures(prev => ({ ...prev, [randomAI.id]: 'deciding' }));
         setRecentPlayerActions(prev => ({ ...prev, [randomAI.id]: 'thinking' }));
         
@@ -701,7 +707,7 @@ export default function DominoGameLive({ mode, onBack }: DominoGameLiveProps) {
           const randomAction = Math.random() < 0.8 ? 'place' : 'draw';
           
           if (randomAction === 'place') {
-            // Phase 4: Selecting and placing card
+            // Phase 4: Attack preparation
             setPlayerGestures(prev => ({ ...prev, [randomAI.id]: 'selecting-card' }));
             setRecentPlayerActions(prev => ({ ...prev, [randomAI.id]: 'selecting' }));
             
@@ -719,8 +725,8 @@ export default function DominoGameLive({ mode, onBack }: DominoGameLiveProps) {
             setCardTransitions(prev => ({ ...prev, [randomAI.id]: { show: true, tileData: randomTile } }));
             
             setTimeout(() => {
-              // Phase 5: Placing card on board
-              addLog(`🃏 ${randomAI.name} menaruh kartu ${randomTile[0]}-${randomTile[1]} di sisi ${side}`);
+              // Phase 5: Execute move
+              addLog(`💥 ${randomAI.name} played ${randomTile[0]}-${randomTile[1]} combo!`);
               setPlayerGestures(prev => ({ ...prev, [randomAI.id]: 'placing-card' }));
               setRecentPlayerActions(prev => ({ ...prev, [randomAI.id]: 'placing' }));
               
@@ -737,14 +743,16 @@ export default function DominoGameLive({ mode, onBack }: DominoGameLiveProps) {
                 handsCount: {
                   ...prev.handsCount,
                   [randomAI.id]: Math.max(1, (prev.handsCount[randomAI.id] || 7) - 1)
-                }
+                },
+                currentPlayer: null // Reset current player after move
               }));
               
-              // Card placed successfully
+              // Move successful
               setTimeout(() => {
                 setRecentPlayerActions(prev => ({ ...prev, [randomAI.id]: 'placed' }));
                 setPlayerGestures(prev => ({ ...prev, [randomAI.id]: 'satisfied' }));
                 setCardTransitions(prev => ({ ...prev, [randomAI.id]: { show: false, tileData: null } }));
+                addLog(`🚀 ${randomAI.name} scored! Cards left: ${Math.max(1, (gameState.handsCount[randomAI.id] || 7) - 1)}`);
                 
                 // Clear tile animation
                 setTimeout(() => {
@@ -759,8 +767,8 @@ export default function DominoGameLive({ mode, onBack }: DominoGameLiveProps) {
             }, 800);
             
           } else {
-            // AI draws a tile with realistic interaction
-            addLog(`🎯 ${randomAI.name} tidak bisa main, ambil kartu dari boneyard`);
+            // AI power up (draw)
+            addLog(`⭐ ${randomAI.name} can't play, drawing power card...`);
             setPlayerGestures(prev => ({ ...prev, [randomAI.id]: 'reaching-boneyard' }));
             setRecentPlayerActions(prev => ({ ...prev, [randomAI.id]: 'drawing' }));
             
@@ -771,12 +779,13 @@ export default function DominoGameLive({ mode, onBack }: DominoGameLiveProps) {
                 handsCount: {
                   ...prev.handsCount,
                   [randomAI.id]: (prev.handsCount[randomAI.id] || 7) + 1
-                }
+                },
+                currentPlayer: null // Reset current player after draw
               }));
               
               setRecentPlayerActions(prev => ({ ...prev, [randomAI.id]: 'drew' }));
               setPlayerGestures(prev => ({ ...prev, [randomAI.id]: 'got-card' }));
-              addLog(`📋 ${randomAI.name} mendapat kartu baru`);
+              addLog(`🎊 ${randomAI.name} powered up! Cards: ${(gameState.handsCount[randomAI.id] || 7) + 1}`);
             }, 1000);
           }
           
@@ -789,7 +798,7 @@ export default function DominoGameLive({ mode, onBack }: DominoGameLiveProps) {
             setPlayerGestures(prev => ({ ...prev, [randomAI.id]: '' }));
           }, 4000);
           
-          // Continue simulation
+          // Next player turn
           setTimeout(() => {
             if (Math.random() < 0.7) {
               simulateAIPlayerMove();
@@ -797,8 +806,8 @@ export default function DominoGameLive({ mode, onBack }: DominoGameLiveProps) {
           }, 4500);
           
         }, 1000); // Decision time
-      }, 1200); // Board analysis time
-    }, 800); // Card analysis time
+      }, 1200); // Field analysis time
+    }, 800); // Hand scan time
   };
 
   // Fungsi untuk mendapatkan gambar kartu domino yang sesuai berdasarkan dots
@@ -1235,74 +1244,74 @@ export default function DominoGameLive({ mode, onBack }: DominoGameLiveProps) {
                               {/* Brown Themed Player Actions */}
                               {recentPlayerActions[player.id] === 'analyzing' && (
                                 <div className="bg-amber-800/90 px-2 py-1 rounded-full border border-amber-600 animate-pulse mb-1">
-                                  <span className="text-yellow-200">👀 Cek Kartu</span>
+                                  <span className="text-yellow-200">🎮 Cari Strategi</span>
                                 </div>
                               )}
                               {recentPlayerActions[player.id] === 'calculating' && (
                                 <div className="bg-orange-800/90 px-2 py-1 rounded-full border border-orange-600 animate-pulse mb-1">
-                                  <span className="text-yellow-200">🧠 Analisis</span>
+                                  <span className="text-yellow-200">⚡ Kalkulasi</span>
                                 </div>
                               )}
                               {recentPlayerActions[player.id] === 'thinking' && (
                                 <div className="bg-amber-900/90 px-2 py-1 rounded-full border border-amber-700 animate-pulse mb-1">
-                                  <span className="text-yellow-200">💭 Berpikir</span>
+                                  <span className="text-yellow-200">🎯 Fokus</span>
                                 </div>
                               )}
                               {recentPlayerActions[player.id] === 'selecting' && (
                                 <div className="bg-yellow-800/90 px-2 py-1 rounded-full border border-yellow-600 animate-bounce mb-1">
-                                  <span className="text-yellow-200">✋ Pilih Kartu</span>
+                                  <span className="text-yellow-200">🔥 Siap Attack!</span>
                                 </div>
                               )}
                               {recentPlayerActions[player.id] === 'placing' && (
                                 <div className="bg-orange-900/90 px-2 py-1 rounded-full border border-orange-700 animate-pulse mb-1">
-                                  <span className="text-yellow-200">🎯 Naruh!</span>
+                                  <span className="text-yellow-200">💥 Execute!</span>
                                 </div>
                               )}
                               {recentPlayerActions[player.id] === 'placed' && (
                                 <div className="bg-amber-700/90 px-2 py-1 rounded-full border border-amber-500 mb-1">
-                                  <span className="text-yellow-200">✅ Selesai</span>
+                                  <span className="text-yellow-200">🚀 Perfect!</span>
                                 </div>
                               )}
                               {recentPlayerActions[player.id] === 'drawing' && (
                                 <div className="bg-amber-900/90 px-2 py-1 rounded-full border border-amber-700 animate-pulse mb-1">
-                                  <span className="text-yellow-200">🎲 Ambil</span>
+                                  <span className="text-yellow-200">⭐ Power Up</span>
                                 </div>
                               )}
                               {recentPlayerActions[player.id] === 'drew' && (
                                 <div className="bg-orange-800/90 px-2 py-1 rounded-full border border-orange-600 mb-1">
-                                  <span className="text-yellow-200">📋 Dapat Kartu</span>
+                                  <span className="text-yellow-200">🎊 Reload!</span>
                                 </div>
                               )}
                               
-                              {/* Brown Gesture Animations */}
+                              {/* Gaming Style Gestures */}
                               {playerGestures[player.id] === 'looking-cards' && (
                                 <div className="bg-amber-800/80 px-2 py-1 rounded-full border border-amber-600 animate-pulse mb-1">
-                                  <span className="text-yellow-200">👁️ Liat Kartu</span>
+                                  <span className="text-yellow-200">👀 Scan Hand</span>
                                 </div>
                               )}
                               {playerGestures[player.id] === 'studying-board' && (
                                 <div className="bg-orange-900/80 px-2 py-1 rounded-full border border-orange-700 animate-pulse mb-1">
-                                  <span className="text-yellow-200">🔍 Cek Papan</span>
+                                  <span className="text-yellow-200">🎯 Read Field</span>
                                 </div>
                               )}
                               {playerGestures[player.id] === 'deciding' && (
                                 <div className="bg-amber-900/80 px-2 py-1 rounded-full border border-amber-700 animate-pulse mb-1">
-                                  <span className="text-yellow-200">🤔 Mikir...</span>
+                                  <span className="text-yellow-200">⚡ Combo Time</span>
                                 </div>
                               )}
                               {playerGestures[player.id] === 'satisfied' && (
                                 <div className="bg-yellow-800/80 px-2 py-1 rounded-full border border-yellow-600 animate-bounce mb-1">
-                                  <span className="text-yellow-200">😊 Puas</span>
+                                  <span className="text-yellow-200">🏆 Victory!</span>
                                 </div>
                               )}
                               {playerGestures[player.id] === 'reaching-boneyard' && (
                                 <div className="bg-amber-800/80 px-2 py-1 rounded-full border border-amber-600 animate-pulse mb-1">
-                                  <span className="text-yellow-200">👋 Raih</span>
+                                  <span className="text-yellow-200">🎲 Draw Card</span>
                                 </div>
                               )}
                               {playerGestures[player.id] === 'got-card' && (
                                 <div className="bg-orange-700/80 px-2 py-1 rounded-full border border-orange-500 animate-bounce mb-1">
-                                  <span className="text-yellow-200">🎉 Dapat!</span>
+                                  <span className="text-yellow-200">✨ Bonus!</span>
                                 </div>
                               )}
                               
