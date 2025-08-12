@@ -560,7 +560,7 @@ export default function DominoGameLive({ mode, onBack }: DominoGameLiveProps) {
     return dominoMap[key1] || dominoMap[key2] || 'd1';
   };
 
-  const renderTile = (tile: Tile, index?: number, clickable = false, animationClass: string = '') => {
+  const renderTile = (tile: Tile, index?: number, clickable = false, animationClass: string = '', isHorizontal = false) => {
     const isSelected = selectedTile === index;
     const cardImage = getDominoCardImage(tile[0], tile[1]);
     
@@ -568,24 +568,24 @@ export default function DominoGameLive({ mode, onBack }: DominoGameLiveProps) {
       <div
         key={index !== undefined ? `tile-${index}` : `board-${tile[0]}-${tile[1]}`}
         className={`
-          relative w-24 h-36 cursor-pointer transition-all duration-300 transform
-          ${clickable ? 'hover:shadow-2xl hover:scale-110' : 'domino-tile-board'}
+          relative cursor-pointer transition-all duration-300 transform
+          ${clickable ? 'w-24 h-36 hover:shadow-2xl hover:scale-110' : isHorizontal ? 'w-36 h-24 domino-tile-horizontal' : 'w-24 h-36 domino-tile-board'}
           ${isSelected ? 'ring-4 ring-yellow-400 scale-115 shadow-2xl' : ''}
           ${animationClass}
         `}
         onClick={() => clickable && gameState.isMyTurn && setSelectedTile(isSelected ? null : index!)}
         style={{
           filter: clickable && isSelected ? 'brightness(1.1) saturate(1.2)' : 'none',
-          zIndex: clickable && isSelected ? 10 : 1
+          zIndex: clickable && isSelected ? 10 : 1,
+          transformOrigin: 'center center'
         }}
       >
         <img 
           src={`/images/${cardImage}.png`}
           alt={`Domino ${tile[0]}-${tile[1]}`}
-          className="w-full h-full object-cover rounded-xl shadow-xl border-2 border-amber-600"
+          className={`w-full h-full object-cover rounded-xl shadow-xl border-2 border-amber-600 ${isHorizontal ? 'transform rotate-90' : ''}`}
           draggable={false}
           onError={(e) => {
-            // Fallback to simple domino if image fails
             console.warn(`Failed to load domino image: ${cardImage}.png`);
           }}
         />
@@ -597,7 +597,7 @@ export default function DominoGameLive({ mode, onBack }: DominoGameLiveProps) {
         
         {/* Connecting lines effect for board tiles */}
         {!clickable && index !== undefined && index > 0 && (
-          <div className="absolute -left-3 top-1/2 transform -translate-y-1/2 w-6 h-1 bg-yellow-400/60 rounded-full shadow-lg"></div>
+          <div className="absolute -left-2 top-1/2 transform -translate-y-1/2 w-4 h-0.5 bg-yellow-400/60 rounded-full shadow-lg"></div>
         )}
         
         {clickable && gameState.isMyTurn && (
@@ -778,12 +778,16 @@ export default function DominoGameLive({ mode, onBack }: DominoGameLiveProps) {
               <style>{`
                 @keyframes tilePlace {
                   0% { 
-                    transform: translateY(-20px) scale(1.1) rotateZ(0deg);
-                    opacity: 0.7;
+                    transform: translateY(-30px) scale(1.2) rotateZ(0deg);
+                    opacity: 0.6;
                   }
-                  50% {
-                    transform: translateY(-5px) scale(1.05) rotateZ(-2deg);
-                    opacity: 0.9;
+                  40% {
+                    transform: translateY(-10px) scale(1.1) rotateZ(-15deg);
+                    opacity: 0.8;
+                  }
+                  70% {
+                    transform: translateY(5px) scale(1.05) rotateZ(5deg);
+                    opacity: 0.95;
                   }
                   100% { 
                     transform: translateY(0) scale(1) rotateZ(0deg);
@@ -791,46 +795,60 @@ export default function DominoGameLive({ mode, onBack }: DominoGameLiveProps) {
                   }
                 }
                 
+                @keyframes tileLayDown {
+                  0% { 
+                    transform: rotateZ(0deg) scaleY(1);
+                  }
+                  50% {
+                    transform: rotateZ(45deg) scaleY(0.8);
+                  }
+                  100% { 
+                    transform: rotateZ(90deg) scaleY(0.6);
+                  }
+                }
+                
                 @keyframes tileConnect {
                   0% { 
                     transform: translateX(0) rotateZ(0deg);
                   }
-                  25% {
-                    transform: translateX(-3px) rotateZ(-1deg);
+                  30% {
+                    transform: translateX(-5px) rotateZ(-10deg);
                   }
-                  75% {
-                    transform: translateX(3px) rotateZ(1deg);
+                  70% {
+                    transform: translateX(3px) rotateZ(45deg);
                   }
                   100% { 
-                    transform: translateX(0) rotateZ(0deg);
-                  }
-                }
-                
-                @keyframes tileHover {
-                  0%, 100% {
-                    transform: translateY(0) scale(1) rotateZ(0deg);
-                  }
-                  50% {
-                    transform: translateY(-2px) scale(1.02) rotateZ(-0.5deg);
+                    transform: translateX(0) rotateZ(90deg);
                   }
                 }
                 
                 .domino-tile-placed {
-                  animation: tilePlace 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+                  animation: tilePlace 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
                 }
                 
                 .domino-tile-connecting {
-                  animation: tileConnect 0.4s ease-in-out;
+                  animation: tileConnect 0.6s ease-in-out;
                 }
                 
-                .domino-tile-board:hover {
-                  animation: tileHover 1s ease-in-out infinite;
-                  cursor: pointer;
+                .domino-tile-laying-down {
+                  animation: tileLayDown 0.5s ease-out forwards;
+                }
+                
+                .domino-tile-horizontal {
+                  transform: rotateZ(90deg) scaleY(0.6);
+                  width: 36px;
+                  height: 24px;
                 }
                 
                 .domino-tile-board {
-                  transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+                  transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
                   transform-origin: center center;
+                }
+                
+                .domino-tile-board:hover {
+                  transform: scale(1.05) translateY(-2px);
+                  cursor: pointer;
+                  filter: brightness(1.1);
                 }
               `}</style>
               {gameState.board.length === 0 ? (
@@ -839,15 +857,22 @@ export default function DominoGameLive({ mode, onBack }: DominoGameLiveProps) {
                   <div>Pemain pertama letakkan kartu</div>
                 </div>
               ) : (
-                <div className="flex flex-wrap gap-2 justify-center">
+                <div className="flex flex-wrap gap-1 justify-center items-center">
                   {gameState.board.map((tile, index) => {
                     let animationClass = '';
+                    let isHorizontal = false;
+                    
                     if (index === justPlacedTileIndex) {
                       animationClass = 'domino-tile-placed';
-                    } else if (animatingTiles.has(index)) {
-                      animationClass = 'domino-tile-connecting';
+                    } else if (index > 0) {
+                      // Kartu ke-2 dan seterusnya jadi tiduran (horizontal) seperti Higgs Domino
+                      isHorizontal = true;
+                      if (animatingTiles.has(index)) {
+                        animationClass = 'domino-tile-laying-down';
+                      }
                     }
-                    return renderTile(tile, index, false, animationClass);
+                    
+                    return renderTile(tile, index, false, animationClass, isHorizontal);
                   })}
                 </div>
               )}
