@@ -56,6 +56,9 @@ export default function DominoGameLive({ mode, onBack }: DominoGameLiveProps) {
   const [animatingTiles, setAnimatingTiles] = useState<Set<number>>(new Set());
   const [aiPlayingAnimation, setAiPlayingAnimation] = useState<string | null>(null);
   const [recentPlayerActions, setRecentPlayerActions] = useState<Record<string, string>>({});
+  const [aiThinkingStates, setAiThinkingStates] = useState<Record<string, { thinking: boolean; cardInHand: boolean; lookingAtBoard: boolean }>>({});
+  const [playerGestures, setPlayerGestures] = useState<Record<string, string>>({});
+  const [cardTransitions, setCardTransitions] = useState<Record<string, { show: boolean; tileData: Tile | null }>>({});
   
   const DOMINO_API = 'http://localhost:3001/api/domino';
 
@@ -673,84 +676,129 @@ export default function DominoGameLive({ mode, onBack }: DominoGameLiveProps) {
     const randomAI = aiPlayers[Math.floor(Math.random() * aiPlayers.length)];
     setAiPlayingAnimation(randomAI.id);
     
-    // Show AI thinking animation
-    addLog(`🤖 ${randomAI.name} sedang berpikir...`);
-    setRecentPlayerActions(prev => ({ ...prev, [randomAI.id]: 'thinking' }));
+    // Advanced AI interaction sequence
+    addLog(`🤖 ${randomAI.name} mulai menganalisis kartu...`);
+    
+    // Phase 1: Looking at own cards
+    setAiThinkingStates(prev => ({ ...prev, [randomAI.id]: { thinking: true, cardInHand: true, lookingAtBoard: false } }));
+    setPlayerGestures(prev => ({ ...prev, [randomAI.id]: 'looking-cards' }));
+    setRecentPlayerActions(prev => ({ ...prev, [randomAI.id]: 'analyzing' }));
     
     setTimeout(() => {
-      // AI places a tile
-      const randomAction = Math.random() < 0.8 ? 'place' : 'draw';
+      // Phase 2: Looking at board
+      addLog(`🧠 ${randomAI.name} memeriksa papan permainan...`);
+      setAiThinkingStates(prev => ({ ...prev, [randomAI.id]: { thinking: true, cardInHand: false, lookingAtBoard: true } }));
+      setPlayerGestures(prev => ({ ...prev, [randomAI.id]: 'studying-board' }));
+      setRecentPlayerActions(prev => ({ ...prev, [randomAI.id]: 'calculating' }));
       
-      if (randomAction === 'place') {
-        // Generate random valid tile for AI
-        const availableTiles: Tile[] = [];
-        for (let i = 0; i <= 6; i++) {
-          for (let j = i; j <= 6; j++) {
-            availableTiles.push([i, j]);
-          }
-        }
-        const randomTile = availableTiles[Math.floor(Math.random() * availableTiles.length)];
-        const side = Math.random() < 0.5 ? 'kiri' : 'kanan';
+      setTimeout(() => {
+        // Phase 3: Decision making
+        addLog(`💭 ${randomAI.name} sedang membuat keputusan...`);
+        setPlayerGestures(prev => ({ ...prev, [randomAI.id]: 'deciding' }));
+        setRecentPlayerActions(prev => ({ ...prev, [randomAI.id]: 'thinking' }));
         
-        // Add tile to board with animation
-        const newBoard = [...gameState.board, randomTile];
-        const newTileIndex = newBoard.length - 1;
-        
-        setJustPlacedTileIndex(newTileIndex);
-        setAnimatingTiles(prev => new Set(prev).add(newTileIndex));
-        
-        setGameState(prev => ({
-          ...prev,
-          board: newBoard,
-          handsCount: {
-            ...prev.handsCount,
-            [randomAI.id]: Math.max(1, (prev.handsCount[randomAI.id] || 7) - 1)
-          }
-        }));
-        
-        addLog(`🃏 ${randomAI.name} menaruh kartu ${randomTile[0]}-${randomTile[1]} di sisi ${side}`);
-        setRecentPlayerActions(prev => ({ ...prev, [randomAI.id]: 'placed' }));
-        
-        // Clear animation
         setTimeout(() => {
-          setJustPlacedTileIndex(null);
-          setAnimatingTiles(prev => {
-            const newSet = new Set(prev);
-            newSet.delete(newTileIndex);
-            return newSet;
-          });
-        }, 800);
-        
-      } else {
-        // AI draws a tile
-        addLog(`🎯 ${randomAI.name} mengambil kartu dari boneyard`);
-        setRecentPlayerActions(prev => ({ ...prev, [randomAI.id]: 'drew' }));
-        
-        setGameState(prev => ({
-          ...prev,
-          boneyardCount: Math.max(0, prev.boneyardCount - 1),
-          handsCount: {
-            ...prev.handsCount,
-            [randomAI.id]: (prev.handsCount[randomAI.id] || 7) + 1
+          const randomAction = Math.random() < 0.8 ? 'place' : 'draw';
+          
+          if (randomAction === 'place') {
+            // Phase 4: Selecting and placing card
+            setPlayerGestures(prev => ({ ...prev, [randomAI.id]: 'selecting-card' }));
+            setRecentPlayerActions(prev => ({ ...prev, [randomAI.id]: 'selecting' }));
+            
+            // Generate random valid tile for AI
+            const availableTiles: Tile[] = [];
+            for (let i = 0; i <= 6; i++) {
+              for (let j = i; j <= 6; j++) {
+                availableTiles.push([i, j]);
+              }
+            }
+            const randomTile = availableTiles[Math.floor(Math.random() * availableTiles.length)];
+            const side = Math.random() < 0.5 ? 'kiri' : 'kanan';
+            
+            // Show card transition animation
+            setCardTransitions(prev => ({ ...prev, [randomAI.id]: { show: true, tileData: randomTile } }));
+            
+            setTimeout(() => {
+              // Phase 5: Placing card on board
+              addLog(`🃏 ${randomAI.name} menaruh kartu ${randomTile[0]}-${randomTile[1]} di sisi ${side}`);
+              setPlayerGestures(prev => ({ ...prev, [randomAI.id]: 'placing-card' }));
+              setRecentPlayerActions(prev => ({ ...prev, [randomAI.id]: 'placing' }));
+              
+              // Add tile to board with enhanced animation
+              const newBoard = [...gameState.board, randomTile];
+              const newTileIndex = newBoard.length - 1;
+              
+              setJustPlacedTileIndex(newTileIndex);
+              setAnimatingTiles(prev => new Set(prev).add(newTileIndex));
+              
+              setGameState(prev => ({
+                ...prev,
+                board: newBoard,
+                handsCount: {
+                  ...prev.handsCount,
+                  [randomAI.id]: Math.max(1, (prev.handsCount[randomAI.id] || 7) - 1)
+                }
+              }));
+              
+              // Card placed successfully
+              setTimeout(() => {
+                setRecentPlayerActions(prev => ({ ...prev, [randomAI.id]: 'placed' }));
+                setPlayerGestures(prev => ({ ...prev, [randomAI.id]: 'satisfied' }));
+                setCardTransitions(prev => ({ ...prev, [randomAI.id]: { show: false, tileData: null } }));
+                
+                // Clear tile animation
+                setTimeout(() => {
+                  setJustPlacedTileIndex(null);
+                  setAnimatingTiles(prev => {
+                    const newSet = new Set(prev);
+                    newSet.delete(newTileIndex);
+                    return newSet;
+                  });
+                }, 800);
+              }, 500);
+            }, 800);
+            
+          } else {
+            // AI draws a tile with realistic interaction
+            addLog(`🎯 ${randomAI.name} tidak bisa main, ambil kartu dari boneyard`);
+            setPlayerGestures(prev => ({ ...prev, [randomAI.id]: 'reaching-boneyard' }));
+            setRecentPlayerActions(prev => ({ ...prev, [randomAI.id]: 'drawing' }));
+            
+            setTimeout(() => {
+              setGameState(prev => ({
+                ...prev,
+                boneyardCount: Math.max(0, prev.boneyardCount - 1),
+                handsCount: {
+                  ...prev.handsCount,
+                  [randomAI.id]: (prev.handsCount[randomAI.id] || 7) + 1
+                }
+              }));
+              
+              setRecentPlayerActions(prev => ({ ...prev, [randomAI.id]: 'drew' }));
+              setPlayerGestures(prev => ({ ...prev, [randomAI.id]: 'got-card' }));
+              addLog(`📋 ${randomAI.name} mendapat kartu baru`);
+            }, 1000);
           }
-        }));
-      }
-      
-      setAiPlayingAnimation(null);
-      
-      // Clear action status after 3 seconds
-      setTimeout(() => {
-        setRecentPlayerActions(prev => ({ ...prev, [randomAI.id]: '' }));
-      }, 3000);
-      
-      // Next AI turn
-      setTimeout(() => {
-        if (Math.random() < 0.7) { // 70% chance continue AI simulation
-          simulateAIPlayerMove();
-        }
-      }, 3000);
-      
-    }, 1500 + Math.random() * 2000); // Random thinking time 1.5-3.5s
+          
+          setAiPlayingAnimation(null);
+          setAiThinkingStates(prev => ({ ...prev, [randomAI.id]: { thinking: false, cardInHand: false, lookingAtBoard: false } }));
+          
+          // Clear all animations after action complete
+          setTimeout(() => {
+            setRecentPlayerActions(prev => ({ ...prev, [randomAI.id]: '' }));
+            setPlayerGestures(prev => ({ ...prev, [randomAI.id]: '' }));
+          }, 4000);
+          
+          // Continue simulation
+          setTimeout(() => {
+            if (Math.random() < 0.7) {
+              simulateAIPlayerMove();
+            }
+          }, 4500);
+          
+        }, 1000); // Decision time
+      }, 1200); // Board analysis time
+    }, 800); // Card analysis time
   };
 
   // Fungsi untuk mendapatkan gambar kartu domino yang sesuai berdasarkan dots
@@ -1143,8 +1191,17 @@ export default function DominoGameLive({ mode, onBack }: DominoGameLiveProps) {
                         <img 
                           src={isCurrentPlayer ? '/images/karakterr.png' : avatarImages[index % avatarImages.length]}
                           alt={isCurrentPlayer ? "Your Avatar" : player.name}
-                          className={`w-8 sm:w-12 lg:w-20 h-8 sm:h-12 lg:h-20 rounded-full object-cover shadow-2xl border-1 sm:border-2 lg:border-4 ${
-                            isCurrentPlayer ? 'border-yellow-400' : 'border-blue-400'
+                          className={`w-8 sm:w-12 lg:w-20 h-8 sm:h-12 lg:h-20 rounded-full object-cover shadow-2xl border-1 sm:border-2 lg:border-4 transition-all duration-300 ${
+                            isCurrentPlayer ? 'border-yellow-400' : 
+                            aiThinkingStates[player.id]?.thinking ? 'border-orange-400 animate-pulse' :
+                            playerGestures[player.id] === 'satisfied' ? 'border-green-400 animate-bounce' :
+                            recentPlayerActions[player.id] === 'placed' ? 'border-emerald-400' :
+                            'border-blue-400'
+                          } ${
+                            playerGestures[player.id] === 'looking-cards' ? 'transform rotate-12 scale-110' :
+                            playerGestures[player.id] === 'studying-board' ? 'transform -rotate-6 scale-105' :
+                            playerGestures[player.id] === 'placing-card' ? 'transform scale-125' :
+                            ''
                           }`}
                           style={{ 
                             objectPosition: 'center 30%',
@@ -1172,21 +1229,92 @@ export default function DominoGameLive({ mode, onBack }: DominoGameLiveProps) {
                           {isCurrentPlayer ? 'ANDA' : player.name}
                         </div>
                         <div className="text-xs">
-                          {/* AI Action Status */}
-                          {!isCurrentPlayer && aiPlayingAnimation === player.id && (
-                            <div className="bg-orange-600/80 px-2 py-1 rounded-full border border-orange-400 animate-pulse mb-1">
-                              <span className="text-white">🤖 Berpikir...</span>
-                            </div>
-                          )}
-                          {!isCurrentPlayer && recentPlayerActions[player.id] === 'placed' && (
-                            <div className="bg-green-600/80 px-2 py-1 rounded-full border border-green-400 mb-1">
-                              <span className="text-white">🃏 Taruh Kartu</span>
-                            </div>
-                          )}
-                          {!isCurrentPlayer && recentPlayerActions[player.id] === 'drew' && (
-                            <div className="bg-blue-600/80 px-2 py-1 rounded-full border border-blue-400 mb-1">
-                              <span className="text-white">🎯 Ambil Kartu</span>
-                            </div>
+                          {/* Enhanced AI Interactive Status */}
+                          {!isCurrentPlayer && (
+                            <>
+                              {/* Realistic AI Actions */}
+                              {recentPlayerActions[player.id] === 'analyzing' && (
+                                <div className="bg-blue-600/90 px-2 py-1 rounded-full border border-blue-400 animate-pulse mb-1">
+                                  <span className="text-white">👀 Cek Kartu</span>
+                                </div>
+                              )}
+                              {recentPlayerActions[player.id] === 'calculating' && (
+                                <div className="bg-purple-600/90 px-2 py-1 rounded-full border border-purple-400 animate-pulse mb-1">
+                                  <span className="text-white">🧠 Analisis</span>
+                                </div>
+                              )}
+                              {recentPlayerActions[player.id] === 'thinking' && (
+                                <div className="bg-orange-600/90 px-2 py-1 rounded-full border border-orange-400 animate-pulse mb-1">
+                                  <span className="text-white">💭 Berpikir</span>
+                                </div>
+                              )}
+                              {recentPlayerActions[player.id] === 'selecting' && (
+                                <div className="bg-yellow-600/90 px-2 py-1 rounded-full border border-yellow-400 animate-bounce mb-1">
+                                  <span className="text-white">✋ Pilih Kartu</span>
+                                </div>
+                              )}
+                              {recentPlayerActions[player.id] === 'placing' && (
+                                <div className="bg-green-600/90 px-2 py-1 rounded-full border border-green-400 animate-pulse mb-1">
+                                  <span className="text-white">🎯 Naruh!</span>
+                                </div>
+                              )}
+                              {recentPlayerActions[player.id] === 'placed' && (
+                                <div className="bg-emerald-600/90 px-2 py-1 rounded-full border border-emerald-400 mb-1">
+                                  <span className="text-white">✅ Selesai</span>
+                                </div>
+                              )}
+                              {recentPlayerActions[player.id] === 'drawing' && (
+                                <div className="bg-cyan-600/90 px-2 py-1 rounded-full border border-cyan-400 animate-pulse mb-1">
+                                  <span className="text-white">🎲 Ambil</span>
+                                </div>
+                              )}
+                              {recentPlayerActions[player.id] === 'drew' && (
+                                <div className="bg-blue-500/90 px-2 py-1 rounded-full border border-blue-400 mb-1">
+                                  <span className="text-white">📋 Dapat Kartu</span>
+                                </div>
+                              )}
+                              
+                              {/* Gesture Animations */}
+                              {playerGestures[player.id] === 'looking-cards' && (
+                                <div className="bg-indigo-600/80 px-2 py-1 rounded-full border border-indigo-400 animate-pulse mb-1">
+                                  <span className="text-white">👁️ Liat Kartu</span>
+                                </div>
+                              )}
+                              {playerGestures[player.id] === 'studying-board' && (
+                                <div className="bg-teal-600/80 px-2 py-1 rounded-full border border-teal-400 animate-pulse mb-1">
+                                  <span className="text-white">🔍 Cek Papan</span>
+                                </div>
+                              )}
+                              {playerGestures[player.id] === 'deciding' && (
+                                <div className="bg-amber-600/80 px-2 py-1 rounded-full border border-amber-400 animate-pulse mb-1">
+                                  <span className="text-white">🤔 Mikir...</span>
+                                </div>
+                              )}
+                              {playerGestures[player.id] === 'satisfied' && (
+                                <div className="bg-green-500/80 px-2 py-1 rounded-full border border-green-400 animate-bounce mb-1">
+                                  <span className="text-white">😊 Puas</span>
+                                </div>
+                              )}
+                              {playerGestures[player.id] === 'reaching-boneyard' && (
+                                <div className="bg-slate-600/80 px-2 py-1 rounded-full border border-slate-400 animate-pulse mb-1">
+                                  <span className="text-white">👋 Raih</span>
+                                </div>
+                              )}
+                              {playerGestures[player.id] === 'got-card' && (
+                                <div className="bg-lime-600/80 px-2 py-1 rounded-full border border-lime-400 animate-bounce mb-1">
+                                  <span className="text-white">🎉 Dapat!</span>
+                                </div>
+                              )}
+                              
+                              {/* Card Transition Effect */}
+                              {cardTransitions[player.id]?.show && cardTransitions[player.id]?.tileData && (
+                                <div className="bg-red-600/90 px-2 py-1 rounded-full border border-red-400 animate-bounce mb-1">
+                                  <span className="text-white">
+                                    🃏 {cardTransitions[player.id].tileData![0]}-{cardTransitions[player.id].tileData![1]}
+                                  </span>
+                                </div>
+                              )}
+                            </>
                           )}
                           
                           <span className={
