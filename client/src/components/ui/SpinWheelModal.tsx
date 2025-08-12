@@ -60,7 +60,7 @@ export default function SpinWheelModal({ isOpen, onClose, onComplete }: SpinWhee
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/90 backdrop-blur-sm">
-      <div className="relative w-72 max-w-xs mx-2 landscape:w-64 landscape:max-w-xs">
+      <div className="relative w-60 max-w-xs mx-2 landscape:w-56 landscape:max-w-xs">
         
         {/* Close Button */}
         <button
@@ -71,7 +71,7 @@ export default function SpinWheelModal({ isOpen, onClose, onComplete }: SpinWhee
         </button>
 
         {/* Modal Content */}
-        <div className="bg-gradient-to-b from-amber-900 via-orange-900 to-red-900 rounded-lg p-3 border-2 border-yellow-400 shadow-2xl relative overflow-hidden landscape:p-2">
+        <div className="bg-gradient-to-b from-amber-900 via-orange-900 to-red-900 rounded-lg p-2 border-2 border-yellow-400 shadow-2xl relative overflow-hidden landscape:p-1.5">
           
           {/* Indonesian Batik Pattern Background */}
           <div 
@@ -82,20 +82,20 @@ export default function SpinWheelModal({ isOpen, onClose, onComplete }: SpinWhee
           ></div>
           
           {/* Unity-style Title */}
-          <div className="text-center mb-3 landscape:mb-2">
+          <div className="text-center mb-2 landscape:mb-1.5">
             <h2 
-              className="text-2xl font-black text-yellow-300 mb-1 tracking-wide landscape:text-xl" 
+              className="text-xl font-black text-yellow-300 mb-1 tracking-wide landscape:text-lg" 
               style={{
                 fontFamily: 'Impact, Arial Black, sans-serif',
-                fontSize: '26px',
+                fontSize: '20px',
                 fontWeight: '900'
               }}
             >
               RODA KEBERUNTUNGAN
             </h2>
-            <div className="bg-gradient-to-r from-orange-600 to-yellow-600 rounded-full px-2 py-1 mx-auto max-w-fit border border-yellow-400 shadow-lg">
+            <div className="bg-gradient-to-r from-orange-600 to-yellow-600 rounded-full px-2 py-0.5 mx-auto max-w-fit border border-yellow-400 shadow-lg">
               <p 
-                className="text-white text-sm font-bold" 
+                className="text-white text-xs font-bold" 
                 style={{
                   fontFamily: 'Arial Black, sans-serif',
                   fontWeight: 'bold'
@@ -108,7 +108,7 @@ export default function SpinWheelModal({ isOpen, onClose, onComplete }: SpinWhee
 
           {/* Spin Wheel Container - Interactive */}
           <div 
-            className={`relative w-40 h-40 mx-auto mb-3 landscape:w-32 landscape:h-32 landscape:mb-2 transform transition-all duration-300 
+            className={`relative w-32 h-32 mx-auto mb-2 landscape:w-28 landscape:h-28 landscape:mb-1.5 transform transition-all duration-300 
               ${!hasSpun && !isSpinning ? 'hover:scale-105 cursor-pointer' : ''}
             `}
             onClick={!hasSpun && !isSpinning ? handleSpin : undefined}
@@ -189,7 +189,7 @@ export default function SpinWheelModal({ isOpen, onClose, onComplete }: SpinWhee
             {/* Unity-style Center Hub - Interactive */}
             <div className="absolute inset-0 flex items-center justify-center">
               <div 
-                className={`w-10 h-10 rounded-full shadow-xl border-2 border-yellow-300 flex items-center justify-center relative landscape:w-8 landscape:h-8 
+                className={`w-8 h-8 rounded-full shadow-xl border-2 border-yellow-300 flex items-center justify-center relative landscape:w-6 landscape:h-6 
                   ${!hasSpun && !isSpinning ? 'cursor-pointer' : ''}
                 `}
                 style={{
@@ -198,10 +198,10 @@ export default function SpinWheelModal({ isOpen, onClose, onComplete }: SpinWhee
                 }}
               >
                 <div 
-                  className="text-white font-bold text-sm tracking-wider landscape:text-sm"
+                  className="text-white font-bold text-xs tracking-wider landscape:text-xs"
                   style={{
                     fontFamily: 'Impact, Arial Black, sans-serif',
-                    fontSize: '12px',
+                    fontSize: '10px',
                     fontWeight: 'bold'
                   }}
                 >
