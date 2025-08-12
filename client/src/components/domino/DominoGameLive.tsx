@@ -35,13 +35,13 @@ interface GameState {
 
 interface PlayerData {
   id: string;
-  name: string;
+  username: string;
   coins: number;
   gems: number;
   xp: number;
   level: number;
   rankPoints: number;
-  loginStreak: number;
+  dailyLoginStreak: number;
 }
 
 interface AIActionPopup {
@@ -97,8 +97,10 @@ const DominoGameLive: React.FC<DominoGameLiveProps> = ({ mode, playerData, onBac
       [6, 6], [5, 5], [4, 4], [3, 3], [2, 2], [1, 1], [0, 0]
     ];
     
+    const currentPlayerData = playerData || { id: 'player1', username: 'Pemain' };
+    
     const players: Player[] = [
-      { id: playerData.id, name: playerData.name, cards: 7 },
+      { id: currentPlayerData.id, name: currentPlayerData.username, cards: 7 },
       { id: 'ai1', name: 'Bot Pintar', cards: 7 },
       { id: 'ai2', name: 'Master AI', cards: 7 },
       { id: 'ai3', name: 'Pro Bot', cards: 7 }
@@ -107,13 +109,13 @@ const DominoGameLive: React.FC<DominoGameLiveProps> = ({ mode, playerData, onBac
     setGameState({
       gameStarted: true,
       isMyTurn: true,
-      currentPlayer: playerData.id,
+      currentPlayer: currentPlayerData.id,
       myHand: initialHand,
       board: [],
       players,
       boneyardCount: 0,
       handsCount: {
-        [playerData.id]: 7,
+        [currentPlayerData.id]: 7,
         'ai1': 7,
         'ai2': 7,
         'ai3': 7
@@ -156,7 +158,7 @@ const DominoGameLive: React.FC<DominoGameLiveProps> = ({ mode, playerData, onBac
       currentPlayer: prev.players[1]?.id || 'ai1',
       handsCount: {
         ...prev.handsCount,
-        [playerData.id]: newHand.length
+        [playerData?.id || 'player1']: newHand.length
       }
     }));
 
@@ -190,7 +192,7 @@ const DominoGameLive: React.FC<DominoGameLiveProps> = ({ mode, playerData, onBac
       currentPlayer: prev.players[1]?.id || 'ai1',
       handsCount: {
         ...prev.handsCount,
-        [playerData.id]: newHand.length
+        [playerData?.id || 'player1']: newHand.length
       }
     }));
     
@@ -527,8 +529,8 @@ const DominoGameLive: React.FC<DominoGameLiveProps> = ({ mode, playerData, onBac
       {showStore && (
         <GameStore
           onClose={() => setShowStore(false)}
-          playerCoins={playerData.coins}
-          playerGems={playerData.gems}
+          playerCoins={playerData?.coins || 0}
+          playerGems={playerData?.gems || 0}
           onPurchase={handleStorePurchase}
         />
       )}
@@ -536,7 +538,7 @@ const DominoGameLive: React.FC<DominoGameLiveProps> = ({ mode, playerData, onBac
       {showDailyRewards && (
         <DailyRewardSystem
           onClose={() => setShowDailyRewards(false)}
-          loginStreak={playerData.loginStreak}
+          loginStreak={playerData?.dailyLoginStreak || 0}
           onClaimReward={handleDailyRewardClaim}
         />
       )}

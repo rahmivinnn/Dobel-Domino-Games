@@ -87,7 +87,8 @@ export default function CleanMainMenu() {
   if (currentGameMode) {
     return (
       <DominoGameLive 
-        mode={currentGameMode as 'casual' | 'ranked' | 'tournament' | 'training'} 
+        mode={currentGameMode as 'casual' | 'ranked'} 
+        playerData={profile}
         onBack={handleBackToMenu} 
       />
     );
