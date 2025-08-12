@@ -1164,11 +1164,44 @@ export default function DominoGameLive({ mode, onBack }: DominoGameLiveProps) {
             
             {/* Players Table */}
             <div className="relative bg-black/30 rounded-2xl p-3 sm:p-4 min-h-[250px] sm:min-h-[300px] flex-1">
-              {/* Center Table Area - Mobile Safe */}
+              {/* Center Table Area with Board */}
               <div className="absolute inset-2 sm:inset-4 lg:inset-8 bg-gradient-to-br from-green-800 via-green-700 to-green-900 rounded-full shadow-2xl border-2 sm:border-4 lg:border-8 border-amber-600 flex items-center justify-center">
-                <div className="text-center text-white">
-                  <div className="text-yellow-400 font-bold text-xl mb-2">DOMINO</div>
-                  <div className="text-xs bg-black/60 px-3 py-1 rounded-full">
+                <div className="text-center text-white relative w-full h-full">
+                  {/* Game Board in Center */}
+                  {gameState.board.length > 0 ? (
+                    <div className="absolute inset-4 flex items-center justify-center">
+                      <div className="flex flex-wrap items-center justify-center gap-1 max-w-full overflow-hidden">
+                        {gameState.board.map((tile, index) => (
+                          <div
+                            key={index}
+                            className={`
+                              relative transition-all duration-500 transform w-8 h-12 sm:w-10 sm:h-15 lg:w-12 lg:h-18
+                              ${justPlacedTileIndex === index ? 'animate-bounce scale-110' : ''}
+                              ${animatingTiles.has(index) ? 'animate-pulse shadow-lg shadow-yellow-400/50' : ''}
+                            `}
+                          >
+                            <div className="w-full h-full bg-white rounded border-2 border-gray-800 shadow-lg flex flex-col items-center justify-center text-black font-bold text-xs sm:text-sm">
+                              <div className="text-red-600">{tile[0]}</div>
+                              <div className="w-full h-px bg-gray-400 my-0.5"></div>
+                              <div className="text-red-600">{tile[1]}</div>
+                            </div>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  ) : (
+                    <div className="absolute inset-0 flex items-center justify-center">
+                      <div className="text-center">
+                        <div className="text-yellow-400 font-bold text-lg sm:text-xl mb-2">DOMINO</div>
+                        <div className="bg-black/50 rounded-lg px-2 py-1 text-xs sm:text-sm">
+                          Papan Kosong
+                        </div>
+                      </div>
+                    </div>
+                  )}
+                  
+                  {/* Boneyard Info */}
+                  <div className="absolute bottom-2 right-2 bg-black/70 rounded-lg px-2 py-1 text-xs">
                     Boneyard: {gameState.boneyardCount}
                   </div>
                 </div>
@@ -1342,112 +1375,14 @@ export default function DominoGameLive({ mode, onBack }: DominoGameLiveProps) {
               })}
             </div>
 
-            {/* Board - Higgs Domino Style Layout */}
-            <div className="higgs-board-container rounded-lg p-4 min-h-28 relative overflow-x-auto overflow-y-hidden">
-              <style>{`
-                @keyframes higgsTilePlace {
-                  0% { 
-                    transform: translateY(-40px) rotateZ(90deg) scale(1.3);
-                    opacity: 0.4;
-                  }
-                  30% {
-                    transform: translateY(-15px) rotateZ(90deg) scale(1.1);
-                    opacity: 0.7;
-                  }
-                  60% {
-                    transform: translateY(5px) rotateZ(90deg) scale(0.9);
-                    opacity: 0.9;
-                  }
-                  100% { 
-                    transform: translateY(0) rotateZ(90deg) scale(0.8);
-                    opacity: 1;
-                  }
-                }
-                
-                @keyframes higgsSlideIn {
-                  0% { 
-                    transform: translateX(-20px) rotateZ(90deg) scale(0.8);
-                    opacity: 0.6;
-                  }
-                  50% {
-                    transform: translateX(-5px) rotateZ(90deg) scale(0.85);
-                    opacity: 0.8;
-                  }
-                  100% { 
-                    transform: translateX(0) rotateZ(90deg) scale(0.8);
-                    opacity: 1;
-                  }
-                }
-                
-                .domino-tile-placed {
-                  animation: higgsTilePlace 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
-                }
-                
-                .domino-tile-slide {
-                  animation: higgsSlideIn 0.5s ease-out;
-                }
-                
-                .higgs-board-container {
-                  background: linear-gradient(135deg, #1a5f3f 0%, #2d8f57 50%, #1a5f3f 100%);
-                  border: 2px solid #4a7c59;
-                  box-shadow: inset 0 2px 10px rgba(0,0,0,0.3);
-                }
-                
-                .higgs-board-container::-webkit-scrollbar {
-                  height: 6px;
-                }
-                
-                .higgs-board-container::-webkit-scrollbar-track {
-                  background: rgba(0,0,0,0.1);
-                  border-radius: 3px;
-                }
-                
-                .higgs-board-container::-webkit-scrollbar-thumb {
-                  background: rgba(255,255,255,0.3);
-                  border-radius: 3px;
-                }
-                
-                .higgs-tile {
-                  filter: drop-shadow(2px 2px 4px rgba(0,0,0,0.3));
-                  transition: all 0.3s ease;
-                }
-                
-                .higgs-tile:hover {
-                  filter: drop-shadow(2px 2px 8px rgba(0,0,0,0.5)) brightness(1.05);
-                }
-              `}</style>
-              {gameState.board.length === 0 ? (
-                <div className="text-white/60 text-center">
-                  <div className="text-lg font-bold mb-2">Papan Kosong</div>
-                  <div>Pemain pertama letakkan kartu</div>
-                </div>
-              ) : (
-                <div className="flex flex-row gap-2 items-center justify-center overflow-x-auto pb-2 px-4" style={{ minWidth: 'max-content' }}>
-                  {gameState.board.map((tile, index) => {
-                    let animationClass = '';
-                    let shouldRotate = false;
-                    
-                    if (index === justPlacedTileIndex) {
-                      animationClass = 'domino-tile-placed';
-                    }
-                    
-                    // Auto-rotate pattern Higgs style: setiap kartu ke-2 rotasi 90°
-                    if (index % 2 === 1) {
-                      shouldRotate = true;
-                    }
-                    
-                    return renderDominoTile(tile, index, animationClass, shouldRotate);
-                  })}
-                </div>
-              )}
-            </div>
-
             {/* Turn Indicator */}
-            <div className="mt-4 text-center">
+            <div className="text-center py-2">
               {gameState.isMyTurn ? (
-                <div className="text-yellow-400 font-bold text-lg">GILIRAN ANDA!</div>
+                <div className="text-yellow-400 font-bold text-lg animate-pulse">🎯 GILIRAN ANDA!</div>
+              ) : gameState.currentPlayer ? (
+                <div className="text-white/70">⏳ Menunggu {gameState.players.find(p => p.id === gameState.currentPlayer)?.name || 'Player'}</div>
               ) : (
-                <div className="text-white/70">Menunggu giliran {gameState.currentPlayer?.substring(0, 8)}</div>
+                <div className="text-white/50">Permainan berlangsung...</div>
               )}
             </div>
           </div>
