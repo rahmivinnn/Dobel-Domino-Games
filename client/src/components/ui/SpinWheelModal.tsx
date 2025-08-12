@@ -59,7 +59,7 @@ export default function SpinWheelModal({ isOpen, onClose, onComplete }: SpinWhee
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/90 backdrop-blur-sm">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/90 backdrop-blur-sm p-1 overflow-auto">
       {/* Enhanced Background with Batik Pattern */}
       <div 
         className="absolute inset-0 opacity-30"
@@ -71,19 +71,19 @@ export default function SpinWheelModal({ isOpen, onClose, onComplete }: SpinWhee
         }}
       ></div>
       
-      <div className="relative w-80 max-w-sm mx-4 landscape:w-72 landscape:max-w-lg z-10 max-h-[90vh] overflow-y-auto">
+      <div className="relative w-72 max-w-[90vw] mx-auto z-10 max-h-[95vh] overflow-y-auto my-auto landscape:w-80 landscape:max-w-[85vw]">
         
-        {/* Enhanced Close Button */}
+        {/* Compact Close Button */}
         <button
           onClick={onClose}
-          className="absolute -top-6 -right-6 w-12 h-12 bg-gradient-to-r from-red-600 to-red-700 rounded-full flex items-center justify-center text-white hover:from-red-700 hover:to-red-800 transition-all duration-300 z-20 border-4 border-yellow-400 shadow-xl"
+          className="absolute -top-3 -right-3 w-8 h-8 bg-gradient-to-r from-red-600 to-red-700 rounded-full flex items-center justify-center text-white hover:from-red-700 hover:to-red-800 transition-all duration-300 z-20 border-2 border-yellow-400 shadow-lg"
         >
-          <X className="w-6 h-6" />
+          <X className="w-4 h-4" />
         </button>
 
-        {/* Enhanced Modal Content with Batik Background */}
+        {/* Compact Modal Content with Batik Background */}
         <div 
-          className="rounded-2xl p-4 border-4 border-yellow-400 shadow-2xl relative overflow-hidden landscape:p-3"
+          className="rounded-xl p-3 border-3 border-yellow-400 shadow-xl relative overflow-hidden landscape:p-2"
           style={{
             background: `linear-gradient(135deg, rgba(146, 64, 14, 0.95) 0%, rgba(180, 83, 9, 0.95) 50%, rgba(124, 45, 18, 0.95) 100%), url('/attached_assets/ChatGPT_Image_Aug_11__2025__07_25_49_PM-removebg-preview_1755003893289.png')`,
             backgroundSize: 'cover',
@@ -92,13 +92,13 @@ export default function SpinWheelModal({ isOpen, onClose, onComplete }: SpinWhee
           }}
         >
           
-          {/* Animated Border Glow */}
-          <div className="absolute inset-0 rounded-2xl border-2 border-yellow-300 animate-pulse opacity-50"></div>
+          {/* Compact Border Glow */}
+          <div className="absolute inset-0 rounded-xl border-2 border-yellow-300 animate-pulse opacity-50"></div>
           
-          {/* Enhanced Title with Glow Effect */}
-          <div className="text-center mb-4 landscape:mb-3">
+          {/* Compact Title */}
+          <div className="text-center mb-2 landscape:mb-1">
             <h2 
-              className="text-3xl font-black text-yellow-300 mb-2 tracking-wide landscape:text-2xl drop-shadow-lg" 
+              className="text-lg font-black text-yellow-300 mb-1 tracking-wide landscape:text-base drop-shadow-lg" 
               style={{
                 fontFamily: 'Impact, Arial Black, sans-serif',
                 textShadow: '0 0 20px rgba(255, 193, 7, 0.8), 0 0 40px rgba(255, 193, 7, 0.4)'
@@ -106,9 +106,9 @@ export default function SpinWheelModal({ isOpen, onClose, onComplete }: SpinWhee
             >
               RODA KEBERUNTUNGAN
             </h2>
-            <div className="bg-gradient-to-r from-orange-600 via-yellow-600 to-orange-600 rounded-full px-4 py-2 mx-auto max-w-fit border-2 border-yellow-400 shadow-xl animate-pulse">
+            <div className="bg-gradient-to-r from-orange-600 via-yellow-600 to-orange-600 rounded-full px-3 py-1 mx-auto max-w-fit border-2 border-yellow-400 shadow-lg">
               <p 
-                className="text-white text-sm font-bold" 
+                className="text-white text-xs font-bold" 
                 style={{
                   fontFamily: 'Arial Black, sans-serif',
                   textShadow: '0 2px 4px rgba(0,0,0,0.5)'
@@ -119,9 +119,9 @@ export default function SpinWheelModal({ isOpen, onClose, onComplete }: SpinWhee
             </div>
           </div>
 
-          {/* Enhanced Interactive Spin Wheel Container */}
+          {/* Compact Interactive Spin Wheel Container */}
           <div 
-            className={`relative w-40 h-40 mx-auto mb-3 landscape:w-32 landscape:h-32 landscape:mb-2 transform transition-all duration-500 
+            className={`relative w-32 h-32 mx-auto mb-2 landscape:w-28 landscape:h-28 landscape:mb-1 transform transition-all duration-500 
               ${!hasSpun && !isSpinning ? 'hover:scale-110 cursor-pointer animate-bounce' : ''}
               ${isSpinning ? 'animate-pulse' : ''}
             `}
