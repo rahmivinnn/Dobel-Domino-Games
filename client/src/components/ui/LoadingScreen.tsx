@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import UnityButton from './UnityButton';
 import SpinWheelModal from './SpinWheelModal';
-import BatikDominoCard from '../domino/BatikDominoCard';
+import BatikDominoWithDots from '../domino/BatikDominoWithDots';
 
 interface LoadingScreenProps {
   onComplete: () => void;
@@ -178,9 +178,13 @@ export default function LoadingScreen({ onComplete }: LoadingScreenProps) {
               />
             </motion.div>
             
-            {/* Authentic Indonesian Batik Domino Cards */}
+            {/* Authentic Indonesian Batik Domino Cards with Dots */}
             <div className="absolute -bottom-2 lg:-bottom-4 left-1/2 transform -translate-x-1/2 flex space-x-2 z-20">
-              {[0, 1, 2].map((i) => (
+              {[
+                { top: 3, bottom: 5 },
+                { top: 1, bottom: 6 },
+                { top: 4, bottom: 2 }
+              ].map((domino, i) => (
                 <motion.div
                   key={i}
                   initial={{ 
@@ -204,10 +208,10 @@ export default function LoadingScreen({ onComplete }: LoadingScreenProps) {
                   }}
                   className="w-12 h-18 lg:w-16 lg:h-24"
                 >
-                  <img 
-                    src="/images/batik-domino-card.png"
-                    alt="Batik Domino Card"
-                    className="w-full h-full object-contain drop-shadow-xl"
+                  <BatikDominoWithDots
+                    topDots={domino.top}
+                    bottomDots={domino.bottom}
+                    animationDelay={showLogin ? 1.2 + i * 0.2 : 0}
                   />
                 </motion.div>
               ))}

@@ -7,7 +7,7 @@ import PlayerProfile from "./PlayerProfile";
 import CasualModeSelect from "./CasualModeSelect";
 import RealisticCasualGameBoard from "./RealisticCasualGameBoard";
 import SpinWheelModal from "./SpinWheelModal";
-import BatikDominoCard from "../domino/BatikDominoCard";
+import BatikDominoWithDots from "../domino/BatikDominoWithDots";
 // import XPSystem from "../../lib/domino/xpSystem";
 
 export default function CleanMainMenu() {
@@ -122,16 +122,20 @@ export default function CleanMainMenu() {
                   <div className="relative">
                     {/* Center domino line */}
                     <div className="flex items-center justify-center space-x-1 mb-2">
-                      {/* Batik Domino Cards */}
-                      {[0, 1, 2].map((i) => (
+                      {/* Batik Domino Cards with Dots */}
+                      {[
+                        { top: 6, bottom: 4 },
+                        { top: 4, bottom: 2 },
+                        { top: 2, bottom: 5 }
+                      ].map((domino, i) => (
                         <div 
                           key={i}
                           className={`w-8 h-12 ${i === 0 ? 'transform rotate-3' : i === 2 ? 'transform -rotate-2' : ''}`}
                         >
-                          <img 
-                            src="/images/batik-domino-card.png"
-                            alt="Batik Domino Card"
-                            className="w-full h-full object-contain drop-shadow-lg"
+                          <BatikDominoWithDots
+                            topDots={domino.top}
+                            bottomDots={domino.bottom}
+                            animationDelay={0.2 + i * 0.2}
                           />
                         </div>
                       ))}
@@ -178,7 +182,7 @@ export default function CleanMainMenu() {
                 DOBEL DOMINO
               </h1>
               <p className="text-base text-white/80 font-medium">
-                Master the Classic Domino Game
+                Masuk dan mulai petualangan seru di dalam game
               </p>
             </div>
 
