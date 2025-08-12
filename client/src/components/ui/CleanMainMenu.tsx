@@ -257,61 +257,61 @@ export default function CleanMainMenu() {
             <div className="grid grid-cols-2 gap-3 lg:gap-4 mb-4 lg:mb-6">
               {/* Mode Kasual - Live Domino */}
               <div 
-                className="bg-black/30 backdrop-blur-md rounded-xl p-3 lg:p-4 border border-orange-400/30 cursor-pointer hover:bg-black/40 transition-colors shadow-lg"
+                className="bg-white/20 backdrop-blur-md rounded-xl p-3 lg:p-4 border-2 border-orange-400/50 cursor-pointer hover:bg-white/30 transition-colors shadow-xl"
                 onClick={() => handleGameMode('casual')}
               >
                 <div className="text-center">
                   <div className="w-14 h-14 rounded-lg flex items-center justify-center mx-auto mb-3 shadow-md">
                     <img src="/images/pairing-icon.png" alt="Casual Mode" className="w-12 h-12 object-contain" />
                   </div>
-                  <h3 className="text-base font-bold text-yellow-300 mb-2">Casual/XP Mode</h3>
-                  <p className="text-green-300 text-xs mb-1 font-semibold">Entry: Gratis • +100 XP (Menang)</p>
-                  <p className="text-orange-300 text-xs font-medium">Farming XP tanpa risiko rank</p>
+                  <h3 className="text-base font-bold text-amber-900 mb-2">Casual/XP Mode</h3>
+                  <p className="text-green-800 text-xs mb-1 font-semibold">Entry: Gratis • +100 XP (Menang)</p>
+                  <p className="text-orange-800 text-xs font-medium">Farming XP tanpa risiko rank</p>
                 </div>
               </div>
 
               {/* Tournament - Live Domino */}
               <div 
-                className="bg-black/30 backdrop-blur-md rounded-xl p-3 lg:p-4 border border-purple-400/30 cursor-pointer hover:bg-black/40 transition-colors shadow-lg"
+                className="bg-white/20 backdrop-blur-md rounded-xl p-3 lg:p-4 border-2 border-purple-400/50 cursor-pointer hover:bg-white/30 transition-colors shadow-xl"
                 onClick={() => handleGameMode('tournament')}
               >
                 <div className="text-center">
                   <div className="w-14 h-14 rounded-lg flex items-center justify-center mx-auto mb-3 shadow-md">
                     <img src="/images/tournament-icon.png" alt="Tournament" className="w-12 h-12 object-contain" />
                   </div>
-                  <h3 className="text-base font-bold text-yellow-300 mb-2">Tournament Mode</h3>
-                  <p className="text-orange-300 text-xs mb-1 font-semibold">Entry: Koin/Permata • Bracket 8-64 pemain</p>
-                  <p className="text-purple-300 text-xs font-medium">Hadiah: Permata + Badge eksklusif</p>
+                  <h3 className="text-base font-bold text-amber-900 mb-2">Tournament Mode</h3>
+                  <p className="text-orange-800 text-xs mb-1 font-semibold">Entry: Koin/Permata • Bracket 8-64 pemain</p>
+                  <p className="text-purple-800 text-xs font-medium">Hadiah: Permata + Badge eksklusif</p>
                 </div>
               </div>
 
               {/* Ranked Match - Live Domino */}
               <div 
-                className="bg-black/30 backdrop-blur-md rounded-xl p-3 lg:p-4 border border-red-400/30 cursor-pointer hover:bg-black/40 transition-colors shadow-lg"
+                className="bg-white/20 backdrop-blur-md rounded-xl p-3 lg:p-4 border-2 border-red-400/50 cursor-pointer hover:bg-white/30 transition-colors shadow-xl"
                 onClick={() => handleGameMode('ranked')}
               >
                 <div className="text-center">
                   <div className="w-14 h-14 rounded-lg flex items-center justify-center mx-auto mb-3 shadow-md">
                     <img src="/images/ranked-icon.png" alt="Ranked Match" className="w-12 h-12 object-contain" />
                   </div>
-                  <h3 className="text-base font-bold text-yellow-300 mb-2">Ranked/Kompetitif</h3>
-                  <p className="text-red-300 text-xs mb-1 font-semibold">Entry: Koin • ±25 Rank Points + XP</p>
-                  <p className="text-orange-300 text-xs font-medium">Matchmaking MMR • Season Reset 30 hari</p>
+                  <h3 className="text-base font-bold text-amber-900 mb-2">Ranked/Kompetitif</h3>
+                  <p className="text-red-800 text-xs mb-1 font-semibold">Entry: Koin • ±25 Rank Points + XP</p>
+                  <p className="text-orange-800 text-xs font-medium">Matchmaking MMR • Season Reset 30 hari</p>
                 </div>
               </div>
 
               {/* Training - Live Domino */}
               <div 
-                className="bg-black/30 backdrop-blur-md rounded-xl p-3 lg:p-4 border border-green-400/30 cursor-pointer hover:bg-black/40 transition-colors shadow-lg"
+                className="bg-white/20 backdrop-blur-md rounded-xl p-3 lg:p-4 border-2 border-green-400/50 cursor-pointer hover:bg-white/30 transition-colors shadow-xl"
                 onClick={() => handleGameMode('training')}
               >
                 <div className="text-center">
                   <div className="w-14 h-14 rounded-lg flex items-center justify-center mx-auto mb-3 shadow-md">
                     <img src="/images/training-icon.png" alt="Training" className="w-12 h-12 object-contain" />
                   </div>
-                  <h3 className="text-base font-bold text-yellow-300 mb-2">Training/Practice</h3>
-                  <p className="text-green-300 text-xs mb-1 font-semibold">Entry: Gratis • 1 vs AI atau Private Room</p>
-                  <p className="text-cyan-300 text-xs font-medium">Latihan skill • 50% XP casual mode</p>
+                  <h3 className="text-base font-bold text-amber-900 mb-2">Training/Practice</h3>
+                  <p className="text-green-800 text-xs mb-1 font-semibold">Entry: Gratis • 1 vs AI atau Private Room</p>
+                  <p className="text-cyan-800 text-xs font-medium">Latihan skill • 50% XP casual mode</p>
                 </div>
               </div>
             </div>
