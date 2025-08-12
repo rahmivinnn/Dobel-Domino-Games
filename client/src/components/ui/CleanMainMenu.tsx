@@ -220,8 +220,8 @@ export default function CleanMainMenu() {
         </div>
       </div>
 
-      {/* Main Content Area - TV di Kiri, Menu di Kanan */}
-      <div className="absolute inset-0 pt-12 lg:pt-24 pb-2 lg:pb-4 flex">
+      {/* Main Content Area - TV di Kiri, Menu di Kanan - Fit 1600x720 */}
+      <div className="absolute inset-0 pt-16 pb-4 flex" style={{ width: '1600px', height: '720px' }}>
         {/* Left Side - TV Domino Santai - Smaller */}
         <div className="w-1/4 flex items-center justify-center pl-2">
           {/* TV Frame - Smaller */}
@@ -230,16 +230,27 @@ export default function CleanMainMenu() {
             <div className="bg-gradient-to-br from-gray-800 via-gray-900 to-black rounded-xl p-2 shadow-xl border-2 border-gray-700">
               {/* TV Screen - Smaller */}
               <div className="bg-black rounded-lg p-1 shadow-inner border border-gray-600">
-                {/* TV Content - Domino Santai Display - Smaller */}
-                <img 
-                  src="/images/image_1754980857236.png"
-                  alt="Domino Santai TV"
-                  className="w-full h-auto rounded shadow-lg"
-                  style={{ 
-                    maxWidth: '200px',
-                    filter: 'brightness(0.95) contrast(1.1)'
-                  }}
-                />
+                {/* TV Content - Host Character Display */}
+                <div className="relative bg-gradient-to-br from-purple-900 via-blue-900 to-indigo-900 rounded" style={{ width: '180px', height: '120px' }}>
+                  <img 
+                    src="/images/female-character.png"
+                    alt="Game Host"
+                    className="absolute bottom-0 right-2 w-16 h-20 object-contain"
+                  />
+                  <div className="absolute top-2 left-2 bg-orange-600 rounded-lg p-2 shadow-lg">
+                    <img 
+                      src="/images/batik-domino-card.png"
+                      alt="Domino Card"
+                      className="w-8 h-12 object-contain"
+                    />
+                  </div>
+                  <div className="absolute bottom-1 left-1 right-1 bg-black/60 backdrop-blur-sm rounded px-2 py-1">
+                    <div className="flex items-center justify-between text-white text-xs">
+                      <span className="font-bold">📺 DOMINO SANTAI</span>
+                      <div className="w-1.5 h-1.5 bg-red-500 rounded-full animate-pulse"></div>
+                    </div>
+                  </div>
+                </div>
               </div>
               
               {/* TV Stand - Smaller */}
@@ -258,63 +269,63 @@ export default function CleanMainMenu() {
           <div className="w-full max-w-5xl">
             {/* Game Modes Grid - More Space for Buttons */}
             <div className="grid grid-cols-4 gap-2 lg:gap-4 mb-2 lg:mb-4">
-              {/* Casual Mode - Tiny Mobile */}
+              {/* Casual Mode - Proper Size */}
               <div 
-                className="bg-white/20 backdrop-blur-md rounded-md lg:rounded-xl p-1 lg:p-3 border border-green-400/50 cursor-pointer hover:bg-white/30 transition-colors shadow-lg"
+                className="bg-white/20 backdrop-blur-md rounded-xl p-3 border border-green-400/50 cursor-pointer hover:bg-white/30 transition-colors shadow-lg"
                 onClick={() => handleGameMode('casual')}
               >
                 <div className="text-center">
-                  <div className="w-4 lg:w-14 h-4 lg:h-14 rounded-md flex items-center justify-center mx-auto mb-0 lg:mb-3 shadow-sm">
-                    <img src="/images/pairing-icon.png" alt="Casual Mode" className="w-3 lg:w-12 h-3 lg:h-12 object-contain" />
+                  <div className="w-12 h-12 rounded-lg flex items-center justify-center mx-auto mb-2 shadow-sm">
+                    <img src="/images/pairing-icon.png" alt="Casual Mode" className="w-10 h-10 object-contain" />
                   </div>
-                  <h3 className="text-xs lg:text-base font-bold text-white drop-shadow-lg mb-0 lg:mb-2 leading-none">Casual</h3>
-                  <p className="text-white/90 text-xs mb-1 font-semibold hidden lg:block drop-shadow">Entry: Gratis • +100 XP</p>
-                  <p className="text-white/80 text-xs font-medium hidden lg:block drop-shadow">Farming XP tanpa risiko</p>
+                  <h3 className="text-sm font-bold text-white drop-shadow-lg mb-1 leading-none">Casual</h3>
+                  <p className="text-white/90 text-xs mb-1 font-semibold drop-shadow">Entry: Gratis • +100 XP</p>
+                  <p className="text-white/80 text-xs font-medium drop-shadow">Farming XP tanpa risiko</p>
                 </div>
               </div>
 
-              {/* Tournament - Tiny Mobile */}
+              {/* Tournament - Proper Size */}
               <div 
-                className="bg-white/20 backdrop-blur-md rounded-md lg:rounded-xl p-1 lg:p-3 border border-purple-400/50 cursor-pointer hover:bg-white/30 transition-colors shadow-lg"
+                className="bg-white/20 backdrop-blur-md rounded-xl p-3 border border-purple-400/50 cursor-pointer hover:bg-white/30 transition-colors shadow-lg"
                 onClick={() => handleGameMode('tournament')}
               >
                 <div className="text-center">
-                  <div className="w-4 lg:w-14 h-4 lg:h-14 rounded-md flex items-center justify-center mx-auto mb-0 lg:mb-3 shadow-sm">
-                    <img src="/images/tournament-icon.png" alt="Tournament" className="w-3 lg:w-12 h-3 lg:h-12 object-contain" />
+                  <div className="w-12 h-12 rounded-lg flex items-center justify-center mx-auto mb-2 shadow-sm">
+                    <img src="/images/tournament-icon.png" alt="Tournament" className="w-10 h-10 object-contain" />
                   </div>
-                  <h3 className="text-xs lg:text-base font-bold text-white drop-shadow-lg mb-0 lg:mb-2 leading-none">Tournament</h3>
-                  <p className="text-white/90 text-xs mb-1 font-semibold hidden lg:block drop-shadow">Entry: Koin/Permata</p>
-                  <p className="text-white/80 text-xs font-medium hidden lg:block drop-shadow">Hadiah: Permata + Badge</p>
+                  <h3 className="text-sm font-bold text-white drop-shadow-lg mb-1 leading-none">Tournament</h3>
+                  <p className="text-white/90 text-xs mb-1 font-semibold drop-shadow">Entry: Koin/Permata</p>
+                  <p className="text-white/80 text-xs font-medium drop-shadow">Hadiah: Permata + Badge</p>
                 </div>
               </div>
 
-              {/* Ranked Match - Tiny Mobile */}
+              {/* Ranked Match - Proper Size */}
               <div 
-                className="bg-white/20 backdrop-blur-md rounded-md lg:rounded-xl p-1 lg:p-3 border border-red-400/50 cursor-pointer hover:bg-white/30 transition-colors shadow-lg"
+                className="bg-white/20 backdrop-blur-md rounded-xl p-3 border border-red-400/50 cursor-pointer hover:bg-white/30 transition-colors shadow-lg"
                 onClick={() => handleGameMode('ranked')}
               >
                 <div className="text-center">
-                  <div className="w-4 lg:w-14 h-4 lg:h-14 rounded-md flex items-center justify-center mx-auto mb-0 lg:mb-3 shadow-sm">
-                    <img src="/images/ranked-icon.png" alt="Ranked Match" className="w-3 lg:w-12 h-3 lg:h-12 object-contain" />
+                  <div className="w-12 h-12 rounded-lg flex items-center justify-center mx-auto mb-2 shadow-sm">
+                    <img src="/images/ranked-icon.png" alt="Ranked Match" className="w-10 h-10 object-contain" />
                   </div>
-                  <h3 className="text-xs lg:text-base font-bold text-white drop-shadow-lg mb-0 lg:mb-2 leading-none">Ranked</h3>
-                  <p className="text-white/90 text-xs mb-1 font-semibold hidden lg:block drop-shadow">Entry: Koin • ±25 Rank</p>
-                  <p className="text-white/80 text-xs font-medium hidden lg:block drop-shadow">Matchmaking MMR</p>
+                  <h3 className="text-sm font-bold text-white drop-shadow-lg mb-1 leading-none">Ranked</h3>
+                  <p className="text-white/90 text-xs mb-1 font-semibold drop-shadow">Entry: Koin • ±25 Rank</p>
+                  <p className="text-white/80 text-xs font-medium drop-shadow">Matchmaking MMR</p>
                 </div>
               </div>
 
-              {/* Training - Tiny Mobile */}
+              {/* Training - Proper Size */}
               <div 
-                className="bg-white/20 backdrop-blur-md rounded-md lg:rounded-xl p-1 lg:p-3 border border-green-400/50 cursor-pointer hover:bg-white/30 transition-colors shadow-lg"
+                className="bg-white/20 backdrop-blur-md rounded-xl p-3 border border-green-400/50 cursor-pointer hover:bg-white/30 transition-colors shadow-lg"
                 onClick={() => handleGameMode('training')}
               >
                 <div className="text-center">
-                  <div className="w-4 lg:w-14 h-4 lg:h-14 rounded-md flex items-center justify-center mx-auto mb-0 lg:mb-3 shadow-sm">
-                    <img src="/images/training-icon.png" alt="Training" className="w-3 lg:w-12 h-3 lg:h-12 object-contain" />
+                  <div className="w-12 h-12 rounded-lg flex items-center justify-center mx-auto mb-2 shadow-sm">
+                    <img src="/images/training-icon.png" alt="Training" className="w-10 h-10 object-contain" />
                   </div>
-                  <h3 className="text-xs lg:text-base font-bold text-white drop-shadow-lg mb-0 lg:mb-2 leading-none">Training</h3>
-                  <p className="text-white/90 text-xs mb-1 font-semibold hidden lg:block drop-shadow">Entry: Gratis • 1 vs AI</p>
-                  <p className="text-white/80 text-xs font-medium hidden lg:block drop-shadow">Latihan skill • 50% XP</p>
+                  <h3 className="text-sm font-bold text-white drop-shadow-lg mb-1 leading-none">Training</h3>
+                  <p className="text-white/90 text-xs mb-1 font-semibold drop-shadow">Entry: Gratis • 1 vs AI</p>
+                  <p className="text-white/80 text-xs font-medium drop-shadow">Latihan skill • 50% XP</p>
                 </div>
               </div>
             </div>
