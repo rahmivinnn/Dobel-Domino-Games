@@ -445,6 +445,21 @@ export default function DominoGameLive({ mode, onBack }: DominoGameLiveProps) {
       setSelectedTile(null);
       addLog(`✅ Kartu ${tile[0]}-${tile[1]} dimainkan di sisi ${side === 'left' ? 'kiri' : 'kanan'}!`);
       
+      // Update turn ke AI dan tampilkan status tunggu
+      setGameState(prev => ({ 
+        ...prev, 
+        isMyTurn: false,
+        currentPlayer: aiPlayers[0]?.id || null
+      }));
+      
+      // Show waiting status popup
+      setAiActionPopup({ 
+        show: true, 
+        player: { name: 'TUNGGU' }, 
+        action: 'waiting', 
+        card: null 
+      });
+      
       if (newHand.length === 0) {
         // Calculate rewards sesuai PDF sistem koin & permata
         const calculateRewards = (mode: string, isWin: boolean, isMVP: boolean = false) => {
@@ -1487,11 +1502,11 @@ export default function DominoGameLive({ mode, onBack }: DominoGameLiveProps) {
                           
                           <span className={
                             (isCurrentPlayer ? gameState.isMyTurn : gameState.currentPlayer === player.id) ? 
-                            'text-green-300 bg-green-900/70 px-2 py-1 rounded-full border border-green-500' : 
-                            'text-gray-300 bg-gray-800/70 px-2 py-1 rounded-full border border-gray-600'
+                            'text-green-300 bg-green-900/70 px-2 py-1 rounded-full border border-green-500 animate-pulse' : 
+                            'text-orange-300 bg-orange-900/70 px-2 py-1 rounded-full border border-orange-500'
                           }>
                             {(isCurrentPlayer ? gameState.isMyTurn : gameState.currentPlayer === player.id) ? 
-                              '🎯 GILIRAN' : '⏳ TUNGGU'}
+                              '🎯 MAIN' : '⏳ TUNGGU'}
                           </span>
                         </div>
                       </div>
@@ -1506,7 +1521,7 @@ export default function DominoGameLive({ mode, onBack }: DominoGameLiveProps) {
               {gameState.isMyTurn ? (
                 <div className="text-yellow-400 font-bold text-lg animate-pulse">🎯 GILIRAN ANDA!</div>
               ) : gameState.currentPlayer ? (
-                <div className="text-white/70">⏳ Menunggu {gameState.players.find(p => p.id === gameState.currentPlayer)?.name || 'Player'}</div>
+                <div className="text-orange-300 font-bold text-base animate-pulse">⏳ TUNGGU - {gameState.players.find(p => p.id === gameState.currentPlayer)?.name || 'Player'} sedang bermain</div>
               ) : (
                 <div className="text-white/50">Permainan berlangsung...</div>
               )}
@@ -1607,6 +1622,7 @@ export default function DominoGameLive({ mode, onBack }: DominoGameLiveProps) {
                   {aiActionPopup.action === 'place' && <span className="text-yellow-200 text-xl">🎯</span>}
                   {aiActionPopup.action === 'draw' && <span className="text-yellow-200 text-xl">🃏</span>}
                   {aiActionPopup.action === 'victory' && <span className="text-yellow-200 text-xl">🏆</span>}
+                  {aiActionPopup.action === 'waiting' && <span className="text-orange-200 text-xl animate-spin">⏳</span>}
                 </div>
                 <h2 className="text-xl font-black text-yellow-200 mb-2 drop-shadow-lg">
                   {aiActionPopup.player.name.toUpperCase()}
@@ -1614,7 +1630,8 @@ export default function DominoGameLive({ mode, onBack }: DominoGameLiveProps) {
                 <p className="text-sm font-bold text-yellow-100/90">
                   {aiActionPopup.action === 'place' ? 'Cari Strategi!' : 
                    aiActionPopup.action === 'draw' ? 'Power Up!' :
-                   aiActionPopup.action === 'victory' ? 'Selamat!' : 'Cari Strategi!'}
+                   aiActionPopup.action === 'victory' ? 'Selamat!' : 
+                   aiActionPopup.action === 'waiting' ? 'Tunggu!' : 'Cari Strategi!'}
                 </p>
               </div>
 
@@ -1656,6 +1673,18 @@ export default function DominoGameLive({ mode, onBack }: DominoGameLiveProps) {
                     </div>
                   </>
                 )}
+                {aiActionPopup.action === 'waiting' && (
+                  <>
+                    <div className="text-orange-200 text-xs mb-1 flex items-center">
+                      <div className="w-1.5 h-1.5 bg-orange-400 rounded-full mr-2 animate-pulse"></div>
+                      Kartu sudah dimainkan
+                    </div>
+                    <div className="text-blue-300 text-xs mb-1 flex items-center">
+                      <div className="w-1.5 h-1.5 bg-blue-400 rounded-full mr-2 animate-pulse"></div>
+                      Menunggu AI players
+                    </div>
+                  </>
+                )}
               </div>
 
               {/* Character Display - Compact */}
@@ -1672,7 +1701,8 @@ export default function DominoGameLive({ mode, onBack }: DominoGameLiveProps) {
                 <div className="text-yellow-200 font-bold text-sm">
                   {aiActionPopup.action === 'place' ? '🚀 Perfect!' : 
                    aiActionPopup.action === 'draw' ? '⭐ Reload!' :
-                   aiActionPopup.action === 'victory' ? '🎉 Victory!' : '🚀 Perfect!'}
+                   aiActionPopup.action === 'victory' ? '🎉 Victory!' :
+                   aiActionPopup.action === 'waiting' ? '⏳ Waiting!' : '🚀 Perfect!'}
                 </div>
               </div>
             </div>
