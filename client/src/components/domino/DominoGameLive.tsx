@@ -1226,10 +1226,8 @@ export default function DominoGameLive({ mode, onBack }: DominoGameLiveProps) {
   };
 
   const getGameAreaClass = () => {
-    if (mode === 'casual') {
-      return 'bg-gradient-to-br from-green-700 via-green-800 to-green-900 rounded-lg shadow-inner m-2 border-2 border-gray-600';
-    }
-    return 'bg-gradient-to-br from-green-800 via-green-700 to-green-900';
+    // Higgs Domino style green background
+    return 'bg-gradient-to-br from-emerald-500 via-green-600 to-emerald-700';
   };
 
   return (
@@ -1316,7 +1314,7 @@ export default function DominoGameLive({ mode, onBack }: DominoGameLiveProps) {
 
       {/* Mobile-Optimized Game Screen */}
       {gameState.gameStarted && (
-        <div className="flex-1 p-0.5 sm:p-1 w-full overflow-y-auto" style={{ maxHeight: 'calc(100dvh - 85px)' }}>
+        <div className="flex-1 p-1 w-full" style={{ height: 'calc(100dvh - 80px)' }}>
           {/* Expanded Game Layout */}
           <div className="bg-white/10 backdrop-blur-md rounded-xl p-1 sm:p-2 border border-white/20 mb-1 sm:mb-2 flex flex-col gap-1 sm:gap-2">
             {/* Compact Game Status */}
@@ -1324,10 +1322,34 @@ export default function DominoGameLive({ mode, onBack }: DominoGameLiveProps) {
               👥 {gameState.players.length} pemain • {gameState.boneyardCount} kartu tersisa
             </div>
             
-            {/* Expanded Players Table */}
-            <div data-game-area className="relative bg-black/30 rounded-2xl p-1 sm:p-2 min-h-[280px] sm:min-h-[320px] flex-1">
-              {/* Center Table Area with Board */}
-              <div className="absolute inset-2 sm:inset-4 lg:inset-8 bg-gradient-to-br from-green-800 via-green-700 to-green-900 rounded-full shadow-2xl border-2 sm:border-4 lg:border-8 border-amber-600 flex items-center justify-center">
+            {/* Compact Players Table - No Scroll */}
+            <div data-game-area className="relative bg-black/20 rounded-xl p-1 h-[200px] sm:h-[220px] flex-1">
+              {/* Center Table Area with Board - Drop Zone */}
+              <div 
+                className="absolute inset-2 sm:inset-4 lg:inset-8 bg-gradient-to-br from-green-800 via-green-700 to-green-900 rounded-full shadow-2xl border-2 sm:border-4 lg:border-8 border-amber-600 flex items-center justify-center"
+                onDragOver={(e) => e.preventDefault()}
+                onDrop={(e) => {
+                  e.preventDefault();
+                  const tileIndex = parseInt(e.dataTransfer.getData('text/plain'));
+                  if (gameState.isMyTurn && tileIndex !== null && !isNaN(tileIndex)) {
+                    // Auto-place on appropriate side based on board state
+                    if (gameState.board.length === 0) {
+                      playTile(tileIndex, 'left');
+                    } else {
+                      // Try left first, then right
+                      const tile = gameState.myHand[tileIndex];
+                      const leftEnd = gameState.board[0][0];
+                      const rightEnd = gameState.board[gameState.board.length - 1][1];
+                      
+                      if (tile[0] === leftEnd || tile[1] === leftEnd) {
+                        playTile(tileIndex, 'left');
+                      } else if (tile[0] === rightEnd || tile[1] === rightEnd) {
+                        playTile(tileIndex, 'right');
+                      }
+                    }
+                  }
+                }}
+              >
                 <div className="text-center text-white relative w-full h-full">
                   {/* Game Board in Center */}
                   {gameState.board.length > 0 ? (
@@ -1589,15 +1611,20 @@ export default function DominoGameLive({ mode, onBack }: DominoGameLiveProps) {
               </div>
             )}
             
-            <h3 className="text-white font-bold mb-1 sm:mb-2 text-xs sm:text-sm">Kartu Anda ({gameState.myHand.length})</h3>
-            <div className="flex flex-wrap gap-0.5 justify-center max-h-16 sm:max-h-20 overflow-y-auto p-0.5">
+            <h3 className="text-white font-bold mb-1 text-xs">Kartu Anda ({gameState.myHand.length})</h3>
+            <div className="flex gap-1 justify-center items-center h-[60px] overflow-x-auto scrollbar-thin scrollbar-thumb-white/20">
               {gameState.myHand.map((tile, index) => (
                 <div
                   key={index}
                   className={`
-                    relative transition-all duration-300 transform w-8 h-14 sm:w-10 sm:h-16 cursor-pointer hover:scale-110 hover:-translate-y-2
-                    ${selectedTile === index ? 'scale-110 -translate-y-2 ring-2 ring-yellow-400' : ''}
+                    relative transition-all duration-300 transform w-7 h-12 cursor-pointer hover:scale-110 hover:-translate-y-1 flex-shrink-0
+                    ${selectedTile === index ? 'scale-110 -translate-y-1 ring-2 ring-yellow-400' : ''}
                   `}
+                  draggable={gameState.isMyTurn}
+                  onDragStart={(e) => {
+                    e.dataTransfer.setData('text/plain', index.toString());
+                    setSelectedTile(index);
+                  }}
                   onClick={() => gameState.isMyTurn && setSelectedTile(selectedTile === index ? null : index)}
                 >
                   <div className="w-full h-full bg-gradient-to-br from-amber-900 via-orange-800 to-amber-900 rounded-lg border-2 border-amber-700 shadow-lg flex flex-col items-center justify-center relative overflow-hidden">

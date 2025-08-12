@@ -71,7 +71,7 @@ export default function SpinWheelModal({ isOpen, onClose, onComplete }: SpinWhee
         }}
       ></div>
       
-      <div className="relative w-72 max-w-[85vw] mx-auto z-10 max-h-[95vh] overflow-y-auto my-auto landscape:w-80 landscape:max-w-[80vw] m-4">
+      <div className="relative w-64 max-w-[80vw] mx-auto z-10 max-h-[90vh] overflow-y-auto my-auto landscape:w-72 landscape:max-w-[75vw] m-2">
         
         {/* Fixed Close Button - Inside Container */}
         <button
@@ -82,9 +82,9 @@ export default function SpinWheelModal({ isOpen, onClose, onComplete }: SpinWhee
           <X className="w-5 h-5" />
         </button>
 
-        {/* Modal Content with Proper Padding for Close Button */}
+        {/* Modal Content - Smaller Size */}
         <div 
-          className="rounded-xl p-4 pt-12 border-3 border-yellow-400 shadow-xl relative overflow-hidden landscape:p-3 landscape:pt-10"
+          className="rounded-lg p-3 pt-10 border-2 border-yellow-400 shadow-xl relative overflow-hidden landscape:p-2 landscape:pt-8"
           style={{
             background: `linear-gradient(135deg, rgba(146, 64, 14, 0.95) 0%, rgba(180, 83, 9, 0.95) 50%, rgba(124, 45, 18, 0.95) 100%), url('/attached_assets/ChatGPT_Image_Aug_11__2025__07_25_49_PM-removebg-preview_1755003893289.png')`,
             backgroundSize: 'cover',
@@ -120,9 +120,9 @@ export default function SpinWheelModal({ isOpen, onClose, onComplete }: SpinWhee
             </div>
           </div>
 
-          {/* Compact Interactive Spin Wheel Container */}
+          {/* Smaller Interactive Spin Wheel Container */}
           <div 
-            className={`relative w-32 h-32 mx-auto mb-2 landscape:w-28 landscape:h-28 landscape:mb-1 transform transition-all duration-500 
+            className={`relative w-24 h-24 mx-auto mb-2 landscape:w-20 landscape:h-20 landscape:mb-1 transform transition-all duration-500 
               ${!hasSpun && !isSpinning ? 'hover:scale-110 cursor-pointer animate-bounce' : ''}
               ${isSpinning ? 'animate-pulse' : ''}
             `}
