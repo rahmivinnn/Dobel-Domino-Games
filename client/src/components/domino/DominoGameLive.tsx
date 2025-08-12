@@ -59,6 +59,18 @@ export default function DominoGameLive({ mode, onBack }: DominoGameLiveProps) {
   const [aiThinkingStates, setAiThinkingStates] = useState<Record<string, { thinking: boolean; cardInHand: boolean; lookingAtBoard: boolean }>>({});
   const [playerGestures, setPlayerGestures] = useState<Record<string, string>>({});
   const [cardTransitions, setCardTransitions] = useState<Record<string, { show: boolean; tileData: Tile | null }>>({});
+  const [aiAutoPlay, setAiAutoPlay] = useState(true);
+  const [turnRotation, setTurnRotation] = useState(0);
+  
+  // Auto AI turn system
+  useEffect(() => {
+    if (aiAutoPlay && gameState.gameStarted && !gameState.isMyTurn && !loading && !aiPlayingAnimation) {
+      const timer = setTimeout(() => {
+        simulateAIPlayerMove();
+      }, 2000);
+      return () => clearTimeout(timer);
+    }
+  }, [gameState.isMyTurn, gameState.gameStarted, aiAutoPlay, loading, aiPlayingAnimation]);
   
   const DOMINO_API = 'http://localhost:3001/api/domino';
 
@@ -222,6 +234,13 @@ export default function DominoGameLive({ mode, onBack }: DominoGameLiveProps) {
     addLog('🎯 Aturan: Kartu dengan double tertinggi main pertama');
     addLog('💡 Drag & drop atau pilih kartu + klik Kiri/Kanan untuk main');
     addLog('🏆 Pemenang: Habis kartu duluan atau total pips terendah');
+    
+    // Start AI activity immediately after game starts
+    setTimeout(() => {
+      addLog('🤖 AI players mulai bermain...');
+      simulateAIPlayerMove();
+    }, 3000);
+    
     setLoading(false);
   };
 
@@ -514,10 +533,10 @@ export default function DominoGameLive({ mode, onBack }: DominoGameLiveProps) {
         
         setGameState(prev => ({ ...prev, winner: playerData.id, gameStarted: false }));
       } else {
-        // Start AI simulation after player wins
+        // Start AI simulation after player move
         setTimeout(() => {
           simulateAIPlayerMove();
-        }, 2000);
+        }, 1500);
       }
       
       setLoading(false);
@@ -565,6 +584,14 @@ export default function DominoGameLive({ mode, onBack }: DominoGameLiveProps) {
           addLog('🏆 MENANG! Selamat!');
           if (result.player) setPlayerData(result.player);
           setGameState(prev => ({ ...prev, winner: playerData?.id || 'player', gameStarted: false }));
+        } else {
+          // Set turn to AI after player plays
+          setGameState(prev => ({ ...prev, isMyTurn: false }));
+          
+          // Trigger AI chain reaction
+          setTimeout(() => {
+            simulateAIPlayerMove();
+          }, 1500);
         }
       } else {
         addLog(`Error: ${result.error}`);
@@ -621,6 +648,14 @@ export default function DominoGameLive({ mode, onBack }: DominoGameLiveProps) {
         
         addLog(`✅ Kartu ${randomTile[0]}-${randomTile[1]} diambil dari boneyard`);
         addLog(`🃏 Anda sekarang punya ${newHand.length} kartu`);
+        
+        // Set turn to AI after player draws
+        setGameState(prev => ({ ...prev, isMyTurn: false }));
+        
+        // Trigger AI response
+        setTimeout(() => {
+          simulateAIPlayerMove();
+        }, 1000);
       } else {
         addLog('❌ Tidak ada kartu yang tersedia!');
       }
@@ -784,12 +819,16 @@ export default function DominoGameLive({ mode, onBack }: DominoGameLiveProps) {
             setPlayerGestures(prev => ({ ...prev, [randomAI.id]: '' }));
           }, 4000);
           
-          // Next player turn
+          // Continue AI chain reaction
           setTimeout(() => {
-            if (Math.random() < 0.7) {
+            // Randomly give turn back to player or continue AI chain
+            if (Math.random() < 0.4) {
+              setGameState(prev => ({ ...prev, isMyTurn: true }));
+              addLog('🎯 Giliran Anda! Pilih kartu dan mainkan');
+            } else {
               simulateAIPlayerMove();
             }
-          }, 4500);
+          }, 3000);
           
         }, 1000); // Decision time
       }, 1200); // Field analysis time
