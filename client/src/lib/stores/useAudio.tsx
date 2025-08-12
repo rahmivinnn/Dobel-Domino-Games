@@ -69,19 +69,16 @@ export const useAudio = create<AudioState>((set, get) => ({
     bgMusic.volume = get().backgroundVolume;
     set({ backgroundMusic: bgMusic });
 
-    // Force reload sound effects with new custom sounds
-    const newHitSound = initializeAudio('/sounds/card-drop.mp3');
-    const newSuccessSound = initializeAudio('/sounds/success.mp3');
+    // Only use new high-quality sounds, disable blur/low quality ones
     const newButtonSound = initializeAudio('/sounds/button-click.mp3');
     const newDominoSound = initializeAudio('/sounds/card-drop.mp3');
-    const newWinSound = initializeAudio('/sounds/success.mp3');
     
     set({
-      hitSound: newHitSound,
-      successSound: newSuccessSound,
-      buttonClickSound: newButtonSound, // New casino jackpot sound
-      dominoPlaceSound: newDominoSound,  // New card drop sound
-      gameWinSound: newWinSound
+      hitSound: null, // Disable old blur sound
+      successSound: null, // Disable old blur sound  
+      buttonClickSound: newButtonSound, // Only use new casino jackpot sound
+      dominoPlaceSound: newDominoSound,  // Only use new card drop sound
+      gameWinSound: newButtonSound // Use button sound for wins too
     });
     
     console.log('New sounds loaded: button-click.mp3 (casino) and card-drop.mp3');
@@ -142,19 +139,15 @@ export const useAudio = create<AudioState>((set, get) => ({
   },
   
   playHit: () => {
-    const { hitSound, isMuted, effectsVolume } = get();
-    if (hitSound && !isMuted) {
-      const soundClone = hitSound.cloneNode() as HTMLAudioElement;
-      soundClone.volume = effectsVolume * 0.5;
-      soundClone.play().catch(console.log);
-    }
+    // Disabled to prevent blur sound - use playDominoPlace instead
+    console.log('Hit sound disabled (was blur)');
   },
 
   playButtonClick: () => {
     const { buttonClickSound, isMuted, effectsVolume } = get();
     if (buttonClickSound && !isMuted) {
       const soundClone = buttonClickSound.cloneNode() as HTMLAudioElement;
-      soundClone.volume = effectsVolume * 0.3;
+      soundClone.volume = effectsVolume * 0.4; // Slightly louder for better feedback
       soundClone.play().catch(console.log);
     }
   },
@@ -178,11 +171,12 @@ export const useAudio = create<AudioState>((set, get) => ({
   },
   
   playSuccess: () => {
-    const { successSound, isMuted, effectsVolume } = get();
-    if (successSound && !isMuted) {
-      successSound.currentTime = 0;
-      successSound.volume = effectsVolume * 0.6;
-      successSound.play().catch(console.log);
+    // Use button sound instead of old blur success sound
+    const { buttonClickSound, isMuted, effectsVolume } = get();
+    if (buttonClickSound && !isMuted) {
+      const soundClone = buttonClickSound.cloneNode() as HTMLAudioElement;
+      soundClone.volume = effectsVolume * 0.4;
+      soundClone.play().catch(console.log);
     }
   }
 }));
