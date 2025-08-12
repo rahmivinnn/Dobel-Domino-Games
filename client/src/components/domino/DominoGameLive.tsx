@@ -948,10 +948,10 @@ export default function DominoGameLive({ mode, onBack }: DominoGameLiveProps) {
       <div
         key={index !== undefined ? `tile-${index}` : `board-${tile[0]}-${tile[1]}`}
         className={`
-          relative transition-all duration-300 transform w-20 h-30 sm:w-24 sm:h-36
-          ${clickable && isMyTurn ? 'cursor-pointer hover:shadow-2xl hover:scale-110' : 'cursor-not-allowed'}
+          relative transition-all duration-300 transform w-12 h-18 
+          ${clickable && isMyTurn ? 'cursor-pointer hover:shadow-lg hover:scale-105' : 'cursor-not-allowed'}
           ${!isMyTurn && clickable ? 'opacity-50 grayscale' : ''}
-          ${isSelected ? 'ring-2 sm:ring-4 ring-yellow-400 scale-105 sm:scale-115 shadow-2xl' : ''}
+          ${isSelected ? 'ring-1 ring-yellow-400 scale-110 shadow-lg' : ''}
           ${animationClass}
         `}
         onClick={() => {
@@ -1514,7 +1514,7 @@ export default function DominoGameLive({ mode, onBack }: DominoGameLiveProps) {
           </div>
 
           {/* Player Hand */}
-          <div className="bg-white/10 backdrop-blur-md rounded-xl p-3 sm:p-4 border border-white/20 relative flex-shrink-0">
+          <div className="bg-white/10 backdrop-blur-md rounded-xl p-2 border border-white/20 relative flex-shrink-0">
             {/* Overlay saat bukan giliran */}
             {!gameState.isMyTurn && (
               <div className="absolute inset-0 bg-red-900/70 backdrop-blur-sm rounded-xl z-20 flex items-center justify-center border-2 border-red-500">
@@ -1526,12 +1526,10 @@ export default function DominoGameLive({ mode, onBack }: DominoGameLiveProps) {
               </div>
             )}
             
-            <h3 className="text-white font-bold mb-3 text-sm sm:text-base">Kartu Anda ({gameState.myHand.length})</h3>
-            <div className="flex flex-wrap gap-1 justify-center max-h-28 overflow-y-auto p-1">
+            <h3 className="text-white font-bold mb-2 text-sm">Kartu Anda ({gameState.myHand.length})</h3>
+            <div className="flex flex-wrap gap-0.5 justify-center max-h-16 overflow-y-auto p-0.5">
               {gameState.myHand.map((tile, index) => 
-                <div key={index} className="transform scale-75">
-                  {renderTile(tile, index, gameState.isMyTurn)}
-                </div>
+                renderTile(tile, index, gameState.isMyTurn)
               )}
             </div>
             
