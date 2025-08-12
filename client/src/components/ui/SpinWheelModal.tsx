@@ -60,66 +60,88 @@ export default function SpinWheelModal({ isOpen, onClose, onComplete }: SpinWhee
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/90 backdrop-blur-sm">
-      <div className="relative w-60 max-w-xs mx-2 landscape:w-56 landscape:max-w-xs">
+      {/* Enhanced Background with Batik Pattern */}
+      <div 
+        className="absolute inset-0 opacity-30"
+        style={{
+          backgroundImage: `url('/attached_assets/ChatGPT_Image_Aug_11__2025__07_25_49_PM-removebg-preview_1755003893289.png')`,
+          backgroundSize: 'cover',
+          backgroundPosition: 'center',
+          backgroundRepeat: 'no-repeat'
+        }}
+      ></div>
+      
+      <div className="relative w-80 max-w-sm mx-4 landscape:w-72 landscape:max-w-lg z-10">
         
-        {/* Close Button */}
+        {/* Enhanced Close Button */}
         <button
           onClick={onClose}
-          className="absolute -top-4 -right-4 w-8 h-8 bg-red-500 rounded-full flex items-center justify-center text-white hover:bg-red-600 transition-colors z-10"
+          className="absolute -top-6 -right-6 w-12 h-12 bg-gradient-to-r from-red-600 to-red-700 rounded-full flex items-center justify-center text-white hover:from-red-700 hover:to-red-800 transition-all duration-300 z-20 border-4 border-yellow-400 shadow-xl"
         >
-          <X className="w-5 h-5" />
+          <X className="w-6 h-6" />
         </button>
 
-        {/* Modal Content */}
-        <div className="bg-gradient-to-b from-amber-900 via-orange-900 to-red-900 rounded-lg p-2 border-2 border-yellow-400 shadow-2xl relative overflow-hidden landscape:p-1.5">
+        {/* Enhanced Modal Content with Batik Background */}
+        <div 
+          className="rounded-2xl p-6 border-4 border-yellow-400 shadow-2xl relative overflow-hidden landscape:p-4"
+          style={{
+            background: `linear-gradient(135deg, rgba(146, 64, 14, 0.95) 0%, rgba(180, 83, 9, 0.95) 50%, rgba(124, 45, 18, 0.95) 100%), url('/attached_assets/ChatGPT_Image_Aug_11__2025__07_25_49_PM-removebg-preview_1755003893289.png')`,
+            backgroundSize: 'cover',
+            backgroundPosition: 'center',
+            backgroundBlendMode: 'overlay'
+          }}
+        >
           
-          {/* Indonesian Batik Pattern Background */}
-          <div 
-            className="absolute inset-0 opacity-20"
-            style={{
-              backgroundImage: `url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23D97706' fill-opacity='0.3'%3E%3Cpath d='M40 40c13.807 0 25-11.193 25-25S53.807 0 40 0 15 11.193 15 25s11.193 25 25 25zm0 40c13.807 0 25-11.193 25-25S53.807 40 40 40s-25 11.193-25 25 11.193 25 25 25z'/%3E%3C/g%3E%3C/svg%3E")`
-            }}
-          ></div>
+          {/* Animated Border Glow */}
+          <div className="absolute inset-0 rounded-2xl border-2 border-yellow-300 animate-pulse opacity-50"></div>
           
-          {/* Unity-style Title */}
-          <div className="text-center mb-2 landscape:mb-1.5">
+          {/* Enhanced Title with Glow Effect */}
+          <div className="text-center mb-4 landscape:mb-3">
             <h2 
-              className="text-xl font-black text-yellow-300 mb-1 tracking-wide landscape:text-lg" 
+              className="text-3xl font-black text-yellow-300 mb-2 tracking-wide landscape:text-2xl drop-shadow-lg" 
               style={{
                 fontFamily: 'Impact, Arial Black, sans-serif',
-                fontSize: '20px',
-                fontWeight: '900'
+                textShadow: '0 0 20px rgba(255, 193, 7, 0.8), 0 0 40px rgba(255, 193, 7, 0.4)'
               }}
             >
               RODA KEBERUNTUNGAN
             </h2>
-            <div className="bg-gradient-to-r from-orange-600 to-yellow-600 rounded-full px-2 py-0.5 mx-auto max-w-fit border border-yellow-400 shadow-lg">
+            <div className="bg-gradient-to-r from-orange-600 via-yellow-600 to-orange-600 rounded-full px-4 py-2 mx-auto max-w-fit border-2 border-yellow-400 shadow-xl animate-pulse">
               <p 
-                className="text-white text-xs font-bold" 
+                className="text-white text-sm font-bold" 
                 style={{
                   fontFamily: 'Arial Black, sans-serif',
-                  fontWeight: 'bold'
+                  textShadow: '0 2px 4px rgba(0,0,0,0.5)'
                 }}
               >
-                Putar & Menangkan Hadiah Harian!
+                🎰 Putar & Menangkan Hadiah Harian! 🎰
               </p>
             </div>
           </div>
 
-          {/* Spin Wheel Container - Interactive */}
+          {/* Enhanced Interactive Spin Wheel Container */}
           <div 
-            className={`relative w-32 h-32 mx-auto mb-2 landscape:w-28 landscape:h-28 landscape:mb-1.5 transform transition-all duration-300 
-              ${!hasSpun && !isSpinning ? 'hover:scale-105 cursor-pointer' : ''}
+            className={`relative w-48 h-48 mx-auto mb-4 landscape:w-40 landscape:h-40 landscape:mb-3 transform transition-all duration-500 
+              ${!hasSpun && !isSpinning ? 'hover:scale-110 cursor-pointer animate-bounce' : ''}
+              ${isSpinning ? 'animate-pulse' : ''}
             `}
             onClick={!hasSpun && !isSpinning ? handleSpin : undefined}
           >
             
-            {/* Unity-style Wheel Base with metallic effect */}
+            {/* Enhanced Hover Effect Ring */}
+            {!hasSpun && !isSpinning && (
+              <div className="absolute -inset-4 rounded-full border-4 border-yellow-400 animate-ping opacity-75"></div>
+            )}
+            
+            {/* Enhanced Wheel Base with Batik Pattern */}
             <div 
-              className="absolute inset-0 rounded-full shadow-2xl border-4 border-yellow-400"
+              className="absolute inset-0 rounded-full shadow-2xl border-6 border-yellow-400 overflow-hidden"
               style={{
-                background: 'radial-gradient(circle at 30% 30%, #4A5568 0%, #2D3748 40%, #1A202C 100%)',
-                boxShadow: '0 0 30px rgba(251, 191, 36, 0.5), inset 0 4px 8px rgba(255,255,255,0.1), inset 0 -4px 8px rgba(0,0,0,0.3)'
+                background: `radial-gradient(circle at 30% 30%, rgba(74, 85, 104, 0.9) 0%, rgba(45, 55, 72, 0.9) 40%, rgba(26, 32, 44, 0.9) 100%), url('/attached_assets/ChatGPT_Image_Aug_11__2025__07_25_49_PM-removebg-preview_1755003893289.png')`,
+                backgroundSize: 'cover',
+                backgroundPosition: 'center',
+                backgroundBlendMode: 'overlay',
+                boxShadow: '0 0 40px rgba(251, 191, 36, 0.8), inset 0 6px 12px rgba(255,255,255,0.2), inset 0 -6px 12px rgba(0,0,0,0.4)'
               }}
             ></div>
             
@@ -239,86 +261,149 @@ export default function SpinWheelModal({ isOpen, onClose, onComplete }: SpinWhee
             )}
           </div>
 
-          {/* Unity-style Result Display */}
+          {/* Enhanced Interactive Result Display */}
           {wonReward && (
-            <div className="text-center mb-2 landscape:mb-1 relative">
-              {/* Main result container with Unity game style */}
+            <div className="text-center mb-6 landscape:mb-4 relative animate-in zoom-in-95 duration-500">
+              {/* Confetti Effect */}
+              <div className="absolute -inset-8 flex items-center justify-center pointer-events-none">
+                {[...Array(12)].map((_, i) => (
+                  <div
+                    key={i}
+                    className="absolute w-2 h-2 bg-gradient-to-r from-yellow-400 to-orange-500 rounded-full animate-bounce"
+                    style={{
+                      top: `${Math.random() * 100}%`,
+                      left: `${Math.random() * 100}%`,
+                      animationDelay: `${Math.random() * 2}s`,
+                      animationDuration: `${1 + Math.random()}s`
+                    }}
+                  />
+                ))}
+              </div>
+              
+              {/* Enhanced Result Container with Batik Background */}
               <div 
-                className="relative p-2 rounded-lg border-2 border-yellow-300 shadow-lg overflow-hidden landscape:p-1.5"
+                className="relative p-6 rounded-2xl border-4 border-yellow-300 shadow-2xl overflow-hidden landscape:p-4 transform hover:scale-105 transition-all duration-300"
                 style={{
-                  background: 'linear-gradient(135deg, #FBBF24 0%, #F59E0B 50%, #D97706 100%)',
-                  boxShadow: '0 8px 16px rgba(0,0,0,0.3), inset 0 1px 2px rgba(255,255,255,0.2)'
+                  background: `linear-gradient(135deg, rgba(251, 191, 36, 0.95) 0%, rgba(245, 158, 11, 0.95) 50%, rgba(217, 119, 6, 0.95) 100%), url('/attached_assets/ChatGPT_Image_Aug_11__2025__07_25_49_PM-removebg-preview_1755003893289.png')`,
+                  backgroundSize: 'cover',
+                  backgroundPosition: 'center',
+                  backgroundBlendMode: 'overlay',
+                  boxShadow: '0 12px 24px rgba(0,0,0,0.4), inset 0 2px 4px rgba(255,255,255,0.3), 0 0 30px rgba(251, 191, 36, 0.5)'
                 }}
               >
                 
-                {/* Unity-style radial glow */}
-                <div 
-                  className="absolute inset-0 rounded-lg"
-                  style={{
-                    background: 'radial-gradient(circle at center, rgba(255,255,255,0.3) 0%, transparent 60%)'
-                  }}
-                ></div>
+                {/* Enhanced Glow Effects */}
+                <div className="absolute inset-0 rounded-2xl border-2 border-white/30 animate-pulse"></div>
+                <div className="absolute -inset-2 rounded-2xl border border-yellow-400/50 animate-ping"></div>
                 
-                {/* Compact celebration with Unity game style */}
-                <div className="relative z-10">
-                  <div 
-                    className="text-yellow-300 text-xl font-bold mb-1 tracking-wide landscape:text-lg"
-                    style={{
-                      fontFamily: 'Arial, sans-serif',
-                      fontWeight: 'bold',
-                      textShadow: '2px 2px 4px rgba(0,0,0,0.8)'
-                    }}
-                  >
-                    SELAMAT! {wonReward.label}
+                <div className="relative z-10 text-center">
+                  {/* Victory Banner */}
+                  <div className="mb-4">
+                    <h3 
+                      className="text-white font-black text-2xl mb-2 landscape:text-xl tracking-wider"
+                      style={{
+                        fontFamily: 'Impact, Arial Black, sans-serif',
+                        textShadow: '0 0 15px rgba(255, 255, 255, 0.8), 0 2px 4px rgba(0,0,0,0.8)'
+                      }}
+                    >
+                      🎉 SELAMAT! 🎉
+                    </h3>
+                    <div className="w-16 h-1 bg-gradient-to-r from-yellow-300 to-orange-400 mx-auto rounded-full"></div>
+                  </div>
+                  
+                  {/* Reward Display */}
+                  <div className="flex items-center justify-center space-x-4 mb-4">
+                    {/* Enhanced Reward Icon */}
+                    <div className="flex-shrink-0 relative">
+                      <div className="w-16 h-16 rounded-full flex items-center justify-center relative overflow-hidden"
+                        style={{
+                          background: 'linear-gradient(135deg, rgba(255,255,255,0.2) 0%, rgba(255,255,255,0.1) 100%)',
+                          backdropFilter: 'blur(10px)',
+                          border: '3px solid rgba(255,255,255,0.3)'
+                        }}
+                      >
+                        {wonReward.reward.type === 'coins' && <Coins className="w-8 h-8 text-yellow-300 animate-spin" />}
+                        {wonReward.reward.type === 'gems' && <Sparkles className="w-8 h-8 text-blue-300 animate-pulse" />}
+                        {wonReward.reward.type === 'xp' && <Crown className="w-8 h-8 text-purple-300 animate-bounce" />}
+                        {wonReward.reward.type === 'special' && <Gift className="w-8 h-8 text-red-300 animate-ping" />}
+                        
+                        {/* Icon glow effect */}
+                        <div className="absolute inset-0 rounded-full border-2 border-white/20 animate-pulse"></div>
+                      </div>
+                    </div>
+                    
+                    {/* Enhanced Reward Text */}
+                    <div className="text-left">
+                      <p 
+                        className="text-white font-bold text-lg mb-1 landscape:text-base"
+                        style={{
+                          fontFamily: 'Arial Black, sans-serif',
+                          textShadow: '0 1px 3px rgba(0,0,0,0.8)'
+                        }}
+                      >
+                        Anda Mendapat:
+                      </p>
+                      <p 
+                        className="text-yellow-200 font-black text-xl landscape:text-lg"
+                        style={{
+                          fontFamily: 'Impact, Arial Black, sans-serif',
+                          textShadow: '0 0 10px rgba(255, 193, 7, 0.8), 0 2px 4px rgba(0,0,0,0.8)'
+                        }}
+                      >
+                        {wonReward.label}
+                      </p>
+                    </div>
                   </div>
                 </div>
-                
-                {/* Unity-style corner gems */}
-                <div className="absolute top-1 left-1 w-3 h-3 bg-gradient-to-br from-yellow-200 to-yellow-400 rounded-full opacity-90 shadow-lg"></div>
-                <div className="absolute top-1 right-1 w-3 h-3 bg-gradient-to-br from-yellow-200 to-yellow-400 rounded-full opacity-90 shadow-lg"></div>
-                <div className="absolute bottom-1 left-1 w-3 h-3 bg-gradient-to-br from-yellow-200 to-yellow-400 rounded-full opacity-90 shadow-lg"></div>
-                <div className="absolute bottom-1 right-1 w-3 h-3 bg-gradient-to-br from-yellow-200 to-yellow-400 rounded-full opacity-90 shadow-lg"></div>
               </div>
             </div>
           )}
 
-          {/* Claim Button - Only show after spin */}
+          {/* Enhanced Interactive Claim Button */}
           <div className="text-center">
             {hasSpun && (
-              <div className="relative">
-                {/* Unity-style claim button with enhanced styling */}
+              <div className="relative animate-in fade-in-50 duration-700 delay-500">
+                {/* Glowing button aura */}
+                <div className="absolute -inset-4 bg-gradient-to-r from-green-400/20 via-yellow-400/20 to-green-400/20 rounded-full blur-xl animate-pulse"></div>
+                
+                {/* Enhanced Unity-style claim button */}
                 <UnityButton
                   onClick={handleClaim}
                   variant="primary"
                   size="lg"
-                  className="relative bg-gradient-to-b from-green-400 via-green-500 to-green-700 hover:from-green-300 hover:via-green-400 hover:to-green-600 border-4 border-green-300 shadow-2xl hover:shadow-green-400/50 transform transition-all duration-300 hover:scale-110 active:scale-95"
+                  className="relative bg-gradient-to-b from-green-400 via-green-500 to-green-700 hover:from-green-300 hover:via-green-400 hover:to-green-600 border-4 border-green-300 shadow-2xl hover:shadow-green-400/50 transform transition-all duration-300 hover:scale-110 active:scale-95 animate-pulse"
                   style={{
-                    boxShadow: '0 8px 25px rgba(34, 197, 94, 0.4), inset 0 1px 0 rgba(255,255,255,0.3), inset 0 -1px 0 rgba(0,0,0,0.2)'
+                    boxShadow: '0 12px 30px rgba(34, 197, 94, 0.5), inset 0 2px 4px rgba(255,255,255,0.4), inset 0 -2px 4px rgba(0,0,0,0.3)',
+                    background: `linear-gradient(135deg, rgba(34, 197, 94, 0.95) 0%, rgba(21, 128, 61, 0.95) 50%, rgba(20, 83, 45, 0.95) 100%), url('/attached_assets/ChatGPT_Image_Aug_11__2025__07_25_49_PM-removebg-preview_1755003893289.png')`,
+                    backgroundSize: 'cover',
+                    backgroundBlendMode: 'overlay'
                   }}
                 >
-                  {/* Button inner glow effect */}
-                  <div className="absolute inset-1 bg-gradient-to-b from-white/20 to-transparent rounded-lg pointer-events-none"></div>
+                  {/* Enhanced button inner effects */}
+                  <div className="absolute inset-1 bg-gradient-to-b from-white/30 to-transparent rounded-lg pointer-events-none"></div>
+                  <div className="absolute inset-0 rounded-lg border-2 border-green-200/30 pointer-events-none"></div>
                   
                   <div 
-                    className="relative flex items-center justify-center gap-2 px-2 py-1"
+                    className="relative flex items-center justify-center gap-3 px-6 py-3"
                     style={{fontFamily: 'Impact, Arial Black, sans-serif'}}
                   >
+                    <Gift className="w-6 h-6 text-white animate-bounce" />
                     <div 
                       className="text-white font-bold text-xl tracking-wide"
                       style={{
-                        fontFamily: 'Arial, sans-serif',
-                        fontWeight: 'bold',
-                        textShadow: '1px 1px 2px rgba(0,0,0,0.8)'
+                        fontFamily: 'Arial Black, sans-serif',
+                        textShadow: '0 0 10px rgba(255,255,255,0.5), 0 2px 4px rgba(0,0,0,0.8)'
                       }}
                     >
                       TERIMA HADIAH & MAIN
                     </div>
+                    <Sparkles className="w-6 h-6 text-yellow-300 animate-pulse" />
                   </div>
                 </UnityButton>
                 
-                {/* Unity-style button shine animation */}
+                {/* Enhanced button shine animation */}
                 <div className="absolute inset-0 rounded-lg overflow-hidden pointer-events-none">
-                  <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/30 to-transparent transform -skew-x-12 animate-pulse"></div>
+                  <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/40 to-transparent transform -skew-x-12 animate-bounce"></div>
                 </div>
               </div>
             )}
