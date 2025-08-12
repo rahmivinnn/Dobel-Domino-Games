@@ -25,7 +25,7 @@ export default function PlayerProfile({ onClose }: PlayerProfileProps) {
     : 0;
 
   return (
-    <Card className="bg-gradient-to-b from-amber-900 to-orange-800 text-white overflow-y-auto" style={{ width: '600px', height: '400px' }}>
+    <Card className="bg-gradient-to-b from-amber-900 to-orange-800 text-white overflow-y-auto" style={{ width: '500px', height: '350px' }}>
       <CardHeader className="relative">
         <Button
           variant="ghost"
