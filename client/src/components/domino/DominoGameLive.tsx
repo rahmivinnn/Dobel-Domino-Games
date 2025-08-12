@@ -1324,9 +1324,9 @@ export default function DominoGameLive({ mode, onBack }: DominoGameLiveProps) {
             
             {/* Compact Players Table - No Scroll */}
             <div data-game-area className="relative bg-black/20 rounded-xl p-1 h-[200px] sm:h-[220px] flex-1">
-              {/* Center Table Area with Board - Drop Zone */}
+              {/* Center Table Area with Board - Drop Zone - Smaller */}
               <div 
-                className="absolute inset-2 sm:inset-4 lg:inset-8 bg-gradient-to-br from-green-800 via-green-700 to-green-900 rounded-full shadow-2xl border-2 sm:border-4 lg:border-8 border-amber-600 flex items-center justify-center"
+                className="absolute inset-8 sm:inset-12 bg-gradient-to-br from-green-800 via-green-700 to-green-900 rounded-full shadow-2xl border-2 sm:border-3 border-amber-600 flex items-center justify-center"
                 onDragOver={(e) => e.preventDefault()}
                 onDrop={(e) => {
                   e.preventDefault();
@@ -1353,13 +1353,13 @@ export default function DominoGameLive({ mode, onBack }: DominoGameLiveProps) {
                 <div className="text-center text-white relative w-full h-full">
                   {/* Game Board in Center */}
                   {gameState.board.length > 0 ? (
-                    <div className="absolute inset-4 flex items-center justify-center">
-                      <div className="flex flex-wrap items-center justify-center gap-2 max-w-full overflow-hidden p-2">
+                    <div className="absolute inset-2 flex items-center justify-center">
+                      <div className="flex flex-wrap items-center justify-center gap-1 max-w-full overflow-hidden p-1">
                         {gameState.board.map((tile, index) => (
                           <div
                             key={index}
                             className={`
-                              relative transition-all duration-500 transform w-7 h-14 sm:w-8 sm:h-16 lg:w-10 lg:h-20
+                              relative transition-all duration-500 transform w-6 h-12 sm:w-7 sm:h-14
                               ${justPlacedTileIndex === index ? 'animate-bounce scale-110' : ''}
                               ${animatingTiles.has(index) ? 'animate-pulse shadow-lg shadow-yellow-400/50' : ''}
                               ${index > 0 && gameState.board[index-1][1] === tile[0] ? '' : 'rotate-90'}
@@ -1444,7 +1444,7 @@ export default function DominoGameLive({ mode, onBack }: DominoGameLiveProps) {
                         <img 
                           src={isCurrentPlayer ? '/images/karakterr.png' : avatarImages[index % avatarImages.length]}
                           alt={isCurrentPlayer ? "Your Avatar" : player.name}
-                          className={`w-8 sm:w-12 lg:w-20 h-8 sm:h-12 lg:h-20 rounded-full object-cover shadow-2xl border-1 sm:border-2 lg:border-4 transition-all duration-300 ${
+                          className={`w-10 sm:w-12 h-10 sm:h-12 rounded-full object-cover shadow-2xl border-2 transition-all duration-300 ${
                             isCurrentPlayer ? 'border-yellow-400' : 
                             aiThinkingStates[player.id]?.thinking ? 'border-orange-400 animate-pulse' :
                             playerGestures[player.id] === 'satisfied' ? 'border-green-400 animate-bounce' :
