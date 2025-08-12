@@ -179,15 +179,14 @@ export default function CleanMainMenu() {
             {/* Game Title - Compact for landscape */}
             <div className="mb-4 text-center">
               <h1 
-                className="text-3xl font-black mb-2 tracking-wider"
+                className="text-5xl font-black mb-2 tracking-wider"
                 style={{
                   fontFamily: 'Impact, Arial Black, sans-serif',
-                  background: 'linear-gradient(45deg, #FFD700 0%, #FFA500 25%, #FF6B35 50%, #D2691E 75%, #8B4513 100%)',
+                  background: 'linear-gradient(135deg, #FFD700 0%, #FFA500 50%, #D2691E 100%)',
                   WebkitBackgroundClip: 'text',
                   WebkitTextFillColor: 'transparent',
                   backgroundClip: 'text',
-                  filter: 'drop-shadow(0 0 8px rgba(255, 215, 0, 0.6)) drop-shadow(0 3px 6px rgba(0,0,0,0.4))',
-                  textShadow: '2px 2px 4px rgba(139, 69, 19, 0.6)'
+                  textShadow: '3px 3px 6px rgba(0,0,0,0.8)'
                 }}
               >
                 DOBEL DOMINO
