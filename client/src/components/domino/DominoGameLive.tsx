@@ -833,15 +833,9 @@ export default function DominoGameLive({ mode, onBack }: DominoGameLiveProps) {
 
   return (
     <div 
-      className={`flex flex-col ${mode === 'casual' ? 'p-4' : ''}`}
+      className={`domino-game-container flex flex-col w-full h-full ${mode === 'casual' ? 'p-2 lg:p-4' : ''}`}
       style={{
         ...(mode === 'casual' ? getTVScreenStyles() : {}),
-        width: '1600px',
-        height: '720px',
-        minWidth: '1600px',
-        minHeight: '720px',
-        maxWidth: '1600px',
-        maxHeight: '720px',
         position: 'fixed',
         top: '0',
         left: '0',
@@ -863,7 +857,7 @@ export default function DominoGameLive({ mode, onBack }: DominoGameLiveProps) {
       {/* Game Content Area */}
       <div className={getGameAreaClass()}>
       {/* Header */}
-      <div className="bg-black/20 backdrop-blur-sm border-b border-white/10 p-4">
+      <div className="bg-black/20 backdrop-blur-sm border-b border-white/10 p-2 lg:p-4">
         <div className="flex items-center justify-between max-w-6xl mx-auto">
           <div className="flex items-center space-x-4">
             <UnityButton 
@@ -901,11 +895,11 @@ export default function DominoGameLive({ mode, onBack }: DominoGameLiveProps) {
         </div>
       )}
 
-      {/* Game Screen - Optimized for 1600x720 */}
+      {/* Game Screen - Responsive Layout */}
       {gameState.gameStarted && (
-        <div className="flex-1 p-2 w-full flex">
-          {/* Main Game Area - Left Side */}
-          <div className="flex-1 mr-2">
+        <div className="flex-1 p-2 w-full flex flex-col lg:flex-row">
+          {/* Main Game Area */}
+          <div className="flex-1 lg:mr-2">
             {/* Mode Info Banner - Compact */}
             <div className="bg-gradient-to-r from-green-600/20 to-blue-600/20 rounded-lg p-2 mb-2 border border-green-500/30">
               <div className="text-center text-white">
@@ -921,14 +915,14 @@ export default function DominoGameLive({ mode, onBack }: DominoGameLiveProps) {
             </div>
             
             {/* Game Board Area */}
-            <div className="bg-white/10 backdrop-blur-md rounded-xl p-3 border border-white/20 mb-2">
-              {/* Higgs Style Layout - Players Around Table - Compact for 1600x720 */}
-              <div className="relative bg-black/30 rounded-2xl p-3 mb-3 h-[200px] w-full">
-                {/* Center Table Area - Compact */}
-                <div className="absolute inset-4 bg-gradient-to-br from-green-800 via-green-700 to-green-900 rounded-full shadow-2xl border-4 border-amber-600 flex items-center justify-center">
+            <div className="bg-white/10 backdrop-blur-md rounded-xl p-2 lg:p-3 border border-white/20 mb-2">
+              {/* Higgs Style Layout - Players Around Table - Mobile Responsive */}
+              <div className="relative bg-black/30 rounded-2xl p-2 lg:p-3 mb-2 lg:mb-3 h-[120px] lg:h-[200px] w-full">
+                {/* Center Table Area - Mobile Responsive */}
+                <div className="absolute inset-2 lg:inset-4 bg-gradient-to-br from-green-800 via-green-700 to-green-900 rounded-full shadow-2xl border-2 lg:border-4 border-amber-600 flex items-center justify-center">
                   <div className="text-center text-white">
-                    <div className="text-yellow-400 font-bold text-lg mb-1">DOMINO</div>
-                    <div className="text-xs bg-black/60 px-2 py-1 rounded-full">
+                    <div className="text-yellow-400 font-bold text-sm lg:text-lg mb-1">DOMINO</div>
+                    <div className="text-xs bg-black/60 px-1 lg:px-2 py-1 rounded-full">
                       Boneyard: {gameState.boneyardCount}
                     </div>
                   </div>
@@ -936,15 +930,15 @@ export default function DominoGameLive({ mode, onBack }: DominoGameLiveProps) {
                 {/* Player positions will be rendered here */}
               </div>
               
-              {/* Board Area - Compact */}
-              <div className="higgs-board-container rounded-lg p-2 min-h-20 relative overflow-x-auto overflow-y-hidden">
+              {/* Board Area - Mobile Responsive */}
+              <div className="higgs-board-container rounded-lg p-1 lg:p-2 min-h-16 lg:min-h-20 relative overflow-x-auto overflow-y-hidden">
                 {gameState.board.length === 0 ? (
                   <div className="text-white/60 text-center">
                     <div className="text-sm font-bold mb-1">Papan Kosong</div>
                     <div className="text-xs">Pemain pertama letakkan kartu</div>
                   </div>
                 ) : (
-                  <div className="flex flex-row gap-1 items-center justify-center overflow-x-auto pb-1 px-2" style={{ minWidth: 'max-content' }}>
+                  <div className="flex flex-row gap-1 items-center justify-center overflow-x-auto pb-1 px-1 lg:px-2" style={{ minWidth: 'max-content' }}>
                     {gameState.board.map((tile, index) => {
                       const shouldRotate = index % 2 === 1;
                       return renderDominoTile(tile, index, '', shouldRotate);
@@ -963,16 +957,16 @@ export default function DominoGameLive({ mode, onBack }: DominoGameLiveProps) {
               </div>
             </div>
 
-            {/* Player Hand - Compact */}
-            <div className="bg-white/10 backdrop-blur-md rounded-xl p-3 border border-white/20 mb-2">
+            {/* Player Hand - Mobile Responsive */}
+            <div className="bg-white/10 backdrop-blur-md rounded-xl p-2 lg:p-3 border border-white/20 mb-2">
               <h3 className="text-white font-bold mb-2 text-sm">Kartu Anda ({gameState.myHand.length})</h3>
               <div className="flex flex-wrap gap-1 justify-center">
                 {gameState.myHand.map((tile, index) => renderTile(tile, index, gameState.isMyTurn))}
               </div>
               
-              {/* Action Buttons - Compact */}
+              {/* Action Buttons - Mobile Responsive */}
               {gameState.isMyTurn && (
-                <div className="flex flex-wrap gap-2 justify-center mt-3">
+                <div className="flex flex-wrap gap-1 lg:gap-2 justify-center mt-2 lg:mt-3">
                   {selectedTile !== null && gameState.board.length > 0 && (
                     <>
                       <UnityButton
@@ -1013,12 +1007,12 @@ export default function DominoGameLive({ mode, onBack }: DominoGameLiveProps) {
             </div>
           </div>
 
-          {/* Right Side - Logs Area for 1600x720 */}
-          <div className="w-80 flex flex-col">
+          {/* Right Side - Logs Area - Mobile Responsive */}
+          <div className="w-full lg:w-80 flex flex-col mt-2 lg:mt-0">
             {/* Game Log */}
-            <div className="bg-white/10 backdrop-blur-md rounded-xl p-3 border border-white/20 flex-1">
+            <div className="bg-white/10 backdrop-blur-md rounded-xl p-2 lg:p-3 border border-white/20 flex-1">
               <h4 className="text-white font-bold mb-2 text-sm">Log Game</h4>
-              <div className="text-white/70 text-xs space-y-1 max-h-96 overflow-y-auto">
+              <div className="text-white/70 text-xs space-y-1 max-h-32 lg:max-h-96 overflow-y-auto">
                 {logs.map((log, index) => (
                   <div key={index} className="font-mono">{log}</div>
                 ))}

@@ -2,27 +2,49 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Force 1600x720 viewport for all screens */
+/* Responsive design for all screens */
 html, body {
-  width: 1600px !important;
-  height: 720px !important;
-  min-width: 1600px !important;
-  min-height: 720px !important;
-  max-width: 1600px !important;
-  max-height: 720px !important;
-  overflow: hidden !important;
   margin: 0 !important;
   padding: 0 !important;
+  overflow: hidden !important;
+  width: 100vw !important;
+  height: 100vh !important;
 }
 
-#root {
-  width: 1600px !important;
-  height: 720px !important;
-  min-width: 1600px !important;
-  min-height: 720px !important;
-  max-width: 1600px !important;
-  max-height: 720px !important;
-  overflow: hidden !important;
+/* For desktop - maintain 1600x720 aspect ratio */
+@media (min-width: 1024px) {
+  html, body {
+    width: 1600px !important;
+    height: 720px !important;
+    min-width: 1600px !important;
+    min-height: 720px !important;
+    max-width: 1600px !important;
+    max-height: 720px !important;
+  }
+  
+  #root {
+    width: 1600px !important;
+    height: 720px !important;
+    min-width: 1600px !important;
+    min-height: 720px !important;
+    max-width: 1600px !important;
+    max-height: 720px !important;
+    overflow: hidden !important;
+  }
+}
+
+/* For mobile - responsive design */
+@media (max-width: 1023px) {
+  html, body {
+    width: 100vw !important;
+    height: 100vh !important;
+  }
+  
+  #root {
+    width: 100vw !important;
+    height: 100vh !important;
+    overflow: hidden !important;
+  }
 }
 
 @layer base {
@@ -50,6 +72,28 @@ canvas {
   width: 100% !important;
   height: 100% !important;
   touch-action: none;
+}
+
+/* Mobile Landscape Mode Optimizations */
+@media (max-width: 1023px) and (orientation: landscape) {
+  body {
+    overflow-x: hidden;
+    overflow-y: auto;
+  }
+  
+  /* Ensure domino game uses full landscape screen */
+  .domino-game-container {
+    height: 100vh !important;
+    width: 100vw !important;
+  }
+}
+
+/* Portrait Mobile Optimizations */
+@media (max-width: 1023px) and (orientation: portrait) {
+  .domino-game-container {
+    height: 100vh !important;
+    width: 100vw !important;
+  }
 }
 
 /* Landscape Mobile Optimizations for APK */
