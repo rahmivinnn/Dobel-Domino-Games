@@ -867,12 +867,10 @@ export default function DominoGameLive({ mode, onBack }: DominoGameLiveProps) {
       className={`w-full h-screen flex flex-col ${mode === 'casual' ? 'p-4' : ''}`}
       style={{
         ...(mode === 'casual' ? getTVScreenStyles() : {}),
-        minWidth: '1600px',
-        minHeight: '720px',
-        maxWidth: '1600px',
-        maxHeight: '720px',
-        width: '1600px',
-        height: '720px',
+        width: '100vw',
+        height: '100vh',
+        minWidth: '100vw',
+        minHeight: '100vh',
         overflow: 'hidden'
       }}
     >
@@ -925,7 +923,7 @@ export default function DominoGameLive({ mode, onBack }: DominoGameLiveProps) {
 
       {/* Game Screen */}
       {gameState.gameStarted && (
-        <div className="flex-1 p-4 max-w-6xl mx-auto w-full">
+        <div className="flex-1 p-2 lg:p-4 w-full h-full overflow-y-auto">
           {/* Game Board Area */}
           <div className="bg-white/10 backdrop-blur-md rounded-xl p-6 border border-white/20 mb-4">
             {/* Mode Info Banner with Player Count */}
@@ -945,9 +943,9 @@ export default function DominoGameLive({ mode, onBack }: DominoGameLiveProps) {
             </div>
             
             {/* Higgs Style Layout - Players Around Table */}
-            <div className="relative bg-black/30 rounded-2xl p-8 mb-4 min-h-[400px]">
+            <div className="relative bg-black/30 rounded-2xl p-4 lg:p-8 mb-4 min-h-[300px] lg:min-h-[400px]">
               {/* Center Table Area */}
-              <div className="absolute inset-8 bg-gradient-to-br from-green-800 via-green-700 to-green-900 rounded-full shadow-2xl border-8 border-amber-600 flex items-center justify-center">
+              <div className="absolute inset-4 lg:inset-8 bg-gradient-to-br from-green-800 via-green-700 to-green-900 rounded-full shadow-2xl border-4 lg:border-8 border-amber-600 flex items-center justify-center">
                 <div className="text-center text-white">
                   <div className="text-yellow-400 font-bold text-xl mb-2">DOMINO</div>
                   <div className="text-xs bg-black/60 px-3 py-1 rounded-full">
@@ -963,10 +961,10 @@ export default function DominoGameLive({ mode, onBack }: DominoGameLiveProps) {
                 
                 // Position players around the table (like Higgs Domino)
                 const positions = [
-                  { bottom: '20px', left: '50%', transform: 'translateX(-50%)' }, // Bottom (You)
-                  { top: '20px', left: '50%', transform: 'translateX(-50%)' },    // Top
-                  { top: '50%', right: '20px', transform: 'translateY(-50%)' },   // Right
-                  { top: '50%', left: '20px', transform: 'translateY(-50%)' }     // Left
+                  { bottom: '10px', left: '50%', transform: 'translateX(-50%)' }, // Bottom (You)
+                  { top: '10px', left: '50%', transform: 'translateX(-50%)' },    // Top
+                  { top: '50%', right: '10px', transform: 'translateY(-50%)' },   // Right
+                  { top: '50%', left: '10px', transform: 'translateY(-50%)' }     // Left
                 ];
                 
                 const position = positions[index] || positions[0];
@@ -982,7 +980,7 @@ export default function DominoGameLive({ mode, onBack }: DominoGameLiveProps) {
                         <img 
                           src={isCurrentPlayer ? '/images/karakterr.png' : avatarImages[index % avatarImages.length]}
                           alt={isCurrentPlayer ? "Your Avatar" : player.name}
-                          className={`w-20 h-20 rounded-full object-cover shadow-2xl border-4 ${
+                          className={`w-12 lg:w-20 h-12 lg:h-20 rounded-full object-cover shadow-2xl border-2 lg:border-4 ${
                             isCurrentPlayer ? 'border-yellow-400' : 'border-blue-400'
                           }`}
                           style={{ 

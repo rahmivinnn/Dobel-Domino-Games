@@ -2,26 +2,22 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Force 1600x720 viewport for all screens */
+/* Responsive viewport - adapt to screen size */
 html, body {
-  width: 1600px !important;
-  height: 720px !important;
-  min-width: 1600px !important;
-  min-height: 720px !important;
-  max-width: 1600px !important;
-  max-height: 720px !important;
+  width: 100vw !important;
+  height: 100vh !important;
+  min-width: 100vw !important;
+  min-height: 100vh !important;
   overflow: hidden !important;
   margin: 0 !important;
   padding: 0 !important;
 }
 
 #root {
-  width: 1600px !important;
-  height: 720px !important;
-  min-width: 1600px !important;
-  min-height: 720px !important;
-  max-width: 1600px !important;
-  max-height: 720px !important;
+  width: 100vw !important;
+  height: 100vh !important;
+  min-width: 100vw !important;
+  min-height: 100vh !important;
   overflow: hidden !important;
 }
 
