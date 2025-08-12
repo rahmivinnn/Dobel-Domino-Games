@@ -258,7 +258,7 @@ export default function LoadingScreen({ onComplete }: LoadingScreenProps) {
                   animate={{ opacity: [0.8, 1, 0.8] }}
                   transition={{ duration: 2.5, repeat: Infinity }}
                 >
-                  Selamat datang dan megang table domino warna coklat dan megang domino game
+                  Masuk dan mulai petualangan seru di dalam game
                 </motion.p>
                 
                 {/* Animated Google Login Button */}
