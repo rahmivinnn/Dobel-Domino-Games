@@ -1276,53 +1276,57 @@ export default function DominoGameLive({ mode, onBack }: DominoGameLiveProps) {
       
       {/* Game Content Area */}
       <div className={getGameAreaClass()}>
-      {/* Header - Mobile Optimized */}
-      <div className="bg-black/20 backdrop-blur-sm border-b border-white/10 p-2 sm:p-4 flex-shrink-0">
-        <div className="flex items-center justify-between max-w-6xl mx-auto mb-3">
-          <div className="flex items-center space-x-4">
-            <UnityButton onClick={onBack} size="sm">
-              <ArrowLeft className="w-4 h-4" />
-            </UnityButton>
-            <div className={`flex items-center space-x-2 px-4 py-2 rounded-lg bg-gradient-to-r ${getModeColor(mode)} text-white`}>
-              {getModeIcon(mode)}
-              <span className="font-bold">{getModeDisplayName(mode)}</span>
-            </div>
-          </div>
-          
-          {playerData && (
-            <div className="text-white text-sm flex items-center space-x-4">
-              <div>
-                <span className="font-bold">{playerData.name}</span> | Level {playerData.level}
-                {mode === 'ranked' && <span> | {playerData.tier}</span>}
-              </div>
-              <div className="flex items-center space-x-2 text-xs">
-                <div className="bg-yellow-600/30 px-2 py-1 rounded-full border border-yellow-500">
-                  🪙 {playerData.coins?.toLocaleString() || 0}
-                </div>
-                <div className="bg-purple-600/30 px-2 py-1 rounded-full border border-purple-500">
-                  💎 {playerData.gems?.toLocaleString() || 0}
-                </div>
-                {mode === 'ranked' && (
-                  <div className="bg-blue-600/30 px-2 py-1 rounded-full border border-blue-500">
-                    📈 {playerData.rankPoints?.toLocaleString() || 0} RP
-                  </div>
-                )}
-              </div>
-            </div>
-          )}
-        </div>
+      {/* Enhanced Compact Header - Economy First, Mode Bottom */}
+      <div className="bg-gradient-to-r from-green-800/90 via-emerald-700/90 to-green-800/90 backdrop-blur-md border-b-2 border-yellow-400/40 p-2 flex-shrink-0">
         
-        {/* Economy Display - Interactive */}
-        {playerData && (
-          <div className="max-w-6xl mx-auto mt-3">
+        {/* Top Row - Economy Display */}
+        <div className="max-w-6xl mx-auto mb-2">
+          {playerData && (
             <EconomyDisplay
               coins={playerData.coins}
               gems={playerData.gems}
               xp={playerData.xp}
               level={playerData.level}
               rankPoints={playerData.rankPoints}
-              onOpenStore={() => setShowStore(true)}
-              onOpenDailyRewards={() => setShowDailyRewards(true)}
+              onStoreClick={() => setShowStore(true)}
+              onDailyRewardsClick={() => setShowDailyRewards(true)}
+            />
+          )}
+        </div>
+
+        {/* Bottom Row - Mode & Controls */}
+        <div className="flex items-center justify-between max-w-6xl mx-auto">
+          <UnityButton onClick={onBack} size="sm" className="bg-red-600/80 hover:bg-red-600 border border-red-400/50">
+            <ArrowLeft className="w-4 h-4" />
+            KELUAR
+          </UnityButton>
+          
+          <div className="bg-gradient-to-r from-purple-900/80 to-blue-900/80 backdrop-blur-md px-4 py-2 rounded-lg border border-purple-400/30 shadow-lg">
+            <div className="flex items-center gap-2 text-white font-bold text-sm">
+              {mode === 'casual' && <Users className="w-4 h-4 text-blue-400" />}
+              {mode === 'ranked' && <Crown className="w-4 h-4 text-yellow-400" />}
+              {mode === 'tournament' && <Trophy className="w-4 h-4 text-orange-400" />}
+              {mode === 'training' && <Star className="w-4 h-4 text-green-400" />}
+              {getModeDisplayName(mode)}
+            </div>
+          </div>
+
+          <div className="text-white text-xs bg-black/20 px-2 py-1 rounded border border-white/20">
+            Room: {gameState.roomId || 'Connecting...'}
+          </div>
+        </div>
+        
+        {/* Enhanced Economy Display - Moved to Top */}
+        {playerData && (
+          <div className="max-w-6xl mx-auto">
+            <EconomyDisplay
+              coins={playerData.coins}
+              gems={playerData.gems}
+              xp={playerData.xp}
+              level={playerData.level}
+              rankPoints={playerData.rankPoints}
+              onStoreClick={() => setShowStore(true)}
+              onDailyRewardsClick={() => setShowDailyRewards(true)}
             />
           </div>
         )}
@@ -1339,29 +1343,18 @@ export default function DominoGameLive({ mode, onBack }: DominoGameLiveProps) {
         </div>
       )}
 
-      {/* Game Screen - Optimized Layout */}
+      {/* Enhanced Game Screen - Expanded Area */}
       {gameState.gameStarted && (
-        <div className="flex-1 p-2 sm:p-3 w-full overflow-y-auto" style={{ maxHeight: 'calc(100dvh - 120px)' }}>
-          {/* Game Layout - Responsive */}
-          <div className="bg-white/10 backdrop-blur-md rounded-xl p-3 sm:p-4 border border-white/20 mb-3 flex flex-col gap-3">
-            {/* Mode Info Banner */}
-            <div className="bg-gradient-to-r from-green-600/20 to-blue-600/20 rounded-lg p-2 sm:p-3 border border-green-500/30 flex-shrink-0">
-              <div className="text-center text-white">
-                <div className="font-bold text-sm sm:text-lg">{getModeDisplayName(mode)}</div>
-                <div className="text-xs text-white/90 font-semibold mb-1">
-                  👥 {gameState.players.length} pemain di meja
-                </div>
-                <div className="text-xs sm:text-sm text-white/80 leading-tight">
-                  {mode === 'casual' && '🎯 Gratis • Reward: 🪙75 Koin, 💰100 XP (menang)'}
-                  {mode === 'ranked' && '⚔️ Entry: 🪙 Koin • Reward: 📈25 RP, 🪙100 Koin, 💰80 XP'}
-                  {mode === 'tournament' && '🏆 Entry: 💎 Permata • Reward: 💎15 Permata, 🪙200 Koin'}
-                  {mode === 'training' && '🎓 Gratis • Reward: 50% rate casual (🪙38 Koin, 💰50 XP)'}
-                </div>
-              </div>
+        <div className="flex-1 p-1 w-full overflow-y-auto" style={{ maxHeight: 'calc(100dvh - 90px)' }}>
+          {/* Expanded Game Layout */}
+          <div className="bg-white/10 backdrop-blur-md rounded-xl p-2 border border-white/20 mb-2 flex flex-col gap-2">
+            {/* Compact Game Status */}
+            <div className="text-center text-white/80 text-xs mb-1">
+              👥 {gameState.players.length} pemain • {gameState.boneyardCount} kartu tersisa
             </div>
             
-            {/* Players Table */}
-            <div className="relative bg-black/30 rounded-2xl p-3 sm:p-4 min-h-[250px] sm:min-h-[300px] flex-1">
+            {/* Expanded Players Table */}
+            <div className="relative bg-black/30 rounded-2xl p-2 min-h-[320px] sm:min-h-[380px] flex-1">
               {/* Center Table Area with Board */}
               <div className="absolute inset-2 sm:inset-4 lg:inset-8 bg-gradient-to-br from-green-800 via-green-700 to-green-900 rounded-full shadow-2xl border-2 sm:border-4 lg:border-8 border-amber-600 flex items-center justify-center">
                 <div className="text-center text-white relative w-full h-full">
