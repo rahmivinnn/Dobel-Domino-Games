@@ -1420,12 +1420,12 @@ export default function DominoGameLive({ mode, onBack }: DominoGameLiveProps) {
                 const isCurrentPlayer = player.id === playerData?.id;
                 const avatarImages = ['/images/karakterr.png', '/images/karakterr1.png', '/images/karakterr4.png', '/images/karakterr5.png'];
                 
-                // Domino selalu 4 pemain - posisi standar
+                // Higgs Domino style - 4 pemain positioning
                 const positions = [
-                  { bottom: '10px', left: '50%', transform: 'translateX(-50%)' }, // Bottom (You)
-                  { top: '10px', left: '50%', transform: 'translateX(-50%)' },    // Top
-                  { top: '50%', right: '10px', transform: 'translateY(-50%)' },   // Right
-                  { top: '50%', left: '10px', transform: 'translateY(-50%)' }     // Left
+                  { bottom: '5px', left: '50%', transform: 'translateX(-50%)' }, // Bottom (You)
+                  { top: '5px', left: '50%', transform: 'translateX(-50%)' },    // Top  
+                  { top: '50%', right: '5px', transform: 'translateY(-50%)' },   // Right
+                  { top: '50%', left: '5px', transform: 'translateY(-50%)' }     // Left
                 ];
                 
                 const position = positions[index] || positions[0];
@@ -1436,23 +1436,20 @@ export default function DominoGameLive({ mode, onBack }: DominoGameLiveProps) {
                     className="absolute"
                     style={position}
                   >
+                    {/* Higgs Domino Style Player Card */}
                     <div className="flex flex-col items-center">
-                      <div className="relative mb-2">
-                        <img 
-                          src={isCurrentPlayer ? '/images/karakterr.png' : avatarImages[index % avatarImages.length]}
-                          alt={isCurrentPlayer ? "Your Avatar" : player.name}
-                          className={`w-10 sm:w-12 h-10 sm:h-12 rounded-full object-cover shadow-2xl border-2 transition-all duration-300 ${
-                            isCurrentPlayer ? 'border-yellow-400' : 
-                            aiThinkingStates[player.id]?.thinking ? 'border-orange-400 animate-pulse' :
-                            playerGestures[player.id] === 'satisfied' ? 'border-green-400 animate-bounce' :
-                            recentPlayerActions[player.id] === 'placed' ? 'border-emerald-400' :
-                            'border-blue-400'
-                          } ${
-                            playerGestures[player.id] === 'looking-cards' ? 'transform rotate-12 scale-110' :
-                            playerGestures[player.id] === 'studying-board' ? 'transform -rotate-6 scale-105' :
-                            playerGestures[player.id] === 'placing-card' ? 'transform scale-125' :
-                            ''
-                          }`}
+                      <div className="relative">
+                        {/* Player Avatar with Higgs Style */}
+                        <div className="relative bg-gradient-to-b from-amber-400 to-orange-600 rounded-lg p-1 shadow-lg border-2 border-yellow-300">
+                          <img 
+                            src={isCurrentPlayer ? '/images/karakterr.png' : avatarImages[index % avatarImages.length]}
+                            alt={isCurrentPlayer ? "Your Avatar" : player.name}
+                            className={`w-12 h-12 rounded-md object-cover transition-all duration-300 ${
+                              isCurrentPlayer ? 'ring-2 ring-yellow-400' : 
+                              aiThinkingStates[player.id]?.thinking ? 'ring-2 ring-orange-400 animate-pulse' :
+                              playerGestures[player.id] === 'satisfied' ? 'ring-2 ring-green-400' :
+                              'ring-1 ring-white/50'
+                            }`}
                           style={{ 
                             objectPosition: 'center 30%',
                             background: isCurrentPlayer ? 
@@ -1463,14 +1460,23 @@ export default function DominoGameLive({ mode, onBack }: DominoGameLiveProps) {
                             e.currentTarget.src = isCurrentPlayer ? "/images/female-character.png" : "/images/male-character.png";
                           }}
                         />
-                        {(isCurrentPlayer ? gameState.isMyTurn : gameState.currentPlayer === player.id) && (
-                          <div className="absolute -top-2 -right-2 w-6 h-6 bg-green-500 rounded-full border-2 border-white animate-pulse flex items-center justify-center">
-                            <span className="text-xs text-white font-bold">!</span>
+                          {/* Turn Indicator - Higgs Style */}
+                          {(isCurrentPlayer ? gameState.isMyTurn : gameState.currentPlayer === player.id) && (
+                            <div className="absolute -top-1 -right-1 w-4 h-4 bg-green-400 rounded-full border border-white animate-pulse"></div>
+                          )}
+                        </div>
+                        
+                        {/* Player Name - Higgs Style */}
+                        <div className="mt-1 text-center">
+                          <div className={`text-xs font-bold px-2 py-1 rounded-lg shadow-md ${
+                            isCurrentPlayer ? 'bg-yellow-400 text-black' : 'bg-white/90 text-gray-800'
+                          }`}>
+                            {isCurrentPlayer ? 'YOU' : player.name}
                           </div>
-                        )}
-                        <div className={`absolute -bottom-3 left-1/2 transform -translate-x-1/2 text-white text-sm px-3 py-1 rounded-full font-bold shadow-lg ${
-                          isCurrentPlayer ? 'bg-yellow-500 text-black' : 'bg-blue-500'
-                        }`}>
+                        </div>
+                        
+                        {/* Card Count - Higgs Style */}
+                        <div className="absolute -bottom-1 -right-1 bg-red-500 text-white text-xs font-bold rounded-full w-6 h-6 flex items-center justify-center border-2 border-white shadow-lg">
                           {isCurrentPlayer ? gameState.myHand.length : (gameState.handsCount[player.id] || 7)}
                         </div>
                       </div>
@@ -1656,59 +1662,44 @@ export default function DominoGameLive({ mode, onBack }: DominoGameLiveProps) {
               ))}
             </div>
             
-            {/* Action Buttons */}
-            <div className="mt-3 flex justify-center space-x-2 flex-wrap gap-2">
-              {/* Focus to Game Button - Always visible */}
-              <UnityButton
-                onClick={() => {
-                  const gameArea = document.querySelector('[data-game-area]');
-                  if (gameArea) {
-                    gameArea.scrollIntoView({ behavior: 'smooth', block: 'center' });
-                  }
-                }}
-                size="sm"
-                className="bg-purple-600/80 hover:bg-purple-700 border border-purple-400/50"
-              >
-                🎯 Focus Game
-              </UnityButton>
-              
+            {/* Higgs Domino Style Action Buttons */}
+            <div className="mt-2 flex justify-center gap-2">
               {gameState.isMyTurn && (
                 <>
                 {selectedTile !== null && gameState.board.length > 0 && (
                   <>
-                    <UnityButton
+                    {/* Left Button - Higgs Style */}
+                    <button
                       onClick={() => playTile(selectedTile, 'left')}
-                      size="sm"
-                      className="bg-blue-600 hover:bg-blue-700"
+                      className="bg-gradient-to-b from-blue-400 to-blue-600 hover:from-blue-500 hover:to-blue-700 text-white font-bold px-4 py-2 rounded-lg shadow-lg border-2 border-blue-300 transition-all duration-200 active:scale-95"
                     >
-                      Letakkan Kiri
-                    </UnityButton>
-                    <UnityButton
+                      KIRI
+                    </button>
+                    {/* Right Button - Higgs Style */}
+                    <button
                       onClick={() => playTile(selectedTile, 'right')}
-                      size="sm"
-                      className="bg-blue-600 hover:bg-blue-700"
+                      className="bg-gradient-to-b from-blue-400 to-blue-600 hover:from-blue-500 hover:to-blue-700 text-white font-bold px-4 py-2 rounded-lg shadow-lg border-2 border-blue-300 transition-all duration-200 active:scale-95"
                     >
-                      Letakkan Kanan
-                    </UnityButton>
+                      KANAN
+                    </button>
                   </>
                 )}
                 {selectedTile !== null && gameState.board.length === 0 && (
-                  <UnityButton
+                  <button
                     onClick={() => playTile(selectedTile, 'left')}
-                    size="sm"
-                    className="bg-green-600 hover:bg-green-700"
+                    className="bg-gradient-to-b from-green-400 to-green-600 hover:from-green-500 hover:to-green-700 text-white font-bold px-6 py-2 rounded-lg shadow-lg border-2 border-green-300 transition-all duration-200 active:scale-95"
                   >
-                    Letakkan Kartu Pertama
-                  </UnityButton>
+                    LETAKKAN
+                  </button>
                 )}
-                <UnityButton
+                {/* Draw Button - Higgs Style */}
+                <button
                   onClick={drawTile}
-                  size="sm"
-                  className="bg-orange-600 hover:bg-orange-700"
                   disabled={gameState.boneyardCount === 0}
+                  className="bg-gradient-to-b from-orange-400 to-orange-600 hover:from-orange-500 hover:to-orange-700 disabled:from-gray-400 disabled:to-gray-600 text-white font-bold px-4 py-2 rounded-lg shadow-lg border-2 border-orange-300 disabled:border-gray-400 transition-all duration-200 active:scale-95 disabled:active:scale-100"
                 >
-                  Ambil Kartu ({gameState.boneyardCount})
-                </UnityButton>
+                  AMBIL ({gameState.boneyardCount})
+                </button>
               </>
               )}
             </div>
