@@ -59,7 +59,7 @@ export default function SpinWheelModal({ isOpen, onClose, onComplete }: SpinWhee
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/90 backdrop-blur-sm p-1 overflow-auto">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/90 backdrop-blur-sm p-2 overflow-auto">
       {/* Enhanced Background with Batik Pattern */}
       <div 
         className="absolute inset-0 opacity-30"
@@ -71,19 +71,20 @@ export default function SpinWheelModal({ isOpen, onClose, onComplete }: SpinWhee
         }}
       ></div>
       
-      <div className="relative w-72 max-w-[90vw] mx-auto z-10 max-h-[95vh] overflow-y-auto my-auto landscape:w-80 landscape:max-w-[85vw]">
+      <div className="relative w-72 max-w-[85vw] mx-auto z-10 max-h-[95vh] overflow-y-auto my-auto landscape:w-80 landscape:max-w-[80vw] m-4">
         
-        {/* Compact Close Button */}
+        {/* Fixed Close Button - Inside Container */}
         <button
           onClick={onClose}
-          className="absolute -top-3 -right-3 w-8 h-8 bg-gradient-to-r from-red-600 to-red-700 rounded-full flex items-center justify-center text-white hover:from-red-700 hover:to-red-800 transition-all duration-300 z-20 border-2 border-yellow-400 shadow-lg"
+          className="absolute top-2 right-2 w-10 h-10 bg-gradient-to-r from-red-600 to-red-700 rounded-full flex items-center justify-center text-white hover:from-red-700 hover:to-red-800 transition-all duration-300 z-30 border-2 border-yellow-400 shadow-xl"
+          style={{ transform: 'none' }}
         >
-          <X className="w-4 h-4" />
+          <X className="w-5 h-5" />
         </button>
 
-        {/* Compact Modal Content with Batik Background */}
+        {/* Modal Content with Proper Padding for Close Button */}
         <div 
-          className="rounded-xl p-3 border-3 border-yellow-400 shadow-xl relative overflow-hidden landscape:p-2"
+          className="rounded-xl p-4 pt-12 border-3 border-yellow-400 shadow-xl relative overflow-hidden landscape:p-3 landscape:pt-10"
           style={{
             background: `linear-gradient(135deg, rgba(146, 64, 14, 0.95) 0%, rgba(180, 83, 9, 0.95) 50%, rgba(124, 45, 18, 0.95) 100%), url('/attached_assets/ChatGPT_Image_Aug_11__2025__07_25_49_PM-removebg-preview_1755003893289.png')`,
             backgroundSize: 'cover',
