@@ -38,7 +38,7 @@ export default function CleanMainMenu() {
           "• Perfect untuk pemula"
         ],
         buttonText: "Mulai Bermain Santai",
-        bgColor: "from-green-600 to-green-800"
+        bgColor: "from-green-400 to-emerald-500"
       },
       tournament: {
         title: "Tournament Mode",
@@ -51,7 +51,7 @@ export default function CleanMainMenu() {
           "• Ranking global"
         ],
         buttonText: "Join Tournament",
-        bgColor: "from-purple-600 to-purple-800"
+        bgColor: "from-purple-400 to-violet-500"
       },
       ranked: {
         title: "Ranked/Kompetitif",
@@ -64,7 +64,7 @@ export default function CleanMainMenu() {
           "• Season reset setiap 30 hari"
         ],
         buttonText: "Mulai Ranked Match",
-        bgColor: "from-red-600 to-red-800"
+        bgColor: "from-red-400 to-pink-500"
       },
       training: {
         title: "Training/Practice",
@@ -77,7 +77,7 @@ export default function CleanMainMenu() {
           "• Perfect untuk belajar strategi"
         ],
         buttonText: "Mulai Training",
-        bgColor: "from-blue-600 to-blue-800"
+        bgColor: "from-blue-400 to-cyan-500"
       }
     };
     return modeData[mode as keyof typeof modeData];
@@ -356,59 +356,65 @@ export default function CleanMainMenu() {
         
       </div>
 
-      {/* Mode Selection Popup */}
+      {/* Mode Selection Popup - Landscape Mobile Optimized */}
       {showModePopup && (
-        <div className="fixed inset-0 bg-black/60 flex items-center justify-center z-50 p-4">
-          <div className={`bg-gradient-to-br ${getModeInfo(showModePopup).bgColor} rounded-2xl p-8 max-w-md w-full mx-4 shadow-2xl border-2 border-white/20`}>
+        <div className="fixed inset-0 bg-black/60 flex items-center justify-center z-50 p-2 lg:p-4">
+          <div className={`bg-gradient-to-br ${getModeInfo(showModePopup).bgColor} rounded-2xl p-4 lg:p-6 max-w-2xl w-full mx-2 lg:mx-4 shadow-2xl border-4 border-white/30 transform scale-95 lg:scale-100`}>
             {/* Close Button */}
-            <div className="flex justify-end mb-4">
+            <div className="flex justify-end mb-2 lg:mb-4">
               <button 
                 onClick={() => setShowModePopup(null)}
-                className="bg-white/20 hover:bg-white/30 rounded-full p-2 transition-colors"
+                className="bg-white/30 hover:bg-white/50 rounded-full p-2 transition-colors shadow-lg"
               >
-                <X className="w-5 h-5 text-white" />
+                <X className="w-4 lg:w-5 h-4 lg:h-5 text-white" />
               </button>
             </div>
 
-            {/* Character Image */}
-            <div className="flex justify-center mb-6">
-              <img 
-                src={getModeInfo(showModePopup).character}
-                alt="Character"
-                className="w-32 h-40 object-contain drop-shadow-2xl"
-              />
-            </div>
+            {/* Landscape Layout for Mobile */}
+            <div className="flex flex-col lg:flex-row items-center gap-4 lg:gap-6">
+              {/* Character Image */}
+              <div className="flex justify-center lg:flex-shrink-0">
+                <img 
+                  src={getModeInfo(showModePopup).character}
+                  alt="Character"
+                  className="w-24 h-32 lg:w-32 lg:h-40 object-contain drop-shadow-2xl"
+                />
+              </div>
 
-            {/* Mode Info */}
-            <div className="text-center mb-6">
-              <h2 className="text-2xl font-bold text-white mb-3">
-                {getModeInfo(showModePopup).title}
-              </h2>
-              <p className="text-white/90 text-base mb-4">
-                {getModeInfo(showModePopup).description}
-              </p>
-            </div>
+              {/* Content Section */}
+              <div className="flex-1">
+                {/* Mode Info */}
+                <div className="text-center lg:text-left mb-4">
+                  <h2 className="text-xl lg:text-2xl font-bold text-white mb-2 lg:mb-3 drop-shadow-lg">
+                    {getModeInfo(showModePopup).title}
+                  </h2>
+                  <p className="text-white/90 text-sm lg:text-base mb-3 lg:mb-4">
+                    {getModeInfo(showModePopup).description}
+                  </p>
+                </div>
 
-            {/* Mode Details */}
-            <div className="bg-black/30 rounded-lg p-4 mb-6">
-              {getModeInfo(showModePopup).details.map((detail, index) => (
-                <p key={index} className="text-white/80 text-sm mb-2">
-                  {detail}
-                </p>
-              ))}
+                {/* Mode Details */}
+                <div className="bg-white/20 backdrop-blur-sm rounded-lg p-3 lg:p-4 mb-4 lg:mb-6 border border-white/30">
+                  {getModeInfo(showModePopup).details.map((detail, index) => (
+                    <p key={index} className="text-white/90 text-xs lg:text-sm mb-1 lg:mb-2 font-medium">
+                      {detail}
+                    </p>
+                  ))}
+                </div>
+              </div>
             </div>
 
             {/* Action Buttons */}
-            <div className="flex gap-3">
+            <div className="flex gap-2 lg:gap-3 mt-4">
               <button
                 onClick={() => setShowModePopup(null)}
-                className="flex-1 bg-white/20 hover:bg-white/30 text-white py-3 px-6 rounded-lg font-semibold transition-colors"
+                className="flex-1 bg-white/20 hover:bg-white/30 text-white py-2 lg:py-3 px-4 lg:px-6 rounded-xl font-bold transition-all shadow-lg border-2 border-white/20"
               >
                 Batal
               </button>
               <button
                 onClick={() => handleStartGame(showModePopup as 'casual' | 'ranked' | 'tournament' | 'training')}
-                className="flex-1 bg-white text-black hover:bg-white/90 py-3 px-6 rounded-lg font-bold transition-colors shadow-lg"
+                className="flex-1 bg-white text-black hover:bg-yellow-300 py-2 lg:py-3 px-4 lg:px-6 rounded-xl font-black transition-all shadow-xl transform hover:scale-105 border-2 border-yellow-300"
               >
                 {getModeInfo(showModePopup).buttonText}
               </button>
