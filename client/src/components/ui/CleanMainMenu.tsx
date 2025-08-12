@@ -131,97 +131,10 @@ export default function CleanMainMenu() {
         </div>
       )}
 
-      {/* Top Header - Mobile Landscape Optimized */}
-      <div className="absolute top-0 left-0 right-0 p-2 lg:p-4 z-40">
-        <div className="flex justify-between items-center">
-          {/* Left - Player Info - Compact for mobile */}
-          <div 
-            onClick={() => setShowProfile(true)}
-            className="flex items-center bg-white/10 backdrop-blur-md rounded-xl lg:rounded-2xl px-3 lg:px-5 py-2 lg:py-3 cursor-pointer hover:bg-white/15 transition-all duration-200 border border-white/20 shadow-lg"
-          >
-            {/* Avatar */}
-            <img 
-              src="/images/karakterr.png" 
-              alt="Player Avatar"
-              className="w-8 lg:w-14 h-8 lg:h-14 rounded-full border-2 lg:border-3 border-yellow-400 object-cover shadow-lg mr-2 lg:mr-4"
-              style={{ 
-                objectPosition: 'center 20%',
-                background: 'linear-gradient(135deg, #fef3c7, #f59e0b)'
-              }}
-            />
-            
-            {/* Player Name & Stats */}
-            <div className="text-white">
-              <div className="text-sm lg:text-lg font-bold text-white drop-shadow-lg leading-none mb-0 lg:mb-1">
-                Player {profile.id}
-              </div>
-              <div className="flex items-center gap-1 lg:gap-2 text-xs lg:text-sm">
-                <div className="flex items-center bg-blue-500/80 rounded-full px-1 lg:px-2 py-0.5 font-bold text-white drop-shadow">
-                  <Star className="w-2 lg:w-3 h-2 lg:h-3 mr-0.5 lg:mr-1" />
-                  <span>{profile.level}</span>
-                </div>
-                <div className="flex items-center bg-yellow-500/80 rounded-full px-1 lg:px-2 py-0.5 font-bold text-white drop-shadow">
-                  <Zap className="w-2 lg:w-3 h-2 lg:h-3 mr-0.5 lg:mr-1" />
-                  <span>{profile.xp}</span>
-                </div>
-              </div>
-            </div>
-          </div>
 
-          {/* Center - Logo */}
-          <div className="flex-1 flex justify-center">
-            <img 
-              src="/images/domino-santai-logo.png" 
-              alt="Domino Santai"
-              className="h-8 lg:h-16 object-contain drop-shadow-2xl"
-            />
-          </div>
-
-          {/* Right - Currency */}
-          <div className="flex items-center gap-1 lg:gap-3">
-            {/* Coins */}
-            <div className="bg-white/15 backdrop-blur-md rounded-lg lg:rounded-xl px-2 lg:px-4 py-1 lg:py-2 border border-white/20 shadow-lg">
-              <div className="flex items-center text-white">
-                <Coins className="w-3 lg:w-5 h-3 lg:h-5 text-yellow-400 mr-1 lg:mr-2 drop-shadow" />
-                <span className="font-bold text-xs lg:text-base drop-shadow-lg">{profile.coins.toLocaleString()}</span>
-              </div>
-            </div>
-
-            {/* Gems */}
-            <div className="bg-white/15 backdrop-blur-md rounded-lg lg:rounded-xl px-2 lg:px-4 py-1 lg:py-2 border border-white/20 shadow-lg">
-              <div className="flex items-center text-white">
-                <Gem className="w-3 lg:w-5 h-3 lg:h-5 text-purple-400 mr-1 lg:mr-2 drop-shadow" />
-                <span className="font-bold text-xs lg:text-base drop-shadow-lg">{profile.gems.toLocaleString()}</span>
-              </div>
-            </div>
-
-            {/* Audio Toggle */}
-            <div 
-              className="bg-white/15 backdrop-blur-md rounded-lg lg:rounded-xl p-1 lg:p-2 border border-white/20 shadow-lg hover:bg-white/25 transition-colors cursor-pointer"
-              onClick={() => {
-                playButtonClick();
-                toggleMute();
-              }}
-            >
-              {isMuted ? 
-                <VolumeX className="w-4 lg:w-6 h-4 lg:h-6 text-red-400 drop-shadow" /> :
-                <Volume2 className="w-4 lg:w-6 h-4 lg:h-6 text-green-400 drop-shadow" />
-              }
-            </div>
-
-            {/* Settings */}
-            <div 
-              className="bg-white/15 backdrop-blur-md rounded-lg lg:rounded-xl p-1 lg:p-2 border border-white/20 shadow-lg hover:bg-white/25 transition-colors cursor-pointer"
-              onClick={() => playButtonClick()}
-            >
-              <Settings className="w-4 lg:w-6 h-4 lg:h-6 text-white drop-shadow" />
-            </div>
-          </div>
-        </div>
-      </div>
 
       {/* Main Content Area - TV di Kiri, Menu di Kanan - Fit 1600x720 */}
-      <div className="absolute inset-0 pt-16 pb-4 flex" style={{ width: '1600px', height: '720px' }}>
+      <div className="absolute inset-0 p-4 flex" style={{ width: '1600px', height: '720px' }}>
         {/* Left Side - TV Domino Santai - Smaller */}
         <div className="w-1/4 flex items-center justify-center pl-2">
           {/* TV Frame - Smaller */}
