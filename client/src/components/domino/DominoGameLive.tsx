@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { ArrowLeft, Users, Crown, Trophy, Star } from 'lucide-react';
 import UnityButton from '../ui/UnityButton';
+import { getDominoImagePath, getDisplayName, getDominoValue, findHighestDouble } from '../../lib/dominoMapping';
 
 interface Tile {
   0: number;
@@ -88,17 +89,30 @@ export default function DominoGameLive({ mode, onBack }: DominoGameLiveProps) {
     }
   };
 
-  // API helper functions
+  // API helper functions with better error handling
   const apiCall = async (endpoint: string, data?: any) => {
     try {
+      console.log(`Making API call to: ${DOMINO_API}${endpoint}`);
       const response = await fetch(`${DOMINO_API}${endpoint}`, {
         method: data ? 'POST' : 'GET',
         headers: { 'Content-Type': 'application/json' },
         body: data ? JSON.stringify(data) : undefined,
       });
-      return await response.json();
+      
+      if (!response.ok) {
+        throw new Error(`HTTP ${response.status}: ${response.statusText}`);
+      }
+      
+      const result = await response.json();
+      console.log(`API response:`, result);
+      return result;
     } catch (error) {
       console.error('API call failed:', error);
+      // Check if it's a network error (server down)
+      if (error.message?.includes('fetch') || error.message?.includes('NetworkError')) {
+        addLog('Server sedang offline, menggunakan mode offline...');
+        return { ok: false, error: 'OFFLINE_MODE', offline: true };
+      }
       return { ok: false, error: String(error) };
     }
   };
@@ -114,6 +128,44 @@ export default function DominoGameLive({ mode, onBack }: DominoGameLiveProps) {
       });
       
       if (!loginRes.ok) {
+        if (loginRes.offline) {
+          // Offline mode - create local game
+          addLog('Mode offline: Membuat permainan lokal...');
+          const offlinePlayer = {
+            id: 'offline-player-' + Date.now(),
+            name: `Player_${Math.floor(Math.random() * 9999)}`,
+            level: 1,
+            xp: 0,
+            coins: 1000,
+            gems: 50
+          };
+          setPlayerData(offlinePlayer);
+          
+          // Create offline game state
+          const mockHand: Tile[] = [
+            [0, 1], [1, 2], [2, 3], [3, 4], [4, 5], [5, 6], [6, 6]
+          ];
+          
+          setGameState(prev => ({
+            ...prev,
+            roomId: 'offline-room',
+            players: [{ id: offlinePlayer.id, name: offlinePlayer.name }],
+            myHand: mockHand,
+            board: [],
+            currentPlayer: offlinePlayer.id,
+            gameStarted: true,
+            inQueue: false,
+            isMyTurn: true,
+            handsCount: { [offlinePlayer.id]: mockHand.length },
+            boneyardCount: 21,
+          }));
+          
+          addLog(`Mode offline: ${getModeDisplayName(mode)} dimulai!`);
+          addLog(`Kartu Anda: ${mockHand.length} kartu`);
+          addLog('Giliran Anda! Pilih kartu untuk dimainkan.');
+          setLoading(false);
+          return;
+        }
         addLog(`Login failed: ${loginRes.error}`);
         setLoading(false);
         return;
@@ -174,6 +226,32 @@ export default function DominoGameLive({ mode, onBack }: DominoGameLiveProps) {
     const tile = gameState.myHand[tileIndex];
     setLoading(true);
     
+    // Offline mode handling
+    if (gameState.roomId === 'offline-room') {
+      // Simple offline domino logic
+      const newHand = gameState.myHand.filter((_, i) => i !== tileIndex);
+      const newBoard = gameState.board.length === 0 ? [tile] : 
+                      side === 'left' ? [tile, ...gameState.board] : [...gameState.board, tile];
+      
+      setGameState(prev => ({
+        ...prev,
+        myHand: newHand,
+        board: newBoard,
+        handsCount: { [playerData.id]: newHand.length },
+      }));
+      
+      setSelectedTile(null);
+      addLog(`Kartu ${getDisplayName(tile)} dimainkan!`);
+      
+      if (newHand.length === 0) {
+        addLog('🏆 SELAMAT! Anda menang!');
+        setGameState(prev => ({ ...prev, winner: playerData.id, gameStarted: false }));
+      }
+      
+      setLoading(false);
+      return;
+    }
+    
     try {
       const result = await apiCall('/play', {
         playerId: playerData.id,
@@ -192,7 +270,7 @@ export default function DominoGameLive({ mode, onBack }: DominoGameLiveProps) {
         }));
         
         setSelectedTile(null);
-        addLog('Tile played successfully');
+        addLog('Kartu berhasil dimainkan');
         
         if (result.won) {
           addLog('🏆 MENANG! Selamat!');
@@ -203,7 +281,7 @@ export default function DominoGameLive({ mode, onBack }: DominoGameLiveProps) {
         addLog(`Error: ${result.error}`);
       }
     } catch (error) {
-      addLog(`Failed to play tile: ${String(error)}`);
+      addLog(`Gagal memainkan kartu: ${String(error)}`);
     }
     
     setLoading(false);
@@ -287,20 +365,29 @@ export default function DominoGameLive({ mode, onBack }: DominoGameLiveProps) {
       <div
         key={index !== undefined ? `tile-${index}` : `board-${tile[0]}-${tile[1]}`}
         className={`
-          relative w-20 h-12 cursor-pointer transition-all duration-200
-          ${clickable ? 'hover:shadow-lg hover:scale-105' : ''}
-          ${isSelected ? 'ring-3 ring-yellow-400 scale-110' : ''}
+          relative w-24 h-36 cursor-pointer transition-all duration-300 transform
+          ${clickable ? 'hover:shadow-2xl hover:scale-110' : ''}
+          ${isSelected ? 'ring-4 ring-yellow-400 scale-115 shadow-2xl' : ''}
         `}
-        onClick={() => clickable && setSelectedTile(isSelected ? null : index!)}
+        onClick={() => clickable && gameState.isMyTurn && setSelectedTile(isSelected ? null : index!)}
       >
         <img 
           src={`/images/${cardImage}.png`}
           alt={`Domino ${tile[0]}-${tile[1]}`}
-          className="w-full h-full object-contain rounded-lg shadow-md"
+          className="w-full h-full object-cover rounded-xl shadow-xl border-2 border-amber-600"
           draggable={false}
+          onError={(e) => {
+            // Fallback to simple domino if image fails
+            console.warn(`Failed to load domino image: ${cardImage}.png`);
+          }}
         />
         {clickable && gameState.isMyTurn && (
-          <div className="absolute -top-1 -right-1 w-3 h-3 bg-green-500 rounded-full border border-white shadow-sm"></div>
+          <div className="absolute -top-2 -right-2 w-4 h-4 bg-green-500 rounded-full border-2 border-white shadow-lg animate-pulse"></div>
+        )}
+        {clickable && isSelected && (
+          <div className="absolute -bottom-8 left-1/2 transform -translate-x-1/2 text-xs font-bold text-yellow-300 bg-black/80 px-3 py-1 rounded-full">
+            {getDisplayName(tile)}
+          </div>
         )}
       </div>
     );
