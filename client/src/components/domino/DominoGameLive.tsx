@@ -54,6 +54,8 @@ export default function DominoGameLive({ mode, onBack }: DominoGameLiveProps) {
   const [loading, setLoading] = useState(false);
   const [justPlacedTileIndex, setJustPlacedTileIndex] = useState<number | null>(null);
   const [animatingTiles, setAnimatingTiles] = useState<Set<number>>(new Set());
+  const [aiPlayingAnimation, setAiPlayingAnimation] = useState<string | null>(null);
+  const [recentPlayerActions, setRecentPlayerActions] = useState<Record<string, string>>({});
   
   const DOMINO_API = 'http://localhost:3001/api/domino';
 
@@ -280,6 +282,12 @@ export default function DominoGameLive({ mode, onBack }: DominoGameLiveProps) {
       addLog('🃏 Anda mendapat 7 kartu domino batik Indonesia');
       addLog('📋 Board: Bot Anna → d1, Bot Budi → d2, Bot Citra → d3');
       addLog('🎯 Giliran Anda! Pilih kartu dan letakkan di kiri/kanan');
+      
+      // Start AI simulation after 3 seconds
+      setTimeout(() => {
+        simulateAIPlayerMove();
+      }, 3000);
+      
       setLoading(false);
     }, 800);
     return;
@@ -502,6 +510,11 @@ export default function DominoGameLive({ mode, onBack }: DominoGameLiveProps) {
         addLog('🎉 Sistem ekonomi updated! Cek profil untuk melihat progress.');
         
         setGameState(prev => ({ ...prev, winner: playerData.id, gameStarted: false }));
+      } else {
+        // Start AI simulation after player wins
+        setTimeout(() => {
+          simulateAIPlayerMove();
+        }, 2000);
       }
       
       setLoading(false);
@@ -536,7 +549,7 @@ export default function DominoGameLive({ mode, onBack }: DominoGameLiveProps) {
         
         setGameState(prev => ({
           ...prev,
-          myHand: result.hand || prev.myHand.filter((_, i) => i !== tileIndex),
+          myHand: result.hand || prev.myHand.filter((_, i) => i !== selectedTile),
           board: result.board || prev.board,
           currentPlayer: result.currentPlayer,
           isMyTurn: result.isYourTurn || false,
@@ -648,6 +661,96 @@ export default function DominoGameLive({ mode, onBack }: DominoGameLiveProps) {
     }
     
     setLoading(false);
+  };
+
+  // Simulate AI player moves dengan visual effects
+  const simulateAIPlayerMove = () => {
+    if (!gameState.gameStarted || gameState.winner) return;
+    
+    const aiPlayers = gameState.players.filter(p => p.id !== playerData?.id);
+    if (aiPlayers.length === 0) return;
+    
+    const randomAI = aiPlayers[Math.floor(Math.random() * aiPlayers.length)];
+    setAiPlayingAnimation(randomAI.id);
+    
+    // Show AI thinking animation
+    addLog(`🤖 ${randomAI.name} sedang berpikir...`);
+    setRecentPlayerActions(prev => ({ ...prev, [randomAI.id]: 'thinking' }));
+    
+    setTimeout(() => {
+      // AI places a tile
+      const randomAction = Math.random() < 0.8 ? 'place' : 'draw';
+      
+      if (randomAction === 'place') {
+        // Generate random valid tile for AI
+        const availableTiles: Tile[] = [];
+        for (let i = 0; i <= 6; i++) {
+          for (let j = i; j <= 6; j++) {
+            availableTiles.push([i, j]);
+          }
+        }
+        const randomTile = availableTiles[Math.floor(Math.random() * availableTiles.length)];
+        const side = Math.random() < 0.5 ? 'kiri' : 'kanan';
+        
+        // Add tile to board with animation
+        const newBoard = [...gameState.board, randomTile];
+        const newTileIndex = newBoard.length - 1;
+        
+        setJustPlacedTileIndex(newTileIndex);
+        setAnimatingTiles(prev => new Set(prev).add(newTileIndex));
+        
+        setGameState(prev => ({
+          ...prev,
+          board: newBoard,
+          handsCount: {
+            ...prev.handsCount,
+            [randomAI.id]: Math.max(1, (prev.handsCount[randomAI.id] || 7) - 1)
+          }
+        }));
+        
+        addLog(`🃏 ${randomAI.name} menaruh kartu ${randomTile[0]}-${randomTile[1]} di sisi ${side}`);
+        setRecentPlayerActions(prev => ({ ...prev, [randomAI.id]: 'placed' }));
+        
+        // Clear animation
+        setTimeout(() => {
+          setJustPlacedTileIndex(null);
+          setAnimatingTiles(prev => {
+            const newSet = new Set(prev);
+            newSet.delete(newTileIndex);
+            return newSet;
+          });
+        }, 800);
+        
+      } else {
+        // AI draws a tile
+        addLog(`🎯 ${randomAI.name} mengambil kartu dari boneyard`);
+        setRecentPlayerActions(prev => ({ ...prev, [randomAI.id]: 'drew' }));
+        
+        setGameState(prev => ({
+          ...prev,
+          boneyardCount: Math.max(0, prev.boneyardCount - 1),
+          handsCount: {
+            ...prev.handsCount,
+            [randomAI.id]: (prev.handsCount[randomAI.id] || 7) + 1
+          }
+        }));
+      }
+      
+      setAiPlayingAnimation(null);
+      
+      // Clear action status after 3 seconds
+      setTimeout(() => {
+        setRecentPlayerActions(prev => ({ ...prev, [randomAI.id]: '' }));
+      }, 3000);
+      
+      // Next AI turn
+      setTimeout(() => {
+        if (Math.random() < 0.7) { // 70% chance continue AI simulation
+          simulateAIPlayerMove();
+        }
+      }, 3000);
+      
+    }, 1500 + Math.random() * 2000); // Random thinking time 1.5-3.5s
   };
 
   // Fungsi untuk mendapatkan gambar kartu domino yang sesuai berdasarkan dots
@@ -1061,6 +1164,23 @@ export default function DominoGameLive({ mode, onBack }: DominoGameLiveProps) {
                           {isCurrentPlayer ? 'ANDA' : player.name}
                         </div>
                         <div className="text-xs">
+                          {/* AI Action Status */}
+                          {!isCurrentPlayer && aiPlayingAnimation === player.id && (
+                            <div className="bg-orange-600/80 px-2 py-1 rounded-full border border-orange-400 animate-pulse mb-1">
+                              <span className="text-white">🤖 Berpikir...</span>
+                            </div>
+                          )}
+                          {!isCurrentPlayer && recentPlayerActions[player.id] === 'placed' && (
+                            <div className="bg-green-600/80 px-2 py-1 rounded-full border border-green-400 mb-1">
+                              <span className="text-white">🃏 Taruh Kartu</span>
+                            </div>
+                          )}
+                          {!isCurrentPlayer && recentPlayerActions[player.id] === 'drew' && (
+                            <div className="bg-blue-600/80 px-2 py-1 rounded-full border border-blue-400 mb-1">
+                              <span className="text-white">🎯 Ambil Kartu</span>
+                            </div>
+                          )}
+                          
                           <span className={
                             (isCurrentPlayer ? gameState.isMyTurn : gameState.currentPlayer === player.id) ? 
                             'text-green-300 bg-green-900/70 px-2 py-1 rounded-full border border-green-500' : 
