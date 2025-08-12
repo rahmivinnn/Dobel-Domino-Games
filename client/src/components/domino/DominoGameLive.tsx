@@ -798,12 +798,15 @@ export default function DominoGameLive({ mode, onBack }: DominoGameLiveProps) {
                 <div className="flex items-center gap-3">
                   <div className="relative">
                     <img 
-                      src="/images/karakterr.png" 
+                      src="/images/character-wave.png" 
                       alt="Your Avatar"
                       className="w-14 h-14 rounded-full border-3 border-yellow-400 object-cover shadow-lg"
                       style={{ 
                         objectPosition: 'center 20%',
                         background: 'linear-gradient(135deg, #fef3c7, #f59e0b)'
+                      }}
+                      onError={(e) => {
+                        e.currentTarget.src = "/images/female-character.png";
                       }}
                     />
                     {gameState.isMyTurn && (
@@ -841,12 +844,15 @@ export default function DominoGameLive({ mode, onBack }: DominoGameLiveProps) {
                   </div>
                   <div className="relative">
                     <img 
-                      src="/images/karakterr4.png" 
+                      src="/images/character-thinking.png" 
                       alt="Opponent Avatar"
                       className="w-14 h-14 rounded-full border-3 border-blue-400 object-cover shadow-lg"
                       style={{ 
                         objectPosition: 'center 20%',
                         background: 'linear-gradient(135deg, #dbeafe, #3b82f6)'
+                      }}
+                      onError={(e) => {
+                        e.currentTarget.src = "/images/higgs-character.png";
                       }}
                     />
                     {!gameState.isMyTurn && gameState.gameStarted && (
