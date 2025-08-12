@@ -1321,17 +1321,19 @@ export default function DominoGameLive({ mode, onBack }: DominoGameLiveProps) {
         </div>
         
         {/* Economy Display - Interactive */}
-        <div className="max-w-6xl mx-auto mt-3">
-          <EconomyDisplay
-            coins={playerData.coins}
-            gems={playerData.gems}
-            xp={playerData.xp}
-            level={playerData.level}
-            rankPoints={playerData.rankPoints}
-            onOpenStore={() => setShowStore(true)}
-            onOpenDailyRewards={() => setShowDailyRewards(true)}
-          />
-        </div>
+        {playerData && (
+          <div className="max-w-6xl mx-auto mt-3">
+            <EconomyDisplay
+              coins={playerData.coins}
+              gems={playerData.gems}
+              xp={playerData.xp}
+              level={playerData.level}
+              rankPoints={playerData.rankPoints}
+              onOpenStore={() => setShowStore(true)}
+              onOpenDailyRewards={() => setShowDailyRewards(true)}
+            />
+          </div>
+        )}
       </div>
 
       {/* Loading/Queue Screen */}
