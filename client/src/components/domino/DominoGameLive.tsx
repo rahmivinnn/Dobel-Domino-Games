@@ -446,10 +446,11 @@ export default function DominoGameLive({ mode, onBack }: DominoGameLiveProps) {
       addLog(`✅ Kartu ${tile[0]}-${tile[1]} dimainkan di sisi ${side === 'left' ? 'kiri' : 'kanan'}!`);
       
       // Update turn ke AI dan tampilkan status tunggu
+      const aiPlayersFromState = gameState.players.filter(p => p.id !== playerData.id);
       setGameState(prev => ({ 
         ...prev, 
         isMyTurn: false,
-        currentPlayer: aiPlayers[0]?.id || null
+        currentPlayer: aiPlayersFromState[0]?.id || null
       }));
       
       // Show waiting status popup
