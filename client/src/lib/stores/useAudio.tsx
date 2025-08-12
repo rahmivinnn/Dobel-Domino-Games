@@ -4,7 +4,12 @@ interface AudioState {
   backgroundMusic: HTMLAudioElement | null;
   hitSound: HTMLAudioElement | null;
   successSound: HTMLAudioElement | null;
+  buttonClickSound: HTMLAudioElement | null;
+  dominoPlaceSound: HTMLAudioElement | null;
+  gameWinSound: HTMLAudioElement | null;
   isMuted: boolean;
+  backgroundVolume: number;
+  effectsVolume: number;
   
   // Initialization function
   initAudio: () => void;
@@ -13,69 +18,163 @@ interface AudioState {
   setBackgroundMusic: (music: HTMLAudioElement) => void;
   setHitSound: (sound: HTMLAudioElement) => void;
   setSuccessSound: (sound: HTMLAudioElement) => void;
+  setButtonClickSound: (sound: HTMLAudioElement) => void;
+  setDominoPlaceSound: (sound: HTMLAudioElement) => void;
+  setGameWinSound: (sound: HTMLAudioElement) => void;
   
   // Control functions
   toggleMute: () => void;
+  setBackgroundVolume: (volume: number) => void;
+  setEffectsVolume: (volume: number) => void;
+  playBackgroundMusic: () => void;
+  stopBackgroundMusic: () => void;
   playHit: () => void;
   playSuccess: () => void;
+  playButtonClick: () => void;
+  playDominoPlace: () => void;
+  playGameWin: () => void;
 }
 
 export const useAudio = create<AudioState>((set, get) => ({
   backgroundMusic: null,
   hitSound: null,
   successSound: null,
-  isMuted: true, // Start muted by default
+  buttonClickSound: null,
+  dominoPlaceSound: null,
+  gameWinSound: null,
+  isMuted: false, // Start unmuted for better audio experience
+  backgroundVolume: 0.3,
+  effectsVolume: 0.7,
   
   initAudio: () => {
     console.log("Audio system initialized");
+    
+    // Initialize all audio files with high quality settings
+    const initializeAudio = (src: string) => {
+      const audio = new Audio(src);
+      audio.preload = 'auto';
+      audio.crossOrigin = 'anonymous';
+      
+      // Set high-quality audio settings
+      audio.addEventListener('loadedmetadata', () => {
+        audio.currentTime = 0;
+      });
+      
+      return audio;
+    };
+
+    // Load background music
+    const bgMusic = initializeAudio('/sounds/background.mp3');
+    bgMusic.loop = true;
+    bgMusic.volume = get().backgroundVolume;
+    set({ backgroundMusic: bgMusic });
+
+    // Load sound effects
+    set({
+      hitSound: initializeAudio('/sounds/hit.mp3'),
+      successSound: initializeAudio('/sounds/success.mp3'),
+      buttonClickSound: initializeAudio('/sounds/hit.mp3'), // Reuse hit sound for buttons
+      dominoPlaceSound: initializeAudio('/sounds/hit.mp3'),  // Reuse hit sound for domino placement
+      gameWinSound: initializeAudio('/sounds/success.mp3')   // Reuse success sound for wins
+    });
   },
   
   setBackgroundMusic: (music) => set({ backgroundMusic: music }),
   setHitSound: (sound) => set({ hitSound: sound }),
   setSuccessSound: (sound) => set({ successSound: sound }),
+  setButtonClickSound: (sound) => set({ buttonClickSound: sound }),
+  setDominoPlaceSound: (sound) => set({ dominoPlaceSound: sound }),
+  setGameWinSound: (sound) => set({ gameWinSound: sound }),
   
   toggleMute: () => {
-    const { isMuted } = get();
+    const { isMuted, backgroundMusic } = get();
     const newMutedState = !isMuted;
     
-    // Just update the muted state
     set({ isMuted: newMutedState });
     
-    // Log the change
-    console.log(`Sound ${newMutedState ? 'muted' : 'unmuted'}`);
+    // Control background music
+    if (backgroundMusic) {
+      if (newMutedState) {
+        backgroundMusic.pause();
+      } else {
+        backgroundMusic.play().catch(console.log);
+      }
+    }
+    
+    console.log(`Audio ${newMutedState ? 'muted' : 'unmuted'}`);
+  },
+
+  setBackgroundVolume: (volume) => {
+    const { backgroundMusic } = get();
+    set({ backgroundVolume: volume });
+    if (backgroundMusic) {
+      backgroundMusic.volume = volume;
+    }
+  },
+
+  setEffectsVolume: (volume) => {
+    set({ effectsVolume: volume });
+  },
+
+  playBackgroundMusic: () => {
+    const { backgroundMusic, isMuted } = get();
+    if (backgroundMusic && !isMuted) {
+      backgroundMusic.play().catch(error => {
+        console.log("Background music play prevented:", error);
+      });
+    }
+  },
+
+  stopBackgroundMusic: () => {
+    const { backgroundMusic } = get();
+    if (backgroundMusic) {
+      backgroundMusic.pause();
+      backgroundMusic.currentTime = 0;
+    }
   },
   
   playHit: () => {
-    const { hitSound, isMuted } = get();
-    if (hitSound) {
-      // If sound is muted, don't play anything
-      if (isMuted) {
-        console.log("Hit sound skipped (muted)");
-        return;
-      }
-      
-      // Clone the sound to allow overlapping playback
+    const { hitSound, isMuted, effectsVolume } = get();
+    if (hitSound && !isMuted) {
       const soundClone = hitSound.cloneNode() as HTMLAudioElement;
-      soundClone.volume = 0.3;
-      soundClone.play().catch(error => {
-        console.log("Hit sound play prevented:", error);
-      });
+      soundClone.volume = effectsVolume * 0.5;
+      soundClone.play().catch(console.log);
+    }
+  },
+
+  playButtonClick: () => {
+    const { buttonClickSound, isMuted, effectsVolume } = get();
+    if (buttonClickSound && !isMuted) {
+      const soundClone = buttonClickSound.cloneNode() as HTMLAudioElement;
+      soundClone.volume = effectsVolume * 0.3;
+      soundClone.play().catch(console.log);
+    }
+  },
+
+  playDominoPlace: () => {
+    const { dominoPlaceSound, isMuted, effectsVolume } = get();
+    if (dominoPlaceSound && !isMuted) {
+      const soundClone = dominoPlaceSound.cloneNode() as HTMLAudioElement;
+      soundClone.volume = effectsVolume * 0.4;
+      soundClone.play().catch(console.log);
+    }
+  },
+
+  playGameWin: () => {
+    const { gameWinSound, isMuted, effectsVolume } = get();
+    if (gameWinSound && !isMuted) {
+      gameWinSound.currentTime = 0;
+      gameWinSound.volume = effectsVolume * 0.8;
+      gameWinSound.play().catch(console.log);
     }
   },
   
   playSuccess: () => {
-    const { successSound, isMuted } = get();
-    if (successSound) {
-      // If sound is muted, don't play anything
-      if (isMuted) {
-        console.log("Success sound skipped (muted)");
-        return;
-      }
-      
+    const { successSound, isMuted, effectsVolume } = get();
+    if (successSound && !isMuted) {
       successSound.currentTime = 0;
-      successSound.play().catch(error => {
-        console.log("Success sound play prevented:", error);
-      });
+      successSound.volume = effectsVolume * 0.6;
+      successSound.play().catch(console.log);
     }
   }
 }));

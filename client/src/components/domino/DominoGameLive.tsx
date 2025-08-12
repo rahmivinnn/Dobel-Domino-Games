@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { ArrowLeft, Users, Crown, Trophy, Star } from 'lucide-react';
 import UnityButton from '../ui/UnityButton';
+import { useAudio } from '../../lib/stores/useAudio';
 import { getDominoImagePath, getDisplayName, getDominoValue, findHighestDouble } from '../../lib/dominoMapping';
 
 interface Tile {
@@ -34,6 +35,7 @@ interface DominoGameLiveProps {
 }
 
 export default function DominoGameLive({ mode, onBack }: DominoGameLiveProps) {
+  const { playButtonClick, playDominoPlace, playGameWin, playSuccess } = useAudio();
   const [gameState, setGameState] = useState<GameState>({
     roomId: null,
     players: [],
@@ -775,7 +777,13 @@ export default function DominoGameLive({ mode, onBack }: DominoGameLiveProps) {
             </div>
           )}
           
-          <UnityButton onClick={onBack} className="w-full bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800">
+          <UnityButton 
+            onClick={() => {
+              playButtonClick();
+              onBack();
+            }} 
+            className="w-full bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800"
+          >
             <ArrowLeft className="w-5 h-5 mr-2" />
             Kembali ke Menu
           </UnityButton>
@@ -841,7 +849,13 @@ export default function DominoGameLive({ mode, onBack }: DominoGameLiveProps) {
       <div className="bg-black/20 backdrop-blur-sm border-b border-white/10 p-4">
         <div className="flex items-center justify-between max-w-6xl mx-auto">
           <div className="flex items-center space-x-4">
-            <UnityButton onClick={onBack} size="sm">
+            <UnityButton 
+              onClick={() => {
+                playButtonClick();
+                onBack();
+              }} 
+              size="sm"
+            >
               <ArrowLeft className="w-4 h-4" />
             </UnityButton>
             <div className={`flex items-center space-x-2 px-4 py-2 rounded-lg bg-gradient-to-r ${getModeColor(mode)} text-white`}>

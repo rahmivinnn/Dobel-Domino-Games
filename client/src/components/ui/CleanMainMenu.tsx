@@ -1,18 +1,30 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import UnityButton from "../ui/UnityButton";
-import { Play, Trophy, Gift, Settings, Star, Coins, Gem, Users, Clock, Zap, X } from "lucide-react";
+import { Play, Trophy, Gift, Settings, Star, Coins, Gem, Users, Clock, Zap, X, Volume2, VolumeX } from "lucide-react";
 import { usePlayerData } from "../../lib/stores/usePlayerData";
+import { useAudio } from "../../lib/stores/useAudio";
 import PlayerProfile from "./PlayerProfile";
 import DominoGameLive from "../domino/DominoGameLive";
 
 export default function CleanMainMenu() {
   const { profile } = usePlayerData();
+  const { initAudio, playBackgroundMusic, playButtonClick, toggleMute, isMuted } = useAudio();
   const [showProfile, setShowProfile] = useState(false);
   const [currentGameMode, setCurrentGameMode] = useState<string | null>(null);
   const [showModePopup, setShowModePopup] = useState<string | null>(null);
 
+  // Initialize audio when component mounts
+  useEffect(() => {
+    initAudio();
+    // Auto-start background music after a short delay
+    setTimeout(() => {
+      playBackgroundMusic();
+    }, 1000);
+  }, [initAudio, playBackgroundMusic]);
+
   const handleGameMode = (mode: 'casual' | 'ranked' | 'tournament' | 'training') => {
     console.log(`Starting ${mode} mode...`);
+    playButtonClick(); // Play sound effect
     setShowModePopup(mode);
   };
 
@@ -180,8 +192,25 @@ export default function CleanMainMenu() {
               </div>
             </div>
 
+            {/* Audio Toggle */}
+            <div 
+              className="bg-white/15 backdrop-blur-md rounded-lg lg:rounded-xl p-1 lg:p-2 border border-white/20 shadow-lg hover:bg-white/25 transition-colors cursor-pointer"
+              onClick={() => {
+                playButtonClick();
+                toggleMute();
+              }}
+            >
+              {isMuted ? 
+                <VolumeX className="w-4 lg:w-6 h-4 lg:h-6 text-red-400 drop-shadow" /> :
+                <Volume2 className="w-4 lg:w-6 h-4 lg:h-6 text-green-400 drop-shadow" />
+              }
+            </div>
+
             {/* Settings */}
-            <div className="bg-white/15 backdrop-blur-md rounded-lg lg:rounded-xl p-1 lg:p-2 border border-white/20 shadow-lg hover:bg-white/25 transition-colors cursor-pointer">
+            <div 
+              className="bg-white/15 backdrop-blur-md rounded-lg lg:rounded-xl p-1 lg:p-2 border border-white/20 shadow-lg hover:bg-white/25 transition-colors cursor-pointer"
+              onClick={() => playButtonClick()}
+            >
               <Settings className="w-4 lg:w-6 h-4 lg:h-6 text-white drop-shadow" />
             </div>
           </div>
@@ -329,7 +358,10 @@ export default function CleanMainMenu() {
             {/* Close Button - Fixed Position */}
             <div className="absolute top-3 right-3 z-10">
               <button 
-                onClick={() => setShowModePopup(null)}
+                onClick={() => {
+                  playButtonClick();
+                  setShowModePopup(null);
+                }}
                 className="bg-red-500 hover:bg-red-600 rounded-full p-2 transition-all duration-200 shadow-2xl border-2 border-white transform hover:scale-110"
               >
                 <X className="w-4 h-4 text-white" />
@@ -392,13 +424,19 @@ export default function CleanMainMenu() {
                 {/* Action Buttons - Horizontal Layout */}
                 <div className="flex gap-4 justify-center">
                   <button
-                    onClick={() => setShowModePopup(null)}
+                    onClick={() => {
+                      playButtonClick();
+                      setShowModePopup(null);
+                    }}
                     className="px-6 py-3 bg-gray-600 hover:bg-gray-700 text-white font-bold rounded-xl transition-all duration-200 shadow-xl border-2 border-gray-400 transform hover:scale-105"
                   >
                     ❌ BATAL
                   </button>
                   <button
-                    onClick={() => handleStartGame(showModePopup as 'casual' | 'ranked' | 'tournament' | 'training')}
+                    onClick={() => {
+                      playButtonClick();
+                      handleStartGame(showModePopup as 'casual' | 'ranked' | 'tournament' | 'training');
+                    }}
                     className="px-6 py-3 bg-yellow-500 hover:bg-yellow-400 text-black font-black rounded-xl transition-all duration-200 shadow-2xl border-2 border-yellow-300 transform hover:scale-105 animate-pulse"
                   >
                     🚀 {getModeInfo(showModePopup).buttonText.toUpperCase()}
