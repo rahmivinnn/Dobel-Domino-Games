@@ -1315,15 +1315,12 @@ export default function DominoGameLive({ mode, onBack }: DominoGameLiveProps) {
       {/* Mobile-Optimized Game Screen */}
       {gameState.gameStarted && (
         <div className="flex-1 p-1 w-full" style={{ height: 'calc(100dvh - 80px)' }}>
-          {/* Expanded Game Layout */}
-          <div className="bg-white/10 backdrop-blur-md rounded-xl p-1 sm:p-2 border border-white/20 mb-1 sm:mb-2 flex flex-col gap-1 sm:gap-2">
-            {/* Compact Game Status */}
-            <div className="text-center text-white/80 text-xs mb-1">
-              👥 {gameState.players.length} pemain • {gameState.boneyardCount} kartu tersisa
-            </div>
+          {/* Game Layout */}
+          <div className="bg-white/10 backdrop-blur-md rounded-xl p-1 border border-white/20 mb-1 flex flex-col">
+
             
-            {/* Compact Players Table - No Scroll */}
-            <div data-game-area className="relative bg-black/20 rounded-xl p-1 h-[200px] sm:h-[220px] flex-1">
+            {/* Players Table - Clean */}
+            <div data-game-area className="relative bg-black/20 rounded-xl p-1 h-[240px] sm:h-[260px] flex-1">
               {/* Center Table Area with Board - Drop Zone - Smaller */}
               <div 
                 className="absolute inset-8 sm:inset-12 bg-gradient-to-br from-green-800 via-green-700 to-green-900 rounded-full shadow-2xl border-2 sm:border-3 border-amber-600 flex items-center justify-center"
