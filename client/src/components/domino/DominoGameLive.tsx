@@ -1055,14 +1055,14 @@ export default function DominoGameLive({ mode, onBack }: DominoGameLiveProps) {
         }}
       >
         {/* Batik Domino Card */}
-        <div className="w-full h-full rounded-xl shadow-xl border-2 border-amber-700 relative overflow-hidden" style={{
-          backgroundImage: `url('/images/batik-card-bg.png')`,
-          backgroundSize: 'cover',
-          backgroundPosition: 'center',
-          backgroundRepeat: 'no-repeat'
-        }}>
-          {/* Semi-transparent overlay untuk visibility dots */}
-          <div className="absolute inset-0 bg-black/15"></div>
+        <div className="w-full h-full bg-gradient-to-br from-amber-100 via-orange-100 to-amber-100 rounded-xl shadow-xl border-2 border-amber-700 relative overflow-hidden">
+          {/* Batik pattern hanya di background tengah */}
+          <div className="absolute inset-3 opacity-25 rounded" style={{
+            backgroundImage: `url('/images/batik-card-bg.png')`,
+            backgroundSize: 'contain',
+            backgroundPosition: 'center',
+            backgroundRepeat: 'no-repeat'
+          }}></div>
           
           <div className="relative h-full flex flex-col items-center justify-center z-10 p-2">
             {/* Top half */}
@@ -1386,14 +1386,14 @@ export default function DominoGameLive({ mode, onBack }: DominoGameLiveProps) {
                               ${animatingTiles.has(index) ? 'animate-pulse shadow-lg shadow-yellow-400/50' : ''}
                             `}
                           >
-                            <div className="w-full h-full rounded border-2 border-amber-700 shadow-lg flex flex-col items-center justify-center relative overflow-hidden" style={{
-                              backgroundImage: `url('/images/batik-card-bg.png')`,
-                              backgroundSize: 'cover',
-                              backgroundPosition: 'center',
-                              backgroundRepeat: 'no-repeat'
-                            }}>
-                              {/* Semi-transparent overlay untuk visibility dots */}
-                              <div className="absolute inset-0 bg-black/10"></div>
+                            <div className="w-full h-full bg-gradient-to-br from-amber-100 via-orange-100 to-amber-100 rounded border-2 border-amber-700 shadow-lg flex flex-col items-center justify-center relative overflow-hidden">
+                              {/* Batik pattern hanya di background tengah */}
+                              <div className="absolute inset-2 opacity-20 rounded" style={{
+                                backgroundImage: `url('/images/batik-card-bg.png')`,
+                                backgroundSize: 'contain',
+                                backgroundPosition: 'center',
+                                backgroundRepeat: 'no-repeat'
+                              }}></div>
                               
                               {/* Top half dots */}
                               <div className="flex-1 flex items-center justify-center relative z-10">
