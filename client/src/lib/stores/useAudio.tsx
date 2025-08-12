@@ -47,11 +47,11 @@ export const useAudio = create<AudioState>((set, get) => ({
   effectsVolume: 0.7,
   
   initAudio: () => {
-    console.log("Audio system initialized");
+    console.log("Audio system initialized with new sounds");
     
     // Initialize all audio files with high quality settings
     const initializeAudio = (src: string) => {
-      const audio = new Audio(src);
+      const audio = new Audio(src + '?v=' + Date.now()); // Cache busting
       audio.preload = 'auto';
       audio.crossOrigin = 'anonymous';
       
@@ -69,14 +69,22 @@ export const useAudio = create<AudioState>((set, get) => ({
     bgMusic.volume = get().backgroundVolume;
     set({ backgroundMusic: bgMusic });
 
-    // Load sound effects with new custom sounds
+    // Force reload sound effects with new custom sounds
+    const newHitSound = initializeAudio('/sounds/card-drop.mp3');
+    const newSuccessSound = initializeAudio('/sounds/success.mp3');
+    const newButtonSound = initializeAudio('/sounds/button-click.mp3');
+    const newDominoSound = initializeAudio('/sounds/card-drop.mp3');
+    const newWinSound = initializeAudio('/sounds/success.mp3');
+    
     set({
-      hitSound: initializeAudio('/sounds/card-drop.mp3'),
-      successSound: initializeAudio('/sounds/success.mp3'),
-      buttonClickSound: initializeAudio('/sounds/button-click.mp3'), // New button sound
-      dominoPlaceSound: initializeAudio('/sounds/card-drop.mp3'),  // New card drop sound
-      gameWinSound: initializeAudio('/sounds/success.mp3')   // Keep success sound for wins
+      hitSound: newHitSound,
+      successSound: newSuccessSound,
+      buttonClickSound: newButtonSound, // New casino jackpot sound
+      dominoPlaceSound: newDominoSound,  // New card drop sound
+      gameWinSound: newWinSound
     });
+    
+    console.log('New sounds loaded: button-click.mp3 (casino) and card-drop.mp3');
   },
   
   setBackgroundMusic: (music) => set({ backgroundMusic: music }),
