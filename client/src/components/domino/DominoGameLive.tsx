@@ -717,23 +717,21 @@ export default function DominoGameLive({ mode, onBack }: DominoGameLiveProps) {
               setCardTransitions(prev => ({ ...prev, [randomAI.id]: { show: true, tileData: randomTile } }));
               
               // Add EXACT same tile to board with enhanced animation
-              setGameState(prev => {
-                const newBoard = [...prev.board, randomTile];
-                const newTileIndex = newBoard.length - 1;
-                
-                setJustPlacedTileIndex(newTileIndex);
-                setAnimatingTiles(prevTiles => new Set(prevTiles).add(newTileIndex));
-                
-                return {
-                  ...prev,
-                  board: newBoard,
-                  handsCount: {
-                    ...prev.handsCount,
-                    [randomAI.id]: Math.max(1, (prev.handsCount[randomAI.id] || 7) - 1)
-                  },
-                  currentPlayer: null // Reset current player after move
-                };
-              });
+              const newBoard = [...gameState.board, randomTile];
+              const newTileIndex = newBoard.length - 1;
+              
+              setJustPlacedTileIndex(newTileIndex);
+              setAnimatingTiles(prevTiles => new Set(prevTiles).add(newTileIndex));
+              
+              setGameState(prev => ({
+                ...prev,
+                board: newBoard,
+                handsCount: {
+                  ...prev.handsCount,
+                  [randomAI.id]: Math.max(1, (prev.handsCount[randomAI.id] || 7) - 1)
+                },
+                currentPlayer: null // Reset current player after move
+              }));
               
               // Move successful
               setTimeout(() => {
@@ -842,8 +840,35 @@ export default function DominoGameLive({ mode, onBack }: DominoGameLiveProps) {
 
   const renderTile = (tile: Tile, index?: number, clickable = false, animationClass: string = '') => {
     const isSelected = selectedTile === index;
-    const cardImage = getDominoCardImage(tile[0], tile[1]);
     const isMyTurn = gameState.isMyTurn;
+    
+    // Function to render dots in authentic domino pattern
+    const renderDots = (value: number) => {
+      if (value === 0) return null;
+      
+      const dotPositions = {
+        1: [[1, 1]], // center
+        2: [[0, 0], [2, 2]], // diagonal
+        3: [[0, 0], [1, 1], [2, 2]], // diagonal + center
+        4: [[0, 0], [0, 2], [2, 0], [2, 2]], // corners
+        5: [[0, 0], [0, 2], [1, 1], [2, 0], [2, 2]], // corners + center
+        6: [[0, 0], [0, 1], [0, 2], [2, 0], [2, 1], [2, 2]] // two columns
+      };
+      
+      const positions = dotPositions[value as keyof typeof dotPositions] || [];
+      return (
+        <div className="grid grid-cols-3 grid-rows-3 gap-0.5 w-10 h-10 sm:w-12 sm:h-12">
+          {Array.from({ length: 9 }, (_, i) => {
+            const row = Math.floor(i / 3);
+            const col = i % 3;
+            const shouldShow = positions.some(([r, c]) => r === row && c === col);
+            return (
+              <div key={i} className={`w-2.5 h-2.5 sm:w-3 sm:h-3 rounded-full ${shouldShow ? 'bg-yellow-200 shadow-sm border border-yellow-300' : ''}`}></div>
+            );
+          })}
+        </div>
+      );
+    };
     
     return (
       <div
@@ -867,18 +892,34 @@ export default function DominoGameLive({ mode, onBack }: DominoGameLiveProps) {
           transformOrigin: 'center center'
         }}
       >
-        <img 
-          src={`/images/${cardImage}.png`}
-          alt={`Domino ${tile[0]}-${tile[1]}`}
-          className="w-full h-full object-cover rounded-xl shadow-xl border-2 border-amber-600"
-          draggable={false}
-          onError={(e) => {
-            console.warn(`Failed to load domino image: ${cardImage}.png`);
-          }}
-        />
+        {/* Batik Domino Card */}
+        <div className="w-full h-full bg-gradient-to-br from-amber-900 via-orange-800 to-amber-900 rounded-xl shadow-xl border-2 border-amber-700 relative overflow-hidden">
+          {/* Batik pattern background */}
+          <div className="absolute inset-0 opacity-40" style={{
+            backgroundImage: `url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23D2691E' fill-opacity='0.3'%3E%3Cpath d='M30 30c0 0 12-18 12-18s12 18 12 18-12 18-12 18-12-18-12-18zm0 0c0 0-12-18-12-18s-12 18-12 18 12 18 12 18 12-18 12-18z'/%3E%3C/g%3E%3C/svg%3E")`,
+            backgroundSize: '30px 30px'
+          }}></div>
+          
+          <div className="relative h-full flex flex-col items-center justify-center z-10 p-2">
+            {/* Top half */}
+            <div className="flex-1 flex items-center justify-center">
+              {renderDots(tile[0])}
+            </div>
+            
+            {/* Ornate divider */}
+            <div className="w-full h-1 bg-gradient-to-r from-transparent via-amber-600 to-transparent relative">
+              <div className="absolute inset-0 bg-gradient-to-r from-transparent via-yellow-300 to-transparent opacity-50"></div>
+            </div>
+            
+            {/* Bottom half */}
+            <div className="flex-1 flex items-center justify-center">
+              {renderDots(tile[1])}
+            </div>
+          </div>
+        </div>
         
         {isSelected && (
-          <div className="absolute inset-0 bg-yellow-400/20 rounded-lg animate-pulse"></div>
+          <div className="absolute inset-0 bg-yellow-400/20 rounded-xl animate-pulse"></div>
         )}
         
         {clickable && isMyTurn && (
@@ -1168,10 +1209,33 @@ export default function DominoGameLive({ mode, onBack }: DominoGameLiveProps) {
                               ${animatingTiles.has(index) ? 'animate-pulse shadow-lg shadow-yellow-400/50' : ''}
                             `}
                           >
-                            <div className="w-full h-full bg-white rounded border-2 border-gray-800 shadow-lg flex flex-col items-center justify-center text-black font-bold text-xs sm:text-sm">
-                              <div className="text-red-600">{tile[0]}</div>
-                              <div className="w-full h-px bg-gray-400 my-0.5"></div>
-                              <div className="text-red-600">{tile[1]}</div>
+                            <div className="w-full h-full bg-gradient-to-br from-amber-900 via-orange-800 to-amber-900 rounded border-2 border-amber-700 shadow-lg flex flex-col items-center justify-center relative overflow-hidden">
+                              {/* Batik pattern background */}
+                              <div className="absolute inset-0 opacity-30" style={{
+                                backgroundImage: `url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23D2691E' fill-opacity='0.4'%3E%3Cpath d='M20 20c0 0 8-12 8-12s8 12 8 12-8 12-8 12-8-12-8-12zm0 0c0 0-8-12-8-12s-8 12-8 12 8 12 8 12 8-12 8-12z'/%3E%3C/g%3E%3C/svg%3E")`,
+                                backgroundSize: '20px 20px'
+                              }}></div>
+                              
+                              {/* Top half dots */}
+                              <div className="flex-1 flex items-center justify-center relative z-10">
+                                <div className="grid grid-cols-3 gap-0.5">
+                                  {Array.from({ length: tile[0] }, (_, i) => (
+                                    <div key={i} className="w-1.5 h-1.5 sm:w-2 sm:h-2 bg-yellow-200 rounded-full shadow-sm"></div>
+                                  ))}
+                                </div>
+                              </div>
+                              
+                              {/* Divider */}
+                              <div className="w-full h-px bg-amber-600 relative z-10"></div>
+                              
+                              {/* Bottom half dots */}
+                              <div className="flex-1 flex items-center justify-center relative z-10">
+                                <div className="grid grid-cols-3 gap-0.5">
+                                  {Array.from({ length: tile[1] }, (_, i) => (
+                                    <div key={i} className="w-1.5 h-1.5 sm:w-2 sm:h-2 bg-yellow-200 rounded-full shadow-sm"></div>
+                                  ))}
+                                </div>
+                              </div>
                             </div>
                           </div>
                         ))}
