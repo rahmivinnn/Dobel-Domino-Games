@@ -1,7 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { ArrowLeft, Users, Crown, Trophy, Star } from 'lucide-react';
 import UnityButton from '../ui/UnityButton';
-import { useAudio } from '../../lib/stores/useAudio';
 import { getDominoImagePath, getDisplayName, getDominoValue, findHighestDouble } from '../../lib/dominoMapping';
 
 interface Tile {
@@ -35,7 +34,6 @@ interface DominoGameLiveProps {
 }
 
 export default function DominoGameLive({ mode, onBack }: DominoGameLiveProps) {
-  const { playButtonClick, playDominoPlace, playGameWin, playSuccess } = useAudio();
   const [gameState, setGameState] = useState<GameState>({
     roomId: null,
     players: [],
@@ -702,21 +700,7 @@ export default function DominoGameLive({ mode, onBack }: DominoGameLiveProps) {
   if (gameState.winner) {
     const isWinner = gameState.winner === playerData?.id;
     return (
-      <div 
-        className="bg-gradient-to-br from-green-800 via-green-700 to-green-900 flex items-center justify-center p-4"
-        style={{
-          width: '1600px',
-          height: '720px',
-          minWidth: '1600px',
-          minHeight: '720px',
-          maxWidth: '1600px',
-          maxHeight: '720px',
-          position: 'fixed',
-          top: '0',
-          left: '0',
-          overflow: 'hidden'
-        }}
-      >
+      <div className="min-h-screen bg-gradient-to-br from-green-800 via-green-700 to-green-900 flex items-center justify-center p-4">
         <div className="bg-white/10 backdrop-blur-md rounded-2xl p-8 border border-white/20 text-center max-w-lg w-full">
           <div className={`w-24 h-24 rounded-full mx-auto mb-6 flex items-center justify-center ${isWinner ? 'bg-gradient-to-r from-yellow-400 to-yellow-600' : 'bg-gradient-to-r from-blue-400 to-blue-600'}`}>
             {isWinner ? <Crown className="w-12 h-12 text-white" /> : <Star className="w-12 h-12 text-white" />}
@@ -791,13 +775,7 @@ export default function DominoGameLive({ mode, onBack }: DominoGameLiveProps) {
             </div>
           )}
           
-          <UnityButton 
-            onClick={() => {
-              playButtonClick();
-              onBack();
-            }} 
-            className="w-full bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800"
-          >
+          <UnityButton onClick={onBack} className="w-full bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800">
             <ArrowLeft className="w-5 h-5 mr-2" />
             Kembali ke Menu
           </UnityButton>
@@ -833,12 +811,15 @@ export default function DominoGameLive({ mode, onBack }: DominoGameLiveProps) {
 
   return (
     <div 
-      className={`domino-game-container flex flex-col w-full h-full ${mode === 'casual' ? 'p-2 lg:p-4' : ''}`}
+      className={`w-full h-screen flex flex-col ${mode === 'casual' ? 'p-4' : ''}`}
       style={{
         ...(mode === 'casual' ? getTVScreenStyles() : {}),
-        position: 'fixed',
-        top: '0',
-        left: '0',
+        minWidth: '1600px',
+        minHeight: '720px',
+        maxWidth: '1600px',
+        maxHeight: '720px',
+        width: '1600px',
+        height: '720px',
         overflow: 'hidden'
       }}
     >
@@ -857,16 +838,10 @@ export default function DominoGameLive({ mode, onBack }: DominoGameLiveProps) {
       {/* Game Content Area */}
       <div className={getGameAreaClass()}>
       {/* Header */}
-      <div className="bg-black/20 backdrop-blur-sm border-b border-white/10 p-2 lg:p-4">
+      <div className="bg-black/20 backdrop-blur-sm border-b border-white/10 p-4">
         <div className="flex items-center justify-between max-w-6xl mx-auto">
           <div className="flex items-center space-x-4">
-            <UnityButton 
-              onClick={() => {
-                playButtonClick();
-                onBack();
-              }} 
-              size="sm"
-            >
+            <UnityButton onClick={onBack} size="sm">
               <ArrowLeft className="w-4 h-4" />
             </UnityButton>
             <div className={`flex items-center space-x-2 px-4 py-2 rounded-lg bg-gradient-to-r ${getModeColor(mode)} text-white`}>
@@ -895,128 +870,276 @@ export default function DominoGameLive({ mode, onBack }: DominoGameLiveProps) {
         </div>
       )}
 
-      {/* Game Screen - Responsive Layout */}
+      {/* Game Screen */}
       {gameState.gameStarted && (
-        <div className="flex-1 p-2 w-full flex flex-col lg:flex-row">
-          {/* Main Game Area */}
-          <div className="flex-1 lg:mr-2">
-            {/* Mode Info Banner - Compact */}
-            <div className="bg-gradient-to-r from-green-600/20 to-blue-600/20 rounded-lg p-2 mb-2 border border-green-500/30">
+        <div className="flex-1 p-4 max-w-6xl mx-auto w-full">
+          {/* Game Board Area */}
+          <div className="bg-white/10 backdrop-blur-md rounded-xl p-6 border border-white/20 mb-4">
+            {/* Mode Info Banner with Player Count */}
+            <div className="bg-gradient-to-r from-green-600/20 to-blue-600/20 rounded-lg p-3 mb-4 border border-green-500/30">
               <div className="text-center text-white">
-                <div className="font-bold text-sm">{getModeDisplayName(mode)}</div>
-                <div className="text-xs text-white/90 font-semibold">
-                  👥 {gameState.players.length} pemain • 
-                  {mode === 'casual' && ' 🎯 Entry: Gratis • +100 XP'}
-                  {mode === 'ranked' && ' ⚔️ Entry: Koin • +25 RP'}
-                  {mode === 'tournament' && ' 🏆 Entry: Permata • Badge'}
-                  {mode === 'training' && ' 🎓 Entry: Gratis • +50 XP'}
+                <div className="font-bold text-lg">{getModeDisplayName(mode)}</div>
+                <div className="text-xs text-white/90 font-semibold mb-1">
+                  👥 {gameState.players.length} pemain di meja
+                </div>
+                <div className="text-sm text-white/80">
+                  {mode === 'casual' && '🎯 Farming XP • Entry: Gratis • Menang: +100 XP, +50 Koin'}
+                  {mode === 'ranked' && '⚔️ Kompetitif • Entry: Koin • Menang: +25 RP, +80 XP'}
+                  {mode === 'tournament' && '🏆 Turnamen • Entry: Permata • Hadiah: Badge + Permata'}
+                  {mode === 'training' && '🎓 Latihan • Entry: Gratis • Menang: +50 XP (50% rate)'}
                 </div>
               </div>
             </div>
             
-            {/* Game Board Area */}
-            <div className="bg-white/10 backdrop-blur-md rounded-xl p-2 lg:p-3 border border-white/20 mb-2">
-              {/* Higgs Style Layout - Players Around Table - Mobile Responsive */}
-              <div className="relative bg-black/30 rounded-2xl p-2 lg:p-3 mb-2 lg:mb-3 h-[120px] lg:h-[200px] w-full">
-                {/* Center Table Area - Mobile Responsive */}
-                <div className="absolute inset-2 lg:inset-4 bg-gradient-to-br from-green-800 via-green-700 to-green-900 rounded-full shadow-2xl border-2 lg:border-4 border-amber-600 flex items-center justify-center">
-                  <div className="text-center text-white">
-                    <div className="text-yellow-400 font-bold text-sm lg:text-lg mb-1">DOMINO</div>
-                    <div className="text-xs bg-black/60 px-1 lg:px-2 py-1 rounded-full">
-                      Boneyard: {gameState.boneyardCount}
+            {/* Higgs Style Layout - Players Around Table */}
+            <div className="relative bg-black/30 rounded-2xl p-8 mb-4 min-h-[400px]">
+              {/* Center Table Area */}
+              <div className="absolute inset-8 bg-gradient-to-br from-green-800 via-green-700 to-green-900 rounded-full shadow-2xl border-8 border-amber-600 flex items-center justify-center">
+                <div className="text-center text-white">
+                  <div className="text-yellow-400 font-bold text-xl mb-2">DOMINO</div>
+                  <div className="text-xs bg-black/60 px-3 py-1 rounded-full">
+                    Boneyard: {gameState.boneyardCount}
+                  </div>
+                </div>
+              </div>
+
+              {/* Player Avatars Around Table */}
+              {gameState.players.map((player, index) => {
+                const isCurrentPlayer = player.id === playerData?.id;
+                const avatarImages = ['/images/karakterr.png', '/images/karakterr1.png', '/images/karakterr4.png', '/images/karakterr5.png'];
+                
+                // Position players around the table (like Higgs Domino)
+                const positions = [
+                  { bottom: '20px', left: '50%', transform: 'translateX(-50%)' }, // Bottom (You)
+                  { top: '20px', left: '50%', transform: 'translateX(-50%)' },    // Top
+                  { top: '50%', right: '20px', transform: 'translateY(-50%)' },   // Right
+                  { top: '50%', left: '20px', transform: 'translateY(-50%)' }     // Left
+                ];
+                
+                const position = positions[index] || positions[0];
+                
+                return (
+                  <div 
+                    key={player.id}
+                    className="absolute"
+                    style={position}
+                  >
+                    <div className="flex flex-col items-center">
+                      <div className="relative mb-2">
+                        <img 
+                          src={isCurrentPlayer ? '/images/karakterr.png' : avatarImages[index % avatarImages.length]}
+                          alt={isCurrentPlayer ? "Your Avatar" : player.name}
+                          className={`w-20 h-20 rounded-full object-cover shadow-2xl border-4 ${
+                            isCurrentPlayer ? 'border-yellow-400' : 'border-blue-400'
+                          }`}
+                          style={{ 
+                            objectPosition: 'center 30%',
+                            background: isCurrentPlayer ? 
+                              'linear-gradient(135deg, #fef3c7, #f59e0b)' : 
+                              `linear-gradient(135deg, #dbeafe, ${index % 2 === 0 ? '#3b82f6' : '#8b5cf6'})`
+                          }}
+                          onError={(e) => {
+                            e.currentTarget.src = isCurrentPlayer ? "/images/female-character.png" : "/images/male-character.png";
+                          }}
+                        />
+                        {(isCurrentPlayer ? gameState.isMyTurn : gameState.currentPlayer === player.id) && (
+                          <div className="absolute -top-2 -right-2 w-6 h-6 bg-green-500 rounded-full border-2 border-white animate-pulse flex items-center justify-center">
+                            <span className="text-xs text-white font-bold">!</span>
+                          </div>
+                        )}
+                        <div className={`absolute -bottom-3 left-1/2 transform -translate-x-1/2 text-white text-sm px-3 py-1 rounded-full font-bold shadow-lg ${
+                          isCurrentPlayer ? 'bg-yellow-500 text-black' : 'bg-blue-500'
+                        }`}>
+                          {isCurrentPlayer ? gameState.myHand.length : (gameState.handsCount[player.id] || 7)}
+                        </div>
+                      </div>
+                      <div className="text-white text-center">
+                        <div className={`text-sm font-bold mb-1 ${isCurrentPlayer ? 'text-yellow-300' : 'text-blue-300'}`}>
+                          {isCurrentPlayer ? 'ANDA' : player.name}
+                        </div>
+                        <div className="text-xs">
+                          <span className={
+                            (isCurrentPlayer ? gameState.isMyTurn : gameState.currentPlayer === player.id) ? 
+                            'text-green-300 bg-green-900/70 px-2 py-1 rounded-full border border-green-500' : 
+                            'text-gray-300 bg-gray-800/70 px-2 py-1 rounded-full border border-gray-600'
+                          }>
+                            {(isCurrentPlayer ? gameState.isMyTurn : gameState.currentPlayer === player.id) ? 
+                              '🎯 GILIRAN' : '⏳ TUNGGU'}
+                          </span>
+                        </div>
+                      </div>
                     </div>
                   </div>
-                </div>
-                {/* Player positions will be rendered here */}
-              </div>
-              
-              {/* Board Area - Mobile Responsive */}
-              <div className="higgs-board-container rounded-lg p-1 lg:p-2 min-h-16 lg:min-h-20 relative overflow-x-auto overflow-y-hidden">
-                {gameState.board.length === 0 ? (
-                  <div className="text-white/60 text-center">
-                    <div className="text-sm font-bold mb-1">Papan Kosong</div>
-                    <div className="text-xs">Pemain pertama letakkan kartu</div>
-                  </div>
-                ) : (
-                  <div className="flex flex-row gap-1 items-center justify-center overflow-x-auto pb-1 px-1 lg:px-2" style={{ minWidth: 'max-content' }}>
-                    {gameState.board.map((tile, index) => {
-                      const shouldRotate = index % 2 === 1;
-                      return renderDominoTile(tile, index, '', shouldRotate);
-                    })}
-                  </div>
-                )}
-              </div>
-              
-              {/* Turn Indicator */}
-              <div className="mt-2 text-center">
-                {gameState.isMyTurn ? (
-                  <div className="text-yellow-400 font-bold text-sm">GILIRAN ANDA!</div>
-                ) : (
-                  <div className="text-white/70 text-xs">Menunggu giliran {gameState.currentPlayer?.substring(0, 8)}</div>
-                )}
-              </div>
+                );
+              })}
             </div>
 
-            {/* Player Hand - Mobile Responsive */}
-            <div className="bg-white/10 backdrop-blur-md rounded-xl p-2 lg:p-3 border border-white/20 mb-2">
-              <h3 className="text-white font-bold mb-2 text-sm">Kartu Anda ({gameState.myHand.length})</h3>
-              <div className="flex flex-wrap gap-1 justify-center">
-                {gameState.myHand.map((tile, index) => renderTile(tile, index, gameState.isMyTurn))}
-              </div>
-              
-              {/* Action Buttons - Mobile Responsive */}
-              {gameState.isMyTurn && (
-                <div className="flex flex-wrap gap-1 lg:gap-2 justify-center mt-2 lg:mt-3">
-                  {selectedTile !== null && gameState.board.length > 0 && (
-                    <>
-                      <UnityButton
-                        onClick={() => playTile(selectedTile, 'left')}
-                        size="sm"
-                        className="bg-blue-600 hover:bg-blue-700 text-xs"
-                      >
-                        Kiri
-                      </UnityButton>
-                      <UnityButton
-                        onClick={() => playTile(selectedTile, 'right')}
-                        size="sm"
-                        className="bg-green-600 hover:bg-green-700 text-xs"
-                      >
-                        Kanan
-                      </UnityButton>
-                    </>
-                  )}
-                  {selectedTile !== null && gameState.board.length === 0 && (
-                    <UnityButton
-                      onClick={() => playTile(selectedTile, 'left')}
-                      size="sm"
-                      className="bg-green-600 hover:bg-green-700 text-xs"
-                    >
-                      Letakkan Kartu Pertama
-                    </UnityButton>
-                  )}
-                  <UnityButton
-                    onClick={drawTile}
-                    size="sm"
-                    className="bg-orange-600 hover:bg-orange-700 text-xs"
-                    disabled={gameState.boneyardCount === 0}
-                  >
-                    Ambil Kartu ({gameState.boneyardCount})
-                  </UnityButton>
+            {/* Board - Higgs Domino Style Layout */}
+            <div className="higgs-board-container rounded-lg p-4 min-h-28 relative overflow-x-auto overflow-y-hidden">
+              <style>{`
+                @keyframes higgsTilePlace {
+                  0% { 
+                    transform: translateY(-40px) rotateZ(90deg) scale(1.3);
+                    opacity: 0.4;
+                  }
+                  30% {
+                    transform: translateY(-15px) rotateZ(90deg) scale(1.1);
+                    opacity: 0.7;
+                  }
+                  60% {
+                    transform: translateY(5px) rotateZ(90deg) scale(0.9);
+                    opacity: 0.9;
+                  }
+                  100% { 
+                    transform: translateY(0) rotateZ(90deg) scale(0.8);
+                    opacity: 1;
+                  }
+                }
+                
+                @keyframes higgsSlideIn {
+                  0% { 
+                    transform: translateX(-20px) rotateZ(90deg) scale(0.8);
+                    opacity: 0.6;
+                  }
+                  50% {
+                    transform: translateX(-5px) rotateZ(90deg) scale(0.85);
+                    opacity: 0.8;
+                  }
+                  100% { 
+                    transform: translateX(0) rotateZ(90deg) scale(0.8);
+                    opacity: 1;
+                  }
+                }
+                
+                .domino-tile-placed {
+                  animation: higgsTilePlace 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+                }
+                
+                .domino-tile-slide {
+                  animation: higgsSlideIn 0.5s ease-out;
+                }
+                
+                .higgs-board-container {
+                  background: linear-gradient(135deg, #1a5f3f 0%, #2d8f57 50%, #1a5f3f 100%);
+                  border: 2px solid #4a7c59;
+                  box-shadow: inset 0 2px 10px rgba(0,0,0,0.3);
+                }
+                
+                .higgs-board-container::-webkit-scrollbar {
+                  height: 6px;
+                }
+                
+                .higgs-board-container::-webkit-scrollbar-track {
+                  background: rgba(0,0,0,0.1);
+                  border-radius: 3px;
+                }
+                
+                .higgs-board-container::-webkit-scrollbar-thumb {
+                  background: rgba(255,255,255,0.3);
+                  border-radius: 3px;
+                }
+                
+                .higgs-tile {
+                  filter: drop-shadow(2px 2px 4px rgba(0,0,0,0.3));
+                  transition: all 0.3s ease;
+                }
+                
+                .higgs-tile:hover {
+                  filter: drop-shadow(2px 2px 8px rgba(0,0,0,0.5)) brightness(1.05);
+                }
+              `}</style>
+              {gameState.board.length === 0 ? (
+                <div className="text-white/60 text-center">
+                  <div className="text-lg font-bold mb-2">Papan Kosong</div>
+                  <div>Pemain pertama letakkan kartu</div>
                 </div>
+              ) : (
+                <div className="flex flex-row gap-2 items-center justify-center overflow-x-auto pb-2 px-4" style={{ minWidth: 'max-content' }}>
+                  {gameState.board.map((tile, index) => {
+                    let animationClass = '';
+                    let shouldRotate = false;
+                    
+                    if (index === justPlacedTileIndex) {
+                      animationClass = 'domino-tile-placed';
+                    }
+                    
+                    // Hanya kartu ke-2, ke-4, ke-6 dst yang rotasi (pattern alternatif)
+                    if (index % 2 === 1) {
+                      shouldRotate = true;
+                    }
+                    
+                    return renderDominoTile(tile, index, animationClass, shouldRotate);
+                  })}
+                </div>
+              )}
+            </div>
+
+            {/* Turn Indicator */}
+            <div className="mt-4 text-center">
+              {gameState.isMyTurn ? (
+                <div className="text-yellow-400 font-bold text-lg">GILIRAN ANDA!</div>
+              ) : (
+                <div className="text-white/70">Menunggu giliran {gameState.currentPlayer?.substring(0, 8)}</div>
               )}
             </div>
           </div>
 
-          {/* Right Side - Logs Area - Mobile Responsive */}
-          <div className="w-full lg:w-80 flex flex-col mt-2 lg:mt-0">
-            {/* Game Log */}
-            <div className="bg-white/10 backdrop-blur-md rounded-xl p-2 lg:p-3 border border-white/20 flex-1">
-              <h4 className="text-white font-bold mb-2 text-sm">Log Game</h4>
-              <div className="text-white/70 text-xs space-y-1 max-h-32 lg:max-h-96 overflow-y-auto">
-                {logs.map((log, index) => (
-                  <div key={index} className="font-mono">{log}</div>
-                ))}
+          {/* Player Hand */}
+          <div className="bg-white/10 backdrop-blur-md rounded-xl p-6 border border-white/20 mb-4">
+            <h3 className="text-white font-bold mb-4">Kartu Anda ({gameState.myHand.length})</h3>
+            <div className="flex flex-wrap gap-2 justify-center">
+              {gameState.myHand.map((tile, index) => renderTile(tile, index, gameState.isMyTurn))}
+            </div>
+            
+            {/* Action Buttons */}
+            {gameState.isMyTurn && (
+              <div className="mt-4 flex justify-center space-x-4">
+                {selectedTile !== null && gameState.board.length > 0 && (
+                  <>
+                    <UnityButton
+                      onClick={() => playTile(selectedTile, 'left')}
+                      size="sm"
+                      className="bg-blue-600 hover:bg-blue-700"
+                    >
+                      Letakkan Kiri
+                    </UnityButton>
+                    <UnityButton
+                      onClick={() => playTile(selectedTile, 'right')}
+                      size="sm"
+                      className="bg-blue-600 hover:bg-blue-700"
+                    >
+                      Letakkan Kanan
+                    </UnityButton>
+                  </>
+                )}
+                {selectedTile !== null && gameState.board.length === 0 && (
+                  <UnityButton
+                    onClick={() => playTile(selectedTile, 'left')}
+                    size="sm"
+                    className="bg-green-600 hover:bg-green-700"
+                  >
+                    Letakkan Kartu Pertama
+                  </UnityButton>
+                )}
+                <UnityButton
+                  onClick={drawTile}
+                  size="sm"
+                  className="bg-orange-600 hover:bg-orange-700"
+                  disabled={gameState.boneyardCount === 0}
+                >
+                  Ambil Kartu ({gameState.boneyardCount})
+                </UnityButton>
               </div>
+            )}
+          </div>
+
+          {/* Game Log */}
+          <div className="bg-white/10 backdrop-blur-md rounded-xl p-4 border border-white/20">
+            <h4 className="text-white font-bold mb-2">Log Game</h4>
+            <div className="text-white/70 text-sm space-y-1 max-h-32 overflow-y-auto">
+              {logs.map((log, index) => (
+                <div key={index}>{log}</div>
+              ))}
             </div>
           </div>
         </div>

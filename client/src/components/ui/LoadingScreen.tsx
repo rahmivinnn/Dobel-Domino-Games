@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import UnityButton from './UnityButton';
 import SpinWheelModal from './SpinWheelModal';
-// import BatikDominoWithDots from '../domino/BatikDominoWithDots'; // Component not found
+import BatikDominoWithDots from '../domino/BatikDominoWithDots';
 import { usePlayerData } from '../../lib/stores/usePlayerData';
 
 interface LoadingScreenProps {
