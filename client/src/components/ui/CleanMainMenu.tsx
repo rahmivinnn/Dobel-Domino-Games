@@ -142,15 +142,15 @@ export default function CleanMainMenu() {
             {/* TV Outer Frame - Compact */}
             <div className="bg-gradient-to-br from-gray-800 via-gray-900 to-black rounded-xl p-2 shadow-xl border-2 border-gray-700">
               {/* TV Screen - Smaller */}
-              <div className="bg-black rounded-lg p-1 shadow-inner border border-gray-600">
-                {/* TV Content - DOMINO SANTAI Display */}
+              <div className="bg-black rounded-lg p-1 shadow-inner border border-gray-600" style={{ width: '242px', height: '162px' }}>
+                {/* TV Content - DOMINO SANTAI Display - Bigger Size */}
                 <img 
                   src="/images/domino-santai-tv.png"
                   alt="Domino Santai TV Display"
                   className="w-full h-full object-cover rounded"
                   style={{ 
-                    width: '180px', 
-                    height: '120px',
+                    width: '240px', 
+                    height: '160px',
                     objectFit: 'cover',
                     objectPosition: 'center'
                   }}

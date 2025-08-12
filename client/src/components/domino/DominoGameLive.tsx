@@ -901,29 +901,132 @@ export default function DominoGameLive({ mode, onBack }: DominoGameLiveProps) {
         </div>
       )}
 
-      {/* Game Screen */}
+      {/* Game Screen - Optimized for 1600x720 */}
       {gameState.gameStarted && (
-        <div className="flex-1 p-4 max-w-6xl mx-auto w-full">
-          {/* Game Board Area */}
-          <div className="bg-white/10 backdrop-blur-md rounded-xl p-6 border border-white/20 mb-4">
-            {/* Mode Info Banner with Player Count */}
-            <div className="bg-gradient-to-r from-green-600/20 to-blue-600/20 rounded-lg p-3 mb-4 border border-green-500/30">
+        <div className="flex-1 p-2 w-full flex">
+          {/* Main Game Area - Left Side */}
+          <div className="flex-1 mr-2">
+            {/* Mode Info Banner - Compact */}
+            <div className="bg-gradient-to-r from-green-600/20 to-blue-600/20 rounded-lg p-2 mb-2 border border-green-500/30">
               <div className="text-center text-white">
-                <div className="font-bold text-lg">{getModeDisplayName(mode)}</div>
-                <div className="text-xs text-white/90 font-semibold mb-1">
-                  👥 {gameState.players.length} pemain di meja
-                </div>
-                <div className="text-sm text-white/80">
-                  {mode === 'casual' && '🎯 Farming XP • Entry: Gratis • Menang: +100 XP, +50 Koin'}
-                  {mode === 'ranked' && '⚔️ Kompetitif • Entry: Koin • Menang: +25 RP, +80 XP'}
-                  {mode === 'tournament' && '🏆 Turnamen • Entry: Permata • Hadiah: Badge + Permata'}
-                  {mode === 'training' && '🎓 Latihan • Entry: Gratis • Menang: +50 XP (50% rate)'}
+                <div className="font-bold text-sm">{getModeDisplayName(mode)}</div>
+                <div className="text-xs text-white/90 font-semibold">
+                  👥 {gameState.players.length} pemain • 
+                  {mode === 'casual' && ' 🎯 Entry: Gratis • +100 XP'}
+                  {mode === 'ranked' && ' ⚔️ Entry: Koin • +25 RP'}
+                  {mode === 'tournament' && ' 🏆 Entry: Permata • Badge'}
+                  {mode === 'training' && ' 🎓 Entry: Gratis • +50 XP'}
                 </div>
               </div>
             </div>
             
-            {/* Higgs Style Layout - Players Around Table - Fit 1600x720 */}
-            <div className="relative bg-black/30 rounded-2xl p-4 mb-4 h-[300px] w-full">
+            {/* Game Board Area */}
+            <div className="bg-white/10 backdrop-blur-md rounded-xl p-3 border border-white/20 mb-2">
+              {/* Higgs Style Layout - Players Around Table - Compact for 1600x720 */}
+              <div className="relative bg-black/30 rounded-2xl p-3 mb-3 h-[200px] w-full">
+                {/* Center Table Area - Compact */}
+                <div className="absolute inset-4 bg-gradient-to-br from-green-800 via-green-700 to-green-900 rounded-full shadow-2xl border-4 border-amber-600 flex items-center justify-center">
+                  <div className="text-center text-white">
+                    <div className="text-yellow-400 font-bold text-lg mb-1">DOMINO</div>
+                    <div className="text-xs bg-black/60 px-2 py-1 rounded-full">
+                      Boneyard: {gameState.boneyardCount}
+                    </div>
+                  </div>
+                </div>
+                {/* Player positions will be rendered here */}
+              </div>
+              
+              {/* Board Area - Compact */}
+              <div className="higgs-board-container rounded-lg p-2 min-h-20 relative overflow-x-auto overflow-y-hidden">
+                {gameState.board.length === 0 ? (
+                  <div className="text-white/60 text-center">
+                    <div className="text-sm font-bold mb-1">Papan Kosong</div>
+                    <div className="text-xs">Pemain pertama letakkan kartu</div>
+                  </div>
+                ) : (
+                  <div className="flex flex-row gap-1 items-center justify-center overflow-x-auto pb-1 px-2" style={{ minWidth: 'max-content' }}>
+                    {gameState.board.map((tile, index) => {
+                      const shouldRotate = index % 2 === 1;
+                      return renderDominoTile(tile, index, '', shouldRotate);
+                    })}
+                  </div>
+                )}
+              </div>
+              
+              {/* Turn Indicator */}
+              <div className="mt-2 text-center">
+                {gameState.isMyTurn ? (
+                  <div className="text-yellow-400 font-bold text-sm">GILIRAN ANDA!</div>
+                ) : (
+                  <div className="text-white/70 text-xs">Menunggu giliran {gameState.currentPlayer?.substring(0, 8)}</div>
+                )}
+              </div>
+            </div>
+
+            {/* Player Hand - Compact */}
+            <div className="bg-white/10 backdrop-blur-md rounded-xl p-3 border border-white/20 mb-2">
+              <h3 className="text-white font-bold mb-2 text-sm">Kartu Anda ({gameState.myHand.length})</h3>
+              <div className="flex flex-wrap gap-1 justify-center">
+                {gameState.myHand.map((tile, index) => renderTile(tile, index, gameState.isMyTurn))}
+              </div>
+              
+              {/* Action Buttons - Compact */}
+              {gameState.isMyTurn && (
+                <div className="flex flex-wrap gap-2 justify-center mt-3">
+                  {selectedTile !== null && gameState.board.length > 0 && (
+                    <>
+                      <UnityButton
+                        onClick={() => playTile(selectedTile, 'left')}
+                        size="sm"
+                        className="bg-blue-600 hover:bg-blue-700 text-xs"
+                      >
+                        Kiri
+                      </UnityButton>
+                      <UnityButton
+                        onClick={() => playTile(selectedTile, 'right')}
+                        size="sm"
+                        className="bg-green-600 hover:bg-green-700 text-xs"
+                      >
+                        Kanan
+                      </UnityButton>
+                    </>
+                  )}
+                  {selectedTile !== null && gameState.board.length === 0 && (
+                    <UnityButton
+                      onClick={() => playTile(selectedTile, 'left')}
+                      size="sm"
+                      className="bg-green-600 hover:bg-green-700 text-xs"
+                    >
+                      Letakkan Kartu Pertama
+                    </UnityButton>
+                  )}
+                  <UnityButton
+                    onClick={drawTile}
+                    size="sm"
+                    className="bg-orange-600 hover:bg-orange-700 text-xs"
+                    disabled={gameState.boneyardCount === 0}
+                  >
+                    Ambil Kartu ({gameState.boneyardCount})
+                  </UnityButton>
+                </div>
+              )}
+            </div>
+          </div>
+
+          {/* Right Side - Logs Area for 1600x720 */}
+          <div className="w-80 flex flex-col">
+            {/* Game Log */}
+            <div className="bg-white/10 backdrop-blur-md rounded-xl p-3 border border-white/20 flex-1">
+              <h4 className="text-white font-bold mb-2 text-sm">Log Game</h4>
+              <div className="text-white/70 text-xs space-y-1 max-h-96 overflow-y-auto">
+                {logs.map((log, index) => (
+                  <div key={index} className="font-mono">{log}</div>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
               {/* Center Table Area - Compact */}
               <div className="absolute inset-4 bg-gradient-to-br from-green-800 via-green-700 to-green-900 rounded-full shadow-2xl border-4 border-amber-600 flex items-center justify-center">
                 <div className="text-center text-white">
@@ -1104,73 +1207,17 @@ export default function DominoGameLive({ mode, onBack }: DominoGameLiveProps) {
                 </div>
               )}
             </div>
-
-            {/* Turn Indicator */}
-            <div className="mt-4 text-center">
-              {gameState.isMyTurn ? (
-                <div className="text-yellow-400 font-bold text-lg">GILIRAN ANDA!</div>
-              ) : (
-                <div className="text-white/70">Menunggu giliran {gameState.currentPlayer?.substring(0, 8)}</div>
-              )}
-            </div>
           </div>
 
-          {/* Player Hand */}
-          <div className="bg-white/10 backdrop-blur-md rounded-xl p-6 border border-white/20 mb-4">
-            <h3 className="text-white font-bold mb-4">Kartu Anda ({gameState.myHand.length})</h3>
-            <div className="flex flex-wrap gap-2 justify-center">
-              {gameState.myHand.map((tile, index) => renderTile(tile, index, gameState.isMyTurn))}
-            </div>
-            
-            {/* Action Buttons */}
-            {gameState.isMyTurn && (
-              <div className="mt-4 flex justify-center space-x-4">
-                {selectedTile !== null && gameState.board.length > 0 && (
-                  <>
-                    <UnityButton
-                      onClick={() => playTile(selectedTile, 'left')}
-                      size="sm"
-                      className="bg-blue-600 hover:bg-blue-700"
-                    >
-                      Letakkan Kiri
-                    </UnityButton>
-                    <UnityButton
-                      onClick={() => playTile(selectedTile, 'right')}
-                      size="sm"
-                      className="bg-blue-600 hover:bg-blue-700"
-                    >
-                      Letakkan Kanan
-                    </UnityButton>
-                  </>
-                )}
-                {selectedTile !== null && gameState.board.length === 0 && (
-                  <UnityButton
-                    onClick={() => playTile(selectedTile, 'left')}
-                    size="sm"
-                    className="bg-green-600 hover:bg-green-700"
-                  >
-                    Letakkan Kartu Pertama
-                  </UnityButton>
-                )}
-                <UnityButton
-                  onClick={drawTile}
-                  size="sm"
-                  className="bg-orange-600 hover:bg-orange-700"
-                  disabled={gameState.boneyardCount === 0}
-                >
-                  Ambil Kartu ({gameState.boneyardCount})
-                </UnityButton>
+          {/* Right Side - Logs Area for 1600x720 */}
+          <div className="w-80 flex flex-col">
+            <div className="bg-white/10 backdrop-blur-md rounded-xl p-3 border border-white/20 flex-1">
+              <h4 className="text-white font-bold mb-2 text-sm">Log Game</h4>
+              <div className="text-white/70 text-xs space-y-1 max-h-96 overflow-y-auto">
+                {logs.map((log, index) => (
+                  <div key={index} className="font-mono">{log}</div>
+                ))}
               </div>
-            )}
-          </div>
-
-          {/* Game Log */}
-          <div className="bg-white/10 backdrop-blur-md rounded-xl p-4 border border-white/20">
-            <h4 className="text-white font-bold mb-2">Log Game</h4>
-            <div className="text-white/70 text-sm space-y-1 max-h-32 overflow-y-auto">
-              {logs.map((log, index) => (
-                <div key={index}>{log}</div>
-              ))}
             </div>
           </div>
         </div>
