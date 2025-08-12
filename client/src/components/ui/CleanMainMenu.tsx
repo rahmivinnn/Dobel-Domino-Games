@@ -1,6 +1,6 @@
 import { useState } from "react";
 import UnityButton from "../ui/UnityButton";
-import { Play, Trophy, Gift, Settings, Star, Coins, Gem, Users, Clock, Zap } from "lucide-react";
+import { Play, Trophy, Gift, Settings, Star, Coins, Gem, Users, Clock, Zap, X } from "lucide-react";
 import { usePlayerData } from "../../lib/stores/usePlayerData";
 import PlayerProfile from "./PlayerProfile";
 import DominoGameLive from "../domino/DominoGameLive";
@@ -9,14 +9,78 @@ export default function CleanMainMenu() {
   const { profile } = usePlayerData();
   const [showProfile, setShowProfile] = useState(false);
   const [currentGameMode, setCurrentGameMode] = useState<string | null>(null);
+  const [showModePopup, setShowModePopup] = useState<string | null>(null);
 
   const handleGameMode = (mode: 'casual' | 'ranked' | 'tournament' | 'training') => {
     console.log(`Starting ${mode} mode...`);
+    setShowModePopup(mode);
+  };
+
+  const handleStartGame = (mode: 'casual' | 'ranked' | 'tournament' | 'training') => {
+    setShowModePopup(null);
     setCurrentGameMode(mode);
   };
 
   const handleBackToMenu = () => {
     setCurrentGameMode(null);
+  };
+
+  const getModeInfo = (mode: string) => {
+    const modeData = {
+      casual: {
+        title: "Casual/XP Mode",
+        character: "/images/character-wave.png",
+        description: "Mode santai untuk farming XP tanpa risiko rank!",
+        details: [
+          "• Entry: Gratis",
+          "• Reward: +100 XP (Menang)",
+          "• Tidak ada risiko rank turun",
+          "• Perfect untuk pemula"
+        ],
+        buttonText: "Mulai Bermain Santai",
+        bgColor: "from-green-600 to-green-800"
+      },
+      tournament: {
+        title: "Tournament Mode",
+        character: "/images/character-ready.png", 
+        description: "Kompetisi bracket dengan hadiah eksklusif!",
+        details: [
+          "• Entry: Koin/Permata",
+          "• Format: Bracket 8-64 pemain",
+          "• Hadiah: Permata + Badge eksklusif",
+          "• Ranking global"
+        ],
+        buttonText: "Join Tournament",
+        bgColor: "from-purple-600 to-purple-800"
+      },
+      ranked: {
+        title: "Ranked/Kompetitif",
+        character: "/images/character-thinking.png",
+        description: "Pertandingan serius dengan MMR dan season ranking!",
+        details: [
+          "• Entry: Koin",
+          "• Reward: ±25 Rank Points + XP",
+          "• Matchmaking berdasarkan MMR",
+          "• Season reset setiap 30 hari"
+        ],
+        buttonText: "Mulai Ranked Match",
+        bgColor: "from-red-600 to-red-800"
+      },
+      training: {
+        title: "Training/Practice",
+        character: "/images/character-normal.png",
+        description: "Latihan melawan AI atau private room!",
+        details: [
+          "• Entry: Gratis",
+          "• Mode: 1 vs AI atau Private Room", 
+          "• Reward: 50% XP dari casual mode",
+          "• Perfect untuk belajar strategi"
+        ],
+        buttonText: "Mulai Training",
+        bgColor: "from-blue-600 to-blue-800"
+      }
+    };
+    return modeData[mode as keyof typeof modeData];
   };
 
   // Show game component if mode is selected
@@ -292,10 +356,74 @@ export default function CleanMainMenu() {
         
       </div>
 
-      {/* Spin Wheel Modal */}
+      {/* Mode Selection Popup */}
+      {showModePopup && (
+        <div className="fixed inset-0 bg-black/60 flex items-center justify-center z-50 p-4">
+          <div className={`bg-gradient-to-br ${getModeInfo(showModePopup).bgColor} rounded-2xl p-8 max-w-md w-full mx-4 shadow-2xl border-2 border-white/20`}>
+            {/* Close Button */}
+            <div className="flex justify-end mb-4">
+              <button 
+                onClick={() => setShowModePopup(null)}
+                className="bg-white/20 hover:bg-white/30 rounded-full p-2 transition-colors"
+              >
+                <X className="w-5 h-5 text-white" />
+              </button>
+            </div>
 
+            {/* Character Image */}
+            <div className="flex justify-center mb-6">
+              <img 
+                src={getModeInfo(showModePopup).character}
+                alt="Character"
+                className="w-32 h-40 object-contain drop-shadow-2xl"
+              />
+            </div>
 
+            {/* Mode Info */}
+            <div className="text-center mb-6">
+              <h2 className="text-2xl font-bold text-white mb-3">
+                {getModeInfo(showModePopup).title}
+              </h2>
+              <p className="text-white/90 text-base mb-4">
+                {getModeInfo(showModePopup).description}
+              </p>
+            </div>
 
+            {/* Mode Details */}
+            <div className="bg-black/30 rounded-lg p-4 mb-6">
+              {getModeInfo(showModePopup).details.map((detail, index) => (
+                <p key={index} className="text-white/80 text-sm mb-2">
+                  {detail}
+                </p>
+              ))}
+            </div>
+
+            {/* Action Buttons */}
+            <div className="flex gap-3">
+              <button
+                onClick={() => setShowModePopup(null)}
+                className="flex-1 bg-white/20 hover:bg-white/30 text-white py-3 px-6 rounded-lg font-semibold transition-colors"
+              >
+                Batal
+              </button>
+              <button
+                onClick={() => handleStartGame(showModePopup as 'casual' | 'ranked' | 'tournament' | 'training')}
+                className="flex-1 bg-white text-black hover:bg-white/90 py-3 px-6 rounded-lg font-bold transition-colors shadow-lg"
+              >
+                {getModeInfo(showModePopup).buttonText}
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Show profile overlay */}
+      {showProfile && (
+        <PlayerProfile 
+          isOpen={showProfile} 
+          onClose={() => setShowProfile(false)}
+        />
+      )}
     </div>
   );
 }
