@@ -608,29 +608,15 @@ export default function DominoGameLive({ mode, onBack }: DominoGameLiveProps) {
         const randomTile = availableTiles[Math.floor(Math.random() * availableTiles.length)];
         const newHand = [...gameState.myHand, randomTile];
         const newBoneyardCount = Math.max(0, gameState.boneyardCount - 1);
-        const newBoard = [...gameState.board, randomTile];
-        const newTileIndex = newBoard.length - 1;
-        
-        // Trigger animation for placed tile
-        setJustPlacedTileIndex(newTileIndex);
-        setAnimatingTiles(prev => new Set(prev).add(newTileIndex));
-        
-        // Clear animation after it completes
-        setTimeout(() => {
-          setJustPlacedTileIndex(null);
-          setAnimatingTiles(prev => {
-            const newSet = new Set(prev);
-            newSet.delete(newTileIndex);
-            return newSet;
-          });
-        }, 600);
         
         setGameState(prev => ({
           ...prev,
           myHand: newHand,
-          board: newBoard,
           boneyardCount: newBoneyardCount,
-          handsCount: { [playerData.id]: newHand.length },
+          handsCount: { 
+            ...prev.handsCount,
+            [playerData.id]: newHand.length 
+          },
         }));
         
         addLog(`✅ Kartu ${randomTile[0]}-${randomTile[1]} diambil dari boneyard`);
@@ -721,31 +707,33 @@ export default function DominoGameLive({ mode, onBack }: DominoGameLiveProps) {
             const randomTile = availableTiles[Math.floor(Math.random() * availableTiles.length)];
             const side = Math.random() < 0.5 ? 'kiri' : 'kanan';
             
-            // Show card transition animation
-            setCardTransitions(prev => ({ ...prev, [randomAI.id]: { show: true, tileData: randomTile } }));
-            
             setTimeout(() => {
-              // Phase 5: Execute move
+              // Phase 5: Execute move - menggunakan kartu yang sama
               addLog(`💥 ${randomAI.name} played ${randomTile[0]}-${randomTile[1]} combo!`);
               setPlayerGestures(prev => ({ ...prev, [randomAI.id]: 'placing-card' }));
               setRecentPlayerActions(prev => ({ ...prev, [randomAI.id]: 'placing' }));
               
-              // Add tile to board with enhanced animation
-              const newBoard = [...gameState.board, randomTile];
-              const newTileIndex = newBoard.length - 1;
+              // Show card transition animation dengan kartu yang benar
+              setCardTransitions(prev => ({ ...prev, [randomAI.id]: { show: true, tileData: randomTile } }));
               
-              setJustPlacedTileIndex(newTileIndex);
-              setAnimatingTiles(prev => new Set(prev).add(newTileIndex));
-              
-              setGameState(prev => ({
-                ...prev,
-                board: newBoard,
-                handsCount: {
-                  ...prev.handsCount,
-                  [randomAI.id]: Math.max(1, (prev.handsCount[randomAI.id] || 7) - 1)
-                },
-                currentPlayer: null // Reset current player after move
-              }));
+              // Add EXACT same tile to board with enhanced animation
+              setGameState(prev => {
+                const newBoard = [...prev.board, randomTile];
+                const newTileIndex = newBoard.length - 1;
+                
+                setJustPlacedTileIndex(newTileIndex);
+                setAnimatingTiles(prevTiles => new Set(prevTiles).add(newTileIndex));
+                
+                return {
+                  ...prev,
+                  board: newBoard,
+                  handsCount: {
+                    ...prev.handsCount,
+                    [randomAI.id]: Math.max(1, (prev.handsCount[randomAI.id] || 7) - 1)
+                  },
+                  currentPlayer: null // Reset current player after move
+                };
+              });
               
               // Move successful
               setTimeout(() => {
