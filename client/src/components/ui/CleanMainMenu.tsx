@@ -171,7 +171,11 @@ export default function CleanMainMenu() {
               {/* Wooden Table Base - Ultra Compact */}
               <div className="bg-gradient-to-br from-amber-700 to-amber-900 rounded-lg lg:rounded-2xl p-1 lg:p-4 border lg:border-4 shadow-2xl" style={{ borderColor: '#8B4513' }}>
                 <div className="text-center mb-1 lg:mb-3">
-                  <h3 className="text-amber-100 font-bold text-xs lg:text-base mb-0 lg:mb-2 drop-shadow-lg">Live</h3>
+                  <img 
+                    src="/images/domino-santai-logo.png" 
+                    alt="DOMINO SANTAI" 
+                    className="w-12 h-8 lg:w-20 lg:h-12 object-contain drop-shadow-lg"
+                  />
                 </div>
                 
                 {/* Green Felt Table - Ultra Compact */}
