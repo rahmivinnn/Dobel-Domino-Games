@@ -247,11 +247,64 @@ export default function DominoGameLive({ mode, onBack }: DominoGameLiveProps) {
     setLoading(true);
     addLog('Menghubungkan ke server...');
     
-    // Always use offline mode for now since API is unreliable
+    // Start game immediately with demo data to show full interface
     setTimeout(() => {
-      addLog('Server tidak tersedia, menggunakan mode offline');
-      startOfflineGame();
-    }, 1000);
+      addLog('Memulai permainan demo...');
+      
+      // Create demo game state with visible cards and board
+      const mockHand: Tile[] = [
+        { 0: 6, 1: 6 }, // d16 - highest double
+        { 0: 5, 1: 6 }, // d15
+        { 0: 4, 1: 6 }, // d14  
+        { 0: 3, 1: 6 }, // d13
+        { 0: 2, 1: 6 }, // d12
+        { 0: 1, 1: 6 }, // d11
+        { 0: 0, 1: 6 }  // d10
+      ];
+
+      const demoBoard: Tile[] = [
+        { 0: 1, 1: 1 }, // d1 starting tile
+        { 0: 1, 1: 2 }, // d2 connected
+        { 0: 2, 1: 3 }  // d3 connected
+      ];
+
+      setPlayerData({
+        id: '123',
+        name: 'Anda',
+        level: 15,
+        rankTier: 'Gold III'
+      });
+
+      setGameState(prev => ({
+        ...prev,
+        roomId: 'demo-room',
+        players: [
+          { id: '123', name: 'Anda' },
+          { id: 'bot1', name: 'Anna' },
+          { id: 'bot2', name: 'Budi' },
+          { id: 'bot3', name: 'Citra' }
+        ],
+        myHand: mockHand,
+        board: demoBoard,
+        currentPlayer: '123',
+        gameStarted: true,
+        inQueue: false,
+        isMyTurn: true,
+        handsCount: {
+          '123': mockHand.length,
+          'bot1': 6,
+          'bot2': 5, 
+          'bot3': 6
+        },
+        boneyardCount: 8
+      }));
+
+      addLog(`🎮 ${getModeDisplayName(mode)} dimulai!`);
+      addLog('🃏 Anda mendapat 7 kartu domino batik Indonesia');
+      addLog('📋 Board: Bot Anna → d1, Bot Budi → d2, Bot Citra → d3');
+      addLog('🎯 Giliran Anda! Pilih kartu dan letakkan di kiri/kanan');
+      setLoading(false);
+    }, 800);
     return;
     
     try {
