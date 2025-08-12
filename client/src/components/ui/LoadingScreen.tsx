@@ -240,15 +240,25 @@ export default function LoadingScreen({ onComplete }: LoadingScreenProps) {
                 transition={{ duration: 0.5 }}
               >
                 <motion.h1 
-                  className="text-2xl lg:text-4xl font-bold text-white mb-2 drop-shadow-lg"
-                  animate={{ 
-                    textShadow: [
-                      '0 4px 8px rgba(0,0,0,0.7)',
-                      '0 6px 12px rgba(0,0,0,0.8)',
-                      '0 4px 8px rgba(0,0,0,0.7)'
-                    ]
+                  className="text-2xl lg:text-4xl font-black mb-2"
+                  style={{
+                    fontFamily: 'Impact, Arial Black, sans-serif',
+                    background: 'linear-gradient(45deg, #FFD700 0%, #FFA500 25%, #FF6B35 50%, #D2691E 75%, #8B4513 100%)',
+                    WebkitBackgroundClip: 'text',
+                    WebkitTextFillColor: 'transparent',
+                    backgroundClip: 'text',
+                    filter: 'drop-shadow(0 0 10px rgba(255, 215, 0, 0.8)) drop-shadow(0 4px 8px rgba(0,0,0,0.5))',
+                    textShadow: '2px 2px 4px rgba(139, 69, 19, 0.8)'
                   }}
-                  transition={{ duration: 2, repeat: Infinity }}
+                  animate={{ 
+                    filter: [
+                      'drop-shadow(0 0 10px rgba(255, 215, 0, 0.8)) drop-shadow(0 4px 8px rgba(0,0,0,0.5))',
+                      'drop-shadow(0 0 20px rgba(255, 165, 0, 1)) drop-shadow(0 6px 12px rgba(0,0,0,0.7))',
+                      'drop-shadow(0 0 10px rgba(255, 215, 0, 0.8)) drop-shadow(0 4px 8px rgba(0,0,0,0.5))'
+                    ],
+                    scale: [1, 1.05, 1]
+                  }}
+                  transition={{ duration: 2.5, repeat: Infinity, ease: "easeInOut" }}
                 >
                   DOBEL DOMINO
                 </motion.h1>
