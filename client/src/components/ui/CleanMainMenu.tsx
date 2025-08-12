@@ -188,13 +188,41 @@ export default function CleanMainMenu() {
         </div>
       </div>
 
-      {/* Main Content Area - Landscape Mobile Optimized */}
+      {/* Main Content Area - TV di Kiri, Menu di Kanan */}
       <div className="absolute inset-0 pt-12 lg:pt-24 pb-2 lg:pb-4 flex">
-        {/* Left Side - Hidden on mobile to save space */}
-        <div className="hidden lg:block w-20 lg:w-64"></div>
+        {/* Left Side - TV Domino Santai */}
+        <div className="w-1/3 flex items-center justify-center pl-4">
+          {/* TV Frame */}
+          <div className="relative opacity-90">
+            {/* TV Outer Frame */}
+            <div className="bg-gradient-to-br from-gray-800 via-gray-900 to-black rounded-2xl p-3 shadow-2xl border-4 border-gray-700">
+              {/* TV Screen */}
+              <div className="bg-black rounded-xl p-2 shadow-inner border-2 border-gray-600">
+                {/* TV Content - Domino Santai Display */}
+                <img 
+                  src="/images/domino-tv-display.png"
+                  alt="Domino Santai TV"
+                  className="w-full h-auto rounded-lg shadow-lg"
+                  style={{ 
+                    maxWidth: '350px',
+                    filter: 'brightness(0.95) contrast(1.1)'
+                  }}
+                />
+              </div>
+              
+              {/* TV Stand */}
+              <div className="flex justify-center mt-2">
+                <div className="w-10 h-4 bg-gradient-to-b from-gray-700 to-gray-900 rounded-b-lg border-2 border-gray-600"></div>
+              </div>
+            </div>
+            
+            {/* TV Reflection Effect */}
+            <div className="absolute inset-0 bg-gradient-to-br from-white/5 via-transparent to-transparent rounded-2xl pointer-events-none"></div>
+          </div>
+        </div>
         
-        {/* Center - Game Mode Cards */}
-        <div className="flex-1 flex items-center justify-center px-2 lg:px-8">
+        {/* Right Side - Game Mode Cards */}
+        <div className="w-2/3 flex items-center justify-center px-2 lg:px-8">
           <div className="w-full max-w-4xl">
             {/* Game Modes Grid - Compact for Landscape Mobile */}
             <div className="grid grid-cols-4 gap-1 lg:gap-6 mb-2 lg:mb-6">
@@ -287,9 +315,6 @@ export default function CleanMainMenu() {
             </div>
           </div>
         </div>
-        
-        {/* Right Side - Hidden on mobile to save space */}
-        <div className="hidden lg:block w-20 lg:w-64"></div>
       </div>
 
       {/* Game-Style Mode Selection Popup - Fit 1600x720 */}
