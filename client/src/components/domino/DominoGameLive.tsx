@@ -119,18 +119,58 @@ export default function DominoGameLive({ mode, onBack }: DominoGameLiveProps) {
   const startOfflineGame = () => {
     addLog('Mode Offline: Membuat permainan lokal...');
     
+    // Generate AI players based on mode (2-4 pemain per meja)
+    let totalPlayers = 2; // default 2 players
+    let aiPlayers: Player[] = [];
+    
+    switch (mode) {
+      case 'casual':
+        // 2-4 pemain per meja (random matchmaking)
+        totalPlayers = Math.floor(Math.random() * 3) + 2; // 2-4 players
+        aiPlayers = Array.from({length: totalPlayers - 1}, (_, i) => ({
+          id: `casual_ai_${i+1}`,
+          name: `Player ${i+2}`
+        }));
+        break;
+        
+      case 'ranked':
+        // 2-4 pemain per meja berdasarkan MMR
+        totalPlayers = Math.floor(Math.random() * 3) + 2; // 2-4 players
+        aiPlayers = Array.from({length: totalPlayers - 1}, (_, i) => ({
+          id: `ranked_ai_${i+1}`,
+          name: `Rank${Math.floor(Math.random() * 2000) + 500}`
+        }));
+        break;
+        
+      case 'tournament':
+        // Tournament bracket (4 players per table)
+        totalPlayers = 4;
+        aiPlayers = [
+          { id: 'tournament_1', name: 'Semifinalis A' },
+          { id: 'tournament_2', name: 'Semifinalis B' },  
+          { id: 'tournament_3', name: 'Semifinalis C' }
+        ];
+        break;
+        
+      case 'training':
+        // 1 vs AI training
+        totalPlayers = 2;
+        aiPlayers = [{ id: 'training_ai', name: 'Training Bot' }];
+        break;
+    }
+    
     // Get detailed mode description
     const getModeDescription = (mode: string) => {
       switch (mode) {
         case 'casual': 
-          return 'Farming XP tanpa risiko rank • Entry: Gratis • Reward: +100 XP (menang) / +30 XP (kalah)';
+          return `${totalPlayers} pemain • Farming XP tanpa risiko rank • Entry: Gratis • Reward: +100 XP (menang) / +30 XP (kalah)`;
         case 'ranked':
-          return 'Kompetitif dengan MMR • Entry: Koin • Reward: ±25 Rank Points + XP • Season Reset 30 hari';
+          return `${totalPlayers} pemain • Kompetitif dengan MMR • Entry: Koin • Reward: ±25 Rank Points + XP • Season Reset 30 hari`;
         case 'tournament':
-          return 'Bracket elimination • Entry: Koin/Permata • Reward: Permata + Badge eksklusif';
+          return `${totalPlayers} pemain • Bracket elimination • Entry: Koin/Permata • Reward: Permata + Badge eksklusif`;
         case 'training':
-          return 'Latihan dengan AI/private room • Entry: Gratis • Reward: 50% XP casual mode';
-        default: return 'Mode permainan domino';
+          return `${totalPlayers} pemain • Latihan dengan AI/private room • Entry: Gratis • Reward: 50% XP casual mode`;
+        default: return `${totalPlayers} pemain • Mode permainan domino`;
       }
     };
     
@@ -173,18 +213,25 @@ export default function DominoGameLive({ mode, onBack }: DominoGameLiveProps) {
       addLog('🎲 Tidak ada double, pemain lain yang main pertama');
     }
     
+    // Create hands count for all players
+    const allPlayersData = [{ id: offlinePlayer.id, name: offlinePlayer.name }, ...aiPlayers];
+    const handsCount: Record<string, number> = {};
+    allPlayersData.forEach(player => {
+      handsCount[player.id] = 7; // Each player gets 7 tiles
+    });
+
     setGameState(prev => ({
       ...prev,
       roomId: 'offline-room',
-      players: [{ id: offlinePlayer.id, name: offlinePlayer.name }],
+      players: allPlayersData,
       myHand: mockHand,
       board: [],
       currentPlayer: offlinePlayer.id,
       gameStarted: true,
       inQueue: false,
       isMyTurn: true,
-      handsCount: { [offlinePlayer.id]: mockHand.length },
-      boneyardCount: 21,
+      handsCount: handsCount,
+      boneyardCount: 28 - (totalPlayers * 7), // Remaining tiles in boneyard
     }));
     
     addLog(`🎮 ${getModeDisplayName(mode)} dimulai (Mode Offline)`);
@@ -737,8 +784,50 @@ export default function DominoGameLive({ mode, onBack }: DominoGameLiveProps) {
     );
   }
 
+  // TV Screen effect for casual mode
+  const getTVScreenStyles = () => {
+    if (mode === 'casual') {
+      return {
+        background: 'linear-gradient(to bottom, #1a1a1a 0%, #2a2a2a 100%)',
+        boxShadow: `
+          inset 0 0 50px rgba(0,0,0,0.8),
+          0 0 0 8px #333,
+          0 0 0 12px #1a1a1a,
+          0 0 20px rgba(0,0,0,0.9)
+        `,
+        border: '4px solid #444',
+        borderRadius: '15px'
+      };
+    }
+    return {};
+  };
+
+  const getGameAreaClass = () => {
+    if (mode === 'casual') {
+      return 'bg-gradient-to-br from-green-700 via-green-800 to-green-900 rounded-lg shadow-inner m-2 border-2 border-gray-600';
+    }
+    return 'bg-gradient-to-br from-green-800 via-green-700 to-green-900';
+  };
+
   return (
-    <div className="min-h-screen bg-gradient-to-br from-green-800 via-green-700 to-green-900 flex flex-col">
+    <div 
+      className={`min-h-screen flex flex-col ${mode === 'casual' ? 'p-4' : ''}`}
+      style={mode === 'casual' ? getTVScreenStyles() : {}}
+    >
+      {/* TV Screen Static Effect for Casual Mode */}
+      {mode === 'casual' && (
+        <div className="absolute inset-0 pointer-events-none opacity-5 z-10">
+          <div className="w-full h-full animate-pulse" style={{
+            backgroundImage: `
+              repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(255,255,255,0.03) 2px, rgba(255,255,255,0.03) 4px),
+              repeating-linear-gradient(90deg, transparent, transparent 2px, rgba(0,0,0,0.03) 2px, rgba(0,0,0,0.03) 4px)
+            `
+          }}></div>
+        </div>
+      )}
+      
+      {/* Game Content Area */}
+      <div className={getGameAreaClass()}>
       {/* Header */}
       <div className="bg-black/20 backdrop-blur-sm border-b border-white/10 p-4">
         <div className="flex items-center justify-between max-w-6xl mx-auto">
@@ -777,10 +866,13 @@ export default function DominoGameLive({ mode, onBack }: DominoGameLiveProps) {
         <div className="flex-1 p-4 max-w-6xl mx-auto w-full">
           {/* Game Board Area */}
           <div className="bg-white/10 backdrop-blur-md rounded-xl p-6 border border-white/20 mb-4">
-            {/* Mode Info Banner */}
+            {/* Mode Info Banner with Player Count */}
             <div className="bg-gradient-to-r from-green-600/20 to-blue-600/20 rounded-lg p-3 mb-4 border border-green-500/30">
               <div className="text-center text-white">
                 <div className="font-bold text-lg">{getModeDisplayName(mode)}</div>
+                <div className="text-xs text-white/90 font-semibold mb-1">
+                  👥 {gameState.players.length} pemain di meja
+                </div>
                 <div className="text-sm text-white/80">
                   {mode === 'casual' && '🎯 Farming XP • Entry: Gratis • Menang: +100 XP, +50 Koin'}
                   {mode === 'ranked' && '⚔️ Kompetitif • Entry: Koin • Menang: +25 RP, +80 XP'}
@@ -1041,6 +1133,7 @@ export default function DominoGameLive({ mode, onBack }: DominoGameLiveProps) {
           </div>
         </div>
       )}
+      </div>
     </div>
   );
 }
