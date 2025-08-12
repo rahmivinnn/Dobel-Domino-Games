@@ -2,6 +2,9 @@ import React, { useState, useEffect, useRef } from 'react';
 import { ArrowLeft, Users, Crown, Trophy, Star } from 'lucide-react';
 import UnityButton from '../ui/UnityButton';
 import { getDominoImagePath, getDisplayName, getDominoValue, findHighestDouble } from '../../lib/dominoMapping';
+import GameStore from '../economy/GameStore';
+import DailyRewardSystem from '../economy/DailyRewardSystem';
+import EconomyDisplay from '../economy/EconomyDisplay';
 
 interface Tile {
   0: number;
@@ -49,11 +52,22 @@ export default function DominoGameLive({ mode, onBack }: DominoGameLiveProps) {
     winner: null,
   });
   const [logs, setLogs] = useState<string[]>([]);
-  const [playerData, setPlayerData] = useState<any>(null);
+  const [playerData, setPlayerData] = useState<any>({
+    id: 'player-1',
+    name: 'Player',
+    xp: 1250,
+    level: 12,
+    coins: 750,
+    gems: 25,
+    rankPoints: 1850,
+    loginStreak: 5
+  });
   const [selectedTile, setSelectedTile] = useState<number | null>(null);
   const [loading, setLoading] = useState(false);
   const [justPlacedTileIndex, setJustPlacedTileIndex] = useState<number | null>(null);
   const [animatingTiles, setAnimatingTiles] = useState<Set<number>>(new Set());
+  const [showStore, setShowStore] = useState(false);
+  const [showDailyRewards, setShowDailyRewards] = useState(false);
   const [aiPlayingAnimation, setAiPlayingAnimation] = useState<string | null>(null);
   const [recentPlayerActions, setRecentPlayerActions] = useState<Record<string, string>>({});
   const [aiThinkingStates, setAiThinkingStates] = useState<Record<string, { thinking: boolean; cardInHand: boolean; lookingAtBoard: boolean }>>({});
@@ -106,6 +120,64 @@ export default function DominoGameLive({ mode, onBack }: DominoGameLiveProps) {
       case 'tournament': return 'from-yellow-600 to-yellow-700';
       case 'training': return 'from-green-600 to-green-700';
       default: return 'from-gray-600 to-gray-700';
+    }
+  };
+
+  // Economy Functions
+  const handleStorePurchase = (item: any) => {
+    if (item.currency === 'coins' && playerData.coins >= item.price) {
+      setPlayerData(prev => ({
+        ...prev,
+        coins: prev.coins - item.price
+      }));
+      addLog(`✅ Berhasil membeli ${item.name} dengan ${item.price} koin!`);
+    } else if (item.currency === 'gems' && playerData.gems >= item.price) {
+      setPlayerData(prev => ({
+        ...prev,
+        gems: prev.gems - item.price
+      }));
+      addLog(`✅ Berhasil membeli ${item.name} dengan ${item.price} permata!`);
+    } else {
+      addLog(`❌ Koin/Permata tidak mencukupi untuk membeli ${item.name}!`);
+    }
+  };
+
+  const handleDailyRewardClaim = (reward: any) => {
+    switch (reward.type) {
+      case 'coins':
+        setPlayerData(prev => ({
+          ...prev,
+          coins: prev.coins + reward.amount,
+          loginStreak: prev.loginStreak + 1
+        }));
+        addLog(`🎮 Daily reward: +${reward.amount} koin diklaim!`);
+        break;
+      case 'gems':
+        setPlayerData(prev => ({
+          ...prev,
+          gems: prev.gems + reward.amount,
+          loginStreak: prev.loginStreak + 1
+        }));
+        addLog(`💎 Daily reward: +${reward.amount} permata diklaim!`);
+        break;
+      case 'xp':
+        setPlayerData(prev => ({
+          ...prev,
+          xp: prev.xp + reward.amount,
+          loginStreak: prev.loginStreak + 1
+        }));
+        addLog(`⭐ Daily reward: +${reward.amount} XP diklaim!`);
+        break;
+      case 'special':
+        setPlayerData(prev => ({
+          ...prev,
+          coins: prev.coins + reward.amount,
+          gems: prev.gems + 10,
+          xp: prev.xp + 200,
+          loginStreak: prev.loginStreak + 1
+        }));
+        addLog(`🎁 Weekly Mega Bonus: +${reward.amount} koin, +10 permata, +200 XP!`);
+        break;
     }
   };
 
@@ -1214,7 +1286,7 @@ export default function DominoGameLive({ mode, onBack }: DominoGameLiveProps) {
       <div className={getGameAreaClass()}>
       {/* Header - Mobile Optimized */}
       <div className="bg-black/20 backdrop-blur-sm border-b border-white/10 p-2 sm:p-4 flex-shrink-0">
-        <div className="flex items-center justify-between max-w-6xl mx-auto">
+        <div className="flex items-center justify-between max-w-6xl mx-auto mb-3">
           <div className="flex items-center space-x-4">
             <UnityButton onClick={onBack} size="sm">
               <ArrowLeft className="w-4 h-4" />
@@ -1246,6 +1318,19 @@ export default function DominoGameLive({ mode, onBack }: DominoGameLiveProps) {
               </div>
             </div>
           )}
+        </div>
+        
+        {/* Economy Display - Interactive */}
+        <div className="max-w-6xl mx-auto mt-3">
+          <EconomyDisplay
+            coins={playerData.coins}
+            gems={playerData.gems}
+            xp={playerData.xp}
+            level={playerData.level}
+            rankPoints={playerData.rankPoints}
+            onOpenStore={() => setShowStore(true)}
+            onOpenDailyRewards={() => setShowDailyRewards(true)}
+          />
         </div>
       </div>
 
@@ -1601,6 +1686,25 @@ export default function DominoGameLive({ mode, onBack }: DominoGameLiveProps) {
             </div>
           </div>
         </div>
+      )}
+
+      {/* Store Modal */}
+      {showStore && (
+        <GameStore
+          onClose={() => setShowStore(false)}
+          playerCoins={playerData.coins}
+          playerGems={playerData.gems}
+          onPurchase={handleStorePurchase}
+        />
+      )}
+
+      {/* Daily Rewards Modal */}
+      {showDailyRewards && (
+        <DailyRewardSystem
+          onClose={() => setShowDailyRewards(false)}
+          loginStreak={playerData.loginStreak}
+          onClaimReward={handleDailyRewardClaim}
+        />
       )}
 
       {/* AI Action Popup - Style seperti popup mode */}
