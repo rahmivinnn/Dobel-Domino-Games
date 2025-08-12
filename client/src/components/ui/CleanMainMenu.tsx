@@ -202,8 +202,8 @@ export default function CleanMainMenu() {
                     <img src="/images/pairing-icon.png" alt="Casual Mode" className="w-3 lg:w-12 h-3 lg:h-12 object-contain" />
                   </div>
                   <h3 className="text-xs lg:text-base font-bold text-white drop-shadow-lg mb-0 lg:mb-2 leading-none">Casual</h3>
-                  <p className="text-white/90 text-xs mb-1 font-semibold hidden lg:block drop-shadow">Entry: Gratis • +100 XP</p>
-                  <p className="text-white/80 text-xs font-medium hidden lg:block drop-shadow">Farming XP tanpa risiko</p>
+                  <p className="text-white/90 text-xs mb-1 font-semibold hidden lg:block drop-shadow">Entry: Gratis • Menang: 🪙75 Koin 💰100 XP</p>
+                  <p className="text-white/80 text-xs font-medium hidden lg:block drop-shadow">Mode santai tanpa risiko rank</p>
                 </div>
               </div>
 
@@ -217,8 +217,8 @@ export default function CleanMainMenu() {
                     <img src="/images/tournament-icon.png" alt="Tournament" className="w-3 lg:w-12 h-3 lg:h-12 object-contain" />
                   </div>
                   <h3 className="text-xs lg:text-base font-bold text-white drop-shadow-lg mb-0 lg:mb-2 leading-none">Tournament</h3>
-                  <p className="text-white/90 text-xs mb-1 font-semibold hidden lg:block drop-shadow">Entry: Koin/Permata</p>
-                  <p className="text-white/80 text-xs font-medium hidden lg:block drop-shadow">Hadiah: Permata + Badge</p>
+                  <p className="text-white/90 text-xs mb-1 font-semibold hidden lg:block drop-shadow">Entry: 🪙500 Koin • Hadiah: 💎25 Permata</p>
+                  <p className="text-white/80 text-xs font-medium hidden lg:block drop-shadow">Tournament elite dengan hadiah premium</p>
                 </div>
               </div>
 
@@ -232,8 +232,8 @@ export default function CleanMainMenu() {
                     <img src="/images/ranked-icon.png" alt="Ranked Match" className="w-3 lg:w-12 h-3 lg:h-12 object-contain" />
                   </div>
                   <h3 className="text-xs lg:text-base font-bold text-white drop-shadow-lg mb-0 lg:mb-2 leading-none">Ranked</h3>
-                  <p className="text-white/90 text-xs mb-1 font-semibold hidden lg:block drop-shadow">Entry: Koin • ±25 Rank</p>
-                  <p className="text-white/80 text-xs font-medium hidden lg:block drop-shadow">Matchmaking MMR</p>
+                  <p className="text-white/90 text-xs mb-1 font-semibold hidden lg:block drop-shadow">Entry: Gratis • Menang: 📈25 RP 🪙100 Koin 💰80 XP</p>
+                  <p className="text-white/80 text-xs font-medium hidden lg:block drop-shadow">Kompetisi ranked dengan MMR</p>
                 </div>
               </div>
 
@@ -247,8 +247,8 @@ export default function CleanMainMenu() {
                     <img src="/images/training-icon.png" alt="Training" className="w-3 lg:w-12 h-3 lg:h-12 object-contain" />
                   </div>
                   <h3 className="text-xs lg:text-base font-bold text-white drop-shadow-lg mb-0 lg:mb-2 leading-none">Training</h3>
-                  <p className="text-white/90 text-xs mb-1 font-semibold hidden lg:block drop-shadow">Entry: Gratis • 1 vs AI</p>
-                  <p className="text-white/80 text-xs font-medium hidden lg:block drop-shadow">Latihan skill • 50% XP</p>
+                  <p className="text-white/90 text-xs mb-1 font-semibold hidden lg:block drop-shadow">Entry: Gratis • Menang: 🪙37 Koin 💰50 XP</p>
+                  <p className="text-white/80 text-xs font-medium hidden lg:block drop-shadow">Training vs AI • 50% reward rate</p>
                 </div>
               </div>
             </div>

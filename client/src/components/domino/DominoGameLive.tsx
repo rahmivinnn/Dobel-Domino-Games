@@ -233,17 +233,17 @@ export default function DominoGameLive({ mode, onBack }: DominoGameLiveProps) {
       name: aiNames[i] || `Player ${i+2}`
     }));
     
-    // Get detailed mode description
+    // Get detailed mode description - Sesuai PDF Sistem Koin & Permata
     const getModeDescription = (mode: string) => {
       switch (mode) {
         case 'casual': 
-          return `4 pemain • Sistem mencocokkan dengan pemain lain (MMR tidak digunakan) • Menang: +100 XP, Kalah: +30 XP, MVP: +50 XP`;
+          return `4 pemain • Mode santai tanpa risiko rank • Menang: 🪙75 Koin +100 XP, Kalah: 🪙25 Koin +30 XP, MVP: +50 XP`;
         case 'ranked':
-          return `4 pemain • Sistem mencocokkan lawan berdasarkan peringkat • Menang: +25 RP +80 XP, Kalah: -15 RP +20 XP, MVP: +10 RP +50 XP`;
+          return `4 pemain • Matchmaking MMR • Menang: 📈+25 RP 🪙100 Koin +80 XP, Kalah: 📉-15 RP 🪙30 Koin +20 XP, MVP: +10 RP +50 XP`;
         case 'tournament':
-          return `4 pemain • Tournament bracket • Entry: Permata • Hadiah: Top 100 badge + koin besar`;
+          return `4 pemain • Tournament elite • Entry: 🪙500 Koin • Hadiah: 💎15-25 Permata + koin premium`;
         case 'training':
-          return `4 pemain • Latihan vs AI • Entry: Gratis • Reward: 50% XP mode casual`;
+          return `4 pemain • Training vs AI • Entry: Gratis • Reward: 50% rate (🪙37 Koin +50 XP)`;
         default: return `${totalPlayers} pemain • Mode permainan domino`;
       }
     };
@@ -1276,11 +1276,11 @@ export default function DominoGameLive({ mode, onBack }: DominoGameLiveProps) {
       
       {/* Game Content Area */}
       <div className={getGameAreaClass()}>
-      {/* Enhanced Compact Header - Economy First, Mode Bottom */}
-      <div className="bg-gradient-to-r from-green-800/90 via-emerald-700/90 to-green-800/90 backdrop-blur-md border-b-2 border-yellow-400/40 p-2 flex-shrink-0">
+      {/* Mobile-Optimized Compact Header */}
+      <div className="bg-gradient-to-r from-green-800/90 via-emerald-700/90 to-green-800/90 backdrop-blur-md border-b-2 border-yellow-400/40 p-1 sm:p-2 flex-shrink-0">
         
-        {/* Top Row - Economy Display */}
-        <div className="max-w-6xl mx-auto mb-2">
+        {/* Compact Economy Display */}
+        <div className="max-w-6xl mx-auto mb-1 sm:mb-2">
           {playerData && (
             <EconomyDisplay
               coins={playerData.coins}
@@ -1294,25 +1294,26 @@ export default function DominoGameLive({ mode, onBack }: DominoGameLiveProps) {
           )}
         </div>
 
-        {/* Bottom Row - Mode & Controls */}
-        <div className="flex items-center justify-between max-w-6xl mx-auto">
-          <UnityButton onClick={onBack} size="sm" className="bg-red-600/80 hover:bg-red-600 border border-red-400/50">
-            <ArrowLeft className="w-4 h-4" />
-            KELUAR
+        {/* Compact Mode & Controls Row */}
+        <div className="flex items-center justify-between max-w-6xl mx-auto gap-1">
+          <UnityButton onClick={onBack} size="sm" className="bg-red-600/80 hover:bg-red-600 border border-red-400/50 px-2 py-1">
+            <ArrowLeft className="w-3 h-3 sm:w-4 sm:h-4" />
+            <span className="hidden sm:inline">KELUAR</span>
+            <span className="sm:hidden text-xs">EXIT</span>
           </UnityButton>
           
-          <div className="bg-gradient-to-r from-purple-900/80 to-blue-900/80 backdrop-blur-md px-4 py-2 rounded-lg border border-purple-400/30 shadow-lg">
-            <div className="flex items-center gap-2 text-white font-bold text-sm">
-              {mode === 'casual' && <Users className="w-4 h-4 text-blue-400" />}
-              {mode === 'ranked' && <Crown className="w-4 h-4 text-yellow-400" />}
-              {mode === 'tournament' && <Trophy className="w-4 h-4 text-orange-400" />}
-              {mode === 'training' && <Star className="w-4 h-4 text-green-400" />}
-              {getModeDisplayName(mode)}
+          <div className="bg-gradient-to-r from-purple-900/80 to-blue-900/80 backdrop-blur-md px-2 sm:px-4 py-1 sm:py-2 rounded-lg border border-purple-400/30 shadow-lg">
+            <div className="flex items-center gap-1 sm:gap-2 text-white font-bold text-xs sm:text-sm">
+              {mode === 'casual' && <Users className="w-3 h-3 sm:w-4 sm:h-4 text-blue-400" />}
+              {mode === 'ranked' && <Crown className="w-3 h-3 sm:w-4 sm:h-4 text-yellow-400" />}
+              {mode === 'tournament' && <Trophy className="w-3 h-3 sm:w-4 sm:h-4 text-orange-400" />}
+              {mode === 'training' && <Star className="w-3 h-3 sm:w-4 sm:h-4 text-green-400" />}
+              <span className="truncate">{getModeDisplayName(mode)}</span>
             </div>
           </div>
 
-          <div className="text-white text-xs bg-black/20 px-2 py-1 rounded border border-white/20">
-            Room: {gameState.roomId || 'Connecting...'}
+          <div className="text-white text-xs bg-black/20 px-1 sm:px-2 py-1 rounded border border-white/20">
+            <span className="hidden sm:inline">Room: </span>{gameState.roomId?.slice(-4) || 'Conn...'}
           </div>
         </div>
         
@@ -1330,18 +1331,18 @@ export default function DominoGameLive({ mode, onBack }: DominoGameLiveProps) {
         </div>
       )}
 
-      {/* Enhanced Game Screen - Expanded Area */}
+      {/* Mobile-Optimized Game Screen */}
       {gameState.gameStarted && (
-        <div className="flex-1 p-1 w-full overflow-y-auto" style={{ maxHeight: 'calc(100dvh - 90px)' }}>
+        <div className="flex-1 p-0.5 sm:p-1 w-full overflow-y-auto" style={{ maxHeight: 'calc(100dvh - 85px)' }}>
           {/* Expanded Game Layout */}
-          <div className="bg-white/10 backdrop-blur-md rounded-xl p-2 border border-white/20 mb-2 flex flex-col gap-2">
+          <div className="bg-white/10 backdrop-blur-md rounded-xl p-1 sm:p-2 border border-white/20 mb-1 sm:mb-2 flex flex-col gap-1 sm:gap-2">
             {/* Compact Game Status */}
             <div className="text-center text-white/80 text-xs mb-1">
               👥 {gameState.players.length} pemain • {gameState.boneyardCount} kartu tersisa
             </div>
             
             {/* Expanded Players Table */}
-            <div data-game-area className="relative bg-black/30 rounded-2xl p-2 min-h-[320px] sm:min-h-[380px] flex-1">
+            <div data-game-area className="relative bg-black/30 rounded-2xl p-1 sm:p-2 min-h-[280px] sm:min-h-[320px] flex-1">
               {/* Center Table Area with Board */}
               <div className="absolute inset-2 sm:inset-4 lg:inset-8 bg-gradient-to-br from-green-800 via-green-700 to-green-900 rounded-full shadow-2xl border-2 sm:border-4 lg:border-8 border-amber-600 flex items-center justify-center">
                 <div className="text-center text-white relative w-full h-full">
@@ -1592,8 +1593,8 @@ export default function DominoGameLive({ mode, onBack }: DominoGameLiveProps) {
             </div>
           </div>
 
-          {/* Player Hand */}
-          <div className="bg-white/10 backdrop-blur-md rounded-xl p-2 border border-white/20 relative flex-shrink-0">
+          {/* Player Hand - Mobile Optimized */}
+          <div className="bg-white/10 backdrop-blur-md rounded-xl p-1 sm:p-2 border border-white/20 relative flex-shrink-0">
             {/* Overlay saat bukan giliran */}
             {!gameState.isMyTurn && (
               <div className="absolute inset-0 bg-red-900/70 backdrop-blur-sm rounded-xl z-20 flex items-center justify-center border-2 border-red-500">
@@ -1605,8 +1606,8 @@ export default function DominoGameLive({ mode, onBack }: DominoGameLiveProps) {
               </div>
             )}
             
-            <h3 className="text-white font-bold mb-2 text-sm">Kartu Anda ({gameState.myHand.length})</h3>
-            <div className="flex flex-wrap gap-0.5 justify-center max-h-20 overflow-y-auto p-0.5">
+            <h3 className="text-white font-bold mb-1 sm:mb-2 text-xs sm:text-sm">Kartu Anda ({gameState.myHand.length})</h3>
+            <div className="flex flex-wrap gap-0.5 justify-center max-h-16 sm:max-h-20 overflow-y-auto p-0.5">
               {gameState.myHand.map((tile, index) => (
                 <div
                   key={index}
@@ -1706,10 +1707,10 @@ export default function DominoGameLive({ mode, onBack }: DominoGameLiveProps) {
             </div>
           </div>
 
-          {/* Game Log */}
-          <div className="bg-white/10 backdrop-blur-md rounded-xl p-3 sm:p-4 border border-white/20 flex-shrink-0">
-            <h4 className="text-white font-bold mb-2 text-sm sm:text-base">Log Game</h4>
-            <div className="text-white/70 text-xs sm:text-sm space-y-1 max-h-32 overflow-y-auto scrollbar-thin scrollbar-thumb-white/20 scrollbar-track-transparent">
+          {/* Game Log - Compact for Mobile */}
+          <div className="bg-white/10 backdrop-blur-md rounded-xl p-2 sm:p-3 border border-white/20 flex-shrink-0">
+            <h4 className="text-white font-bold mb-1 sm:mb-2 text-xs sm:text-sm">Log Game</h4>
+            <div className="text-white/70 text-xs space-y-0.5 sm:space-y-1 max-h-24 sm:max-h-32 overflow-y-auto scrollbar-thin scrollbar-thumb-white/20 scrollbar-track-transparent">
               {logs.slice(-6).map((log, index) => (
                 <div key={index} className="break-words leading-relaxed">{log}</div>
               ))}
