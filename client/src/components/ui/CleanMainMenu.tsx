@@ -33,18 +33,16 @@ export default function CleanMainMenu() {
     <div 
       className="w-full h-screen relative overflow-hidden"
       style={{
-        backgroundColor: '#8B4513', // Saddle brown base
-        backgroundImage: `
-          radial-gradient(circle at 20% 30%, rgba(139, 69, 19, 0.3) 0%, transparent 50%),
-          radial-gradient(circle at 80% 70%, rgba(160, 82, 45, 0.2) 0%, transparent 50%),
-          linear-gradient(135deg, rgba(101, 67, 33, 0.85) 0%, rgba(139, 69, 19, 0.9) 100%)
-        `,
+        backgroundImage: 'url(/images/village-background.png)',
+        backgroundSize: 'cover',
+        backgroundPosition: 'center',
+        backgroundRepeat: 'no-repeat',
         minWidth: '1600px',
         aspectRatio: '1600/720'
       }}
     >
-      {/* Brown overlay to enhance the brown theme */}
-      <div className="absolute inset-0 bg-gradient-to-b from-amber-900/20 via-amber-800/15 to-amber-900/25"></div>
+      {/* Clean dark overlay */}
+      <div className="absolute inset-0 bg-gradient-to-b from-black/30 via-black/20 to-black/40"></div>
 
       {/* Profile Modal */}
       {showProfile && (
@@ -61,8 +59,12 @@ export default function CleanMainMenu() {
             onClick={() => setShowProfile(true)}
             className="flex items-center bg-white/10 backdrop-blur-md rounded-2xl px-5 py-3 cursor-pointer hover:bg-white/15 transition-all duration-200 border border-white/20 shadow-lg"
           >
-            <div className="w-14 h-14 rounded-full bg-gradient-to-br from-blue-500 to-purple-600 flex items-center justify-center text-white font-bold text-xl mr-4 border-2 border-white/30 shadow-md">
-              {profile.username.charAt(0).toUpperCase()}
+            <div className="w-14 h-14 rounded-full overflow-hidden mr-4 border-2 border-white/30 shadow-md">
+              <img 
+                src="/images/character-brown-female.png"
+                alt="Player Avatar"
+                className="w-full h-full object-cover"
+              />
             </div>
             <div className="text-left">
               <div className="font-bold text-white text-lg">{profile.username}</div>
@@ -102,17 +104,17 @@ export default function CleanMainMenu() {
           <div className="relative flex items-center gap-3">
             {/* Domino Preview - Realistic Style */}
             <div className="relative">
-              {/* Enhanced Brown Wooden Table Base */}
-              <div className="bg-gradient-to-br from-amber-800 to-amber-900 rounded-2xl p-4 border-4 shadow-2xl" style={{ borderColor: '#654321', boxShadow: '0 20px 40px rgba(139, 69, 19, 0.4)' }}>
+              {/* Wooden Table Base */}
+              <div className="bg-gradient-to-br from-amber-700 to-amber-900 rounded-2xl p-4 border-4 shadow-2xl" style={{ borderColor: '#8B4513' }}>
                 <div className="text-center mb-3">
                   <h3 className="text-amber-100 font-bold text-base mb-2 drop-shadow-lg">Live Domino Preview</h3>
                 </div>
                 
-              {/* Brown Felt Table to match brown theme */}
-                <div className="bg-gradient-to-br from-amber-700 via-amber-800 to-amber-900 rounded-xl p-4 relative overflow-hidden shadow-inner border-2 border-amber-600">
-                  {/* Brown felt texture overlay */}
+                {/* Green Felt Table */}
+                <div className="bg-gradient-to-br from-green-700 via-green-800 to-green-900 rounded-xl p-4 relative overflow-hidden shadow-inner border-2 border-green-600">
+                  {/* Felt texture overlay */}
                   <div className="absolute inset-0 opacity-30" style={{
-                    backgroundImage: `repeating-radial-gradient(circle at 0 0, transparent 0, rgba(139, 69, 19, 0.2) 2px, transparent 4px)`
+                    backgroundImage: `repeating-radial-gradient(circle at 0 0, transparent 0, rgba(34, 197, 94, 0.1) 2px, transparent 4px)`
                   }}></div>
                   
                   {/* Authentic Indonesian Batik Domino Chain Layout */}
@@ -136,7 +138,7 @@ export default function CleanMainMenu() {
 
                     {/* Player's hand preview */}
                     <div className="flex items-center justify-center space-x-1 mt-3">
-                      <div className="text-xs text-amber-200 opacity-75">Your Hand:</div>
+                      <div className="text-xs text-green-200 opacity-75">Your Hand:</div>
                       {/* Mini dominos */}
                       {[1,2,3,4].map((i) => (
                         <div key={i} className="bg-gradient-to-b from-gray-100 to-gray-300 rounded w-4 h-6 border border-gray-400 shadow-sm transform hover:scale-110 transition-transform cursor-pointer"></div>
@@ -158,8 +160,8 @@ export default function CleanMainMenu() {
                 alt="Character"
                 className="w-32 h-40 object-contain drop-shadow-2xl hover:scale-105 transition-transform duration-300"
               />
-              {/* Character name badge with brown theme */}
-              <div className="absolute -bottom-2 left-1/2 transform -translate-x-1/2 bg-gradient-to-r from-amber-700 to-amber-800 text-white px-3 py-1 rounded-full text-xs font-bold shadow-lg border border-amber-600">
+              {/* Character name badge */}
+              <div className="absolute -bottom-2 left-1/2 transform -translate-x-1/2 bg-gradient-to-r from-amber-600 to-orange-700 text-white px-2 py-1 rounded-full text-xs font-bold shadow-lg">
                 {profile.username}
               </div>
             </div>

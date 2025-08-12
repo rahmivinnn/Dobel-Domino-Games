@@ -563,17 +563,7 @@ export default function DominoGameLive({ mode, onBack }: DominoGameLiveProps) {
   if (gameState.winner) {
     const isWinner = gameState.winner === playerData?.id;
     return (
-      <div 
-        className="min-h-screen flex items-center justify-center p-4"
-        style={{
-          backgroundColor: '#8B4513', // Saddle brown base
-          backgroundImage: `
-            radial-gradient(circle at 20% 30%, rgba(139, 69, 19, 0.4) 0%, transparent 50%),
-            radial-gradient(circle at 80% 70%, rgba(160, 82, 45, 0.3) 0%, transparent 50%),
-            linear-gradient(135deg, rgba(101, 67, 33, 0.8) 0%, rgba(139, 69, 19, 0.85) 100%)
-          `
-        }}
-      >
+      <div className="min-h-screen bg-gradient-to-br from-green-800 via-green-700 to-green-900 flex items-center justify-center p-4">
         <div className="bg-white/10 backdrop-blur-md rounded-2xl p-8 border border-white/20 text-center max-w-lg w-full">
           <div className={`w-24 h-24 rounded-full mx-auto mb-6 flex items-center justify-center ${isWinner ? 'bg-gradient-to-r from-yellow-400 to-yellow-600' : 'bg-gradient-to-r from-blue-400 to-blue-600'}`}>
             {isWinner ? <Crown className="w-12 h-12 text-white" /> : <Star className="w-12 h-12 text-white" />}
@@ -658,17 +648,7 @@ export default function DominoGameLive({ mode, onBack }: DominoGameLiveProps) {
   }
 
   return (
-    <div 
-      className="min-h-screen flex flex-col"
-      style={{
-        backgroundColor: '#8B4513', // Saddle brown base
-        backgroundImage: `
-          radial-gradient(circle at 20% 30%, rgba(139, 69, 19, 0.4) 0%, transparent 50%),
-          radial-gradient(circle at 80% 70%, rgba(160, 82, 45, 0.3) 0%, transparent 50%),
-          linear-gradient(135deg, rgba(101, 67, 33, 0.8) 0%, rgba(139, 69, 19, 0.85) 100%)
-        `
-      }}
-    >
+    <div className="min-h-screen bg-gradient-to-br from-green-800 via-green-700 to-green-900 flex flex-col">
       {/* Header */}
       <div className="bg-black/20 backdrop-blur-sm border-b border-white/10 p-4">
         <div className="flex items-center justify-between max-w-6xl mx-auto">
