@@ -163,76 +163,15 @@ export default function CleanMainMenu() {
       {/* Main Content - Ultra Mobile Fit */}
       <div className="flex h-screen p-1 lg:p-4 pt-12 lg:pt-20">
         
-        {/* Left Side - Ultra Compact */}
+        {/* Left Side - Just Logo */}
         <div className="w-20 lg:w-64 flex items-center justify-start pl-1 lg:pl-2">
-          <div className="relative flex items-center gap-2 lg:gap-3">
-            {/* Domino Preview - Realistic Style */}
-            <div className="relative">
-              {/* Wooden Table Base - Ultra Compact */}
-              <div className="bg-gradient-to-br from-amber-700 to-amber-900 rounded-lg lg:rounded-2xl p-1 lg:p-4 border lg:border-4 shadow-2xl" style={{ borderColor: '#8B4513' }}>
-                <div className="text-center mb-1 lg:mb-3">
-                  <img 
-                    src="/images/domino-santai-logo.png" 
-                    alt="DOMINO SANTAI" 
-                    className="w-12 h-8 lg:w-20 lg:h-12 object-contain drop-shadow-lg"
-                  />
-                </div>
-                
-                {/* Green Felt Table - Ultra Compact */}
-                <div className="bg-gradient-to-br from-green-700 via-green-800 to-green-900 rounded-lg lg:rounded-xl p-1 lg:p-4 relative overflow-hidden shadow-inner border border-green-600">
-                  {/* Felt texture overlay */}
-                  <div className="absolute inset-0 opacity-30" style={{
-                    backgroundImage: `repeating-radial-gradient(circle at 0 0, transparent 0, rgba(34, 197, 94, 0.1) 2px, transparent 4px)`
-                  }}></div>
-                  
-                  {/* Authentic Indonesian Batik Domino Chain Layout - Compact */}
-                  <div className="relative">
-                    {/* Center domino line - Ultra Small */}
-                    <div className="flex items-center justify-center space-x-0 lg:space-x-1 mb-1 lg:mb-2">
-                      {/* Batik Domino Cards - Tiny for Mobile */}
-                      {[0, 1, 2].map((i) => (
-                        <div 
-                          key={i}
-                          className={`w-3 lg:w-8 h-5 lg:h-12 ${i === 0 ? 'transform rotate-3' : i === 2 ? 'transform -rotate-2' : ''}`}
-                        >
-                          <img 
-                            src="/images/batik-domino-card.png"
-                            alt="Batik Domino Card"
-                            className="w-full h-full object-contain drop-shadow-lg"
-                          />
-                        </div>
-                      ))}
-                    </div>
-
-                    {/* Player's hand preview - Hidden on mobile */}
-                    <div className="hidden lg:flex items-center justify-center space-x-1 mt-3">
-                      <div className="text-xs text-green-200 opacity-75">Your Hand:</div>
-                      {/* Mini dominos */}
-                      {[1,2,3,4].map((i) => (
-                        <div key={i} className="bg-gradient-to-b from-gray-100 to-gray-300 rounded w-4 h-6 border border-gray-400 shadow-sm transform hover:scale-110 transition-transform cursor-pointer"></div>
-                      ))}
-                    </div>
-                  </div>
-                </div>
-                
-                {/* Decorative corner gems */}
-                <div className="absolute -top-1 -right-1 w-3 h-3 bg-gradient-to-br from-yellow-300 to-yellow-500 rounded-full animate-pulse shadow-lg"></div>
-                <div className="absolute -bottom-1 -left-1 w-2 h-2 bg-gradient-to-br from-red-400 to-red-600 rounded-full animate-pulse shadow-lg"></div>
-              </div>
-            </div>
-            
-            {/* Character on the Right - Hidden on mobile */}
-            <div className="relative hidden lg:block">
-              <img 
-                src="/images/character-brown-female.png"
-                alt="Character"
-                className="w-24 lg:w-32 h-32 lg:h-40 object-contain drop-shadow-2xl hover:scale-105 transition-transform duration-300"
-              />
-              {/* Character name badge */}
-              <div className="absolute -bottom-2 left-1/2 transform -translate-x-1/2 bg-gradient-to-r from-amber-600 to-orange-700 text-white px-2 py-1 rounded-full text-xs lg:text-xs font-bold shadow-lg">
-                {profile.username}
-              </div>
-            </div>
+          <div className="relative">
+            {/* Pure DOMINO SANTAI Logo */}
+            <img 
+              src="/images/domino-santai-logo.png" 
+              alt="DOMINO SANTAI" 
+              className="w-16 h-10 lg:w-32 lg:h-20 object-contain drop-shadow-2xl hover:scale-105 transition-transform duration-300"
+            />
           </div>
         </div>
 
