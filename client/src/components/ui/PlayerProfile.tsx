@@ -25,7 +25,7 @@ export default function PlayerProfile({ onClose }: PlayerProfileProps) {
     : 0;
 
   return (
-    <Card className="w-full max-w-2xl max-h-[90vh] overflow-y-auto bg-gradient-to-b from-blue-900 to-blue-800 text-white">
+    <Card className="w-full max-w-2xl max-h-[90vh] overflow-y-auto bg-gradient-to-b from-amber-900 to-orange-800 text-white">
       <CardHeader className="relative">
         <Button
           variant="ghost"
@@ -37,7 +37,7 @@ export default function PlayerProfile({ onClose }: PlayerProfileProps) {
         </Button>
         
         <div className="text-center space-y-4">
-          <div className="w-20 h-20 bg-gradient-to-br from-yellow-400 to-yellow-600 rounded-full mx-auto flex items-center justify-center">
+          <div className="w-20 h-20 bg-gradient-to-br from-amber-400 to-orange-600 rounded-full mx-auto flex items-center justify-center">
             <span className="text-2xl font-bold text-black">
               {(profile.username || 'Player').charAt(0).toUpperCase()}
             </span>

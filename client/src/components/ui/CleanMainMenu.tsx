@@ -157,13 +157,13 @@ export default function CleanMainMenu() {
             {/* Character on the Right */}
             <div className="relative">
               <img 
-                src="/images/character-higgs.png"
-                alt="Higgs Character"
+                src="/images/character-brown.png"
+                alt="Character"
                 className="w-32 h-40 object-contain drop-shadow-2xl hover:scale-105 transition-transform duration-300"
               />
               {/* Character name badge */}
-              <div className="absolute -bottom-2 left-1/2 transform -translate-x-1/2 bg-gradient-to-r from-purple-600 to-purple-700 text-white px-2 py-1 rounded-full text-xs font-bold shadow-lg">
-                Higgs
+              <div className="absolute -bottom-2 left-1/2 transform -translate-x-1/2 bg-gradient-to-r from-amber-600 to-orange-700 text-white px-2 py-1 rounded-full text-xs font-bold shadow-lg">
+                Player
               </div>
             </div>
           </div>
@@ -191,10 +191,7 @@ export default function CleanMainMenu() {
             {/* Single Play Button */}
             <div className="text-center mb-6">
               <UnityButton
-                onClick={() => {
-                  // Show coming soon modal or alert
-                  alert("Coming Soon! Game sedang dalam pengembangan.");
-                }}
+                onClick={() => handleStartGame('casual')}
                 variant="primary"
                 size="lg"
                 className="px-12 py-4 text-xl font-bold bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 shadow-2xl"
@@ -202,52 +199,64 @@ export default function CleanMainMenu() {
                 <Play className="w-8 h-8 mr-3" />
                 MAIN DOMINO
               </UnityButton>
-              <p className="text-white/60 text-sm mt-3">Game akan segera hadir!</p>
+              <p className="text-white/60 text-sm mt-3">Pilih mode permainan!</p>
             </div>
 
-            {/* Features Grid - Coming Soon */}
-            <div className="grid grid-cols-2 gap-4 mb-6 opacity-60">
-              {/* Mode Kasual - Coming Soon */}
-              <div className="bg-white/5 backdrop-blur-md rounded-xl p-4 border border-white/10">
+            {/* Features Grid - Active Game Modes */}
+            <div className="grid grid-cols-2 gap-4 mb-6">
+              {/* Mode Kasual - Active */}
+              <div 
+                className="bg-white/5 backdrop-blur-md rounded-xl p-4 border border-white/10 cursor-pointer hover:bg-white/10 transition-colors"
+                onClick={() => handleStartGame('casual')}
+              >
                 <div className="text-center">
-                  <div className="w-14 h-14 rounded-lg flex items-center justify-center mx-auto mb-3 shadow-md opacity-50">
+                  <div className="w-14 h-14 rounded-lg flex items-center justify-center mx-auto mb-3 shadow-md">
                     <img src="/images/pairing-icon.png" alt="Casual Mode" className="w-12 h-12 object-contain" />
                   </div>
-                  <h3 className="text-base font-bold text-white/70 mb-2">Mode Kasual</h3>
-                  <p className="text-white/50 text-sm mb-3">Coming Soon</p>
+                  <h3 className="text-base font-bold text-white mb-2">Mode Kasual</h3>
+                  <p className="text-green-400 text-sm mb-3">Main Sekarang</p>
                 </div>
               </div>
 
-              {/* Tournament - Coming Soon */}
-              <div className="bg-white/5 backdrop-blur-md rounded-xl p-4 border border-white/10">
+              {/* Tournament - Active */}
+              <div 
+                className="bg-white/5 backdrop-blur-md rounded-xl p-4 border border-white/10 cursor-pointer hover:bg-white/10 transition-colors"
+                onClick={() => handleStartGame('casual')}
+              >
                 <div className="text-center">
-                  <div className="w-14 h-14 rounded-lg flex items-center justify-center mx-auto mb-3 shadow-md opacity-50">
+                  <div className="w-14 h-14 rounded-lg flex items-center justify-center mx-auto mb-3 shadow-md">
                     <img src="/images/tournament-icon.png" alt="Tournament" className="w-12 h-12 object-contain" />
                   </div>
-                  <h3 className="text-base font-bold text-white/70 mb-2">Tournament</h3>
-                  <p className="text-white/50 text-sm mb-3">Coming Soon</p>
+                  <h3 className="text-base font-bold text-white mb-2">Tournament</h3>
+                  <p className="text-green-400 text-sm mb-3">Main Sekarang</p>
                 </div>
               </div>
 
-              {/* Ranked Match - Coming Soon */}
-              <div className="bg-white/5 backdrop-blur-md rounded-xl p-4 border border-white/10">
+              {/* Ranked Match - Active */}
+              <div 
+                className="bg-white/5 backdrop-blur-md rounded-xl p-4 border border-white/10 cursor-pointer hover:bg-white/10 transition-colors"
+                onClick={() => handleStartGame('ranked')}
+              >
                 <div className="text-center">
-                  <div className="w-14 h-14 rounded-lg flex items-center justify-center mx-auto mb-3 shadow-md opacity-50">
+                  <div className="w-14 h-14 rounded-lg flex items-center justify-center mx-auto mb-3 shadow-md">
                     <img src="/images/ranked-icon.png" alt="Ranked Match" className="w-12 h-12 object-contain" />
                   </div>
-                  <h3 className="text-base font-bold text-white/70 mb-2">Ranked Match</h3>
-                  <p className="text-white/50 text-sm mb-3">Coming Soon</p>
+                  <h3 className="text-base font-bold text-white mb-2">Ranked Match</h3>
+                  <p className="text-green-400 text-sm mb-3">Main Sekarang</p>
                 </div>
               </div>
 
-              {/* Training - Coming Soon */}
-              <div className="bg-white/5 backdrop-blur-md rounded-xl p-4 border border-white/10">
+              {/* Training - Active */}
+              <div 
+                className="bg-white/5 backdrop-blur-md rounded-xl p-4 border border-white/10 cursor-pointer hover:bg-white/10 transition-colors"
+                onClick={() => handleStartGame('casual')}
+              >
                 <div className="text-center">
-                  <div className="w-14 h-14 rounded-lg flex items-center justify-center mx-auto mb-3 shadow-md opacity-50">
+                  <div className="w-14 h-14 rounded-lg flex items-center justify-center mx-auto mb-3 shadow-md">
                     <img src="/images/training-icon.png" alt="Training" className="w-12 h-12 object-contain" />
                   </div>
-                  <h3 className="text-base font-bold text-white/70 mb-2">Training</h3>
-                  <p className="text-white/50 text-sm mb-3">Coming Soon</p>
+                  <h3 className="text-base font-bold text-white mb-2">Training</h3>
+                  <p className="text-green-400 text-sm mb-3">Main Sekarang</p>
                 </div>
               </div>
             </div>
