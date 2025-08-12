@@ -606,20 +606,19 @@ export default function DominoGameLive({ mode, onBack }: DominoGameLiveProps) {
     );
   };
 
-  // Render tile khusus untuk board Higgs-style (horizontal layout)
-  const renderHiggsTile = (tile: Tile, index: number, animationClass: string = '') => {
+  // Render tile khusus untuk board dengan pattern alternatif
+  const renderDominoTile = (tile: Tile, index: number, animationClass: string = '', shouldRotate: boolean = false) => {
     const cardImage = getDominoCardImage(tile[0], tile[1]);
     
     return (
       <div
-        key={`board-higgs-${index}`}
+        key={`board-domino-${index}`}
         className={`
-          relative transition-all duration-300 higgs-tile
-          w-20 h-32 flex-shrink-0
+          relative transition-all duration-300
+          ${shouldRotate ? 'w-16 h-24' : 'w-20 h-32'} flex-shrink-0
           ${animationClass}
         `}
         style={{
-          marginRight: index < gameState.board.length - 1 ? '-4px' : '0px',
           transformOrigin: 'center center',
           zIndex: gameState.board.length - index
         }}
@@ -627,9 +626,9 @@ export default function DominoGameLive({ mode, onBack }: DominoGameLiveProps) {
         <img 
           src={`/images/${cardImage}.png`}
           alt={`Domino ${tile[0]}-${tile[1]}`}
-          className="w-full h-full object-cover rounded-lg border-2 border-amber-500/60"
+          className="w-full h-full object-cover rounded-lg border-2 border-amber-500 shadow-lg"
           style={{
-            transform: 'rotate(90deg) scale(0.8)',
+            transform: shouldRotate ? 'rotate(90deg) scale(0.9)' : 'scale(1)',
             transformOrigin: 'center center'
           }}
           draggable={false}
@@ -638,14 +637,14 @@ export default function DominoGameLive({ mode, onBack }: DominoGameLiveProps) {
           }}
         />
         
-        {/* Higgs-style connecting line */}
+        {/* Connecting line hanya untuk kartu yang bersebelahan */}
         {index > 0 && (
-          <div className="absolute -left-2 top-1/2 transform -translate-y-1/2 w-4 h-1 bg-gradient-to-r from-transparent via-yellow-400/60 to-transparent rounded-full"></div>
+          <div className="absolute -left-1 top-1/2 transform -translate-y-1/2 w-2 h-1 bg-yellow-400/80 rounded-full shadow-sm"></div>
         )}
         
-        {/* Tile number indicator (optional) */}
-        <div className="absolute -top-1 -right-1 w-4 h-4 bg-green-600/80 rounded-full flex items-center justify-center">
-          <span className="text-xs font-bold text-white">{index + 1}</span>
+        {/* Tile number indicator */}
+        <div className="absolute -top-2 -right-2 w-5 h-5 bg-green-600 text-white rounded-full flex items-center justify-center text-xs font-bold shadow-lg">
+          {index + 1}
         </div>
       </div>
     );
@@ -819,17 +818,19 @@ export default function DominoGameLive({ mode, onBack }: DominoGameLiveProps) {
                     </div>
                   </div>
                   <div className="text-white">
-                    <div className="text-sm font-bold">Anda</div>
-                    <div className="text-xs text-green-400">
-                      {gameState.isMyTurn ? '🎯 Giliran Anda!' : '⏳ Tunggu...'}
+                    <div className="text-sm font-bold text-yellow-300">Anda</div>
+                    <div className="text-xs font-semibold">
+                      <span className={gameState.isMyTurn ? 'text-green-300 bg-green-900/50 px-2 py-1 rounded-full' : 'text-gray-300 bg-gray-800/50 px-2 py-1 rounded-full'}>
+                        {gameState.isMyTurn ? '🎯 Giliran Anda!' : '⏳ Tunggu...'}
+                      </span>
                     </div>
                   </div>
                 </div>
 
                 {/* VS Text */}
                 <div className="text-center">
-                  <div className="text-yellow-400 font-bold text-xl">VS</div>
-                  <div className="text-xs text-gray-400 mt-1">
+                  <div className="text-yellow-400 font-bold text-xl shadow-lg">VS</div>
+                  <div className="text-xs text-white bg-black/60 px-2 py-1 rounded-full mt-1 font-semibold">
                     Boneyard: {gameState.boneyardCount}
                   </div>
                 </div>
@@ -837,9 +838,11 @@ export default function DominoGameLive({ mode, onBack }: DominoGameLiveProps) {
                 {/* Opponent Avatar */}
                 <div className="flex items-center gap-3">
                   <div className="text-white text-right">
-                    <div className="text-sm font-bold">Lawan</div>
-                    <div className="text-xs text-blue-400">
-                      {!gameState.isMyTurn && gameState.gameStarted ? '🤔 Berpikir...' : '😴 Idle'}
+                    <div className="text-sm font-bold text-blue-300">Lawan</div>
+                    <div className="text-xs font-semibold">
+                      <span className={!gameState.isMyTurn && gameState.gameStarted ? 'text-blue-300 bg-blue-900/50 px-2 py-1 rounded-full' : 'text-gray-300 bg-gray-800/50 px-2 py-1 rounded-full'}>
+                        {!gameState.isMyTurn && gameState.gameStarted ? '🤔 Berpikir...' : '😴 Idle'}
+                      </span>
                     </div>
                   </div>
                   <div className="relative">
@@ -948,16 +951,21 @@ export default function DominoGameLive({ mode, onBack }: DominoGameLiveProps) {
                   <div>Pemain pertama letakkan kartu</div>
                 </div>
               ) : (
-                <div className="flex flex-row gap-0 items-center justify-start overflow-x-auto pb-2" style={{ minWidth: 'max-content' }}>
+                <div className="flex flex-row gap-2 items-center justify-center overflow-x-auto pb-2 px-4" style={{ minWidth: 'max-content' }}>
                   {gameState.board.map((tile, index) => {
                     let animationClass = '';
+                    let shouldRotate = false;
                     
                     if (index === justPlacedTileIndex) {
                       animationClass = 'domino-tile-placed';
                     }
                     
-                    // SEMUA kartu horizontal seperti Higgs Domino
-                    return renderHiggsTile(tile, index, animationClass);
+                    // Hanya kartu ke-2, ke-4, ke-6 dst yang rotasi (pattern alternatif)
+                    if (index % 2 === 1) {
+                      shouldRotate = true;
+                    }
+                    
+                    return renderDominoTile(tile, index, animationClass, shouldRotate);
                   })}
                 </div>
               )}
