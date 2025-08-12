@@ -118,39 +118,23 @@ export default function CleanMainMenu() {
                     backgroundImage: `repeating-radial-gradient(circle at 0 0, transparent 0, rgba(34, 197, 94, 0.1) 2px, transparent 4px)`
                   }}></div>
                   
-                  {/* Indonesian Batik Domino Chain Layout */}
+                  {/* Authentic Indonesian Batik Domino Chain Layout */}
                   <div className="relative">
                     {/* Center domino line */}
                     <div className="flex items-center justify-center space-x-1 mb-2">
-                      {/* Batik Domino [6|4] */}
-                      <div className="transform rotate-3">
-                        <BatikDominoCard
-                          topDots={6}
-                          bottomDots={4}
-                          size="small"
-                          animationDelay={0.2}
-                        />
-                      </div>
-                      
-                      {/* Batik Domino [4|2] */}
-                      <div>
-                        <BatikDominoCard
-                          topDots={4}
-                          bottomDots={2}
-                          size="small"
-                          animationDelay={0.4}
-                        />
-                      </div>
-
-                      {/* Batik Domino [2|5] */}
-                      <div className="transform -rotate-2">
-                        <BatikDominoCard
-                          topDots={2}
-                          bottomDots={5}
-                          size="small"
-                          animationDelay={0.6}
-                        />
-                      </div>
+                      {/* Batik Domino Cards */}
+                      {[0, 1, 2].map((i) => (
+                        <div 
+                          key={i}
+                          className={`w-8 h-12 ${i === 0 ? 'transform rotate-3' : i === 2 ? 'transform -rotate-2' : ''}`}
+                        >
+                          <img 
+                            src="/images/batik-domino-card.png"
+                            alt="Batik Domino Card"
+                            className="w-full h-full object-contain drop-shadow-lg"
+                          />
+                        </div>
+                      ))}
                     </div>
 
                     {/* Player's hand preview */}
@@ -198,79 +182,66 @@ export default function CleanMainMenu() {
               </p>
             </div>
 
-            {/* Main Game Modes - 4 Options in 2x2 grid */}
-            <div className="grid grid-cols-2 gap-4 mb-6">
-              {/* Casual Play - Indonesian Theme */}
-              <div className="bg-gradient-to-br from-red-700/20 to-amber-700/20 backdrop-blur-md rounded-xl p-4 border border-amber-500/30 hover:from-red-700/30 hover:to-amber-700/30 transition-all duration-300 shadow-lg">
+            {/* Single Play Button */}
+            <div className="text-center mb-6">
+              <UnityButton
+                onClick={() => {
+                  // Show coming soon modal or alert
+                  alert("Coming Soon! Game sedang dalam pengembangan.");
+                }}
+                variant="primary"
+                size="lg"
+                className="px-12 py-4 text-xl font-bold bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 shadow-2xl"
+              >
+                <Play className="w-8 h-8 mr-3" />
+                MAIN DOMINO
+              </UnityButton>
+              <p className="text-white/60 text-sm mt-3">Game akan segera hadir!</p>
+            </div>
+
+            {/* Features Grid - Coming Soon */}
+            <div className="grid grid-cols-2 gap-4 mb-6 opacity-60">
+              {/* Mode Kasual - Coming Soon */}
+              <div className="bg-white/5 backdrop-blur-md rounded-xl p-4 border border-white/10">
                 <div className="text-center">
-                  <div className="w-14 h-14 bg-gradient-to-br from-red-500 to-amber-600 rounded-lg flex items-center justify-center mx-auto mb-3 shadow-md">
+                  <div className="w-14 h-14 bg-gradient-to-br from-red-500 to-amber-600 rounded-lg flex items-center justify-center mx-auto mb-3 shadow-md opacity-50">
                     <Play className="w-7 h-7 text-white" />
                   </div>
-                  <h3 className="text-base font-bold text-white mb-2">🇮🇩 Mode Kasual</h3>
-                  <p className="text-white/70 text-sm mb-3">Domino santai khas Nusantara</p>
-                  <UnityButton
-                    onClick={() => handleStartGame('casual')}
-                    variant="primary"
-                    size="sm"
-                    className="w-full py-2 text-sm font-bold bg-gradient-to-r from-red-600 to-amber-600 hover:from-red-700 hover:to-amber-700"
-                  >
-                    Main Sekarang
-                  </UnityButton>
+                  <h3 className="text-base font-bold text-white/70 mb-2">Mode Kasual</h3>
+                  <p className="text-white/50 text-sm mb-3">Coming Soon</p>
                 </div>
               </div>
 
-              {/* Tournament */}
-              <div className="bg-white/10 backdrop-blur-md rounded-xl p-4 border border-white/20 hover:bg-white/15 transition-all duration-300 shadow-lg">
+              {/* Tournament - Coming Soon */}
+              <div className="bg-white/5 backdrop-blur-md rounded-xl p-4 border border-white/10">
                 <div className="text-center">
-                  <div className="w-14 h-14 bg-gradient-to-br from-purple-400 to-purple-600 rounded-lg flex items-center justify-center mx-auto mb-3 shadow-md">
+                  <div className="w-14 h-14 bg-gradient-to-br from-purple-400 to-purple-600 rounded-lg flex items-center justify-center mx-auto mb-3 shadow-md opacity-50">
                     <Trophy className="w-7 h-7 text-white" />
                   </div>
-                  <h3 className="text-base font-bold text-white mb-2">Tournament</h3>
-                  <p className="text-white/70 text-sm mb-3">Join weekly tournaments</p>
-                  <UnityButton
-                    variant="primary"
-                    size="sm"
-                    className="w-full py-2 text-sm font-bold"
-                  >
-                    Enter
-                  </UnityButton>
+                  <h3 className="text-base font-bold text-white/70 mb-2">Tournament</h3>
+                  <p className="text-white/50 text-sm mb-3">Coming Soon</p>
                 </div>
               </div>
 
-              {/* Ranked Match */}
-              <div className="bg-white/10 backdrop-blur-md rounded-xl p-4 border border-white/20 hover:bg-white/15 transition-all duration-300 shadow-lg">
+              {/* Ranked Match - Coming Soon */}
+              <div className="bg-white/5 backdrop-blur-md rounded-xl p-4 border border-white/10">
                 <div className="text-center">
-                  <div className="w-14 h-14 bg-gradient-to-br from-orange-400 to-red-500 rounded-lg flex items-center justify-center mx-auto mb-3 shadow-md">
+                  <div className="w-14 h-14 bg-gradient-to-br from-orange-400 to-red-500 rounded-lg flex items-center justify-center mx-auto mb-3 shadow-md opacity-50">
                     <Trophy className="w-7 h-7 text-white" />
                   </div>
-                  <h3 className="text-base font-bold text-white mb-2">Ranked Match</h3>
-                  <p className="text-white/70 text-sm mb-3">Compete for XP</p>
-                  <UnityButton
-                    onClick={() => handleStartGame('ranked')}
-                    variant="secondary"
-                    size="sm"
-                    className="w-full py-2 text-sm font-bold"
-                  >
-                    Join Ranked
-                  </UnityButton>
+                  <h3 className="text-base font-bold text-white/70 mb-2">Ranked Match</h3>
+                  <p className="text-white/50 text-sm mb-3">Coming Soon</p>
                 </div>
               </div>
 
-              {/* Store */}
-              <div className="bg-white/10 backdrop-blur-md rounded-xl p-4 border border-white/20 hover:bg-white/15 transition-all duration-300 shadow-lg">
+              {/* Store - Coming Soon */}
+              <div className="bg-white/5 backdrop-blur-md rounded-xl p-4 border border-white/10">
                 <div className="text-center">
-                  <div className="w-14 h-14 bg-gradient-to-br from-emerald-400 to-green-600 rounded-lg flex items-center justify-center mx-auto mb-3 shadow-md">
+                  <div className="w-14 h-14 bg-gradient-to-br from-emerald-400 to-green-600 rounded-lg flex items-center justify-center mx-auto mb-3 shadow-md opacity-50">
                     <Gift className="w-7 h-7 text-white" />
                   </div>
-                  <h3 className="text-base font-bold text-white mb-2">Store</h3>
-                  <p className="text-white/70 text-sm mb-3">Buy items & upgrades</p>
-                  <UnityButton
-                    variant="primary"
-                    size="sm"
-                    className="w-full py-2 text-sm font-bold"
-                  >
-                    Shop
-                  </UnityButton>
+                  <h3 className="text-base font-bold text-white/70 mb-2">Store</h3>
+                  <p className="text-white/50 text-sm mb-3">Coming Soon</p>
                 </div>
               </div>
             </div>

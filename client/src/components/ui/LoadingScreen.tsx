@@ -178,13 +178,9 @@ export default function LoadingScreen({ onComplete }: LoadingScreenProps) {
               />
             </motion.div>
             
-            {/* Indonesian Batik Domino Cards */}
+            {/* Authentic Indonesian Batik Domino Cards */}
             <div className="absolute -bottom-2 lg:-bottom-4 left-1/2 transform -translate-x-1/2 flex space-x-2 z-20">
-              {[
-                { top: 3, bottom: 5 },
-                { top: 1, bottom: 6 },
-                { top: 4, bottom: 2 }
-              ].map((domino, i) => (
+              {[0, 1, 2].map((i) => (
                 <motion.div
                   key={i}
                   initial={{ 
@@ -206,12 +202,12 @@ export default function LoadingScreen({ onComplete }: LoadingScreenProps) {
                   style={{
                     transform: `rotate(${-15 + i * 15}deg)`
                   }}
+                  className="w-12 h-18 lg:w-16 lg:h-24"
                 >
-                  <BatikDominoCard
-                    topDots={domino.top}
-                    bottomDots={domino.bottom}
-                    size="small"
-                    animationDelay={showLogin ? 1.2 + i * 0.2 : 0}
+                  <img 
+                    src="/images/batik-domino-card.png"
+                    alt="Batik Domino Card"
+                    className="w-full h-full object-contain drop-shadow-xl"
                   />
                 </motion.div>
               ))}
