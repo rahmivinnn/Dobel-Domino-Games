@@ -1353,12 +1353,16 @@ export default function DominoGameLive({ mode, onBack }: DominoGameLiveProps) {
                           <div
                             key={index}
                             className={`
-                              relative transition-all duration-500 transform w-8 h-12 sm:w-10 sm:h-15 lg:w-12 lg:h-18
+                              relative transition-all duration-500 transform w-6 h-12 sm:w-7 sm:h-14 lg:w-8 lg:h-16
                               ${justPlacedTileIndex === index ? 'animate-bounce scale-110' : ''}
                               ${animatingTiles.has(index) ? 'animate-pulse shadow-lg shadow-yellow-400/50' : ''}
+                              ${index > 0 && gameState.board[index-1][1] === tile[0] ? '' : 'rotate-90'}
                             `}
+                            style={{
+                              transformOrigin: 'center'
+                            }}
                           >
-                            <div className="w-full h-full bg-gradient-to-br from-amber-900 via-orange-800 to-amber-900 rounded border-2 border-amber-700 shadow-lg flex flex-col items-center justify-center relative overflow-hidden">
+                            <div className="w-full h-full bg-gradient-to-br from-amber-900 via-orange-800 to-amber-900 rounded-lg border-2 border-amber-700 shadow-lg flex flex-col items-center justify-center relative overflow-hidden">
                               {/* Batik pattern background */}
                               <div className="absolute inset-0 opacity-30" style={{
                                 backgroundImage: `url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23D2691E' fill-opacity='0.4'%3E%3Cpath d='M20 20c0 0 8-12 8-12s8 12 8 12-8 12-8 12-8-12-8-12zm0 0c0 0-8-12-8-12s-8 12-8 12 8 12 8 12 8-12 8-12z'/%3E%3C/g%3E%3C/svg%3E")`,
@@ -1602,10 +1606,46 @@ export default function DominoGameLive({ mode, onBack }: DominoGameLiveProps) {
             )}
             
             <h3 className="text-white font-bold mb-2 text-sm">Kartu Anda ({gameState.myHand.length})</h3>
-            <div className="flex flex-wrap gap-0.5 justify-center max-h-16 overflow-y-auto p-0.5">
-              {gameState.myHand.map((tile, index) => 
-                renderTile(tile, index, gameState.isMyTurn)
-              )}
+            <div className="flex flex-wrap gap-0.5 justify-center max-h-20 overflow-y-auto p-0.5">
+              {gameState.myHand.map((tile, index) => (
+                <div
+                  key={index}
+                  className={`
+                    relative transition-all duration-300 transform w-8 h-14 sm:w-10 sm:h-16 cursor-pointer hover:scale-110 hover:-translate-y-2
+                    ${selectedTile === index ? 'scale-110 -translate-y-2 ring-2 ring-yellow-400' : ''}
+                  `}
+                  onClick={() => gameState.isMyTurn && handleTileSelect(index)}
+                >
+                  <div className="w-full h-full bg-gradient-to-br from-amber-900 via-orange-800 to-amber-900 rounded-lg border-2 border-amber-700 shadow-lg flex flex-col items-center justify-center relative overflow-hidden">
+                    {/* Batik pattern background */}
+                    <div className="absolute inset-0 opacity-30" style={{
+                      backgroundImage: `url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23D2691E' fill-opacity='0.4'%3E%3Cpath d='M20 20c0 0 8-12 8-12s8 12 8 12-8 12-8 12-8-12-8-12zm0 0c0 0-8-12-8-12s-8 12-8 12 8 12 8 12 8-12 8-12z'/%3E%3C/g%3E%3C/svg%3E")`,
+                      backgroundSize: '20px 20px'
+                    }}></div>
+                    
+                    {/* Top half dots */}
+                    <div className="flex-1 flex items-center justify-center relative z-10">
+                      <div className="grid grid-cols-3 gap-0.5">
+                        {Array.from({ length: tile[0] }, (_, i) => (
+                          <div key={i} className="w-1.5 h-1.5 sm:w-2 sm:h-2 bg-yellow-200 rounded-full shadow-sm"></div>
+                        ))}
+                      </div>
+                    </div>
+                    
+                    {/* Divider */}
+                    <div className="w-full h-px bg-amber-600 relative z-10"></div>
+                    
+                    {/* Bottom half dots */}
+                    <div className="flex-1 flex items-center justify-center relative z-10">
+                      <div className="grid grid-cols-3 gap-0.5">
+                        {Array.from({ length: tile[1] }, (_, i) => (
+                          <div key={i} className="w-1.5 h-1.5 sm:w-2 sm:h-2 bg-yellow-200 rounded-full shadow-sm"></div>
+                        ))}
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              ))}
             </div>
             
             {/* Action Buttons */}
