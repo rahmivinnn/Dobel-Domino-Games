@@ -122,20 +122,16 @@ export default function CleanMainMenu() {
                   <div className="relative">
                     {/* Center domino line */}
                     <div className="flex items-center justify-center space-x-1 mb-2">
-                      {/* Batik Domino Cards with Dots */}
-                      {[
-                        { top: 6, bottom: 4 },
-                        { top: 4, bottom: 2 },
-                        { top: 2, bottom: 5 }
-                      ].map((domino, i) => (
+                      {/* Batik Domino Cards - No Dots */}
+                      {[0, 1, 2].map((i) => (
                         <div 
                           key={i}
                           className={`w-8 h-12 ${i === 0 ? 'transform rotate-3' : i === 2 ? 'transform -rotate-2' : ''}`}
                         >
-                          <BatikDominoWithDots
-                            topDots={domino.top}
-                            bottomDots={domino.bottom}
-                            animationDelay={0.2 + i * 0.2}
+                          <img 
+                            src="/images/batik-domino-card.png"
+                            alt="Batik Domino Card"
+                            className="w-full h-full object-contain drop-shadow-lg"
                           />
                         </div>
                       ))}
