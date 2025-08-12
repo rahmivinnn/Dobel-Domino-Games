@@ -29,52 +29,52 @@ export default function CleanMainMenu() {
     const modeData = {
       casual: {
         title: "Casual/XP Mode",
-        character: "/images/character-wave.png",
+        character: "/images/karakterr.png",
         description: "Mode santai untuk farming XP tanpa risiko rank!",
         details: [
-          "• Entry: Gratis",
-          "• Reward: +100 XP (Menang)",
-          "• Tidak ada risiko rank turun",
-          "• Perfect untuk pemula"
+          "Entry: Gratis",
+          "Reward: +100 XP (Menang)",
+          "Tidak ada risiko rank turun",
+          "Perfect untuk pemula"
         ],
         buttonText: "Mulai Bermain Santai",
         bgColor: "from-green-400 to-emerald-500"
       },
       tournament: {
         title: "Tournament Mode",
-        character: "/images/character-ready.png", 
+        character: "/images/karakterr1.png", 
         description: "Kompetisi bracket dengan hadiah eksklusif!",
         details: [
-          "• Entry: Koin/Permata",
-          "• Format: Bracket 8-64 pemain",
-          "• Hadiah: Permata + Badge eksklusif",
-          "• Ranking global"
+          "Entry: Koin/Permata",
+          "Format: Bracket 8-64 pemain",
+          "Hadiah: Permata + Badge eksklusif",
+          "Ranking global"
         ],
         buttonText: "Join Tournament",
         bgColor: "from-purple-400 to-violet-500"
       },
       ranked: {
         title: "Ranked/Kompetitif",
-        character: "/images/character-thinking.png",
+        character: "/images/karakterr4.png",
         description: "Pertandingan serius dengan MMR dan season ranking!",
         details: [
-          "• Entry: Koin",
-          "• Reward: ±25 Rank Points + XP",
-          "• Matchmaking berdasarkan MMR",
-          "• Season reset setiap 30 hari"
+          "Entry: Koin",
+          "Reward: ±25 Rank Points + XP",
+          "Matchmaking berdasarkan MMR",
+          "Season reset setiap 30 hari"
         ],
         buttonText: "Mulai Ranked Match",
         bgColor: "from-red-400 to-pink-500"
       },
       training: {
         title: "Training/Practice",
-        character: "/images/character-normal.png",
+        character: "/images/karakterr5.png",
         description: "Latihan melawan AI atau private room!",
         details: [
-          "• Entry: Gratis",
-          "• Mode: 1 vs AI atau Private Room", 
-          "• Reward: 50% XP dari casual mode",
-          "• Perfect untuk belajar strategi"
+          "Entry: Gratis",
+          "Mode: 1 vs AI atau Private Room", 
+          "Reward: 50% XP dari casual mode",
+          "Perfect untuk belajar strategi"
         ],
         buttonText: "Mulai Training",
         bgColor: "from-blue-400 to-cyan-500"
@@ -106,8 +106,6 @@ export default function CleanMainMenu() {
         maxHeight: '100vh'
       }}
     >
-
-
       {/* Profile Modal */}
       {showProfile && (
         <div className="absolute inset-0 bg-black/60 backdrop-blur-sm z-50 flex items-center justify-center">
@@ -123,84 +121,83 @@ export default function CleanMainMenu() {
             onClick={() => setShowProfile(true)}
             className="flex items-center bg-white/10 backdrop-blur-md rounded-xl lg:rounded-2xl px-3 lg:px-5 py-2 lg:py-3 cursor-pointer hover:bg-white/15 transition-all duration-200 border border-white/20 shadow-lg"
           >
-            <div className="w-10 lg:w-14 h-10 lg:h-14 rounded-full overflow-hidden mr-2 lg:mr-4 border-2 border-white/30 shadow-md">
-              <img 
-                src="/images/character-brown-female.png"
-                alt="Player Avatar"
-                className="w-full h-full object-cover"
-              />
-            </div>
-            <div className="text-left">
-              <div className="font-bold text-white text-sm lg:text-lg">{profile.username}</div>
-              <div className="text-white/70 text-xs lg:text-sm flex items-center">
-                Level {profile.level} • {profile.xp} XP
+            {/* Avatar */}
+            <img 
+              src="/images/karakterr.png" 
+              alt="Player Avatar"
+              className="w-8 lg:w-14 h-8 lg:h-14 rounded-full border-2 lg:border-3 border-yellow-400 object-cover shadow-lg mr-2 lg:mr-4"
+              style={{ 
+                objectPosition: 'center 20%',
+                background: 'linear-gradient(135deg, #fef3c7, #f59e0b)'
+              }}
+            />
+            
+            {/* Player Name & Stats */}
+            <div className="text-white">
+              <div className="text-sm lg:text-lg font-bold text-white drop-shadow-lg leading-none mb-0 lg:mb-1">
+                Player {profile.id}
+              </div>
+              <div className="flex items-center gap-1 lg:gap-2 text-xs lg:text-sm">
+                <div className="flex items-center bg-blue-500/80 rounded-full px-1 lg:px-2 py-0.5 font-bold text-white drop-shadow">
+                  <Star className="w-2 lg:w-3 h-2 lg:h-3 mr-0.5 lg:mr-1" />
+                  <span>{profile.level}</span>
+                </div>
+                <div className="flex items-center bg-yellow-500/80 rounded-full px-1 lg:px-2 py-0.5 font-bold text-white drop-shadow">
+                  <Zap className="w-2 lg:w-3 h-2 lg:h-3 mr-0.5 lg:mr-1" />
+                  <span>{profile.xp}</span>
+                </div>
               </div>
             </div>
           </div>
 
-          {/* Right - Currency and Settings - Mobile Compact */}
-          <div className="flex items-center space-x-1 lg:space-x-3">
-            {/* Coins - Compact */}
-            <div className="flex items-center bg-white/10 backdrop-blur-md rounded-lg lg:rounded-xl px-2 lg:px-4 py-1 lg:py-2 border border-white/20 shadow-lg">
-              <Coins className="w-4 lg:w-5 h-4 lg:h-5 text-yellow-400 mr-1 lg:mr-2" />
-              <span className="font-bold text-white text-xs lg:text-sm">{Math.floor(profile.coins/1000)}K</span>
+          {/* Center - Logo */}
+          <div className="flex-1 flex justify-center">
+            <img 
+              src="/images/domino-santai-logo.png" 
+              alt="Domino Santai"
+              className="h-8 lg:h-16 object-contain drop-shadow-2xl"
+            />
+          </div>
+
+          {/* Right - Currency */}
+          <div className="flex items-center gap-1 lg:gap-3">
+            {/* Coins */}
+            <div className="bg-white/15 backdrop-blur-md rounded-lg lg:rounded-xl px-2 lg:px-4 py-1 lg:py-2 border border-white/20 shadow-lg">
+              <div className="flex items-center text-white">
+                <Coins className="w-3 lg:w-5 h-3 lg:h-5 text-yellow-400 mr-1 lg:mr-2 drop-shadow" />
+                <span className="font-bold text-xs lg:text-base drop-shadow-lg">{profile.coins.toLocaleString()}</span>
+              </div>
             </div>
 
-            {/* Gems - Compact */}
-            <div className="flex items-center bg-white/10 backdrop-blur-md rounded-lg lg:rounded-xl px-2 lg:px-4 py-1 lg:py-2 border border-white/20 shadow-lg">
-              <Gem className="w-4 lg:w-5 h-4 lg:h-5 text-purple-400 mr-1 lg:mr-2" />
-              <span className="font-bold text-white text-xs lg:text-sm">{profile.gems}</span>
+            {/* Gems */}
+            <div className="bg-white/15 backdrop-blur-md rounded-lg lg:rounded-xl px-2 lg:px-4 py-1 lg:py-2 border border-white/20 shadow-lg">
+              <div className="flex items-center text-white">
+                <Gem className="w-3 lg:w-5 h-3 lg:h-5 text-purple-400 mr-1 lg:mr-2 drop-shadow" />
+                <span className="font-bold text-xs lg:text-base drop-shadow-lg">{profile.gems.toLocaleString()}</span>
+              </div>
             </div>
 
-            {/* Settings - Compact */}
-            <div className="bg-white/10 backdrop-blur-md rounded-lg lg:rounded-xl p-2 lg:p-3 border border-white/20 hover:bg-white/15 transition-all cursor-pointer shadow-lg">
-              <Settings className="w-4 lg:w-6 h-4 lg:h-6 text-white" />
+            {/* Settings */}
+            <div className="bg-white/15 backdrop-blur-md rounded-lg lg:rounded-xl p-1 lg:p-2 border border-white/20 shadow-lg hover:bg-white/25 transition-colors cursor-pointer">
+              <Settings className="w-4 lg:w-6 h-4 lg:h-6 text-white drop-shadow" />
             </div>
           </div>
         </div>
       </div>
 
-      {/* Main Content - Ultra Mobile Fit */}
-      <div className="flex h-screen p-1 lg:p-4 pt-12 lg:pt-20">
+      {/* Main Content Area - Landscape Mobile Optimized */}
+      <div className="absolute inset-0 pt-12 lg:pt-24 pb-2 lg:pb-4 flex">
+        {/* Left Side - Hidden on mobile to save space */}
+        <div className="hidden lg:block w-20 lg:w-64"></div>
         
-        {/* Left Side - Just Logo */}
-        <div className="w-20 lg:w-64 flex items-center justify-start pl-1 lg:pl-2">
-          <div className="relative">
-            {/* Pure DOMINO SANTAI Logo */}
-            <img 
-              src="/images/domino-santai-logo.png" 
-              alt="DOMINO SANTAI" 
-              className="w-16 h-10 lg:w-32 lg:h-20 object-contain drop-shadow-2xl hover:scale-105 transition-transform duration-300"
-            />
-          </div>
-        </div>
-
-        {/* Center - Ultra Left Aligned Mobile */}
-        <div className="flex-1 flex flex-col justify-center items-start lg:items-center px-2 lg:px-16">
-          <div className="w-full max-w-md lg:max-w-lg ml-0 lg:ml-16">
-            {/* Game Title - Left Aligned Mobile */}
-            <div className="mb-1 lg:mb-4 text-left lg:text-center">
-              <h1 
-                className="text-xl lg:text-6xl font-black mb-0 lg:mb-2 tracking-wider text-white"
-                style={{
-                  fontFamily: 'Impact, Arial Black, sans-serif',
-                  textShadow: '4px 4px 8px rgba(0,0,0,0.8)'
-                }}
-              >
-                DOBEL DOMINO
-              </h1>
-              <p className="text-xs lg:text-base text-white/80 font-medium hidden lg:block">
-                Masuk dan mulai petualangan seru di dalam game
-              </p>
-            </div>
-
-
-
-            {/* Game Mode Selection - Perfect Mobile Fit */}
-            <div className="grid grid-cols-2 gap-1 lg:gap-4 mb-1 lg:mb-6">
-              {/* Mode Kasual - Tiny Mobile */}
+        {/* Center - Game Mode Cards */}
+        <div className="flex-1 flex items-center justify-center px-2 lg:px-8">
+          <div className="w-full max-w-4xl">
+            {/* Game Modes Grid - Compact for Landscape Mobile */}
+            <div className="grid grid-cols-4 gap-1 lg:gap-6 mb-2 lg:mb-6">
+              {/* Casual Mode - Tiny Mobile */}
               <div 
-                className="bg-white/20 backdrop-blur-md rounded-md lg:rounded-xl p-1 lg:p-3 border border-orange-400/50 cursor-pointer hover:bg-white/30 transition-colors shadow-lg"
+                className="bg-white/20 backdrop-blur-md rounded-md lg:rounded-xl p-1 lg:p-3 border border-green-400/50 cursor-pointer hover:bg-white/30 transition-colors shadow-lg"
                 onClick={() => handleGameMode('casual')}
               >
                 <div className="text-center">
@@ -290,82 +287,95 @@ export default function CleanMainMenu() {
         
         {/* Right Side - Hidden on mobile to save space */}
         <div className="hidden lg:block w-20 lg:w-64"></div>
-        
       </div>
 
-      {/* Mode Selection Popup - Landscape Mobile Optimized */}
+      {/* Game-Style Mode Selection Popup */}
       {showModePopup && (
-        <div className="fixed inset-0 bg-black/60 flex items-center justify-center z-50 p-2 lg:p-4">
-          <div className={`bg-gradient-to-br ${getModeInfo(showModePopup).bgColor} rounded-2xl p-4 lg:p-6 max-w-2xl w-full mx-2 lg:mx-4 shadow-2xl border-4 border-white/30 transform scale-95 lg:scale-100`}>
-            {/* Close Button */}
-            <div className="flex justify-end mb-2 lg:mb-4">
+        <div className="fixed inset-0 bg-black/80 backdrop-blur-md flex items-center justify-center z-50 p-2 lg:p-4 animate-in fade-in duration-300">
+          {/* Main Popup Container */}
+          <div className={`relative bg-gradient-to-br ${getModeInfo(showModePopup).bgColor} rounded-3xl max-w-4xl w-full mx-2 lg:mx-4 shadow-2xl border-4 border-yellow-300 overflow-hidden animate-in zoom-in-95 duration-300`}>
+            
+            {/* Decorative Header Border */}
+            <div className="absolute top-0 left-0 right-0 h-2 bg-gradient-to-r from-yellow-300 via-yellow-400 to-yellow-300 animate-pulse"></div>
+            
+            {/* Close Button - Game Style */}
+            <div className="absolute top-4 right-4 z-10">
               <button 
                 onClick={() => setShowModePopup(null)}
-                className="bg-white/30 hover:bg-white/50 rounded-full p-2 transition-colors shadow-lg"
+                className="bg-red-500 hover:bg-red-600 rounded-full p-3 transition-all duration-200 shadow-2xl border-2 border-white transform hover:scale-110"
               >
-                <X className="w-4 lg:w-5 h-4 lg:h-5 text-white" />
+                <X className="w-5 h-5 text-white" />
               </button>
             </div>
 
-            {/* Landscape Layout for Mobile */}
-            <div className="flex flex-col lg:flex-row items-center gap-4 lg:gap-6">
-              {/* Character Image */}
-              <div className="flex justify-center lg:flex-shrink-0">
-                <img 
-                  src={getModeInfo(showModePopup).character}
-                  alt="Character"
-                  className="w-24 h-32 lg:w-32 lg:h-40 object-contain drop-shadow-2xl"
-                />
+            {/* Animated Background Decoration */}
+            <div className="absolute inset-0 opacity-10">
+              <div className="absolute top-10 left-10 w-20 h-20 bg-white rounded-full animate-pulse"></div>
+              <div className="absolute bottom-10 right-10 w-16 h-16 bg-white rounded-full animate-pulse delay-300"></div>
+              <div className="absolute top-1/2 left-1/4 w-12 h-12 bg-white rounded-full animate-pulse delay-500"></div>
+            </div>
+
+            {/* Main Content */}
+            <div className="relative p-6 lg:p-8">
+              {/* Mode Title with Icon */}
+              <div className="text-center mb-6">
+                <div className="inline-flex items-center justify-center w-20 h-20 bg-white/20 rounded-full mb-4 border-4 border-white/30 shadow-2xl">
+                  {showModePopup === 'casual' && <Zap className="w-10 h-10 text-white" />}
+                  {showModePopup === 'ranked' && <Trophy className="w-10 h-10 text-white" />}
+                  {showModePopup === 'tournament' && <Star className="w-10 h-10 text-white" />}
+                  {showModePopup === 'training' && <Play className="w-10 h-10 text-white" />}
+                </div>
+                <h2 className="text-3xl lg:text-4xl font-black text-white mb-3 drop-shadow-2xl tracking-wide">
+                  {getModeInfo(showModePopup).title.toUpperCase()}
+                </h2>
+                <p className="text-white/90 text-lg lg:text-xl font-bold drop-shadow-lg">
+                  {getModeInfo(showModePopup).description}
+                </p>
               </div>
 
-              {/* Content Section */}
-              <div className="flex-1">
-                {/* Mode Info */}
-                <div className="text-center lg:text-left mb-4">
-                  <h2 className="text-xl lg:text-2xl font-bold text-white mb-2 lg:mb-3 drop-shadow-lg">
-                    {getModeInfo(showModePopup).title}
-                  </h2>
-                  <p className="text-white/90 text-sm lg:text-base mb-3 lg:mb-4">
-                    {getModeInfo(showModePopup).description}
-                  </p>
-                </div>
-
-                {/* Mode Details */}
-                <div className="bg-white/20 backdrop-blur-sm rounded-lg p-3 lg:p-4 mb-4 lg:mb-6 border border-white/30">
-                  {getModeInfo(showModePopup).details.map((detail, index) => (
-                    <p key={index} className="text-white/90 text-xs lg:text-sm mb-1 lg:mb-2 font-medium">
-                      {detail}
+              {/* Game-Style Info Cards */}
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 mb-6">
+                {getModeInfo(showModePopup).details.map((detail, index) => (
+                  <div key={index} className="bg-black/30 backdrop-blur-sm rounded-xl p-4 border-2 border-white/20 shadow-lg hover:bg-black/40 transition-all duration-200">
+                    <p className="text-white font-bold text-sm lg:text-base flex items-center">
+                      <div className="w-2 h-2 bg-yellow-400 rounded-full mr-3 animate-pulse"></div>
+                      {detail.replace('•', '').trim()}
                     </p>
-                  ))}
+                  </div>
+                ))}
+              </div>
+
+              {/* Character Display */}
+              <div className="flex justify-center mb-6">
+                <div className="relative">
+                  <img 
+                    src={getModeInfo(showModePopup).character}
+                    alt="Character"
+                    className="w-32 h-40 lg:w-40 lg:h-48 object-contain drop-shadow-2xl animate-bounce"
+                    style={{ animationDuration: '3s' }}
+                  />
+                  <div className="absolute -bottom-2 left-1/2 transform -translate-x-1/2 w-20 h-4 bg-black/20 rounded-full blur-sm"></div>
                 </div>
               </div>
-            </div>
 
-            {/* Action Buttons */}
-            <div className="flex gap-2 lg:gap-3 mt-4">
-              <button
-                onClick={() => setShowModePopup(null)}
-                className="flex-1 bg-white/20 hover:bg-white/30 text-white py-2 lg:py-3 px-4 lg:px-6 rounded-xl font-bold transition-all shadow-lg border-2 border-white/20"
-              >
-                Batal
-              </button>
-              <button
-                onClick={() => handleStartGame(showModePopup as 'casual' | 'ranked' | 'tournament' | 'training')}
-                className="flex-1 bg-white text-black hover:bg-yellow-300 py-2 lg:py-3 px-4 lg:px-6 rounded-xl font-black transition-all shadow-xl transform hover:scale-105 border-2 border-yellow-300"
-              >
-                {getModeInfo(showModePopup).buttonText}
-              </button>
+              {/* Action Buttons - Game Style */}
+              <div className="flex flex-col lg:flex-row gap-4 justify-center">
+                <button
+                  onClick={() => setShowModePopup(null)}
+                  className="px-8 py-4 bg-gray-600 hover:bg-gray-700 text-white font-bold rounded-xl transition-all duration-200 shadow-xl border-2 border-gray-400 transform hover:scale-105 text-lg"
+                >
+                  ❌ BATAL
+                </button>
+                <button
+                  onClick={() => handleStartGame(showModePopup as 'casual' | 'ranked' | 'tournament' | 'training')}
+                  className="px-8 py-4 bg-yellow-500 hover:bg-yellow-400 text-black font-black rounded-xl transition-all duration-200 shadow-2xl border-2 border-yellow-300 transform hover:scale-105 text-lg animate-pulse"
+                >
+                  🚀 {getModeInfo(showModePopup).buttonText.toUpperCase()}
+                </button>
+              </div>
             </div>
           </div>
         </div>
-      )}
-
-      {/* Show profile overlay */}
-      {showProfile && (
-        <PlayerProfile 
-          isOpen={showProfile} 
-          onClose={() => setShowProfile(false)}
-        />
       )}
     </div>
   );
