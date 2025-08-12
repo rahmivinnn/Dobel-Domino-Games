@@ -108,12 +108,9 @@ export default function DominoGameLive({ mode, onBack }: DominoGameLiveProps) {
       return result;
     } catch (error) {
       console.error('API call failed:', error);
-      // Check if it's a network error (server down)
-      if (error.message?.includes('fetch') || error.message?.includes('NetworkError')) {
-        addLog('Server sedang offline, menggunakan mode offline...');
-        return { ok: false, error: 'OFFLINE_MODE', offline: true };
-      }
-      return { ok: false, error: String(error) };
+      // Always activate offline mode when fetch fails
+      addLog('Server tidak tersedia, menggunakan mode offline...');
+      return { ok: false, error: 'OFFLINE_MODE', offline: true };
     }
   };
 
@@ -141,10 +138,16 @@ export default function DominoGameLive({ mode, onBack }: DominoGameLiveProps) {
           };
           setPlayerData(offlinePlayer);
           
-          // Create offline game state
-          const mockHand: Tile[] = [
-            [0, 1], [1, 2], [2, 3], [3, 4], [4, 5], [5, 6], [6, 6]
-          ];
+          // Create realistic domino hand (7 random cards like real domino)
+          const allTiles: Tile[] = [];
+          for (let i = 0; i <= 6; i++) {
+            for (let j = i; j <= 6; j++) {
+              allTiles.push([i, j]);
+            }
+          }
+          // Shuffle and deal 7 cards
+          const shuffled = [...allTiles].sort(() => Math.random() - 0.5);
+          const mockHand = shuffled.slice(0, 7);
           
           setGameState(prev => ({
             ...prev,
@@ -160,9 +163,10 @@ export default function DominoGameLive({ mode, onBack }: DominoGameLiveProps) {
             boneyardCount: 21,
           }));
           
-          addLog(`Mode offline: ${getModeDisplayName(mode)} dimulai!`);
-          addLog(`Kartu Anda: ${mockHand.length} kartu`);
-          addLog('Giliran Anda! Pilih kartu untuk dimainkan.');
+          addLog(`🎮 ${getModeDisplayName(mode)} Mode Offline dimulai!`);
+          addLog(`🃏 Anda mendapat ${mockHand.length} kartu domino`);
+          addLog('🎯 Giliran Anda! Pilih kartu dan klik kiri/kanan untuk memainkannya.');
+          addLog('💡 Tip: Kartu harus terhubung dengan ujung papan yang cocok!');
           setLoading(false);
           return;
         }
@@ -226,12 +230,46 @@ export default function DominoGameLive({ mode, onBack }: DominoGameLiveProps) {
     const tile = gameState.myHand[tileIndex];
     setLoading(true);
     
-    // Offline mode handling
+    // Offline mode handling with proper domino rules
     if (gameState.roomId === 'offline-room') {
-      // Simple offline domino logic
+      let canPlay = false;
+      let adjustedTile: Tile = [tile[0], tile[1]];
+      
+      if (gameState.board.length === 0) {
+        // First tile can be played as-is
+        canPlay = true;
+      } else {
+        // Check if tile can connect to board ends
+        const leftEnd = gameState.board[0][0];
+        const rightEnd = gameState.board[gameState.board.length - 1][1];
+        
+        if (side === 'left') {
+          if (tile[1] === leftEnd) {
+            canPlay = true;
+          } else if (tile[0] === leftEnd) {
+            adjustedTile = [tile[1], tile[0]]; // Flip tile
+            canPlay = true;
+          }
+        } else {
+          if (tile[0] === rightEnd) {
+            canPlay = true;
+          } else if (tile[1] === rightEnd) {
+            adjustedTile = [tile[1], tile[0]]; // Flip tile
+            canPlay = true;
+          }
+        }
+      }
+      
+      if (!canPlay) {
+        addLog('❌ Kartu tidak bisa dimainkan di sisi tersebut!');
+        addLog('💡 Pilih sisi yang sesuai dengan angka ujung papan.');
+        setLoading(false);
+        return;
+      }
+      
       const newHand = gameState.myHand.filter((_, i) => i !== tileIndex);
-      const newBoard = gameState.board.length === 0 ? [tile] : 
-                      side === 'left' ? [tile, ...gameState.board] : [...gameState.board, tile];
+      const newBoard = gameState.board.length === 0 ? [adjustedTile] : 
+                      side === 'left' ? [adjustedTile, ...gameState.board] : [...gameState.board, adjustedTile];
       
       setGameState(prev => ({
         ...prev,
@@ -241,10 +279,11 @@ export default function DominoGameLive({ mode, onBack }: DominoGameLiveProps) {
       }));
       
       setSelectedTile(null);
-      addLog(`Kartu ${getDisplayName(tile)} dimainkan!`);
+      addLog(`✅ Kartu ${tile[0]}-${tile[1]} dimainkan di sisi ${side === 'left' ? 'kiri' : 'kanan'}!`);
       
       if (newHand.length === 0) {
-        addLog('🏆 SELAMAT! Anda menang!');
+        addLog('🏆 SELAMAT! Anda menang dalam permainan domino!');
+        addLog('🎉 Mode offline selesai dengan kemenangan!');
         setGameState(prev => ({ ...prev, winner: playerData.id, gameStarted: false }));
       }
       
@@ -386,7 +425,7 @@ export default function DominoGameLive({ mode, onBack }: DominoGameLiveProps) {
         )}
         {clickable && isSelected && (
           <div className="absolute -bottom-8 left-1/2 transform -translate-x-1/2 text-xs font-bold text-yellow-300 bg-black/80 px-3 py-1 rounded-full">
-            {getDisplayName(tile)}
+{tile[0]}-{tile[1]}
           </div>
         )}
       </div>
