@@ -852,7 +852,7 @@ export default function DominoGameLive({ mode, onBack }: DominoGameLiveProps) {
       <div
         key={index !== undefined ? `tile-${index}` : `board-${tile[0]}-${tile[1]}`}
         className={`
-          relative transition-all duration-300 transform w-16 h-24 sm:w-20 sm:h-30 lg:w-24 lg:h-36
+          relative transition-all duration-300 transform w-20 h-30 sm:w-24 sm:h-36
           ${clickable && isMyTurn ? 'cursor-pointer hover:shadow-2xl hover:scale-110' : 'cursor-not-allowed'}
           ${!isMyTurn && clickable ? 'opacity-50 grayscale' : ''}
           ${isSelected ? 'ring-2 sm:ring-4 ring-yellow-400 scale-105 sm:scale-115 shadow-2xl' : ''}
@@ -1132,13 +1132,13 @@ export default function DominoGameLive({ mode, onBack }: DominoGameLiveProps) {
         </div>
       )}
 
-      {/* Game Screen - Fixed Height No Scroll */}
+      {/* Game Screen - Optimized Layout */}
       {gameState.gameStarted && (
-        <div className="flex-1 p-1 sm:p-2 w-full overflow-hidden" style={{ height: 'calc(100dvh - 140px)' }}>
-          {/* Compact Game Layout - Single Screen */}
-          <div className="bg-white/10 backdrop-blur-md rounded-xl p-2 border border-white/20 mb-2 h-full flex flex-col">
-            {/* Mode Info Banner - Mobile Optimized */}
-            <div className="bg-gradient-to-r from-green-600/20 to-blue-600/20 rounded-lg p-2 sm:p-3 mb-2 sm:mb-4 border border-green-500/30">
+        <div className="flex-1 p-2 sm:p-3 w-full overflow-y-auto" style={{ maxHeight: 'calc(100dvh - 120px)' }}>
+          {/* Game Layout - Responsive */}
+          <div className="bg-white/10 backdrop-blur-md rounded-xl p-3 sm:p-4 border border-white/20 mb-3 flex flex-col gap-3">
+            {/* Mode Info Banner */}
+            <div className="bg-gradient-to-r from-green-600/20 to-blue-600/20 rounded-lg p-2 sm:p-3 border border-green-500/30 flex-shrink-0">
               <div className="text-center text-white">
                 <div className="font-bold text-sm sm:text-lg">{getModeDisplayName(mode)}</div>
                 <div className="text-xs text-white/90 font-semibold mb-1">
@@ -1153,8 +1153,8 @@ export default function DominoGameLive({ mode, onBack }: DominoGameLiveProps) {
               </div>
             </div>
             
-            {/* Compact Players Table */}
-            <div className="relative bg-black/30 rounded-2xl p-2 mb-2 flex-1">
+            {/* Players Table */}
+            <div className="relative bg-black/30 rounded-2xl p-3 sm:p-4 min-h-[250px] sm:min-h-[300px] flex-1">
               {/* Center Table Area - Mobile Safe */}
               <div className="absolute inset-2 sm:inset-4 lg:inset-8 bg-gradient-to-br from-green-800 via-green-700 to-green-900 rounded-full shadow-2xl border-2 sm:border-4 lg:border-8 border-amber-600 flex items-center justify-center">
                 <div className="text-center text-white">
@@ -1443,8 +1443,8 @@ export default function DominoGameLive({ mode, onBack }: DominoGameLiveProps) {
             </div>
           </div>
 
-          {/* Compact Player Hand */}
-          <div className="bg-white/10 backdrop-blur-md rounded-xl p-2 border border-white/20 mb-2 relative flex-shrink-0">
+          {/* Player Hand */}
+          <div className="bg-white/10 backdrop-blur-md rounded-xl p-3 sm:p-4 border border-white/20 relative flex-shrink-0">
             {/* Overlay saat bukan giliran */}
             {!gameState.isMyTurn && (
               <div className="absolute inset-0 bg-red-900/70 backdrop-blur-sm rounded-xl z-20 flex items-center justify-center border-2 border-red-500">
@@ -1456,8 +1456,8 @@ export default function DominoGameLive({ mode, onBack }: DominoGameLiveProps) {
               </div>
             )}
             
-            <h3 className="text-white font-bold mb-2 text-sm">Kartu Anda ({gameState.myHand.length})</h3>
-            <div className="flex flex-wrap gap-1 justify-center max-h-20 overflow-y-auto p-1">
+            <h3 className="text-white font-bold mb-3 text-sm sm:text-base">Kartu Anda ({gameState.myHand.length})</h3>
+            <div className="flex flex-wrap gap-2 justify-center max-h-32 overflow-y-auto p-2">
               {gameState.myHand.map((tile, index) => renderTile(tile, index, gameState.isMyTurn))}
             </div>
             
@@ -1503,12 +1503,12 @@ export default function DominoGameLive({ mode, onBack }: DominoGameLiveProps) {
             )}
           </div>
 
-          {/* Compact Game Log */}
-          <div className="bg-white/10 backdrop-blur-md rounded-xl p-2 border border-white/20 flex-shrink-0">
-            <h4 className="text-white font-bold mb-1 text-xs">Log Game</h4>
-            <div className="text-white/70 text-xs space-y-0.5 max-h-16 overflow-y-auto scrollbar-thin scrollbar-thumb-white/20 scrollbar-track-transparent">
-              {logs.slice(-4).map((log, index) => (
-                <div key={index} className="break-words leading-tight">{log}</div>
+          {/* Game Log */}
+          <div className="bg-white/10 backdrop-blur-md rounded-xl p-3 sm:p-4 border border-white/20 flex-shrink-0">
+            <h4 className="text-white font-bold mb-2 text-sm sm:text-base">Log Game</h4>
+            <div className="text-white/70 text-xs sm:text-sm space-y-1 max-h-32 overflow-y-auto scrollbar-thin scrollbar-thumb-white/20 scrollbar-track-transparent">
+              {logs.slice(-6).map((log, index) => (
+                <div key={index} className="break-words leading-relaxed">{log}</div>
               ))}
             </div>
           </div>
