@@ -702,7 +702,21 @@ export default function DominoGameLive({ mode, onBack }: DominoGameLiveProps) {
   if (gameState.winner) {
     const isWinner = gameState.winner === playerData?.id;
     return (
-      <div className="min-h-screen bg-gradient-to-br from-green-800 via-green-700 to-green-900 flex items-center justify-center p-4">
+      <div 
+        className="bg-gradient-to-br from-green-800 via-green-700 to-green-900 flex items-center justify-center p-4"
+        style={{
+          width: '1600px',
+          height: '720px',
+          minWidth: '1600px',
+          minHeight: '720px',
+          maxWidth: '1600px',
+          maxHeight: '720px',
+          position: 'fixed',
+          top: '0',
+          left: '0',
+          overflow: 'hidden'
+        }}
+      >
         <div className="bg-white/10 backdrop-blur-md rounded-2xl p-8 border border-white/20 text-center max-w-lg w-full">
           <div className={`w-24 h-24 rounded-full mx-auto mb-6 flex items-center justify-center ${isWinner ? 'bg-gradient-to-r from-yellow-400 to-yellow-600' : 'bg-gradient-to-r from-blue-400 to-blue-600'}`}>
             {isWinner ? <Crown className="w-12 h-12 text-white" /> : <Star className="w-12 h-12 text-white" />}
