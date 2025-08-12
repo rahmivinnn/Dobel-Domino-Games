@@ -1055,12 +1055,14 @@ export default function DominoGameLive({ mode, onBack }: DominoGameLiveProps) {
         }}
       >
         {/* Batik Domino Card */}
-        <div className="w-full h-full bg-gradient-to-br from-amber-900 via-orange-800 to-amber-900 rounded-xl shadow-xl border-2 border-amber-700 relative overflow-hidden">
-          {/* Batik pattern background */}
-          <div className="absolute inset-0 opacity-40" style={{
-            backgroundImage: `url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23D2691E' fill-opacity='0.3'%3E%3Cpath d='M30 30c0 0 12-18 12-18s12 18 12 18-12 18-12 18-12-18-12-18zm0 0c0 0-12-18-12-18s-12 18-12 18 12 18 12 18 12-18 12-18z'/%3E%3C/g%3E%3C/svg%3E")`,
-            backgroundSize: '30px 30px'
-          }}></div>
+        <div className="w-full h-full rounded-xl shadow-xl border-2 border-amber-700 relative overflow-hidden" style={{
+          backgroundImage: `url('/images/batik-card-bg.png')`,
+          backgroundSize: 'cover',
+          backgroundPosition: 'center',
+          backgroundRepeat: 'no-repeat'
+        }}>
+          {/* Semi-transparent overlay untuk visibility dots */}
+          <div className="absolute inset-0 bg-black/15"></div>
           
           <div className="relative h-full flex flex-col items-center justify-center z-10 p-2">
             {/* Top half */}
@@ -1384,12 +1386,14 @@ export default function DominoGameLive({ mode, onBack }: DominoGameLiveProps) {
                               ${animatingTiles.has(index) ? 'animate-pulse shadow-lg shadow-yellow-400/50' : ''}
                             `}
                           >
-                            <div className="w-full h-full bg-gradient-to-br from-amber-900 via-orange-800 to-amber-900 rounded border-2 border-amber-700 shadow-lg flex flex-col items-center justify-center relative overflow-hidden">
-                              {/* Batik pattern background */}
-                              <div className="absolute inset-0 opacity-30" style={{
-                                backgroundImage: `url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23D2691E' fill-opacity='0.4'%3E%3Cpath d='M20 20c0 0 8-12 8-12s8 12 8 12-8 12-8 12-8-12-8-12zm0 0c0 0-8-12-8-12s-8 12-8 12 8 12 8 12 8-12 8-12z'/%3E%3C/g%3E%3C/svg%3E")`,
-                                backgroundSize: '20px 20px'
-                              }}></div>
+                            <div className="w-full h-full rounded border-2 border-amber-700 shadow-lg flex flex-col items-center justify-center relative overflow-hidden" style={{
+                              backgroundImage: `url('/images/batik-card-bg.png')`,
+                              backgroundSize: 'cover',
+                              backgroundPosition: 'center',
+                              backgroundRepeat: 'no-repeat'
+                            }}>
+                              {/* Semi-transparent overlay untuk visibility dots */}
+                              <div className="absolute inset-0 bg-black/10"></div>
                               
                               {/* Top half dots */}
                               <div className="flex-1 flex items-center justify-center relative z-10">
