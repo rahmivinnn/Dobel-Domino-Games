@@ -114,15 +114,15 @@ export default function CleanMainMenu() {
         </div>
       )}
 
-      {/* Top Header - Clean and Modern */}
-      <div className="absolute top-0 left-0 right-0 p-4 z-40">
+      {/* Top Header - Mobile Landscape Optimized */}
+      <div className="absolute top-0 left-0 right-0 p-2 lg:p-4 z-40">
         <div className="flex justify-between items-center">
-          {/* Left - Player Info */}
+          {/* Left - Player Info - Compact for mobile */}
           <div 
             onClick={() => setShowProfile(true)}
-            className="flex items-center bg-white/10 backdrop-blur-md rounded-2xl px-5 py-3 cursor-pointer hover:bg-white/15 transition-all duration-200 border border-white/20 shadow-lg"
+            className="flex items-center bg-white/10 backdrop-blur-md rounded-xl lg:rounded-2xl px-3 lg:px-5 py-2 lg:py-3 cursor-pointer hover:bg-white/15 transition-all duration-200 border border-white/20 shadow-lg"
           >
-            <div className="w-14 h-14 rounded-full overflow-hidden mr-4 border-2 border-white/30 shadow-md">
+            <div className="w-10 lg:w-14 h-10 lg:h-14 rounded-full overflow-hidden mr-2 lg:mr-4 border-2 border-white/30 shadow-md">
               <img 
                 src="/images/character-brown-female.png"
                 alt="Player Avatar"
@@ -130,40 +130,40 @@ export default function CleanMainMenu() {
               />
             </div>
             <div className="text-left">
-              <div className="font-bold text-white text-lg">{profile.username}</div>
-              <div className="text-white/70 text-sm flex items-center">
+              <div className="font-bold text-white text-sm lg:text-lg">{profile.username}</div>
+              <div className="text-white/70 text-xs lg:text-sm flex items-center">
                 Level {profile.level} • {profile.xp} XP
               </div>
             </div>
           </div>
 
-          {/* Right - Currency and Settings */}
-          <div className="flex items-center space-x-3">
-            {/* Coins */}
-            <div className="flex items-center bg-white/10 backdrop-blur-md rounded-xl px-4 py-2 border border-white/20 shadow-lg">
-              <Coins className="w-5 h-5 text-yellow-400 mr-2" />
-              <span className="font-bold text-white">{profile.coins.toLocaleString()}</span>
+          {/* Right - Currency and Settings - Mobile Compact */}
+          <div className="flex items-center space-x-1 lg:space-x-3">
+            {/* Coins - Compact */}
+            <div className="flex items-center bg-white/10 backdrop-blur-md rounded-lg lg:rounded-xl px-2 lg:px-4 py-1 lg:py-2 border border-white/20 shadow-lg">
+              <Coins className="w-4 lg:w-5 h-4 lg:h-5 text-yellow-400 mr-1 lg:mr-2" />
+              <span className="font-bold text-white text-xs lg:text-sm">{Math.floor(profile.coins/1000)}K</span>
             </div>
 
-            {/* Gems */}
-            <div className="flex items-center bg-white/10 backdrop-blur-md rounded-xl px-4 py-2 border border-white/20 shadow-lg">
-              <Gem className="w-5 h-5 text-purple-400 mr-2" />
-              <span className="font-bold text-white">{profile.gems.toLocaleString()}</span>
+            {/* Gems - Compact */}
+            <div className="flex items-center bg-white/10 backdrop-blur-md rounded-lg lg:rounded-xl px-2 lg:px-4 py-1 lg:py-2 border border-white/20 shadow-lg">
+              <Gem className="w-4 lg:w-5 h-4 lg:h-5 text-purple-400 mr-1 lg:mr-2" />
+              <span className="font-bold text-white text-xs lg:text-sm">{profile.gems}</span>
             </div>
 
-            {/* Settings */}
-            <div className="bg-white/10 backdrop-blur-md rounded-xl p-3 border border-white/20 hover:bg-white/15 transition-all cursor-pointer shadow-lg">
-              <Settings className="w-6 h-6 text-white" />
+            {/* Settings - Compact */}
+            <div className="bg-white/10 backdrop-blur-md rounded-lg lg:rounded-xl p-2 lg:p-3 border border-white/20 hover:bg-white/15 transition-all cursor-pointer shadow-lg">
+              <Settings className="w-4 lg:w-6 h-4 lg:h-6 text-white" />
             </div>
           </div>
         </div>
       </div>
 
-      {/* Main Content - Split Layout for 1600x720 */}
-      <div className="flex min-h-screen p-4">
+      {/* Main Content - Mobile Landscape Layout */}
+      <div className="flex min-h-screen p-2 lg:p-4 pt-16 lg:pt-20">
         
-        {/* Left Side - Domino Preview (Responsive Width) */}
-        <div className="w-48 lg:w-64 flex items-center justify-start pl-1 lg:pl-2">
+        {/* Left Side - Domino Preview - Mobile Compact */}
+        <div className="w-32 lg:w-64 flex items-center justify-start pl-1 lg:pl-2">
           <div className="relative flex items-center gap-2 lg:gap-3">
             {/* Domino Preview - Realistic Style */}
             <div className="relative">
@@ -234,10 +234,10 @@ export default function CleanMainMenu() {
         {/* Center - Game Options - Optimized for mobile landscape */}
         <div className="flex-1 flex flex-col justify-center items-center px-4 lg:px-16">
           <div className="w-full max-w-lg mx-auto lg:ml-16">
-            {/* Game Title - Mobile landscape optimized */}
-            <div className="mb-4 text-center">
+            {/* Game Title - Ultra Compact for Mobile */}
+            <div className="mb-2 lg:mb-4 text-center">
               <h1 
-                className="text-4xl lg:text-6xl font-black mb-2 tracking-wider text-white"
+                className="text-2xl lg:text-6xl font-black mb-1 lg:mb-2 tracking-wider text-white"
                 style={{
                   fontFamily: 'Impact, Arial Black, sans-serif',
                   textShadow: '4px 4px 8px rgba(0,0,0,0.8)'
@@ -245,108 +245,99 @@ export default function CleanMainMenu() {
               >
                 DOBEL DOMINO
               </h1>
-              <p className="text-sm lg:text-base text-white/80 font-medium">
+              <p className="text-xs lg:text-base text-white/80 font-medium hidden lg:block">
                 Masuk dan mulai petualangan seru di dalam game
               </p>
             </div>
 
 
 
-            {/* Game Mode Selection - Mobile landscape optimized */}
-            <div className="grid grid-cols-2 gap-3 lg:gap-4 mb-4 lg:mb-6">
-              {/* Mode Kasual - Live Domino */}
+            {/* Game Mode Selection - Ultra Compact Mobile */}
+            <div className="grid grid-cols-2 gap-2 lg:gap-4 mb-2 lg:mb-6">
+              {/* Mode Kasual - Mobile Compact */}
               <div 
-                className="bg-white/20 backdrop-blur-md rounded-xl p-3 lg:p-4 border-2 border-orange-400/50 cursor-pointer hover:bg-white/30 transition-colors shadow-xl"
+                className="bg-white/20 backdrop-blur-md rounded-lg lg:rounded-xl p-2 lg:p-3 border border-orange-400/50 cursor-pointer hover:bg-white/30 transition-colors shadow-xl"
                 onClick={() => handleGameMode('casual')}
               >
                 <div className="text-center">
-                  <div className="w-14 h-14 rounded-lg flex items-center justify-center mx-auto mb-3 shadow-md">
-                    <img src="/images/pairing-icon.png" alt="Casual Mode" className="w-12 h-12 object-contain" />
+                  <div className="w-8 lg:w-14 h-8 lg:h-14 rounded-lg flex items-center justify-center mx-auto mb-1 lg:mb-3 shadow-md">
+                    <img src="/images/pairing-icon.png" alt="Casual Mode" className="w-6 lg:w-12 h-6 lg:h-12 object-contain" />
                   </div>
-                  <h3 className="text-base font-bold text-amber-900 mb-2">Casual/XP Mode</h3>
-                  <p className="text-green-800 text-xs mb-1 font-semibold">Entry: Gratis • +100 XP (Menang)</p>
-                  <p className="text-orange-800 text-xs font-medium">Farming XP tanpa risiko rank</p>
+                  <h3 className="text-xs lg:text-base font-bold text-amber-900 mb-1 lg:mb-2">Casual</h3>
+                  <p className="text-green-800 text-xs mb-1 font-semibold hidden lg:block">Entry: Gratis • +100 XP</p>
+                  <p className="text-orange-800 text-xs font-medium hidden lg:block">Farming XP tanpa risiko</p>
                 </div>
               </div>
 
-              {/* Tournament - Live Domino */}
+              {/* Tournament - Mobile Compact */}
               <div 
-                className="bg-white/20 backdrop-blur-md rounded-xl p-3 lg:p-4 border-2 border-purple-400/50 cursor-pointer hover:bg-white/30 transition-colors shadow-xl"
+                className="bg-white/20 backdrop-blur-md rounded-lg lg:rounded-xl p-2 lg:p-3 border border-purple-400/50 cursor-pointer hover:bg-white/30 transition-colors shadow-xl"
                 onClick={() => handleGameMode('tournament')}
               >
                 <div className="text-center">
-                  <div className="w-14 h-14 rounded-lg flex items-center justify-center mx-auto mb-3 shadow-md">
-                    <img src="/images/tournament-icon.png" alt="Tournament" className="w-12 h-12 object-contain" />
+                  <div className="w-8 lg:w-14 h-8 lg:h-14 rounded-lg flex items-center justify-center mx-auto mb-1 lg:mb-3 shadow-md">
+                    <img src="/images/tournament-icon.png" alt="Tournament" className="w-6 lg:w-12 h-6 lg:h-12 object-contain" />
                   </div>
-                  <h3 className="text-base font-bold text-amber-900 mb-2">Tournament Mode</h3>
-                  <p className="text-orange-800 text-xs mb-1 font-semibold">Entry: Koin/Permata • Bracket 8-64 pemain</p>
-                  <p className="text-purple-800 text-xs font-medium">Hadiah: Permata + Badge eksklusif</p>
+                  <h3 className="text-xs lg:text-base font-bold text-amber-900 mb-1 lg:mb-2">Tournament</h3>
+                  <p className="text-orange-800 text-xs mb-1 font-semibold hidden lg:block">Entry: Koin/Permata</p>
+                  <p className="text-purple-800 text-xs font-medium hidden lg:block">Hadiah: Permata + Badge</p>
                 </div>
               </div>
 
-              {/* Ranked Match - Live Domino */}
+              {/* Ranked Match - Mobile Compact */}
               <div 
-                className="bg-white/20 backdrop-blur-md rounded-xl p-3 lg:p-4 border-2 border-red-400/50 cursor-pointer hover:bg-white/30 transition-colors shadow-xl"
+                className="bg-white/20 backdrop-blur-md rounded-lg lg:rounded-xl p-2 lg:p-3 border border-red-400/50 cursor-pointer hover:bg-white/30 transition-colors shadow-xl"
                 onClick={() => handleGameMode('ranked')}
               >
                 <div className="text-center">
-                  <div className="w-14 h-14 rounded-lg flex items-center justify-center mx-auto mb-3 shadow-md">
-                    <img src="/images/ranked-icon.png" alt="Ranked Match" className="w-12 h-12 object-contain" />
+                  <div className="w-8 lg:w-14 h-8 lg:h-14 rounded-lg flex items-center justify-center mx-auto mb-1 lg:mb-3 shadow-md">
+                    <img src="/images/ranked-icon.png" alt="Ranked Match" className="w-6 lg:w-12 h-6 lg:h-12 object-contain" />
                   </div>
-                  <h3 className="text-base font-bold text-amber-900 mb-2">Ranked/Kompetitif</h3>
-                  <p className="text-red-800 text-xs mb-1 font-semibold">Entry: Koin • ±25 Rank Points + XP</p>
-                  <p className="text-orange-800 text-xs font-medium">Matchmaking MMR • Season Reset 30 hari</p>
+                  <h3 className="text-xs lg:text-base font-bold text-amber-900 mb-1 lg:mb-2">Ranked</h3>
+                  <p className="text-red-800 text-xs mb-1 font-semibold hidden lg:block">Entry: Koin • ±25 Rank</p>
+                  <p className="text-orange-800 text-xs font-medium hidden lg:block">Matchmaking MMR</p>
                 </div>
               </div>
 
-              {/* Training - Live Domino */}
+              {/* Training - Mobile Compact */}
               <div 
-                className="bg-white/20 backdrop-blur-md rounded-xl p-3 lg:p-4 border-2 border-green-400/50 cursor-pointer hover:bg-white/30 transition-colors shadow-xl"
+                className="bg-white/20 backdrop-blur-md rounded-lg lg:rounded-xl p-2 lg:p-3 border border-green-400/50 cursor-pointer hover:bg-white/30 transition-colors shadow-xl"
                 onClick={() => handleGameMode('training')}
               >
                 <div className="text-center">
-                  <div className="w-14 h-14 rounded-lg flex items-center justify-center mx-auto mb-3 shadow-md">
-                    <img src="/images/training-icon.png" alt="Training" className="w-12 h-12 object-contain" />
+                  <div className="w-8 lg:w-14 h-8 lg:h-14 rounded-lg flex items-center justify-center mx-auto mb-1 lg:mb-3 shadow-md">
+                    <img src="/images/training-icon.png" alt="Training" className="w-6 lg:w-12 h-6 lg:h-12 object-contain" />
                   </div>
-                  <h3 className="text-base font-bold text-amber-900 mb-2">Training/Practice</h3>
-                  <p className="text-green-800 text-xs mb-1 font-semibold">Entry: Gratis • 1 vs AI atau Private Room</p>
-                  <p className="text-cyan-800 text-xs font-medium">Latihan skill • 50% XP casual mode</p>
+                  <h3 className="text-xs lg:text-base font-bold text-amber-900 mb-1 lg:mb-2">Training</h3>
+                  <p className="text-green-800 text-xs mb-1 font-semibold hidden lg:block">Entry: Gratis • 1 vs AI</p>
+                  <p className="text-cyan-800 text-xs font-medium hidden lg:block">Latihan skill • 50% XP</p>
                 </div>
               </div>
             </div>
 
-            {/* Bottom Status Bar - Mobile landscape optimized */}
-            <div className="flex justify-center items-center space-x-2 lg:space-x-3 mt-2 lg:mt-4">
-              {/* Daily Rewards */}
-              <div className="bg-white/10 backdrop-blur-md rounded-lg px-3 py-2 border border-white/20 hover:bg-white/15 transition-all cursor-pointer shadow-lg">
+            {/* Bottom Status Bar - Ultra Mobile Compact */}
+            <div className="flex justify-center items-center space-x-2 mt-1 lg:mt-4">
+              {/* Daily - Compact */}
+              <div className="bg-white/10 backdrop-blur-md rounded-lg px-2 py-1 border border-white/20 hover:bg-white/15 transition-all cursor-pointer shadow-lg">
                 <div className="flex items-center">
-                  <Gift className="w-4 h-4 text-yellow-400 mr-1" />
-                  <div className="text-left">
-                    <div className="font-bold text-white text-xs">Daily Bonus</div>
-                    <div className="text-white/60 text-xs">Ready</div>
-                  </div>
+                  <Gift className="w-3 h-3 text-yellow-400 mr-1" />
+                  <div className="font-bold text-white text-xs">Daily</div>
                 </div>
               </div>
 
-              {/* Leaderboard */}
-              <div className="bg-white/10 backdrop-blur-md rounded-lg px-3 py-2 border border-white/20 hover:bg-white/15 transition-all cursor-pointer shadow-lg">
+              {/* Leaderboard - Compact */}
+              <div className="bg-white/10 backdrop-blur-md rounded-lg px-2 py-1 border border-white/20 hover:bg-white/15 transition-all cursor-pointer shadow-lg">
                 <div className="flex items-center">
-                  <Star className="w-4 h-4 text-purple-400 mr-1" />
-                  <div className="text-left">
-                    <div className="font-bold text-white text-xs">Leaderboard</div>
-                    <div className="text-white/60 text-xs">Rank #{profile.totalWins + 1}</div>
-                  </div>
+                  <Star className="w-3 h-3 text-purple-400 mr-1" />
+                  <div className="font-bold text-white text-xs">Rank</div>
                 </div>
               </div>
 
-              {/* Online Players */}
-              <div className="bg-white/10 backdrop-blur-md rounded-lg px-3 py-2 border border-white/20 shadow-lg">
+              {/* Online - Compact */}
+              <div className="bg-white/10 backdrop-blur-md rounded-lg px-2 py-1 border border-white/20 shadow-lg">
                 <div className="flex items-center">
-                  <Users className="w-4 h-4 text-green-400 mr-1" />
-                  <div className="text-left">
-                    <div className="font-bold text-white text-xs">Online</div>
-                    <div className="text-white/60 text-xs">1,247 players</div>
-                  </div>
+                  <Users className="w-3 h-3 text-green-400 mr-1" />
+                  <div className="font-bold text-white text-xs">1.2K</div>
                 </div>
               </div>
             </div>
