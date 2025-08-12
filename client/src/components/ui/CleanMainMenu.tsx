@@ -222,42 +222,42 @@ export default function CleanMainMenu() {
 
       {/* Main Content Area - TV di Kiri, Menu di Kanan */}
       <div className="absolute inset-0 pt-12 lg:pt-24 pb-2 lg:pb-4 flex">
-        {/* Left Side - TV Domino Santai */}
-        <div className="w-1/3 flex items-center justify-center pl-4">
-          {/* TV Frame */}
+        {/* Left Side - TV Domino Santai - Smaller */}
+        <div className="w-1/4 flex items-center justify-center pl-2">
+          {/* TV Frame - Smaller */}
           <div className="relative opacity-90">
-            {/* TV Outer Frame */}
-            <div className="bg-gradient-to-br from-gray-800 via-gray-900 to-black rounded-2xl p-3 shadow-2xl border-4 border-gray-700">
-              {/* TV Screen */}
-              <div className="bg-black rounded-xl p-2 shadow-inner border-2 border-gray-600">
-                {/* TV Content - Domino Santai Display */}
+            {/* TV Outer Frame - Compact */}
+            <div className="bg-gradient-to-br from-gray-800 via-gray-900 to-black rounded-xl p-2 shadow-xl border-2 border-gray-700">
+              {/* TV Screen - Smaller */}
+              <div className="bg-black rounded-lg p-1 shadow-inner border border-gray-600">
+                {/* TV Content - Domino Santai Display - Smaller */}
                 <img 
-                  src="/images/domino-tv-display.png"
+                  src="/images/image_1754980857236.png"
                   alt="Domino Santai TV"
-                  className="w-full h-auto rounded-lg shadow-lg"
+                  className="w-full h-auto rounded shadow-lg"
                   style={{ 
-                    maxWidth: '350px',
+                    maxWidth: '200px',
                     filter: 'brightness(0.95) contrast(1.1)'
                   }}
                 />
               </div>
               
-              {/* TV Stand */}
-              <div className="flex justify-center mt-2">
-                <div className="w-10 h-4 bg-gradient-to-b from-gray-700 to-gray-900 rounded-b-lg border-2 border-gray-600"></div>
+              {/* TV Stand - Smaller */}
+              <div className="flex justify-center mt-1">
+                <div className="w-6 h-2 bg-gradient-to-b from-gray-700 to-gray-900 rounded-b border border-gray-600"></div>
               </div>
             </div>
             
             {/* TV Reflection Effect */}
-            <div className="absolute inset-0 bg-gradient-to-br from-white/5 via-transparent to-transparent rounded-2xl pointer-events-none"></div>
+            <div className="absolute inset-0 bg-gradient-to-br from-white/5 via-transparent to-transparent rounded-xl pointer-events-none"></div>
           </div>
         </div>
         
-        {/* Right Side - Game Mode Cards */}
-        <div className="w-2/3 flex items-center justify-center px-2 lg:px-8">
-          <div className="w-full max-w-4xl">
-            {/* Game Modes Grid - Compact for Landscape Mobile */}
-            <div className="grid grid-cols-4 gap-1 lg:gap-6 mb-2 lg:mb-6">
+        {/* Right Side - Game Mode Cards - More Space */}
+        <div className="w-3/4 flex items-center justify-center px-1 lg:px-4">
+          <div className="w-full max-w-5xl">
+            {/* Game Modes Grid - More Space for Buttons */}
+            <div className="grid grid-cols-4 gap-2 lg:gap-4 mb-2 lg:mb-4">
               {/* Casual Mode - Tiny Mobile */}
               <div 
                 className="bg-white/20 backdrop-blur-md rounded-md lg:rounded-xl p-1 lg:p-3 border border-green-400/50 cursor-pointer hover:bg-white/30 transition-colors shadow-lg"
