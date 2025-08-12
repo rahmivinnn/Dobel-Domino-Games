@@ -804,10 +804,10 @@ export default function DominoGameLive({ mode, onBack }: DominoGameLiveProps) {
       <div
         key={index !== undefined ? `tile-${index}` : `board-${tile[0]}-${tile[1]}`}
         className={`
-          relative transition-all duration-300 transform w-24 h-36
+          relative transition-all duration-300 transform w-16 h-24 sm:w-20 sm:h-30 lg:w-24 lg:h-36
           ${clickable && isMyTurn ? 'cursor-pointer hover:shadow-2xl hover:scale-110' : 'cursor-not-allowed'}
           ${!isMyTurn && clickable ? 'opacity-50 grayscale' : ''}
-          ${isSelected ? 'ring-4 ring-yellow-400 scale-115 shadow-2xl' : ''}
+          ${isSelected ? 'ring-2 sm:ring-4 ring-yellow-400 scale-105 sm:scale-115 shadow-2xl' : ''}
           ${animationClass}
         `}
         onClick={() => {
@@ -1011,14 +1011,17 @@ export default function DominoGameLive({ mode, onBack }: DominoGameLiveProps) {
 
   return (
     <div 
-      className={`w-full h-screen flex flex-col ${mode === 'casual' ? 'p-4' : ''}`}
+      className={`w-full min-h-screen flex flex-col ${mode === 'casual' ? 'p-2 sm:p-4' : ''}`}
       style={{
         ...(mode === 'casual' ? getTVScreenStyles() : {}),
         width: '100vw',
         height: '100vh',
-        minWidth: '100vw',
+        height: '100dvh', // Dynamic viewport height for mobile
+        minWidth: '320px',
         minHeight: '100vh',
-        overflow: 'hidden'
+        minHeight: '100dvh',
+        overflow: 'hidden auto',
+        boxSizing: 'border-box'
       }}
     >
       {/* TV Screen Static Effect for Casual Mode */}
@@ -1035,8 +1038,8 @@ export default function DominoGameLive({ mode, onBack }: DominoGameLiveProps) {
       
       {/* Game Content Area */}
       <div className={getGameAreaClass()}>
-      {/* Header */}
-      <div className="bg-black/20 backdrop-blur-sm border-b border-white/10 p-4">
+      {/* Header - Mobile Optimized */}
+      <div className="bg-black/20 backdrop-blur-sm border-b border-white/10 p-2 sm:p-4 flex-shrink-0">
         <div className="flex items-center justify-between max-w-6xl mx-auto">
           <div className="flex items-center space-x-4">
             <UnityButton onClick={onBack} size="sm">
@@ -1083,31 +1086,31 @@ export default function DominoGameLive({ mode, onBack }: DominoGameLiveProps) {
         </div>
       )}
 
-      {/* Game Screen */}
+      {/* Game Screen - Mobile Safe */}
       {gameState.gameStarted && (
-        <div className="flex-1 p-2 lg:p-4 w-full h-full overflow-y-auto max-h-screen">
-          {/* Game Board Area */}
-          <div className="bg-white/10 backdrop-blur-md rounded-xl p-6 border border-white/20 mb-4">
-            {/* Mode Info Banner with Player Count */}
-            <div className="bg-gradient-to-r from-green-600/20 to-blue-600/20 rounded-lg p-3 mb-4 border border-green-500/30">
+        <div className="flex-1 p-1 sm:p-2 lg:p-4 w-full overflow-y-auto" style={{ maxHeight: 'calc(100vh - 140px)', maxHeight: 'calc(100dvh - 140px)' }}>
+          {/* Game Board Area - Mobile Responsive */}
+          <div className="bg-white/10 backdrop-blur-md rounded-xl p-2 sm:p-4 lg:p-6 border border-white/20 mb-2 sm:mb-4">
+            {/* Mode Info Banner - Mobile Optimized */}
+            <div className="bg-gradient-to-r from-green-600/20 to-blue-600/20 rounded-lg p-2 sm:p-3 mb-2 sm:mb-4 border border-green-500/30">
               <div className="text-center text-white">
-                <div className="font-bold text-lg">{getModeDisplayName(mode)}</div>
+                <div className="font-bold text-sm sm:text-lg">{getModeDisplayName(mode)}</div>
                 <div className="text-xs text-white/90 font-semibold mb-1">
                   👥 {gameState.players.length} pemain di meja
                 </div>
-                <div className="text-sm text-white/80">
-                  {mode === 'casual' && '🎯 Entry: Gratis • Sistem mencocokkan tanpa MMR • Reward: 🪙75 Koin, 💰100 XP (menang) | MVP: +50 XP bonus'}
-                  {mode === 'ranked' && '⚔️ Entry: 🪙 Koin • Matchmaking by rank • Reward: 📈25 RP, 🪙100 Koin, 💰80 XP (menang) | MVP: +10 RP +50 XP'}
-                  {mode === 'tournament' && '🏆 Entry: 💎 Permata • Event premium • Reward: 💎15 Permata, 🪙200 Koin, 💰150 XP (menang) | Season reset 30 hari'}
-                  {mode === 'training' && '🎓 Entry: Gratis • Latihan vs AI • Reward: 50% rate casual mode (🪙38 Koin, 💰50 XP)'}
+                <div className="text-xs sm:text-sm text-white/80 leading-tight">
+                  {mode === 'casual' && '🎯 Gratis • Reward: 🪙75 Koin, 💰100 XP (menang)'}
+                  {mode === 'ranked' && '⚔️ Entry: 🪙 Koin • Reward: 📈25 RP, 🪙100 Koin, 💰80 XP'}
+                  {mode === 'tournament' && '🏆 Entry: 💎 Permata • Reward: 💎15 Permata, 🪙200 Koin'}
+                  {mode === 'training' && '🎓 Gratis • Reward: 50% rate casual (🪙38 Koin, 💰50 XP)'}
                 </div>
               </div>
             </div>
             
-            {/* Higgs Style Layout - Players Around Table */}
-            <div className="relative bg-black/30 rounded-2xl p-4 lg:p-8 mb-4 min-h-[300px] lg:min-h-[400px]">
-              {/* Center Table Area */}
-              <div className="absolute inset-4 lg:inset-8 bg-gradient-to-br from-green-800 via-green-700 to-green-900 rounded-full shadow-2xl border-4 lg:border-8 border-amber-600 flex items-center justify-center">
+            {/* Higgs Style Layout - Mobile Optimized Players Table */}
+            <div className="relative bg-black/30 rounded-2xl p-2 sm:p-4 lg:p-8 mb-2 sm:mb-4 min-h-[200px] sm:min-h-[300px] lg:min-h-[400px]">
+              {/* Center Table Area - Mobile Safe */}
+              <div className="absolute inset-2 sm:inset-4 lg:inset-8 bg-gradient-to-br from-green-800 via-green-700 to-green-900 rounded-full shadow-2xl border-2 sm:border-4 lg:border-8 border-amber-600 flex items-center justify-center">
                 <div className="text-center text-white">
                   <div className="text-yellow-400 font-bold text-xl mb-2">DOMINO</div>
                   <div className="text-xs bg-black/60 px-3 py-1 rounded-full">
@@ -1142,7 +1145,7 @@ export default function DominoGameLive({ mode, onBack }: DominoGameLiveProps) {
                         <img 
                           src={isCurrentPlayer ? '/images/karakterr.png' : avatarImages[index % avatarImages.length]}
                           alt={isCurrentPlayer ? "Your Avatar" : player.name}
-                          className={`w-12 lg:w-20 h-12 lg:h-20 rounded-full object-cover shadow-2xl border-2 lg:border-4 ${
+                          className={`w-8 sm:w-12 lg:w-20 h-8 sm:h-12 lg:h-20 rounded-full object-cover shadow-2xl border-1 sm:border-2 lg:border-4 ${
                             isCurrentPlayer ? 'border-yellow-400' : 'border-blue-400'
                           }`}
                           style={{ 
@@ -1314,8 +1317,8 @@ export default function DominoGameLive({ mode, onBack }: DominoGameLiveProps) {
             </div>
           </div>
 
-          {/* Player Hand */}
-          <div className="bg-white/10 backdrop-blur-md rounded-xl p-6 border border-white/20 mb-4 relative">
+          {/* Player Hand - Mobile Safe */}
+          <div className="bg-white/10 backdrop-blur-md rounded-xl p-2 sm:p-4 lg:p-6 border border-white/20 mb-2 sm:mb-4 relative">
             {/* Overlay saat bukan giliran */}
             {!gameState.isMyTurn && (
               <div className="absolute inset-0 bg-red-900/70 backdrop-blur-sm rounded-xl z-20 flex items-center justify-center border-2 border-red-500">
@@ -1327,8 +1330,8 @@ export default function DominoGameLive({ mode, onBack }: DominoGameLiveProps) {
               </div>
             )}
             
-            <h3 className="text-white font-bold mb-4">Kartu Anda ({gameState.myHand.length})</h3>
-            <div className="flex flex-wrap gap-2 justify-center max-h-32 overflow-y-auto p-2">
+            <h3 className="text-white font-bold mb-2 sm:mb-4 text-sm sm:text-base">Kartu Anda ({gameState.myHand.length})</h3>
+            <div className="flex flex-wrap gap-1 sm:gap-2 justify-center max-h-24 sm:max-h-32 overflow-y-auto p-1 sm:p-2">
               {gameState.myHand.map((tile, index) => renderTile(tile, index, gameState.isMyTurn))}
             </div>
             
