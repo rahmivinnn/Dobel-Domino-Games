@@ -123,22 +123,25 @@ export default function DominoGameLive({ mode, onBack }: DominoGameLiveProps) {
     let totalPlayers = 2; // default 2 players
     let aiPlayers: Player[] = [];
     
-    // Set player count based on mode (sesuai workflow PDF)
+    // PDF hanya menyebutkan 2 mode: Casual dan Ranked
+    // Mode lain adalah tambahan custom untuk variasi
     switch (mode) {
       case 'casual':
-        totalPlayers = Math.floor(Math.random() * 3) + 2; // 2-4 pemain random matchmaking
+        // PDF: "Sistem mencocokkan dengan pemain lain (MMR tidak digunakan)"
+        totalPlayers = 4; // Standard domino table 4 pemain
         break;
       case 'ranked':
-        totalPlayers = Math.floor(Math.random() * 3) + 2; // 2-4 pemain berdasarkan MMR
+        // PDF: "Sistem mencocokkan lawan berdasarkan peringkat (Matchmaking)"
+        totalPlayers = 4; // Standard ranked 4 pemain
         break;
       case 'tournament':
-        totalPlayers = 4; // 4 pemain tournament bracket
+        totalPlayers = 4; // Tournament 4 pemain
         break;
       case 'training':
-        totalPlayers = 2; // 1v1 training dengan AI
+        totalPlayers = 2; // Training 1v1
         break;
       default:
-        totalPlayers = 2;
+        totalPlayers = 4;
     }
     
     // Generate AI players with proper names
