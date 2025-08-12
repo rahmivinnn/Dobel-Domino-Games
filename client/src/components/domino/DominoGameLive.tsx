@@ -1066,18 +1066,22 @@ export default function DominoGameLive({ mode, onBack }: DominoGameLiveProps) {
           
           <div className="relative h-full flex flex-col items-center justify-center z-10 p-2">
             {/* Top half */}
-            <div className="flex-1 flex items-center justify-center">
-              {renderDots(tile[0])}
+            <div className="flex-1 flex items-center justify-center px-1">
+              <div className="bg-white/85 rounded p-1 flex items-center justify-center min-h-[24px] min-w-[24px]">
+                {renderDots(tile[0])}
+              </div>
             </div>
             
             {/* Ornate divider */}
-            <div className="w-full h-1 bg-gradient-to-r from-transparent via-amber-600 to-transparent relative">
-              <div className="absolute inset-0 bg-gradient-to-r from-transparent via-yellow-300 to-transparent opacity-50"></div>
+            <div className="w-full h-1 bg-amber-800 border-y border-amber-900 shadow-inner relative">
+              <div className="absolute inset-0 bg-gradient-to-r from-transparent via-yellow-300 to-transparent opacity-30"></div>
             </div>
             
             {/* Bottom half */}
-            <div className="flex-1 flex items-center justify-center">
-              {renderDots(tile[1])}
+            <div className="flex-1 flex items-center justify-center px-1">
+              <div className="bg-white/85 rounded p-1 flex items-center justify-center min-h-[24px] min-w-[24px]">
+                {renderDots(tile[1])}
+              </div>
             </div>
           </div>
         </div>
@@ -1396,23 +1400,27 @@ export default function DominoGameLive({ mode, onBack }: DominoGameLiveProps) {
                               <div className="absolute inset-0 bg-black/5"></div>
                               
                               {/* Top half dots */}
-                              <div className="flex-1 flex items-center justify-center relative z-10">
-                                <div className="grid grid-cols-3 gap-0.5">
-                                  {Array.from({ length: tile[0] }, (_, i) => (
-                                    <div key={i} className="w-1.5 h-1.5 sm:w-2 sm:h-2 bg-yellow-200 rounded-full shadow-sm"></div>
-                                  ))}
+                              <div className="flex-1 flex items-center justify-center relative z-10 px-1">
+                                <div className="bg-white/80 rounded p-1 flex items-center justify-center min-h-[20px]">
+                                  <div className="grid grid-cols-3 gap-0.5">
+                                    {Array.from({ length: tile[0] }, (_, i) => (
+                                      <div key={i} className="w-1.5 h-1.5 sm:w-2 sm:h-2 bg-amber-900 rounded-full shadow-sm border border-amber-700"></div>
+                                    ))}
+                                  </div>
                                 </div>
                               </div>
                               
                               {/* Divider */}
-                              <div className="w-full h-px bg-amber-600 relative z-10"></div>
+                              <div className="w-full h-1 bg-amber-800 relative z-10 border-y border-amber-900 shadow-inner"></div>
                               
                               {/* Bottom half dots */}
-                              <div className="flex-1 flex items-center justify-center relative z-10">
-                                <div className="grid grid-cols-3 gap-0.5">
-                                  {Array.from({ length: tile[1] }, (_, i) => (
-                                    <div key={i} className="w-1.5 h-1.5 sm:w-2 sm:h-2 bg-yellow-200 rounded-full shadow-sm"></div>
-                                  ))}
+                              <div className="flex-1 flex items-center justify-center relative z-10 px-1">
+                                <div className="bg-white/80 rounded p-1 flex items-center justify-center min-h-[20px]">
+                                  <div className="grid grid-cols-3 gap-0.5">
+                                    {Array.from({ length: tile[1] }, (_, i) => (
+                                      <div key={i} className="w-1.5 h-1.5 sm:w-2 sm:h-2 bg-amber-900 rounded-full shadow-sm border border-amber-700"></div>
+                                    ))}
+                                  </div>
                                 </div>
                               </div>
                             </div>
