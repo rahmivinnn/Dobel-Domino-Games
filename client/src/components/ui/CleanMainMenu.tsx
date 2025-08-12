@@ -230,9 +230,9 @@ export default function CleanMainMenu() {
             <div className="bg-gradient-to-br from-gray-800 via-gray-900 to-black rounded-xl p-2 shadow-xl border-2 border-gray-700">
               {/* TV Screen - Smaller */}
               <div className="bg-black rounded-lg p-1 shadow-inner border border-gray-600">
-                {/* TV Content - Use Actual Image */}
+                {/* TV Content - DOMINO SANTAI Display */}
                 <img 
-                  src="/attached_assets/ChatGPT Image Aug 12, 2025, 01_16_02 PM_1754982835539.png"
+                  src="/images/domino-santai-tv.png"
                   alt="Domino Santai TV Display"
                   className="w-full h-full object-cover rounded"
                   style={{ 
