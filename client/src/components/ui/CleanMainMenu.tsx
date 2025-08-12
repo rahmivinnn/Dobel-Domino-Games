@@ -180,10 +180,62 @@ export default function CleanMainMenu() {
               <p className="text-white/60 text-sm mt-3">Siap untuk game yang baru!</p>
             </div>
 
-            {/* Clean Area - No Game Mode Buttons */}
-            <div className="text-center">
-              <div className="text-white/60 text-sm">
-                Ready untuk game type baru yang akan dibangun!
+            {/* Game Mode Selection - New Game Types */}
+            <div className="grid grid-cols-2 gap-4 mb-6">
+              {/* Mode Kasual - New Game Type */}
+              <div 
+                className="bg-white/5 backdrop-blur-md rounded-xl p-4 border border-white/10 cursor-pointer hover:bg-white/10 transition-colors"
+                onClick={handleNewGame}
+              >
+                <div className="text-center">
+                  <div className="w-14 h-14 rounded-lg flex items-center justify-center mx-auto mb-3 shadow-md">
+                    <img src="/images/pairing-icon.png" alt="Casual Mode" className="w-12 h-12 object-contain" />
+                  </div>
+                  <h3 className="text-base font-bold text-white mb-2">Mode Kasual</h3>
+                  <p className="text-orange-400 text-sm mb-3">Game Baru</p>
+                </div>
+              </div>
+
+              {/* Tournament - New Game Type */}
+              <div 
+                className="bg-white/5 backdrop-blur-md rounded-xl p-4 border border-white/10 cursor-pointer hover:bg-white/10 transition-colors"
+                onClick={handleNewGame}
+              >
+                <div className="text-center">
+                  <div className="w-14 h-14 rounded-lg flex items-center justify-center mx-auto mb-3 shadow-md">
+                    <img src="/images/tournament-icon.png" alt="Tournament" className="w-12 h-12 object-contain" />
+                  </div>
+                  <h3 className="text-base font-bold text-white mb-2">Tournament</h3>
+                  <p className="text-orange-400 text-sm mb-3">Game Baru</p>
+                </div>
+              </div>
+
+              {/* Ranked Match - New Game Type */}
+              <div 
+                className="bg-white/5 backdrop-blur-md rounded-xl p-4 border border-white/10 cursor-pointer hover:bg-white/10 transition-colors"
+                onClick={handleNewGame}
+              >
+                <div className="text-center">
+                  <div className="w-14 h-14 rounded-lg flex items-center justify-center mx-auto mb-3 shadow-md">
+                    <img src="/images/ranked-icon.png" alt="Ranked Match" className="w-12 h-12 object-contain" />
+                  </div>
+                  <h3 className="text-base font-bold text-white mb-2">Ranked Match</h3>
+                  <p className="text-orange-400 text-sm mb-3">Game Baru</p>
+                </div>
+              </div>
+
+              {/* Training - New Game Type */}
+              <div 
+                className="bg-white/5 backdrop-blur-md rounded-xl p-4 border border-white/10 cursor-pointer hover:bg-white/10 transition-colors"
+                onClick={handleNewGame}
+              >
+                <div className="text-center">
+                  <div className="w-14 h-14 rounded-lg flex items-center justify-center mx-auto mb-3 shadow-md">
+                    <img src="/images/training-icon.png" alt="Training" className="w-12 h-12 object-contain" />
+                  </div>
+                  <h3 className="text-base font-bold text-white mb-2">Training</h3>
+                  <p className="text-orange-400 text-sm mb-3">Game Baru</p>
+                </div>
               </div>
             </div>
 
