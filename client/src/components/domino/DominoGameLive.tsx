@@ -1132,11 +1132,11 @@ export default function DominoGameLive({ mode, onBack }: DominoGameLiveProps) {
         </div>
       )}
 
-      {/* Game Screen - Mobile Safe */}
+      {/* Game Screen - Fixed Height No Scroll */}
       {gameState.gameStarted && (
-        <div className="flex-1 p-1 sm:p-2 lg:p-4 w-full overflow-y-auto" style={{ maxHeight: 'calc(100dvh - 140px)' }}>
-          {/* Game Board Area - Mobile Responsive */}
-          <div className="bg-white/10 backdrop-blur-md rounded-xl p-2 sm:p-4 lg:p-6 border border-white/20 mb-2 sm:mb-4">
+        <div className="flex-1 p-1 sm:p-2 w-full overflow-hidden" style={{ height: 'calc(100dvh - 140px)' }}>
+          {/* Compact Game Layout - Single Screen */}
+          <div className="bg-white/10 backdrop-blur-md rounded-xl p-2 border border-white/20 mb-2 h-full flex flex-col">
             {/* Mode Info Banner - Mobile Optimized */}
             <div className="bg-gradient-to-r from-green-600/20 to-blue-600/20 rounded-lg p-2 sm:p-3 mb-2 sm:mb-4 border border-green-500/30">
               <div className="text-center text-white">
@@ -1153,8 +1153,8 @@ export default function DominoGameLive({ mode, onBack }: DominoGameLiveProps) {
               </div>
             </div>
             
-            {/* Higgs Style Layout - Mobile Optimized Players Table */}
-            <div className="relative bg-black/30 rounded-2xl p-2 sm:p-4 lg:p-8 mb-2 sm:mb-4 min-h-[200px] sm:min-h-[300px] lg:min-h-[400px]">
+            {/* Compact Players Table */}
+            <div className="relative bg-black/30 rounded-2xl p-2 mb-2 flex-1">
               {/* Center Table Area - Mobile Safe */}
               <div className="absolute inset-2 sm:inset-4 lg:inset-8 bg-gradient-to-br from-green-800 via-green-700 to-green-900 rounded-full shadow-2xl border-2 sm:border-4 lg:border-8 border-amber-600 flex items-center justify-center">
                 <div className="text-center text-white">
@@ -1232,84 +1232,84 @@ export default function DominoGameLive({ mode, onBack }: DominoGameLiveProps) {
                           {/* Enhanced AI Interactive Status */}
                           {!isCurrentPlayer && (
                             <>
-                              {/* Realistic AI Actions */}
+                              {/* Brown Themed Player Actions */}
                               {recentPlayerActions[player.id] === 'analyzing' && (
-                                <div className="bg-blue-600/90 px-2 py-1 rounded-full border border-blue-400 animate-pulse mb-1">
-                                  <span className="text-white">👀 Cek Kartu</span>
+                                <div className="bg-amber-800/90 px-2 py-1 rounded-full border border-amber-600 animate-pulse mb-1">
+                                  <span className="text-yellow-200">👀 Cek Kartu</span>
                                 </div>
                               )}
                               {recentPlayerActions[player.id] === 'calculating' && (
-                                <div className="bg-purple-600/90 px-2 py-1 rounded-full border border-purple-400 animate-pulse mb-1">
-                                  <span className="text-white">🧠 Analisis</span>
+                                <div className="bg-orange-800/90 px-2 py-1 rounded-full border border-orange-600 animate-pulse mb-1">
+                                  <span className="text-yellow-200">🧠 Analisis</span>
                                 </div>
                               )}
                               {recentPlayerActions[player.id] === 'thinking' && (
-                                <div className="bg-orange-600/90 px-2 py-1 rounded-full border border-orange-400 animate-pulse mb-1">
-                                  <span className="text-white">💭 Berpikir</span>
+                                <div className="bg-amber-900/90 px-2 py-1 rounded-full border border-amber-700 animate-pulse mb-1">
+                                  <span className="text-yellow-200">💭 Berpikir</span>
                                 </div>
                               )}
                               {recentPlayerActions[player.id] === 'selecting' && (
-                                <div className="bg-yellow-600/90 px-2 py-1 rounded-full border border-yellow-400 animate-bounce mb-1">
-                                  <span className="text-white">✋ Pilih Kartu</span>
+                                <div className="bg-yellow-800/90 px-2 py-1 rounded-full border border-yellow-600 animate-bounce mb-1">
+                                  <span className="text-yellow-200">✋ Pilih Kartu</span>
                                 </div>
                               )}
                               {recentPlayerActions[player.id] === 'placing' && (
-                                <div className="bg-green-600/90 px-2 py-1 rounded-full border border-green-400 animate-pulse mb-1">
-                                  <span className="text-white">🎯 Naruh!</span>
+                                <div className="bg-orange-900/90 px-2 py-1 rounded-full border border-orange-700 animate-pulse mb-1">
+                                  <span className="text-yellow-200">🎯 Naruh!</span>
                                 </div>
                               )}
                               {recentPlayerActions[player.id] === 'placed' && (
-                                <div className="bg-emerald-600/90 px-2 py-1 rounded-full border border-emerald-400 mb-1">
-                                  <span className="text-white">✅ Selesai</span>
+                                <div className="bg-amber-700/90 px-2 py-1 rounded-full border border-amber-500 mb-1">
+                                  <span className="text-yellow-200">✅ Selesai</span>
                                 </div>
                               )}
                               {recentPlayerActions[player.id] === 'drawing' && (
-                                <div className="bg-cyan-600/90 px-2 py-1 rounded-full border border-cyan-400 animate-pulse mb-1">
-                                  <span className="text-white">🎲 Ambil</span>
+                                <div className="bg-amber-900/90 px-2 py-1 rounded-full border border-amber-700 animate-pulse mb-1">
+                                  <span className="text-yellow-200">🎲 Ambil</span>
                                 </div>
                               )}
                               {recentPlayerActions[player.id] === 'drew' && (
-                                <div className="bg-blue-500/90 px-2 py-1 rounded-full border border-blue-400 mb-1">
-                                  <span className="text-white">📋 Dapat Kartu</span>
+                                <div className="bg-orange-800/90 px-2 py-1 rounded-full border border-orange-600 mb-1">
+                                  <span className="text-yellow-200">📋 Dapat Kartu</span>
                                 </div>
                               )}
                               
-                              {/* Gesture Animations */}
+                              {/* Brown Gesture Animations */}
                               {playerGestures[player.id] === 'looking-cards' && (
-                                <div className="bg-indigo-600/80 px-2 py-1 rounded-full border border-indigo-400 animate-pulse mb-1">
-                                  <span className="text-white">👁️ Liat Kartu</span>
+                                <div className="bg-amber-800/80 px-2 py-1 rounded-full border border-amber-600 animate-pulse mb-1">
+                                  <span className="text-yellow-200">👁️ Liat Kartu</span>
                                 </div>
                               )}
                               {playerGestures[player.id] === 'studying-board' && (
-                                <div className="bg-teal-600/80 px-2 py-1 rounded-full border border-teal-400 animate-pulse mb-1">
-                                  <span className="text-white">🔍 Cek Papan</span>
+                                <div className="bg-orange-900/80 px-2 py-1 rounded-full border border-orange-700 animate-pulse mb-1">
+                                  <span className="text-yellow-200">🔍 Cek Papan</span>
                                 </div>
                               )}
                               {playerGestures[player.id] === 'deciding' && (
-                                <div className="bg-amber-600/80 px-2 py-1 rounded-full border border-amber-400 animate-pulse mb-1">
-                                  <span className="text-white">🤔 Mikir...</span>
+                                <div className="bg-amber-900/80 px-2 py-1 rounded-full border border-amber-700 animate-pulse mb-1">
+                                  <span className="text-yellow-200">🤔 Mikir...</span>
                                 </div>
                               )}
                               {playerGestures[player.id] === 'satisfied' && (
-                                <div className="bg-green-500/80 px-2 py-1 rounded-full border border-green-400 animate-bounce mb-1">
-                                  <span className="text-white">😊 Puas</span>
+                                <div className="bg-yellow-800/80 px-2 py-1 rounded-full border border-yellow-600 animate-bounce mb-1">
+                                  <span className="text-yellow-200">😊 Puas</span>
                                 </div>
                               )}
                               {playerGestures[player.id] === 'reaching-boneyard' && (
-                                <div className="bg-slate-600/80 px-2 py-1 rounded-full border border-slate-400 animate-pulse mb-1">
-                                  <span className="text-white">👋 Raih</span>
+                                <div className="bg-amber-800/80 px-2 py-1 rounded-full border border-amber-600 animate-pulse mb-1">
+                                  <span className="text-yellow-200">👋 Raih</span>
                                 </div>
                               )}
                               {playerGestures[player.id] === 'got-card' && (
-                                <div className="bg-lime-600/80 px-2 py-1 rounded-full border border-lime-400 animate-bounce mb-1">
-                                  <span className="text-white">🎉 Dapat!</span>
+                                <div className="bg-orange-700/80 px-2 py-1 rounded-full border border-orange-500 animate-bounce mb-1">
+                                  <span className="text-yellow-200">🎉 Dapat!</span>
                                 </div>
                               )}
                               
-                              {/* Card Transition Effect */}
+                              {/* Brown Card Transition */}
                               {cardTransitions[player.id]?.show && cardTransitions[player.id]?.tileData && (
-                                <div className="bg-red-600/90 px-2 py-1 rounded-full border border-red-400 animate-bounce mb-1">
-                                  <span className="text-white">
+                                <div className="bg-red-900/90 px-2 py-1 rounded-full border border-red-700 animate-bounce mb-1">
+                                  <span className="text-yellow-200">
                                     🃏 {cardTransitions[player.id].tileData![0]}-{cardTransitions[player.id].tileData![1]}
                                   </span>
                                 </div>
@@ -1443,8 +1443,8 @@ export default function DominoGameLive({ mode, onBack }: DominoGameLiveProps) {
             </div>
           </div>
 
-          {/* Player Hand - Mobile Safe */}
-          <div className="bg-white/10 backdrop-blur-md rounded-xl p-2 sm:p-4 lg:p-6 border border-white/20 mb-2 sm:mb-4 relative">
+          {/* Compact Player Hand */}
+          <div className="bg-white/10 backdrop-blur-md rounded-xl p-2 border border-white/20 mb-2 relative flex-shrink-0">
             {/* Overlay saat bukan giliran */}
             {!gameState.isMyTurn && (
               <div className="absolute inset-0 bg-red-900/70 backdrop-blur-sm rounded-xl z-20 flex items-center justify-center border-2 border-red-500">
@@ -1456,8 +1456,8 @@ export default function DominoGameLive({ mode, onBack }: DominoGameLiveProps) {
               </div>
             )}
             
-            <h3 className="text-white font-bold mb-2 sm:mb-4 text-sm sm:text-base">Kartu Anda ({gameState.myHand.length})</h3>
-            <div className="flex flex-wrap gap-1 sm:gap-2 justify-center max-h-32 sm:max-h-40 overflow-y-auto p-1 sm:p-2">
+            <h3 className="text-white font-bold mb-2 text-sm">Kartu Anda ({gameState.myHand.length})</h3>
+            <div className="flex flex-wrap gap-1 justify-center max-h-20 overflow-y-auto p-1">
               {gameState.myHand.map((tile, index) => renderTile(tile, index, gameState.isMyTurn))}
             </div>
             
@@ -1503,12 +1503,12 @@ export default function DominoGameLive({ mode, onBack }: DominoGameLiveProps) {
             )}
           </div>
 
-          {/* Game Log - Mobile Scrollable */}
-          <div className="bg-white/10 backdrop-blur-md rounded-xl p-2 sm:p-4 border border-white/20">
-            <h4 className="text-white font-bold mb-2 text-sm sm:text-base">Log Game</h4>
-            <div className="text-white/70 text-xs sm:text-sm space-y-1 max-h-24 sm:max-h-32 overflow-y-auto scrollbar-thin scrollbar-thumb-white/20 scrollbar-track-transparent">
-              {logs.map((log, index) => (
-                <div key={index} className="break-words">{log}</div>
+          {/* Compact Game Log */}
+          <div className="bg-white/10 backdrop-blur-md rounded-xl p-2 border border-white/20 flex-shrink-0">
+            <h4 className="text-white font-bold mb-1 text-xs">Log Game</h4>
+            <div className="text-white/70 text-xs space-y-0.5 max-h-16 overflow-y-auto scrollbar-thin scrollbar-thumb-white/20 scrollbar-track-transparent">
+              {logs.slice(-4).map((log, index) => (
+                <div key={index} className="break-words leading-tight">{log}</div>
               ))}
             </div>
           </div>
