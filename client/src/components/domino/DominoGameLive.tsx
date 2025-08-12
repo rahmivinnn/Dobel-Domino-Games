@@ -123,19 +123,19 @@ export default function DominoGameLive({ mode, onBack }: DominoGameLiveProps) {
     let totalPlayers = 2; // default 2 players
     let aiPlayers: Player[] = [];
     
-    // Set player count based on mode
+    // Set player count based on mode (sesuai workflow PDF)
     switch (mode) {
       case 'casual':
-        totalPlayers = 2; // 1v1 for casual
+        totalPlayers = Math.floor(Math.random() * 3) + 2; // 2-4 pemain random matchmaking
         break;
       case 'ranked':
-        totalPlayers = 3; // 1v2 for ranked
+        totalPlayers = Math.floor(Math.random() * 3) + 2; // 2-4 pemain berdasarkan MMR
         break;
       case 'tournament':
-        totalPlayers = 4; // 1v3 for tournament
+        totalPlayers = 4; // 4 pemain tournament bracket
         break;
       case 'training':
-        totalPlayers = 2; // 1v1 for training
+        totalPlayers = 2; // 1v1 training dengan AI
         break;
       default:
         totalPlayers = 2;
@@ -152,13 +152,13 @@ export default function DominoGameLive({ mode, onBack }: DominoGameLiveProps) {
     const getModeDescription = (mode: string) => {
       switch (mode) {
         case 'casual': 
-          return `${totalPlayers} pemain • Farming XP tanpa risiko rank • Entry: Gratis • Reward: +100 XP (menang) / +30 XP (kalah)`;
+          return `${totalPlayers} pemain • Farming XP tanpa risiko rank • Entry: Gratis • Menang: +100 XP, Kalah: +30 XP, MVP: +50 XP`;
         case 'ranked':
-          return `${totalPlayers} pemain • Kompetitif dengan MMR • Entry: Koin • Reward: ±25 Rank Points + XP • Season Reset 30 hari`;
+          return `${totalPlayers} pemain • Kompetitif MMR matchmaking • Entry: Koin • Menang: +25 RP +80 XP, Kalah: -15 RP +20 XP • Season 30 hari`;
         case 'tournament':
-          return `${totalPlayers} pemain • Bracket elimination • Entry: Koin/Permata • Reward: Permata + Badge eksklusif`;
+          return `${totalPlayers} pemain • Tournament bracket • Entry: Permata • Hadiah: Top 100 badge + koin besar`;
         case 'training':
-          return `${totalPlayers} pemain • Latihan dengan AI/private room • Entry: Gratis • Reward: 50% XP casual mode`;
+          return `${totalPlayers} pemain • Latihan vs AI • Entry: Gratis • Reward: 50% XP mode casual`;
         default: return `${totalPlayers} pemain • Mode permainan domino`;
       }
     };
@@ -932,10 +932,10 @@ export default function DominoGameLive({ mode, onBack }: DominoGameLiveProps) {
                   👥 {gameState.players.length} pemain di meja
                 </div>
                 <div className="text-sm text-white/80">
-                  {mode === 'casual' && '🎯 Farming XP • Entry: Gratis • Menang: +100 XP, +50 Koin'}
-                  {mode === 'ranked' && '⚔️ Kompetitif • Entry: Koin • Menang: +25 RP, +80 XP'}
-                  {mode === 'tournament' && '🏆 Turnamen • Entry: Permata • Hadiah: Badge + Permata'}
-                  {mode === 'training' && '🎓 Latihan • Entry: Gratis • Menang: +50 XP (50% rate)'}
+                  {mode === 'casual' && '🎯 Farming XP • Entry: Gratis • Menang: +100 XP, Kalah: +30 XP, MVP: +50 XP'}
+                  {mode === 'ranked' && '⚔️ Kompetitif • Entry: Koin • Menang: +25 RP +80 XP, Kalah: -15 RP +20 XP'}
+                  {mode === 'tournament' && '🏆 Turnamen • Entry: Permata • Top 100: Badge + Koin, Season Reset 30 hari'}
+                  {mode === 'training' && '🎓 Latihan • Entry: Gratis • Reward: 50% XP casual mode'}
                 </div>
               </div>
             </div>
@@ -957,13 +957,31 @@ export default function DominoGameLive({ mode, onBack }: DominoGameLiveProps) {
                 const isCurrentPlayer = player.id === playerData?.id;
                 const avatarImages = ['/images/karakterr.png', '/images/karakterr1.png', '/images/karakterr4.png', '/images/karakterr5.png'];
                 
-                // Position players around the table (like Higgs Domino)
-                const positions = [
-                  { bottom: '10px', left: '50%', transform: 'translateX(-50%)' }, // Bottom (You)
-                  { top: '10px', left: '50%', transform: 'translateX(-50%)' },    // Top
-                  { top: '50%', right: '10px', transform: 'translateY(-50%)' },   // Right
-                  { top: '50%', left: '10px', transform: 'translateY(-50%)' }     // Left
-                ];
+                // Position players around the table (dinamis sesuai jumlah pemain)
+                const getPlayerPositions = (totalPlayers: number) => {
+                  switch (totalPlayers) {
+                    case 2:
+                      return [
+                        { bottom: '10px', left: '50%', transform: 'translateX(-50%)' }, // Bottom (You)
+                        { top: '10px', left: '50%', transform: 'translateX(-50%)' }     // Top
+                      ];
+                    case 3:
+                      return [
+                        { bottom: '10px', left: '50%', transform: 'translateX(-50%)' }, // Bottom (You)
+                        { top: '10px', left: '30%', transform: 'translateX(-50%)' },    // Top Left
+                        { top: '10px', right: '30%', transform: 'translateX(50%)' }     // Top Right
+                      ];
+                    case 4:
+                    default:
+                      return [
+                        { bottom: '10px', left: '50%', transform: 'translateX(-50%)' }, // Bottom (You)
+                        { top: '10px', left: '50%', transform: 'translateX(-50%)' },    // Top
+                        { top: '50%', right: '10px', transform: 'translateY(-50%)' },   // Right
+                        { top: '50%', left: '10px', transform: 'translateY(-50%)' }     // Left
+                      ];
+                  }
+                };
+                const positions = getPlayerPositions(gameState.players.length);
                 
                 const position = positions[index] || positions[0];
                 
