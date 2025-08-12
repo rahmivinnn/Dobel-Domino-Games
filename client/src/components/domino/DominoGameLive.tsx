@@ -126,13 +126,13 @@ export default function DominoGameLive({ mode, onBack }: DominoGameLiveProps) {
   // Economy Functions
   const handleStorePurchase = (item: any) => {
     if (item.currency === 'coins' && playerData.coins >= item.price) {
-      setPlayerData(prev => ({
+      setPlayerData((prev: any) => ({
         ...prev,
         coins: prev.coins - item.price
       }));
       addLog(`✅ Berhasil membeli ${item.name} dengan ${item.price} koin!`);
     } else if (item.currency === 'gems' && playerData.gems >= item.price) {
-      setPlayerData(prev => ({
+      setPlayerData((prev: any) => ({
         ...prev,
         gems: prev.gems - item.price
       }));
@@ -145,7 +145,7 @@ export default function DominoGameLive({ mode, onBack }: DominoGameLiveProps) {
   const handleDailyRewardClaim = (reward: any) => {
     switch (reward.type) {
       case 'coins':
-        setPlayerData(prev => ({
+        setPlayerData((prev: any) => ({
           ...prev,
           coins: prev.coins + reward.amount,
           loginStreak: prev.loginStreak + 1
@@ -153,7 +153,7 @@ export default function DominoGameLive({ mode, onBack }: DominoGameLiveProps) {
         addLog(`🎮 Daily reward: +${reward.amount} koin diklaim!`);
         break;
       case 'gems':
-        setPlayerData(prev => ({
+        setPlayerData((prev: any) => ({
           ...prev,
           gems: prev.gems + reward.amount,
           loginStreak: prev.loginStreak + 1
@@ -161,7 +161,7 @@ export default function DominoGameLive({ mode, onBack }: DominoGameLiveProps) {
         addLog(`💎 Daily reward: +${reward.amount} permata diklaim!`);
         break;
       case 'xp':
-        setPlayerData(prev => ({
+        setPlayerData((prev: any) => ({
           ...prev,
           xp: prev.xp + reward.amount,
           loginStreak: prev.loginStreak + 1
@@ -169,7 +169,7 @@ export default function DominoGameLive({ mode, onBack }: DominoGameLiveProps) {
         addLog(`⭐ Daily reward: +${reward.amount} XP diklaim!`);
         break;
       case 'special':
-        setPlayerData(prev => ({
+        setPlayerData((prev: any) => ({
           ...prev,
           coins: prev.coins + reward.amount,
           gems: prev.gems + 10,
@@ -1298,8 +1298,6 @@ export default function DominoGameLive({ mode, onBack }: DominoGameLiveProps) {
             <span className="hidden sm:inline">Room: </span>{gameState.roomId?.slice(-4) || 'Conn...'}
           </div>
         </div>
-        
-
       </div>
 
       {/* Loading/Queue Screen */}
@@ -1665,6 +1663,7 @@ export default function DominoGameLive({ mode, onBack }: DominoGameLiveProps) {
           </div>
         </div>
       )}
+      </div>
       </div>
     </div>
   );
