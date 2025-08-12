@@ -87,15 +87,15 @@ export default function DominoGameLive({ mode, onBack }: DominoGameLiveProps) {
     }
   }, [gameState.isMyTurn, gameState.gameStarted, aiAutoPlay, loading, aiPlayingAnimation]);
   
-  // Auto-hide AI action popup after 3 seconds
+  // Auto-hide AI action popup after 2 seconds (hanya untuk AI)
   useEffect(() => {
-    if (aiActionPopup.show) {
+    if (aiActionPopup.show && !gameState.isMyTurn) {
       const timer = setTimeout(() => {
         setAiActionPopup(prev => ({ ...prev, show: false }));
-      }, 3000);
+      }, 2000);
       return () => clearTimeout(timer);
     }
-  }, [aiActionPopup.show]);
+  }, [aiActionPopup.show, gameState.isMyTurn]);
   
   const DOMINO_API = 'http://localhost:3001/api/domino';
 
@@ -525,13 +525,7 @@ export default function DominoGameLive({ mode, onBack }: DominoGameLiveProps) {
         currentPlayer: aiPlayersFromState[0]?.id || null
       }));
       
-      // Show waiting status popup
-      setAiActionPopup({ 
-        show: true, 
-        player: { name: 'TUNGGU' }, 
-        action: 'waiting', 
-        card: null 
-      });
+      // Skip waiting popup saat giliran player
       
       if (newHand.length === 0) {
         // Calculate rewards sesuai PDF sistem koin & permata
@@ -601,13 +595,7 @@ export default function DominoGameLive({ mode, onBack }: DominoGameLiveProps) {
         const isMVP = Math.random() < 0.3; // 30% chance MVP
         const rewards = calculateRewards(mode, true, isMVP);
         
-        // Show victory popup with better styling
-        setAiActionPopup({ 
-          show: true, 
-          player: { name: 'VICTORY' }, 
-          action: 'victory', 
-          card: null 
-        });
+        // Victory achieved - skip popup untuk player victory
         
         addLog('🏆 SELAMAT! Anda menang dalam permainan domino!');
         addLog(`💰 Reward: +${rewards.xp} XP`);
@@ -858,13 +846,15 @@ export default function DominoGameLive({ mode, onBack }: DominoGameLiveProps) {
               // Show card transition animation dengan kartu yang benar
               setCardTransitions(prev => ({ ...prev, [randomAI.id]: { show: true, tileData: randomTile } }));
               
-              // Show AI action popup
-              setAiActionPopup({ 
-                show: true, 
-                player: randomAI, 
-                action: 'place', 
-                card: randomTile 
-              });
+              // Show AI action popup (hanya jika bukan giliran player)
+              if (!gameState.isMyTurn) {
+                setAiActionPopup({ 
+                  show: true, 
+                  player: randomAI, 
+                  action: 'place', 
+                  card: randomTile 
+                });
+              }
               
               // Add EXACT same tile to board with enhanced animation
               const newBoard = [...gameState.board, randomTile];
@@ -908,13 +898,15 @@ export default function DominoGameLive({ mode, onBack }: DominoGameLiveProps) {
             setPlayerGestures(prev => ({ ...prev, [randomAI.id]: 'reaching-boneyard' }));
             setRecentPlayerActions(prev => ({ ...prev, [randomAI.id]: 'drawing' }));
             
-            // Show AI draw popup
-            setAiActionPopup({ 
-              show: true, 
-              player: randomAI, 
-              action: 'draw', 
-              card: null 
-            });
+            // Show AI draw popup (hanya jika bukan giliran player)
+            if (!gameState.isMyTurn) {
+              setAiActionPopup({ 
+                show: true, 
+                player: randomAI, 
+                action: 'draw', 
+                card: null 
+              });
+            }
             
             setTimeout(() => {
               setGameState(prev => ({
@@ -1709,8 +1701,8 @@ export default function DominoGameLive({ mode, onBack }: DominoGameLiveProps) {
         />
       )}
 
-      {/* AI Action Popup - Style seperti popup mode */}
-      {aiActionPopup.show && aiActionPopup.player && (
+      {/* AI Action Popup - Hanya tampil untuk AI, tidak untuk player */}
+      {aiActionPopup.show && aiActionPopup.player && !gameState.isMyTurn && (
         <div className="fixed inset-0 bg-black/70 backdrop-blur-sm flex items-center justify-center z-50 p-4 animate-in fade-in duration-300">
           <div className="bg-gradient-to-b from-amber-900 via-orange-900 to-red-900 rounded-lg p-3 border-2 border-yellow-400 shadow-2xl relative overflow-hidden max-w-xs w-72 animate-in zoom-in-95 duration-300">
             
