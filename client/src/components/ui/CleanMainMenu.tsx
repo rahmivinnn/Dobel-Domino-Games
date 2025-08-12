@@ -196,8 +196,9 @@ export default function CleanMainMenu() {
                   <div className="w-14 h-14 rounded-lg flex items-center justify-center mx-auto mb-3 shadow-md">
                     <img src="/images/pairing-icon.png" alt="Casual Mode" className="w-12 h-12 object-contain" />
                   </div>
-                  <h3 className="text-base font-bold text-white mb-2">Mode Kasual</h3>
-                  <p className="text-green-400 text-sm mb-3">Live Domino</p>
+                  <h3 className="text-base font-bold text-white mb-2">Casual/XP Mode</h3>
+                  <p className="text-green-400 text-xs mb-1">Entry: Gratis • +100 XP (Menang)</p>
+                  <p className="text-blue-300 text-xs">Farming XP tanpa risiko rank</p>
                 </div>
               </div>
 
@@ -210,8 +211,9 @@ export default function CleanMainMenu() {
                   <div className="w-14 h-14 rounded-lg flex items-center justify-center mx-auto mb-3 shadow-md">
                     <img src="/images/tournament-icon.png" alt="Tournament" className="w-12 h-12 object-contain" />
                   </div>
-                  <h3 className="text-base font-bold text-white mb-2">Tournament</h3>
-                  <p className="text-green-400 text-sm mb-3">Live Domino</p>
+                  <h3 className="text-base font-bold text-white mb-2">Tournament Mode</h3>
+                  <p className="text-yellow-400 text-xs mb-1">Entry: Koin/Permata • Bracket 8-64 pemain</p>
+                  <p className="text-purple-300 text-xs">Hadiah: Permata + Badge eksklusif</p>
                 </div>
               </div>
 
@@ -224,8 +226,9 @@ export default function CleanMainMenu() {
                   <div className="w-14 h-14 rounded-lg flex items-center justify-center mx-auto mb-3 shadow-md">
                     <img src="/images/ranked-icon.png" alt="Ranked Match" className="w-12 h-12 object-contain" />
                   </div>
-                  <h3 className="text-base font-bold text-white mb-2">Ranked Match</h3>
-                  <p className="text-green-400 text-sm mb-3">Live Domino</p>
+                  <h3 className="text-base font-bold text-white mb-2">Ranked/Kompetitif</h3>
+                  <p className="text-red-400 text-xs mb-1">Entry: Koin • ±25 Rank Points + XP</p>
+                  <p className="text-orange-300 text-xs">Matchmaking MMR • Season Reset 30 hari</p>
                 </div>
               </div>
 
@@ -238,8 +241,9 @@ export default function CleanMainMenu() {
                   <div className="w-14 h-14 rounded-lg flex items-center justify-center mx-auto mb-3 shadow-md">
                     <img src="/images/training-icon.png" alt="Training" className="w-12 h-12 object-contain" />
                   </div>
-                  <h3 className="text-base font-bold text-white mb-2">Training</h3>
-                  <p className="text-green-400 text-sm mb-3">Live Domino</p>
+                  <h3 className="text-base font-bold text-white mb-2">Training/Practice</h3>
+                  <p className="text-green-400 text-xs mb-1">Entry: Gratis • 1 vs AI atau Private Room</p>
+                  <p className="text-cyan-300 text-xs">Latihan skill • 50% XP casual mode</p>
                 </div>
               </div>
             </div>

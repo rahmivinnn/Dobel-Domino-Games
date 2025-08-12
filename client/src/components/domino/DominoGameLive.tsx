@@ -61,10 +61,10 @@ export default function DominoGameLive({ mode, onBack }: DominoGameLiveProps) {
 
   const getModeDisplayName = (mode: string) => {
     switch (mode) {
-      case 'casual': return 'Mode Kasual';
-      case 'ranked': return 'Ranked Match';
-      case 'tournament': return 'Tournament';
-      case 'training': return 'Training';
+      case 'casual': return 'Casual/XP Mode';
+      case 'ranked': return 'Ranked/Kompetitif';
+      case 'tournament': return 'Tournament Mode';
+      case 'training': return 'Training/Practice';
       default: return mode;
     }
   };
@@ -116,13 +116,31 @@ export default function DominoGameLive({ mode, onBack }: DominoGameLiveProps) {
 
   const startOfflineGame = () => {
     addLog('Mode Offline: Membuat permainan lokal...');
+    
+    // Get detailed mode description
+    const getModeDescription = (mode: string) => {
+      switch (mode) {
+        case 'casual': 
+          return 'Farming XP tanpa risiko rank • Entry: Gratis • Reward: +100 XP (menang) / +30 XP (kalah)';
+        case 'ranked':
+          return 'Kompetitif dengan MMR • Entry: Koin • Reward: ±25 Rank Points + XP • Season Reset 30 hari';
+        case 'tournament':
+          return 'Bracket elimination • Entry: Koin/Permata • Reward: Permata + Badge eksklusif';
+        case 'training':
+          return 'Latihan dengan AI/private room • Entry: Gratis • Reward: 50% XP casual mode';
+        default: return 'Mode permainan domino';
+      }
+    };
+    
     const offlinePlayer = {
       id: 'offline-player-' + Date.now(),
       name: `Player_${Math.floor(Math.random() * 9999)}`,
       level: 1,
       xp: 0,
       coins: 1000,
-      gems: 50
+      gems: 50,
+      rankPoints: 0,
+      tier: 'Bronze'
     };
     setPlayerData(offlinePlayer);
     
@@ -136,6 +154,22 @@ export default function DominoGameLive({ mode, onBack }: DominoGameLiveProps) {
     // Shuffle and deal 7 cards
     const shuffled = [...allTiles].sort(() => Math.random() - 0.5);
     const mockHand = shuffled.slice(0, 7);
+    
+    // Find starting player with highest double (6-6, 5-5, etc)
+    const findHighestDouble = (hand: Tile[]) => {
+      const doubles = hand.filter(tile => tile[0] === tile[1]);
+      if (doubles.length === 0) return null;
+      return doubles.reduce((highest, current) => 
+        current[0] > highest[0] ? current : highest
+      );
+    };
+    
+    const startingDouble = findHighestDouble(mockHand);
+    if (startingDouble) {
+      addLog(`🎲 Anda punya double ${startingDouble[0]}-${startingDouble[0]}, main pertama!`);
+    } else {
+      addLog('🎲 Tidak ada double, pemain lain yang main pertama');
+    }
     
     setGameState(prev => ({
       ...prev,
@@ -151,10 +185,12 @@ export default function DominoGameLive({ mode, onBack }: DominoGameLiveProps) {
       boneyardCount: 21,
     }));
     
-    addLog(`🎮 ${getModeDisplayName(mode)} Mode Offline dimulai!`);
-    addLog(`🃏 Anda mendapat ${mockHand.length} kartu domino batik`);
-    addLog('🎯 Pilih kartu lalu klik tombol Kiri/Kanan untuk memainkan');
-    addLog('💡 Kartu harus terhubung dengan ujung papan yang cocok!');
+    addLog(`🎮 ${getModeDisplayName(mode)} dimulai (Mode Offline)`);
+    addLog(`📋 ${getModeDescription(mode)}`);
+    addLog(`🃏 Anda mendapat ${mockHand.length} kartu domino batik Indonesia`);
+    addLog('🎯 Aturan: Kartu dengan double tertinggi main pertama');
+    addLog('💡 Drag & drop atau pilih kartu + klik Kiri/Kanan untuk main');
+    addLog('🏆 Pemenang: Habis kartu duluan atau total pips terendah');
     setLoading(false);
   };
 
@@ -286,8 +322,51 @@ export default function DominoGameLive({ mode, onBack }: DominoGameLiveProps) {
       addLog(`✅ Kartu ${tile[0]}-${tile[1]} dimainkan di sisi ${side === 'left' ? 'kiri' : 'kanan'}!`);
       
       if (newHand.length === 0) {
+        // Calculate rewards based on mode
+        const calculateRewards = (mode: string, isWin: boolean) => {
+          switch (mode) {
+            case 'casual':
+              return {
+                xp: isWin ? 100 : 30,
+                coins: isWin ? 50 : 20,
+                rankPoints: 0,
+                bonusXP: 0
+              };
+            case 'ranked':
+              return {
+                xp: isWin ? 80 : 20,
+                coins: isWin ? 30 : 10,
+                rankPoints: isWin ? 25 : -15,
+                bonusXP: 50 // MVP bonus
+              };
+            case 'tournament':
+              return {
+                xp: isWin ? 120 : 40,
+                coins: isWin ? 100 : 30,
+                rankPoints: 0,
+                gems: isWin ? 10 : 5,
+                bonusXP: 0
+              };
+            case 'training':
+              return {
+                xp: isWin ? 50 : 15, // 50% of casual mode
+                coins: isWin ? 25 : 10,
+                rankPoints: 0,
+                bonusXP: 0
+              };
+            default:
+              return { xp: 50, coins: 25, rankPoints: 0, bonusXP: 0 };
+          }
+        };
+        
+        const rewards = calculateRewards(mode, true);
         addLog('🏆 SELAMAT! Anda menang dalam permainan domino!');
+        addLog(`💰 Reward: +${rewards.xp} XP, +${rewards.coins} Koin`);
+        if (rewards.rankPoints > 0) addLog(`📈 +${rewards.rankPoints} Rank Points`);
+        if (rewards.gems) addLog(`💎 +${rewards.gems} Permata`);
+        if (rewards.bonusXP > 0) addLog(`⭐ MVP Bonus: +${rewards.bonusXP} XP`);
         addLog('🎉 Mode offline selesai dengan kemenangan!');
+        
         setGameState(prev => ({ ...prev, winner: playerData.id, gameStarted: false }));
       }
       
@@ -608,6 +687,19 @@ export default function DominoGameLive({ mode, onBack }: DominoGameLiveProps) {
         <div className="flex-1 p-4 max-w-6xl mx-auto w-full">
           {/* Game Board Area */}
           <div className="bg-white/10 backdrop-blur-md rounded-xl p-6 border border-white/20 mb-4">
+            {/* Mode Info Banner */}
+            <div className="bg-gradient-to-r from-green-600/20 to-blue-600/20 rounded-lg p-3 mb-4 border border-green-500/30">
+              <div className="text-center text-white">
+                <div className="font-bold text-lg">{getModeDisplayName(mode)}</div>
+                <div className="text-sm text-white/80">
+                  {mode === 'casual' && '🎯 Farming XP • Entry: Gratis • Menang: +100 XP, +50 Koin'}
+                  {mode === 'ranked' && '⚔️ Kompetitif • Entry: Koin • Menang: +25 RP, +80 XP'}
+                  {mode === 'tournament' && '🏆 Turnamen • Entry: Permata • Hadiah: Badge + Permata'}
+                  {mode === 'training' && '🎓 Latihan • Entry: Gratis • Menang: +50 XP (50% rate)'}
+                </div>
+              </div>
+            </div>
+            
             {/* Players Info */}
             <div className="flex justify-between items-center mb-4">
               <div className="flex space-x-4">
@@ -620,12 +712,12 @@ export default function DominoGameLive({ mode, onBack }: DominoGameLiveProps) {
                         : 'bg-white/20 text-white'
                     }`}
                   >
-                    {player.name.substring(0, 8)} ({gameState.handsCount[player.id] || 0})
+                    {player.name.substring(0, 8)} ({gameState.handsCount[player.id] || 0} kartu)
                   </div>
                 ))}
               </div>
               <div className="text-white text-sm">
-                Sisa: {gameState.boneyardCount} kartu
+                Boneyard: {gameState.boneyardCount} kartu
               </div>
             </div>
 
