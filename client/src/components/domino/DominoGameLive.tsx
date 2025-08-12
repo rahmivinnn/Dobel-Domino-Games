@@ -82,7 +82,7 @@ export default function DominoGameLive({ mode, onBack }: DominoGameLiveProps) {
     if (aiAutoPlay && gameState.gameStarted && !gameState.isMyTurn && !loading && !aiPlayingAnimation) {
       const timer = setTimeout(() => {
         simulateAIPlayerMove();
-      }, 2000);
+      }, 800); // Faster AI response
       return () => clearTimeout(timer);
     }
   }, [gameState.isMyTurn, gameState.gameStarted, aiAutoPlay, loading, aiPlayingAnimation]);
@@ -318,11 +318,10 @@ export default function DominoGameLive({ mode, onBack }: DominoGameLiveProps) {
     addLog('💡 Drag & drop atau pilih kartu + klik Kiri/Kanan untuk main');
     addLog('🏆 Pemenang: Habis kartu duluan atau total pips terendah');
     
-    // Start AI activity immediately after game starts
+    // Start AI activity faster
     setTimeout(() => {
-      addLog('🤖 AI players mulai bermain...');
       simulateAIPlayerMove();
-    }, 3000);
+    }, 1000);
     
     setLoading(false);
   };
@@ -846,15 +845,7 @@ export default function DominoGameLive({ mode, onBack }: DominoGameLiveProps) {
               // Show card transition animation dengan kartu yang benar
               setCardTransitions(prev => ({ ...prev, [randomAI.id]: { show: true, tileData: randomTile } }));
               
-              // Show AI action popup (hanya jika bukan giliran player)
-              if (!gameState.isMyTurn) {
-                setAiActionPopup({ 
-                  show: true, 
-                  player: randomAI, 
-                  action: 'place', 
-                  card: randomTile 
-                });
-              }
+              // Skip popup during gameplay - reduces interruption
               
               // Add EXACT same tile to board with enhanced animation
               const newBoard = [...gameState.board, randomTile];
@@ -898,15 +889,7 @@ export default function DominoGameLive({ mode, onBack }: DominoGameLiveProps) {
             setPlayerGestures(prev => ({ ...prev, [randomAI.id]: 'reaching-boneyard' }));
             setRecentPlayerActions(prev => ({ ...prev, [randomAI.id]: 'drawing' }));
             
-            // Show AI draw popup (hanya jika bukan giliran player)
-            if (!gameState.isMyTurn) {
-              setAiActionPopup({ 
-                show: true, 
-                player: randomAI, 
-                action: 'draw', 
-                card: null 
-              });
-            }
+            // Skip popup during gameplay - reduces interruption
             
             setTimeout(() => {
               setGameState(prev => ({
@@ -943,11 +926,11 @@ export default function DominoGameLive({ mode, onBack }: DominoGameLiveProps) {
             } else {
               simulateAIPlayerMove();
             }
-          }, 3000);
+          }, 1200); // Faster chain reaction
           
-        }, 1000); // Decision time
-      }, 1200); // Field analysis time
-    }, 800); // Hand scan time
+        }, 400); // Faster decision time
+      }, 600); // Faster field analysis
+    }, 300); // Faster hand scan
   };
 
   // Fungsi untuk mendapatkan gambar kartu domino yang sesuai berdasarkan dots
@@ -1349,12 +1332,12 @@ export default function DominoGameLive({ mode, onBack }: DominoGameLiveProps) {
                   {/* Game Board in Center */}
                   {gameState.board.length > 0 ? (
                     <div className="absolute inset-4 flex items-center justify-center">
-                      <div className="flex flex-wrap items-center justify-center gap-1 max-w-full overflow-hidden">
+                      <div className="flex flex-wrap items-center justify-center gap-2 max-w-full overflow-hidden p-2">
                         {gameState.board.map((tile, index) => (
                           <div
                             key={index}
                             className={`
-                              relative transition-all duration-500 transform w-6 h-12 sm:w-7 sm:h-14 lg:w-8 lg:h-16
+                              relative transition-all duration-500 transform w-7 h-14 sm:w-8 sm:h-16 lg:w-10 lg:h-20
                               ${justPlacedTileIndex === index ? 'animate-bounce scale-110' : ''}
                               ${animatingTiles.has(index) ? 'animate-pulse shadow-lg shadow-yellow-400/50' : ''}
                               ${index > 0 && gameState.board[index-1][1] === tile[0] ? '' : 'rotate-90'}
