@@ -241,13 +241,13 @@ export default function SpinWheelModal({ isOpen, onClose, onComplete }: SpinWhee
 
           {/* Unity-style Result Display */}
           {wonReward && (
-            <div className="text-center mb-3 landscape:mb-2 relative">
+            <div className="text-center mb-2 landscape:mb-1 relative">
               {/* Main result container with Unity game style */}
               <div 
-                className="relative p-3 rounded-lg border-2 border-yellow-300 shadow-2xl overflow-hidden landscape:p-2"
+                className="relative p-2 rounded-lg border-2 border-yellow-300 shadow-lg overflow-hidden landscape:p-1.5"
                 style={{
-                  background: 'linear-gradient(135deg, #FBBF24 0%, #F59E0B 25%, #D97706 50%, #B45309 75%, #92400E 100%)',
-                  boxShadow: '0 15px 30px rgba(0,0,0,0.4), inset 0 2px 4px rgba(255,255,255,0.2), inset 0 -2px 4px rgba(0,0,0,0.2)'
+                  background: 'linear-gradient(135deg, #FBBF24 0%, #F59E0B 50%, #D97706 100%)',
+                  boxShadow: '0 8px 16px rgba(0,0,0,0.3), inset 0 1px 2px rgba(255,255,255,0.2)'
                 }}
               >
                 
@@ -259,45 +259,16 @@ export default function SpinWheelModal({ isOpen, onClose, onComplete }: SpinWhee
                   }}
                 ></div>
                 
-                {/* Celebration header with Unity game style */}
+                {/* Compact celebration with Unity game style */}
                 <div className="relative z-10">
                   <div 
-                    className="text-yellow-300 text-3xl font-black mb-2 tracking-wider landscape:text-2xl landscape:mb-1"
+                    className="text-yellow-300 text-xl font-black mb-1 tracking-wide landscape:text-lg"
                     style={{
                       fontFamily: 'Impact, Arial Black, sans-serif',
                       fontWeight: '900'
                     }}
                   >
-                    SELAMAT!
-                  </div>
-                  
-                  {/* Reward amount with Unity styling */}
-                  <div 
-                    className="bg-white/95 rounded-lg px-3 py-2 mb-2 border-2 border-yellow-500 shadow-xl landscape:px-2 landscape:py-1 landscape:mb-1"
-                    style={{
-                      boxShadow: '0 4px 8px rgba(0,0,0,0.3), inset 0 1px 2px rgba(255,255,255,0.5)'
-                    }}
-                  >
-                    <div 
-                      className="text-yellow-400 text-2xl font-black landscape:text-xl"
-                      style={{
-                        fontFamily: 'Arial Black, sans-serif',
-                        fontWeight: '900'
-                      }}
-                    >
-                      {wonReward.label}
-                    </div>
-                  </div>
-                  
-                  {/* Success message */}
-                  <div 
-                    className="text-white text-lg font-bold landscape:text-base"
-                    style={{
-                      fontFamily: 'Arial Black, sans-serif',
-                      fontWeight: 'bold'
-                    }}
-                  >
-                    Hadiah telah ditambahkan ke akun Anda!
+                    SELAMAT! {wonReward.label}
                   </div>
                 </div>
                 
