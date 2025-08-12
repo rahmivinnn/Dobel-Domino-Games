@@ -166,19 +166,7 @@ export default function CleanMainMenu() {
               </p>
             </div>
 
-            {/* New Game Button */}
-            <div className="text-center mb-6">
-              <UnityButton
-                onClick={handleNewGame}
-                variant="primary"
-                size="lg"
-                className="px-12 py-4 text-xl font-bold bg-gradient-to-r from-green-600 to-emerald-600 hover:from-green-700 hover:to-emerald-700 shadow-2xl"
-              >
-                <Play className="w-8 h-8 mr-3" />
-                GAME BARU
-              </UnityButton>
-              <p className="text-white/60 text-sm mt-3">Siap untuk game yang baru!</p>
-            </div>
+
 
             {/* Game Mode Selection - New Game Types */}
             <div className="grid grid-cols-2 gap-4 mb-6">
