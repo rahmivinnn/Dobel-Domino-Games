@@ -3,6 +3,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import UnityButton from './UnityButton';
 import SpinWheelModal from './SpinWheelModal';
 import BatikDominoWithDots from '../domino/BatikDominoWithDots';
+import { usePlayerData } from '../../lib/stores/usePlayerData';
 
 interface LoadingScreenProps {
   onComplete: () => void;
@@ -14,6 +15,7 @@ export default function LoadingScreen({ onComplete }: LoadingScreenProps) {
   const [isLoading, setIsLoading] = useState(false);
   const [loadingText, setLoadingText] = useState('');
   const [showSpinWheel, setShowSpinWheel] = useState(false);
+  const { updateXP, updateCoins, updateGems } = usePlayerData();
 
   useEffect(() => {
     // Show login after a brief delay
@@ -363,6 +365,19 @@ export default function LoadingScreen({ onComplete }: LoadingScreenProps) {
         }}
         onComplete={(reward) => {
           console.log("Welcome spin reward:", reward);
+          
+          // Add reward to player profile
+          if (reward.type === 'xp') {
+            updateXP(reward.amount);
+          } else if (reward.type === 'coins') {
+            updateCoins(reward.amount);
+          } else if (reward.type === 'gems') {
+            updateGems(reward.amount);
+          } else if (reward.type === 'special') {
+            // JACKPOT - add as XP
+            updateXP(reward.amount);
+          }
+          
           setShowSpinWheel(false);
           onComplete();
         }}

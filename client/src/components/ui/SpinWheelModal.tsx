@@ -262,10 +262,11 @@ export default function SpinWheelModal({ isOpen, onClose, onComplete }: SpinWhee
                 {/* Compact celebration with Unity game style */}
                 <div className="relative z-10">
                   <div 
-                    className="text-yellow-300 text-xl font-black mb-1 tracking-wide landscape:text-lg"
+                    className="text-yellow-300 text-xl font-bold mb-1 tracking-wide landscape:text-lg"
                     style={{
-                      fontFamily: 'Impact, Arial Black, sans-serif',
-                      fontWeight: '900'
+                      fontFamily: 'Arial, sans-serif',
+                      fontWeight: 'bold',
+                      textShadow: '2px 2px 4px rgba(0,0,0,0.8)'
                     }}
                   >
                     SELAMAT! {wonReward.label}
@@ -305,8 +306,9 @@ export default function SpinWheelModal({ isOpen, onClose, onComplete }: SpinWhee
                     <div 
                       className="text-white font-bold text-xl tracking-wide"
                       style={{
-                        fontFamily: 'Impact, Arial Black, sans-serif',
-                        fontWeight: 'bold'
+                        fontFamily: 'Arial, sans-serif',
+                        fontWeight: 'bold',
+                        textShadow: '1px 1px 2px rgba(0,0,0,0.8)'
                       }}
                     >
                       TERIMA HADIAH & MAIN
