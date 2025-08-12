@@ -63,11 +63,8 @@ export const useAudio = create<AudioState>((set, get) => ({
       return audio;
     };
 
-    // Load background music
-    const bgMusic = initializeAudio('/sounds/background.mp3');
-    bgMusic.loop = true;
-    bgMusic.volume = get().backgroundVolume;
-    set({ backgroundMusic: bgMusic });
+    // Disable old background music - user said it's weird
+    set({ backgroundMusic: null });
 
     // Only use new high-quality sounds, disable blur/low quality ones
     const newButtonSound = initializeAudio('/sounds/button-click.mp3');
@@ -122,12 +119,8 @@ export const useAudio = create<AudioState>((set, get) => ({
   },
 
   playBackgroundMusic: () => {
-    const { backgroundMusic, isMuted } = get();
-    if (backgroundMusic && !isMuted) {
-      backgroundMusic.play().catch(error => {
-        console.log("Background music play prevented:", error);
-      });
-    }
+    // Background music disabled - user said it's weird
+    console.log('Background music disabled (user said it was weird)');
   },
 
   stopBackgroundMusic: () => {

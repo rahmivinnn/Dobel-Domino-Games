@@ -25,7 +25,7 @@ export default function PlayerProfile({ onClose }: PlayerProfileProps) {
     : 0;
 
   return (
-    <Card className="w-full max-w-lg max-h-[500px] overflow-y-auto bg-gradient-to-b from-amber-900 to-orange-800 text-white">
+    <Card className="w-full max-w-md max-h-[450px] overflow-y-auto bg-gradient-to-b from-amber-900 to-orange-800 text-white">
       <CardHeader className="relative">
         <Button
           variant="ghost"
@@ -52,7 +52,7 @@ export default function PlayerProfile({ onClose }: PlayerProfileProps) {
         </div>
       </CardHeader>
 
-      <CardContent className="space-y-6">
+      <CardContent className="space-y-3">
         {/* XP Progress */}
         <div className="space-y-2">
           <div className="flex justify-between items-center">
