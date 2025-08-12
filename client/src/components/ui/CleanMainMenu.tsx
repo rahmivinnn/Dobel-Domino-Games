@@ -101,9 +101,12 @@ export default function CleanMainMenu() {
         backgroundSize: 'cover',
         backgroundPosition: 'center',
         backgroundRepeat: 'no-repeat',
+        width: '1600px',
+        height: '720px',
         minWidth: '1600px',
         minHeight: '720px',
-        maxHeight: '100vh'
+        maxWidth: '1600px',
+        maxHeight: '720px'
       }}
     >
       {/* Profile Modal */}

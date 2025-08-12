@@ -2,6 +2,29 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Force 1600x720 viewport for all screens */
+html, body {
+  width: 1600px !important;
+  height: 720px !important;
+  min-width: 1600px !important;
+  min-height: 720px !important;
+  max-width: 1600px !important;
+  max-height: 720px !important;
+  overflow: hidden !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+#root {
+  width: 1600px !important;
+  height: 720px !important;
+  min-width: 1600px !important;
+  min-height: 720px !important;
+  max-width: 1600px !important;
+  max-height: 720px !important;
+  overflow: hidden !important;
+}
+
 @layer base {
   * {
     @apply border-border;

@@ -811,8 +811,17 @@ export default function DominoGameLive({ mode, onBack }: DominoGameLiveProps) {
 
   return (
     <div 
-      className={`min-h-screen flex flex-col ${mode === 'casual' ? 'p-4' : ''}`}
-      style={mode === 'casual' ? getTVScreenStyles() : {}}
+      className={`w-full h-screen flex flex-col ${mode === 'casual' ? 'p-4' : ''}`}
+      style={{
+        ...(mode === 'casual' ? getTVScreenStyles() : {}),
+        minWidth: '1600px',
+        minHeight: '720px',
+        maxWidth: '1600px',
+        maxHeight: '720px',
+        width: '1600px',
+        height: '720px',
+        overflow: 'hidden'
+      }}
     >
       {/* TV Screen Static Effect for Casual Mode */}
       {mode === 'casual' && (
