@@ -1,38 +1,16 @@
 import { useState } from "react";
 import UnityButton from "../ui/UnityButton";
 import { Play, Trophy, Gift, Settings, Star, Coins, Gem, Users, Clock, Zap } from "lucide-react";
-import { useDominoGame } from "../../lib/stores/useDominoGame";
 import { usePlayerData } from "../../lib/stores/usePlayerData";
 import PlayerProfile from "./PlayerProfile";
-import CasualModeSelect from "./CasualModeSelect";
-import RealisticCasualGameBoard from "./RealisticCasualGameBoard";
-
-import BatikDominoWithDots from "../domino/BatikDominoWithDots";
-// import XPSystem from "../../lib/domino/xpSystem";
 
 export default function CleanMainMenu() {
-  const { gameState, startGame } = useDominoGame();
   const { profile } = usePlayerData();
   const [showProfile, setShowProfile] = useState(false);
-  const [currentView, setCurrentView] = useState<'menu' | 'casual-select' | 'playing'>('menu');
 
-
-  const handleStartGame = (mode: 'casual' | 'ranked') => {
-    if (mode === 'casual') {
-      setCurrentView('casual-select');
-    } else {
-      startGame(mode);
-    }
+  const handleNewGame = () => {
+    alert("Game baru akan dibuat! Siap untuk permainan yang seru!");
   };
-
-  // Handle game state changes
-  if (gameState === 'playing') {
-    return <RealisticCasualGameBoard />;
-  }
-
-  if (currentView === 'casual-select') {
-    return <CasualModeSelect onBack={() => setCurrentView('menu')} />;
-  }
 
   return (
     <div 
@@ -188,76 +166,28 @@ export default function CleanMainMenu() {
               </p>
             </div>
 
-            {/* Single Play Button */}
+            {/* New Game Button */}
             <div className="text-center mb-6">
               <UnityButton
-                onClick={() => handleStartGame('casual')}
+                onClick={handleNewGame}
                 variant="primary"
                 size="lg"
-                className="px-12 py-4 text-xl font-bold bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 shadow-2xl"
+                className="px-12 py-4 text-xl font-bold bg-gradient-to-r from-green-600 to-emerald-600 hover:from-green-700 hover:to-emerald-700 shadow-2xl"
               >
                 <Play className="w-8 h-8 mr-3" />
-                MAIN DOMINO
+                GAME BARU
               </UnityButton>
-              <p className="text-white/60 text-sm mt-3">Pilih mode permainan!</p>
+              <p className="text-white/60 text-sm mt-3">Siap untuk game yang baru!</p>
             </div>
 
-            {/* Features Grid - Active Game Modes */}
-            <div className="grid grid-cols-2 gap-4 mb-6">
-              {/* Mode Kasual - Active */}
-              <div 
-                className="bg-white/5 backdrop-blur-md rounded-xl p-4 border border-white/10 cursor-pointer hover:bg-white/10 transition-colors"
-                onClick={() => handleStartGame('casual')}
-              >
-                <div className="text-center">
-                  <div className="w-14 h-14 rounded-lg flex items-center justify-center mx-auto mb-3 shadow-md">
-                    <img src="/images/pairing-icon.png" alt="Casual Mode" className="w-12 h-12 object-contain" />
-                  </div>
-                  <h3 className="text-base font-bold text-white mb-2">Mode Kasual</h3>
-                  <p className="text-green-400 text-sm mb-3">Main Sekarang</p>
+            {/* Clean Slate - Ready for New Game */}
+            <div className="text-center p-8 bg-white/5 backdrop-blur-md rounded-xl border border-white/10">
+              <div className="mb-4">
+                <div className="w-20 h-20 bg-gradient-to-br from-green-400 to-emerald-600 rounded-full mx-auto flex items-center justify-center mb-4">
+                  <Star className="w-10 h-10 text-white" />
                 </div>
-              </div>
-
-              {/* Tournament - Active */}
-              <div 
-                className="bg-white/5 backdrop-blur-md rounded-xl p-4 border border-white/10 cursor-pointer hover:bg-white/10 transition-colors"
-                onClick={() => handleStartGame('casual')}
-              >
-                <div className="text-center">
-                  <div className="w-14 h-14 rounded-lg flex items-center justify-center mx-auto mb-3 shadow-md">
-                    <img src="/images/tournament-icon.png" alt="Tournament" className="w-12 h-12 object-contain" />
-                  </div>
-                  <h3 className="text-base font-bold text-white mb-2">Tournament</h3>
-                  <p className="text-green-400 text-sm mb-3">Main Sekarang</p>
-                </div>
-              </div>
-
-              {/* Ranked Match - Active */}
-              <div 
-                className="bg-white/5 backdrop-blur-md rounded-xl p-4 border border-white/10 cursor-pointer hover:bg-white/10 transition-colors"
-                onClick={() => handleStartGame('ranked')}
-              >
-                <div className="text-center">
-                  <div className="w-14 h-14 rounded-lg flex items-center justify-center mx-auto mb-3 shadow-md">
-                    <img src="/images/ranked-icon.png" alt="Ranked Match" className="w-12 h-12 object-contain" />
-                  </div>
-                  <h3 className="text-base font-bold text-white mb-2">Ranked Match</h3>
-                  <p className="text-green-400 text-sm mb-3">Main Sekarang</p>
-                </div>
-              </div>
-
-              {/* Training - Active */}
-              <div 
-                className="bg-white/5 backdrop-blur-md rounded-xl p-4 border border-white/10 cursor-pointer hover:bg-white/10 transition-colors"
-                onClick={() => handleStartGame('casual')}
-              >
-                <div className="text-center">
-                  <div className="w-14 h-14 rounded-lg flex items-center justify-center mx-auto mb-3 shadow-md">
-                    <img src="/images/training-icon.png" alt="Training" className="w-12 h-12 object-contain" />
-                  </div>
-                  <h3 className="text-base font-bold text-white mb-2">Training</h3>
-                  <p className="text-green-400 text-sm mb-3">Main Sekarang</p>
-                </div>
+                <h3 className="text-xl font-bold text-white mb-2">Siap untuk Game Baru!</h3>
+                <p className="text-white/70 text-sm">Game engine telah dibersihkan dan siap untuk permainan baru yang seru!</p>
               </div>
             </div>
 
