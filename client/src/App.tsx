@@ -33,7 +33,7 @@ function App() {
 
   return (
     <QueryClientProvider client={queryClient}>
-      <div className="w-full h-screen bg-gradient-to-br from-green-800 via-green-700 to-green-900 overflow-hidden">
+      <div className="bg-gradient-to-br from-green-800 via-green-700 to-green-900 overflow-hidden" style={{ width: '1600px', height: '720px', position: 'fixed', top: '0', left: '0' }}>
         {showLoading ? (
           <LoadingScreen onComplete={handleLoadingComplete} />
         ) : (
