@@ -363,7 +363,11 @@ export default function DominoGameLive({ mode, onBack }: DominoGameLiveProps) {
   };
 
   useEffect(() => {
-    loginAndStartGame();
+    // Start offline game immediately for all modes
+    setTimeout(() => {
+      addLog('Memulai mode offline...');
+      startOfflineGame();
+    }, 500);
   }, [mode]);
 
   const playTile = async (tileIndex: number, side: 'left' | 'right') => {
@@ -923,7 +927,7 @@ export default function DominoGameLive({ mode, onBack }: DominoGameLiveProps) {
 
       {/* Game Screen */}
       {gameState.gameStarted && (
-        <div className="flex-1 p-2 lg:p-4 w-full h-full overflow-y-auto">
+        <div className="flex-1 p-2 lg:p-4 w-full h-full overflow-y-auto max-h-screen">
           {/* Game Board Area */}
           <div className="bg-white/10 backdrop-blur-md rounded-xl p-6 border border-white/20 mb-4">
             {/* Mode Info Banner with Player Count */}
@@ -1138,7 +1142,7 @@ export default function DominoGameLive({ mode, onBack }: DominoGameLiveProps) {
           {/* Player Hand */}
           <div className="bg-white/10 backdrop-blur-md rounded-xl p-6 border border-white/20 mb-4">
             <h3 className="text-white font-bold mb-4">Kartu Anda ({gameState.myHand.length})</h3>
-            <div className="flex flex-wrap gap-2 justify-center">
+            <div className="flex flex-wrap gap-2 justify-center max-h-32 overflow-y-auto p-2">
               {gameState.myHand.map((tile, index) => renderTile(tile, index, gameState.isMyTurn))}
             </div>
             
