@@ -97,7 +97,7 @@ export default function CleanMainMenu() {
     <div 
       className="w-full h-screen relative overflow-hidden"
       style={{
-        backgroundImage: 'url(/images/village-background.png)',
+        backgroundImage: 'url(/images/village-background-bright.png)',
         backgroundSize: 'cover',
         backgroundPosition: 'center',
         backgroundRepeat: 'no-repeat',
@@ -105,8 +105,7 @@ export default function CleanMainMenu() {
         aspectRatio: '1600/720'
       }}
     >
-      {/* Clean dark overlay */}
-      <div className="absolute inset-0 bg-gradient-to-b from-black/30 via-black/20 to-black/40"></div>
+
 
       {/* Profile Modal */}
       {showProfile && (
