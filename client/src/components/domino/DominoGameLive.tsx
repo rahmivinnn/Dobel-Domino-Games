@@ -52,6 +52,8 @@ export default function DominoGameLive({ mode, onBack }: DominoGameLiveProps) {
   const [playerData, setPlayerData] = useState<any>(null);
   const [selectedTile, setSelectedTile] = useState<number | null>(null);
   const [loading, setLoading] = useState(false);
+  const [justPlacedTileIndex, setJustPlacedTileIndex] = useState<number | null>(null);
+  const [animatingTiles, setAnimatingTiles] = useState<Set<number>>(new Set());
   
   const DOMINO_API = 'http://localhost:3001/api/domino';
 
@@ -383,6 +385,23 @@ export default function DominoGameLive({ mode, onBack }: DominoGameLiveProps) {
       });
       
       if (result.ok) {
+        const newBoardLength = result.board ? result.board.length : gameState.board.length + 1;
+        const newTileIndex = newBoardLength - 1;
+        
+        // Trigger animation for new tile
+        setJustPlacedTileIndex(newTileIndex);
+        setAnimatingTiles(prev => new Set(prev).add(newTileIndex));
+        
+        // Clear animation after animation completes
+        setTimeout(() => {
+          setJustPlacedTileIndex(null);
+          setAnimatingTiles(prev => {
+            const newSet = new Set(prev);
+            newSet.delete(newTileIndex);
+            return newSet;
+          });
+        }, 600);
+        
         setGameState(prev => ({
           ...prev,
           myHand: result.hand || prev.myHand.filter((_, i) => i !== tileIndex),
@@ -392,7 +411,7 @@ export default function DominoGameLive({ mode, onBack }: DominoGameLiveProps) {
         }));
         
         setSelectedTile(null);
-        addLog('Kartu berhasil dimainkan');
+        addLog('🃏 Kartu berhasil dimainkan dengan gaya Higgs!');
         
         if (result.won) {
           addLog('🏆 MENANG! Selamat!');
@@ -441,10 +460,27 @@ export default function DominoGameLive({ mode, onBack }: DominoGameLiveProps) {
         const randomTile = availableTiles[Math.floor(Math.random() * availableTiles.length)];
         const newHand = [...gameState.myHand, randomTile];
         const newBoneyardCount = Math.max(0, gameState.boneyardCount - 1);
+        const newBoard = [...gameState.board, randomTile];
+        const newTileIndex = newBoard.length - 1;
+        
+        // Trigger animation for placed tile
+        setJustPlacedTileIndex(newTileIndex);
+        setAnimatingTiles(prev => new Set(prev).add(newTileIndex));
+        
+        // Clear animation after it completes
+        setTimeout(() => {
+          setJustPlacedTileIndex(null);
+          setAnimatingTiles(prev => {
+            const newSet = new Set(prev);
+            newSet.delete(newTileIndex);
+            return newSet;
+          });
+        }, 600);
         
         setGameState(prev => ({
           ...prev,
           myHand: newHand,
+          board: newBoard,
           boneyardCount: newBoneyardCount,
           handsCount: { [playerData.id]: newHand.length },
         }));
@@ -524,7 +560,7 @@ export default function DominoGameLive({ mode, onBack }: DominoGameLiveProps) {
     return dominoMap[key1] || dominoMap[key2] || 'd1';
   };
 
-  const renderTile = (tile: Tile, index?: number, clickable = false) => {
+  const renderTile = (tile: Tile, index?: number, clickable = false, animationClass: string = '') => {
     const isSelected = selectedTile === index;
     const cardImage = getDominoCardImage(tile[0], tile[1]);
     
@@ -533,10 +569,15 @@ export default function DominoGameLive({ mode, onBack }: DominoGameLiveProps) {
         key={index !== undefined ? `tile-${index}` : `board-${tile[0]}-${tile[1]}`}
         className={`
           relative w-24 h-36 cursor-pointer transition-all duration-300 transform
-          ${clickable ? 'hover:shadow-2xl hover:scale-110' : ''}
+          ${clickable ? 'hover:shadow-2xl hover:scale-110' : 'domino-tile-board'}
           ${isSelected ? 'ring-4 ring-yellow-400 scale-115 shadow-2xl' : ''}
+          ${animationClass}
         `}
         onClick={() => clickable && gameState.isMyTurn && setSelectedTile(isSelected ? null : index!)}
+        style={{
+          filter: clickable && isSelected ? 'brightness(1.1) saturate(1.2)' : 'none',
+          zIndex: clickable && isSelected ? 10 : 1
+        }}
       >
         <img 
           src={`/images/${cardImage}.png`}
@@ -548,12 +589,23 @@ export default function DominoGameLive({ mode, onBack }: DominoGameLiveProps) {
             console.warn(`Failed to load domino image: ${cardImage}.png`);
           }}
         />
+        
+        {/* Higgs-style glow effect when selected */}
+        {isSelected && (
+          <div className="absolute inset-0 bg-yellow-400/20 rounded-lg animate-pulse"></div>
+        )}
+        
+        {/* Connecting lines effect for board tiles */}
+        {!clickable && index !== undefined && index > 0 && (
+          <div className="absolute -left-3 top-1/2 transform -translate-y-1/2 w-6 h-1 bg-yellow-400/60 rounded-full shadow-lg"></div>
+        )}
+        
         {clickable && gameState.isMyTurn && (
           <div className="absolute -top-2 -right-2 w-4 h-4 bg-green-500 rounded-full border-2 border-white shadow-lg animate-pulse"></div>
         )}
         {clickable && isSelected && (
           <div className="absolute -bottom-8 left-1/2 transform -translate-x-1/2 text-xs font-bold text-yellow-300 bg-black/80 px-3 py-1 rounded-full">
-{tile[0]}-{tile[1]}
+            {tile[0]}-{tile[1]}
           </div>
         )}
       </div>
@@ -721,8 +773,66 @@ export default function DominoGameLive({ mode, onBack }: DominoGameLiveProps) {
               </div>
             </div>
 
-            {/* Board */}
-            <div className="bg-green-800/50 rounded-lg p-4 min-h-24 flex items-center justify-center">
+            {/* Board - Higgs Style Animation */}
+            <div className="bg-green-800/50 rounded-lg p-4 min-h-24 flex items-center justify-center relative overflow-x-auto">
+              <style>{`
+                @keyframes tilePlace {
+                  0% { 
+                    transform: translateY(-20px) scale(1.1) rotateZ(0deg);
+                    opacity: 0.7;
+                  }
+                  50% {
+                    transform: translateY(-5px) scale(1.05) rotateZ(-2deg);
+                    opacity: 0.9;
+                  }
+                  100% { 
+                    transform: translateY(0) scale(1) rotateZ(0deg);
+                    opacity: 1;
+                  }
+                }
+                
+                @keyframes tileConnect {
+                  0% { 
+                    transform: translateX(0) rotateZ(0deg);
+                  }
+                  25% {
+                    transform: translateX(-3px) rotateZ(-1deg);
+                  }
+                  75% {
+                    transform: translateX(3px) rotateZ(1deg);
+                  }
+                  100% { 
+                    transform: translateX(0) rotateZ(0deg);
+                  }
+                }
+                
+                @keyframes tileHover {
+                  0%, 100% {
+                    transform: translateY(0) scale(1) rotateZ(0deg);
+                  }
+                  50% {
+                    transform: translateY(-2px) scale(1.02) rotateZ(-0.5deg);
+                  }
+                }
+                
+                .domino-tile-placed {
+                  animation: tilePlace 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+                }
+                
+                .domino-tile-connecting {
+                  animation: tileConnect 0.4s ease-in-out;
+                }
+                
+                .domino-tile-board:hover {
+                  animation: tileHover 1s ease-in-out infinite;
+                  cursor: pointer;
+                }
+                
+                .domino-tile-board {
+                  transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+                  transform-origin: center center;
+                }
+              `}</style>
               {gameState.board.length === 0 ? (
                 <div className="text-white/60 text-center">
                   <div className="text-lg font-bold mb-2">Papan Kosong</div>
@@ -730,7 +840,15 @@ export default function DominoGameLive({ mode, onBack }: DominoGameLiveProps) {
                 </div>
               ) : (
                 <div className="flex flex-wrap gap-2 justify-center">
-                  {gameState.board.map((tile, index) => renderTile(tile, index))}
+                  {gameState.board.map((tile, index) => {
+                    let animationClass = '';
+                    if (index === justPlacedTileIndex) {
+                      animationClass = 'domino-tile-placed';
+                    } else if (animatingTiles.has(index)) {
+                      animationClass = 'domino-tile-connecting';
+                    }
+                    return renderTile(tile, index, false, animationClass);
+                  })}
                 </div>
               )}
             </div>
