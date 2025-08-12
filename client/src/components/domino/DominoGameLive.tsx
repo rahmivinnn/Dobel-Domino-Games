@@ -1288,8 +1288,8 @@ export default function DominoGameLive({ mode, onBack }: DominoGameLiveProps) {
               xp={playerData.xp}
               level={playerData.level}
               rankPoints={playerData.rankPoints}
-              onStoreClick={() => setShowStore(true)}
-              onDailyRewardsClick={() => setShowDailyRewards(true)}
+              onOpenStore={() => setShowStore(true)}
+              onOpenDailyRewards={() => setShowDailyRewards(true)}
             />
           )}
         </div>
@@ -1316,20 +1316,7 @@ export default function DominoGameLive({ mode, onBack }: DominoGameLiveProps) {
           </div>
         </div>
         
-        {/* Enhanced Economy Display - Moved to Top */}
-        {playerData && (
-          <div className="max-w-6xl mx-auto">
-            <EconomyDisplay
-              coins={playerData.coins}
-              gems={playerData.gems}
-              xp={playerData.xp}
-              level={playerData.level}
-              rankPoints={playerData.rankPoints}
-              onStoreClick={() => setShowStore(true)}
-              onDailyRewardsClick={() => setShowDailyRewards(true)}
-            />
-          </div>
-        )}
+
       </div>
 
       {/* Loading/Queue Screen */}
