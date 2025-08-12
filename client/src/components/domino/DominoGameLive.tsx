@@ -560,7 +560,7 @@ export default function DominoGameLive({ mode, onBack }: DominoGameLiveProps) {
     return dominoMap[key1] || dominoMap[key2] || 'd1';
   };
 
-  const renderTile = (tile: Tile, index?: number, clickable = false, animationClass: string = '', isHorizontal = false) => {
+  const renderTile = (tile: Tile, index?: number, clickable = false, animationClass: string = '') => {
     const isSelected = selectedTile === index;
     const cardImage = getDominoCardImage(tile[0], tile[1]);
     
@@ -568,8 +568,8 @@ export default function DominoGameLive({ mode, onBack }: DominoGameLiveProps) {
       <div
         key={index !== undefined ? `tile-${index}` : `board-${tile[0]}-${tile[1]}`}
         className={`
-          relative cursor-pointer transition-all duration-300 transform
-          ${clickable ? 'w-24 h-36 hover:shadow-2xl hover:scale-110' : isHorizontal ? 'w-36 h-24 domino-tile-horizontal' : 'w-24 h-36 domino-tile-board'}
+          relative cursor-pointer transition-all duration-300 transform w-24 h-36
+          ${clickable ? 'hover:shadow-2xl hover:scale-110' : ''}
           ${isSelected ? 'ring-4 ring-yellow-400 scale-115 shadow-2xl' : ''}
           ${animationClass}
         `}
@@ -583,21 +583,15 @@ export default function DominoGameLive({ mode, onBack }: DominoGameLiveProps) {
         <img 
           src={`/images/${cardImage}.png`}
           alt={`Domino ${tile[0]}-${tile[1]}`}
-          className={`w-full h-full object-cover rounded-xl shadow-xl border-2 border-amber-600 ${isHorizontal ? 'transform rotate-90' : ''}`}
+          className="w-full h-full object-cover rounded-xl shadow-xl border-2 border-amber-600"
           draggable={false}
           onError={(e) => {
             console.warn(`Failed to load domino image: ${cardImage}.png`);
           }}
         />
         
-        {/* Higgs-style glow effect when selected */}
         {isSelected && (
           <div className="absolute inset-0 bg-yellow-400/20 rounded-lg animate-pulse"></div>
-        )}
-        
-        {/* Connecting lines effect for board tiles */}
-        {!clickable && index !== undefined && index > 0 && (
-          <div className="absolute -left-2 top-1/2 transform -translate-y-1/2 w-4 h-0.5 bg-yellow-400/60 rounded-full shadow-lg"></div>
         )}
         
         {clickable && gameState.isMyTurn && (
@@ -608,6 +602,51 @@ export default function DominoGameLive({ mode, onBack }: DominoGameLiveProps) {
             {tile[0]}-{tile[1]}
           </div>
         )}
+      </div>
+    );
+  };
+
+  // Render tile khusus untuk board Higgs-style (horizontal layout)
+  const renderHiggsTile = (tile: Tile, index: number, animationClass: string = '') => {
+    const cardImage = getDominoCardImage(tile[0], tile[1]);
+    
+    return (
+      <div
+        key={`board-higgs-${index}`}
+        className={`
+          relative transition-all duration-300 higgs-tile
+          w-20 h-32 flex-shrink-0
+          ${animationClass}
+        `}
+        style={{
+          marginRight: index < gameState.board.length - 1 ? '-4px' : '0px',
+          transformOrigin: 'center center',
+          zIndex: gameState.board.length - index
+        }}
+      >
+        <img 
+          src={`/images/${cardImage}.png`}
+          alt={`Domino ${tile[0]}-${tile[1]}`}
+          className="w-full h-full object-cover rounded-lg border-2 border-amber-500/60"
+          style={{
+            transform: 'rotate(90deg) scale(0.8)',
+            transformOrigin: 'center center'
+          }}
+          draggable={false}
+          onError={(e) => {
+            console.warn(`Failed to load domino image: ${cardImage}.png`);
+          }}
+        />
+        
+        {/* Higgs-style connecting line */}
+        {index > 0 && (
+          <div className="absolute -left-2 top-1/2 transform -translate-y-1/2 w-4 h-1 bg-gradient-to-r from-transparent via-yellow-400/60 to-transparent rounded-full"></div>
+        )}
+        
+        {/* Tile number indicator (optional) */}
+        <div className="absolute -top-1 -right-1 w-4 h-4 bg-green-600/80 rounded-full flex items-center justify-center">
+          <span className="text-xs font-bold text-white">{index + 1}</span>
+        </div>
       </div>
     );
   };
@@ -773,82 +812,78 @@ export default function DominoGameLive({ mode, onBack }: DominoGameLiveProps) {
               </div>
             </div>
 
-            {/* Board - Higgs Style Animation */}
-            <div className="bg-green-800/50 rounded-lg p-4 min-h-24 flex items-center justify-center relative overflow-x-auto">
+            {/* Board - Higgs Domino Style Layout */}
+            <div className="higgs-board-container rounded-lg p-4 min-h-28 relative overflow-x-auto overflow-y-hidden">
               <style>{`
-                @keyframes tilePlace {
+                @keyframes higgsTilePlace {
                   0% { 
-                    transform: translateY(-30px) scale(1.2) rotateZ(0deg);
-                    opacity: 0.6;
+                    transform: translateY(-40px) rotateZ(90deg) scale(1.3);
+                    opacity: 0.4;
                   }
-                  40% {
-                    transform: translateY(-10px) scale(1.1) rotateZ(-15deg);
-                    opacity: 0.8;
+                  30% {
+                    transform: translateY(-15px) rotateZ(90deg) scale(1.1);
+                    opacity: 0.7;
                   }
-                  70% {
-                    transform: translateY(5px) scale(1.05) rotateZ(5deg);
-                    opacity: 0.95;
+                  60% {
+                    transform: translateY(5px) rotateZ(90deg) scale(0.9);
+                    opacity: 0.9;
                   }
                   100% { 
-                    transform: translateY(0) scale(1) rotateZ(0deg);
+                    transform: translateY(0) rotateZ(90deg) scale(0.8);
                     opacity: 1;
                   }
                 }
                 
-                @keyframes tileLayDown {
+                @keyframes higgsSlideIn {
                   0% { 
-                    transform: rotateZ(0deg) scaleY(1);
+                    transform: translateX(-20px) rotateZ(90deg) scale(0.8);
+                    opacity: 0.6;
                   }
                   50% {
-                    transform: rotateZ(45deg) scaleY(0.8);
+                    transform: translateX(-5px) rotateZ(90deg) scale(0.85);
+                    opacity: 0.8;
                   }
                   100% { 
-                    transform: rotateZ(90deg) scaleY(0.6);
-                  }
-                }
-                
-                @keyframes tileConnect {
-                  0% { 
-                    transform: translateX(0) rotateZ(0deg);
-                  }
-                  30% {
-                    transform: translateX(-5px) rotateZ(-10deg);
-                  }
-                  70% {
-                    transform: translateX(3px) rotateZ(45deg);
-                  }
-                  100% { 
-                    transform: translateX(0) rotateZ(90deg);
+                    transform: translateX(0) rotateZ(90deg) scale(0.8);
+                    opacity: 1;
                   }
                 }
                 
                 .domino-tile-placed {
-                  animation: tilePlace 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+                  animation: higgsTilePlace 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
                 }
                 
-                .domino-tile-connecting {
-                  animation: tileConnect 0.6s ease-in-out;
+                .domino-tile-slide {
+                  animation: higgsSlideIn 0.5s ease-out;
                 }
                 
-                .domino-tile-laying-down {
-                  animation: tileLayDown 0.5s ease-out forwards;
+                .higgs-board-container {
+                  background: linear-gradient(135deg, #1a5f3f 0%, #2d8f57 50%, #1a5f3f 100%);
+                  border: 2px solid #4a7c59;
+                  box-shadow: inset 0 2px 10px rgba(0,0,0,0.3);
                 }
                 
-                .domino-tile-horizontal {
-                  transform: rotateZ(90deg) scaleY(0.6);
-                  width: 36px;
-                  height: 24px;
+                .higgs-board-container::-webkit-scrollbar {
+                  height: 6px;
                 }
                 
-                .domino-tile-board {
-                  transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
-                  transform-origin: center center;
+                .higgs-board-container::-webkit-scrollbar-track {
+                  background: rgba(0,0,0,0.1);
+                  border-radius: 3px;
                 }
                 
-                .domino-tile-board:hover {
-                  transform: scale(1.05) translateY(-2px);
-                  cursor: pointer;
-                  filter: brightness(1.1);
+                .higgs-board-container::-webkit-scrollbar-thumb {
+                  background: rgba(255,255,255,0.3);
+                  border-radius: 3px;
+                }
+                
+                .higgs-tile {
+                  filter: drop-shadow(2px 2px 4px rgba(0,0,0,0.3));
+                  transition: all 0.3s ease;
+                }
+                
+                .higgs-tile:hover {
+                  filter: drop-shadow(2px 2px 8px rgba(0,0,0,0.5)) brightness(1.05);
                 }
               `}</style>
               {gameState.board.length === 0 ? (
@@ -857,22 +892,16 @@ export default function DominoGameLive({ mode, onBack }: DominoGameLiveProps) {
                   <div>Pemain pertama letakkan kartu</div>
                 </div>
               ) : (
-                <div className="flex flex-wrap gap-1 justify-center items-center">
+                <div className="flex flex-row gap-0 items-center justify-start overflow-x-auto pb-2" style={{ minWidth: 'max-content' }}>
                   {gameState.board.map((tile, index) => {
                     let animationClass = '';
-                    let isHorizontal = false;
                     
                     if (index === justPlacedTileIndex) {
                       animationClass = 'domino-tile-placed';
-                    } else if (index > 0) {
-                      // Kartu ke-2 dan seterusnya jadi tiduran (horizontal) seperti Higgs Domino
-                      isHorizontal = true;
-                      if (animatingTiles.has(index)) {
-                        animationClass = 'domino-tile-laying-down';
-                      }
                     }
                     
-                    return renderTile(tile, index, false, animationClass, isHorizontal);
+                    // SEMUA kartu horizontal seperti Higgs Domino
+                    return renderHiggsTile(tile, index, animationClass);
                   })}
                 </div>
               )}
