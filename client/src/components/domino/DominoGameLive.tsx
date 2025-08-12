@@ -819,15 +819,18 @@ export default function DominoGameLive({ mode, onBack }: DominoGameLiveProps) {
 
   return (
     <div 
-      className={`w-full h-screen flex flex-col ${mode === 'casual' ? 'p-4' : ''}`}
+      className={`flex flex-col ${mode === 'casual' ? 'p-4' : ''}`}
       style={{
         ...(mode === 'casual' ? getTVScreenStyles() : {}),
+        width: '1600px',
+        height: '720px',
         minWidth: '1600px',
         minHeight: '720px',
         maxWidth: '1600px',
         maxHeight: '720px',
-        width: '1600px',
-        height: '720px',
+        position: 'fixed',
+        top: '0',
+        left: '0',
         overflow: 'hidden'
       }}
     >

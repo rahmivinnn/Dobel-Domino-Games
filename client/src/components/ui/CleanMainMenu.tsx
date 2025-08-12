@@ -107,7 +107,7 @@ export default function CleanMainMenu() {
 
   return (
     <div 
-      className="w-full h-screen relative overflow-hidden"
+      className="relative overflow-hidden"
       style={{
         backgroundImage: 'url(/images/village-background-bright.png)',
         backgroundSize: 'cover',
@@ -118,12 +118,15 @@ export default function CleanMainMenu() {
         minWidth: '1600px',
         minHeight: '720px',
         maxWidth: '1600px',
-        maxHeight: '720px'
+        maxHeight: '720px',
+        position: 'fixed',
+        top: '0',
+        left: '0'
       }}
     >
-      {/* Profile Modal */}
+      {/* Profile Modal - Exactly Fit 1600x720 */}
       {showProfile && (
-        <div className="absolute inset-0 bg-black/60 backdrop-blur-sm z-50 flex items-center justify-center">
+        <div className="fixed bg-black/60 backdrop-blur-sm z-50 flex items-center justify-center" style={{ width: '1600px', height: '720px', top: '0', left: '0' }}>
           <PlayerProfile onClose={() => setShowProfile(false)} />
         </div>
       )}
@@ -346,11 +349,11 @@ export default function CleanMainMenu() {
         </div>
       </div>
 
-      {/* Game-Style Mode Selection Popup - Fit 1600x720 */}
+      {/* Game-Style Mode Selection Popup - Exactly Fit 1600x720 */}
       {showModePopup && (
-        <div className="fixed inset-0 bg-black/80 backdrop-blur-md flex items-center justify-center z-50" style={{ width: '1600px', height: '720px' }}>
-          {/* Main Popup Container - Smaller and More Compact */}
-          <div className={`relative bg-gradient-to-br ${getModeInfo(showModePopup).bgColor} rounded-xl w-[800px] h-[400px] shadow-2xl border-3 border-yellow-300 overflow-hidden animate-in zoom-in-95 duration-300`}>
+        <div className="fixed bg-black/80 backdrop-blur-md flex items-center justify-center z-50" style={{ width: '1600px', height: '720px', top: '0', left: '0' }}>
+          {/* Main Popup Container - Perfect Fit */}
+          <div className={`relative bg-gradient-to-br ${getModeInfo(showModePopup).bgColor} rounded-xl shadow-2xl border-3 border-yellow-300 overflow-hidden animate-in zoom-in-95 duration-300`} style={{ width: '900px', height: '500px' }}>
             
             {/* Decorative Header Border */}
             <div className="absolute top-0 left-0 right-0 h-2 bg-gradient-to-r from-yellow-300 via-yellow-400 to-yellow-300 animate-pulse"></div>
