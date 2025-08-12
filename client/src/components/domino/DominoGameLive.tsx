@@ -1015,10 +1015,8 @@ export default function DominoGameLive({ mode, onBack }: DominoGameLiveProps) {
       style={{
         ...(mode === 'casual' ? getTVScreenStyles() : {}),
         width: '100vw',
-        height: '100vh',
         height: '100dvh', // Dynamic viewport height for mobile
         minWidth: '320px',
-        minHeight: '100vh',
         minHeight: '100dvh',
         overflow: 'hidden auto',
         boxSizing: 'border-box'
@@ -1088,7 +1086,7 @@ export default function DominoGameLive({ mode, onBack }: DominoGameLiveProps) {
 
       {/* Game Screen - Mobile Safe */}
       {gameState.gameStarted && (
-        <div className="flex-1 p-1 sm:p-2 lg:p-4 w-full overflow-y-auto" style={{ maxHeight: 'calc(100vh - 140px)', maxHeight: 'calc(100dvh - 140px)' }}>
+        <div className="flex-1 p-1 sm:p-2 lg:p-4 w-full overflow-y-auto" style={{ maxHeight: 'calc(100dvh - 140px)' }}>
           {/* Game Board Area - Mobile Responsive */}
           <div className="bg-white/10 backdrop-blur-md rounded-xl p-2 sm:p-4 lg:p-6 border border-white/20 mb-2 sm:mb-4">
             {/* Mode Info Banner - Mobile Optimized */}
@@ -1331,7 +1329,7 @@ export default function DominoGameLive({ mode, onBack }: DominoGameLiveProps) {
             )}
             
             <h3 className="text-white font-bold mb-2 sm:mb-4 text-sm sm:text-base">Kartu Anda ({gameState.myHand.length})</h3>
-            <div className="flex flex-wrap gap-1 sm:gap-2 justify-center max-h-24 sm:max-h-32 overflow-y-auto p-1 sm:p-2">
+            <div className="flex flex-wrap gap-1 sm:gap-2 justify-center max-h-32 sm:max-h-40 overflow-y-auto p-1 sm:p-2">
               {gameState.myHand.map((tile, index) => renderTile(tile, index, gameState.isMyTurn))}
             </div>
             
@@ -1377,12 +1375,12 @@ export default function DominoGameLive({ mode, onBack }: DominoGameLiveProps) {
             )}
           </div>
 
-          {/* Game Log */}
-          <div className="bg-white/10 backdrop-blur-md rounded-xl p-4 border border-white/20">
-            <h4 className="text-white font-bold mb-2">Log Game</h4>
-            <div className="text-white/70 text-sm space-y-1 max-h-32 overflow-y-auto">
+          {/* Game Log - Mobile Scrollable */}
+          <div className="bg-white/10 backdrop-blur-md rounded-xl p-2 sm:p-4 border border-white/20">
+            <h4 className="text-white font-bold mb-2 text-sm sm:text-base">Log Game</h4>
+            <div className="text-white/70 text-xs sm:text-sm space-y-1 max-h-24 sm:max-h-32 overflow-y-auto scrollbar-thin scrollbar-thumb-white/20 scrollbar-track-transparent">
               {logs.map((log, index) => (
-                <div key={index}>{log}</div>
+                <div key={index} className="break-words">{log}</div>
               ))}
             </div>
           </div>
