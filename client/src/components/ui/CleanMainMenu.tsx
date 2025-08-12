@@ -264,9 +264,9 @@ export default function CleanMainMenu() {
                   <div className="w-4 lg:w-14 h-4 lg:h-14 rounded-md flex items-center justify-center mx-auto mb-0 lg:mb-3 shadow-sm">
                     <img src="/images/pairing-icon.png" alt="Casual Mode" className="w-3 lg:w-12 h-3 lg:h-12 object-contain" />
                   </div>
-                  <h3 className="text-xs lg:text-base font-bold text-amber-900 mb-0 lg:mb-2 leading-none">Casual</h3>
-                  <p className="text-green-800 text-xs mb-1 font-semibold hidden lg:block">Entry: Gratis • +100 XP</p>
-                  <p className="text-orange-800 text-xs font-medium hidden lg:block">Farming XP tanpa risiko</p>
+                  <h3 className="text-xs lg:text-base font-bold text-white drop-shadow-lg mb-0 lg:mb-2 leading-none">Casual</h3>
+                  <p className="text-white/90 text-xs mb-1 font-semibold hidden lg:block drop-shadow">Entry: Gratis • +100 XP</p>
+                  <p className="text-white/80 text-xs font-medium hidden lg:block drop-shadow">Farming XP tanpa risiko</p>
                 </div>
               </div>
 
@@ -279,9 +279,9 @@ export default function CleanMainMenu() {
                   <div className="w-4 lg:w-14 h-4 lg:h-14 rounded-md flex items-center justify-center mx-auto mb-0 lg:mb-3 shadow-sm">
                     <img src="/images/tournament-icon.png" alt="Tournament" className="w-3 lg:w-12 h-3 lg:h-12 object-contain" />
                   </div>
-                  <h3 className="text-xs lg:text-base font-bold text-amber-900 mb-0 lg:mb-2 leading-none">Tournament</h3>
-                  <p className="text-orange-800 text-xs mb-1 font-semibold hidden lg:block">Entry: Koin/Permata</p>
-                  <p className="text-purple-800 text-xs font-medium hidden lg:block">Hadiah: Permata + Badge</p>
+                  <h3 className="text-xs lg:text-base font-bold text-white drop-shadow-lg mb-0 lg:mb-2 leading-none">Tournament</h3>
+                  <p className="text-white/90 text-xs mb-1 font-semibold hidden lg:block drop-shadow">Entry: Koin/Permata</p>
+                  <p className="text-white/80 text-xs font-medium hidden lg:block drop-shadow">Hadiah: Permata + Badge</p>
                 </div>
               </div>
 
@@ -294,9 +294,9 @@ export default function CleanMainMenu() {
                   <div className="w-4 lg:w-14 h-4 lg:h-14 rounded-md flex items-center justify-center mx-auto mb-0 lg:mb-3 shadow-sm">
                     <img src="/images/ranked-icon.png" alt="Ranked Match" className="w-3 lg:w-12 h-3 lg:h-12 object-contain" />
                   </div>
-                  <h3 className="text-xs lg:text-base font-bold text-amber-900 mb-0 lg:mb-2 leading-none">Ranked</h3>
-                  <p className="text-red-800 text-xs mb-1 font-semibold hidden lg:block">Entry: Koin • ±25 Rank</p>
-                  <p className="text-orange-800 text-xs font-medium hidden lg:block">Matchmaking MMR</p>
+                  <h3 className="text-xs lg:text-base font-bold text-white drop-shadow-lg mb-0 lg:mb-2 leading-none">Ranked</h3>
+                  <p className="text-white/90 text-xs mb-1 font-semibold hidden lg:block drop-shadow">Entry: Koin • ±25 Rank</p>
+                  <p className="text-white/80 text-xs font-medium hidden lg:block drop-shadow">Matchmaking MMR</p>
                 </div>
               </div>
 
@@ -309,9 +309,9 @@ export default function CleanMainMenu() {
                   <div className="w-4 lg:w-14 h-4 lg:h-14 rounded-md flex items-center justify-center mx-auto mb-0 lg:mb-3 shadow-sm">
                     <img src="/images/training-icon.png" alt="Training" className="w-3 lg:w-12 h-3 lg:h-12 object-contain" />
                   </div>
-                  <h3 className="text-xs lg:text-base font-bold text-amber-900 mb-0 lg:mb-2 leading-none">Training</h3>
-                  <p className="text-green-800 text-xs mb-1 font-semibold hidden lg:block">Entry: Gratis • 1 vs AI</p>
-                  <p className="text-cyan-800 text-xs font-medium hidden lg:block">Latihan skill • 50% XP</p>
+                  <h3 className="text-xs lg:text-base font-bold text-white drop-shadow-lg mb-0 lg:mb-2 leading-none">Training</h3>
+                  <p className="text-white/90 text-xs mb-1 font-semibold hidden lg:block drop-shadow">Entry: Gratis • 1 vs AI</p>
+                  <p className="text-white/80 text-xs font-medium hidden lg:block drop-shadow">Latihan skill • 50% XP</p>
                 </div>
               </div>
             </div>
