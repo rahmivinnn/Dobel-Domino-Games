@@ -1614,7 +1614,7 @@ export default function DominoGameLive({ mode, onBack }: DominoGameLiveProps) {
                     relative transition-all duration-300 transform w-8 h-14 sm:w-10 sm:h-16 cursor-pointer hover:scale-110 hover:-translate-y-2
                     ${selectedTile === index ? 'scale-110 -translate-y-2 ring-2 ring-yellow-400' : ''}
                   `}
-                  onClick={() => gameState.isMyTurn && handleTileSelect(index)}
+                  onClick={() => gameState.isMyTurn && setSelectedTile(selectedTile === index ? null : index)}
                 >
                   <div className="w-full h-full bg-gradient-to-br from-amber-900 via-orange-800 to-amber-900 rounded-lg border-2 border-amber-700 shadow-lg flex flex-col items-center justify-center relative overflow-hidden">
                     {/* Batik pattern background */}
