@@ -99,19 +99,19 @@ export default function CleanMainMenu() {
       {/* Main Content - Split Layout for 1600x720 */}
       <div className="flex min-h-screen p-4">
         
-        {/* Left Side - Domino Preview (Fixed Width) */}
-        <div className="w-64 flex items-center justify-start pl-2">
-          <div className="relative flex items-center gap-3">
+        {/* Left Side - Domino Preview (Responsive Width) */}
+        <div className="w-48 lg:w-64 flex items-center justify-start pl-1 lg:pl-2">
+          <div className="relative flex items-center gap-2 lg:gap-3">
             {/* Domino Preview - Realistic Style */}
             <div className="relative">
               {/* Wooden Table Base */}
-              <div className="bg-gradient-to-br from-amber-700 to-amber-900 rounded-2xl p-4 border-4 shadow-2xl" style={{ borderColor: '#8B4513' }}>
-                <div className="text-center mb-3">
-                  <h3 className="text-amber-100 font-bold text-base mb-2 drop-shadow-lg">Live Domino Preview</h3>
+              <div className="bg-gradient-to-br from-amber-700 to-amber-900 rounded-xl lg:rounded-2xl p-2 lg:p-4 border-2 lg:border-4 shadow-2xl" style={{ borderColor: '#8B4513' }}>
+                <div className="text-center mb-2 lg:mb-3">
+                  <h3 className="text-amber-100 font-bold text-sm lg:text-base mb-1 lg:mb-2 drop-shadow-lg">Live Domino</h3>
                 </div>
                 
                 {/* Green Felt Table */}
-                <div className="bg-gradient-to-br from-green-700 via-green-800 to-green-900 rounded-xl p-4 relative overflow-hidden shadow-inner border-2 border-green-600">
+                <div className="bg-gradient-to-br from-green-700 via-green-800 to-green-900 rounded-lg lg:rounded-xl p-2 lg:p-4 relative overflow-hidden shadow-inner border-2 border-green-600">
                   {/* Felt texture overlay */}
                   <div className="absolute inset-0 opacity-30" style={{
                     backgroundImage: `repeating-radial-gradient(circle at 0 0, transparent 0, rgba(34, 197, 94, 0.1) 2px, transparent 4px)`
@@ -158,23 +158,23 @@ export default function CleanMainMenu() {
               <img 
                 src="/images/character-brown-female.png"
                 alt="Character"
-                className="w-32 h-40 object-contain drop-shadow-2xl hover:scale-105 transition-transform duration-300"
+                className="w-24 lg:w-32 h-32 lg:h-40 object-contain drop-shadow-2xl hover:scale-105 transition-transform duration-300"
               />
               {/* Character name badge */}
-              <div className="absolute -bottom-2 left-1/2 transform -translate-x-1/2 bg-gradient-to-r from-amber-600 to-orange-700 text-white px-2 py-1 rounded-full text-xs font-bold shadow-lg">
+              <div className="absolute -bottom-2 left-1/2 transform -translate-x-1/2 bg-gradient-to-r from-amber-600 to-orange-700 text-white px-2 py-1 rounded-full text-xs lg:text-xs font-bold shadow-lg">
                 {profile.username}
               </div>
             </div>
           </div>
         </div>
 
-        {/* Center - Game Options */}
-        <div className="flex-1 flex flex-col justify-center items-center px-16">
-          <div className="w-full max-w-lg mx-auto" style={{marginLeft: '4rem'}}>
-            {/* Game Title - Compact for landscape */}
+        {/* Center - Game Options - Optimized for mobile landscape */}
+        <div className="flex-1 flex flex-col justify-center items-center px-4 lg:px-16">
+          <div className="w-full max-w-lg mx-auto lg:ml-16">
+            {/* Game Title - Mobile landscape optimized */}
             <div className="mb-4 text-center">
               <h1 
-                className="text-6xl font-black mb-2 tracking-wider text-white"
+                className="text-4xl lg:text-6xl font-black mb-2 tracking-wider text-white"
                 style={{
                   fontFamily: 'Impact, Arial Black, sans-serif',
                   textShadow: '4px 4px 8px rgba(0,0,0,0.8)'
@@ -182,78 +182,78 @@ export default function CleanMainMenu() {
               >
                 DOBEL DOMINO
               </h1>
-              <p className="text-base text-white/80 font-medium">
+              <p className="text-sm lg:text-base text-white/80 font-medium">
                 Masuk dan mulai petualangan seru di dalam game
               </p>
             </div>
 
 
 
-            {/* Game Mode Selection - New Game Types */}
-            <div className="grid grid-cols-2 gap-4 mb-6">
+            {/* Game Mode Selection - Mobile landscape optimized */}
+            <div className="grid grid-cols-2 gap-3 lg:gap-4 mb-4 lg:mb-6">
               {/* Mode Kasual - Live Domino */}
               <div 
-                className="bg-white/5 backdrop-blur-md rounded-xl p-4 border border-white/10 cursor-pointer hover:bg-white/10 transition-colors"
+                className="bg-black/30 backdrop-blur-md rounded-xl p-3 lg:p-4 border border-orange-400/30 cursor-pointer hover:bg-black/40 transition-colors shadow-lg"
                 onClick={() => handleGameMode('casual')}
               >
                 <div className="text-center">
                   <div className="w-14 h-14 rounded-lg flex items-center justify-center mx-auto mb-3 shadow-md">
                     <img src="/images/pairing-icon.png" alt="Casual Mode" className="w-12 h-12 object-contain" />
                   </div>
-                  <h3 className="text-base font-bold text-white mb-2">Casual/XP Mode</h3>
-                  <p className="text-green-400 text-xs mb-1">Entry: Gratis • +100 XP (Menang)</p>
-                  <p className="text-blue-300 text-xs">Farming XP tanpa risiko rank</p>
+                  <h3 className="text-base font-bold text-yellow-300 mb-2">Casual/XP Mode</h3>
+                  <p className="text-green-300 text-xs mb-1 font-semibold">Entry: Gratis • +100 XP (Menang)</p>
+                  <p className="text-orange-300 text-xs font-medium">Farming XP tanpa risiko rank</p>
                 </div>
               </div>
 
               {/* Tournament - Live Domino */}
               <div 
-                className="bg-white/5 backdrop-blur-md rounded-xl p-4 border border-white/10 cursor-pointer hover:bg-white/10 transition-colors"
+                className="bg-black/30 backdrop-blur-md rounded-xl p-3 lg:p-4 border border-purple-400/30 cursor-pointer hover:bg-black/40 transition-colors shadow-lg"
                 onClick={() => handleGameMode('tournament')}
               >
                 <div className="text-center">
                   <div className="w-14 h-14 rounded-lg flex items-center justify-center mx-auto mb-3 shadow-md">
                     <img src="/images/tournament-icon.png" alt="Tournament" className="w-12 h-12 object-contain" />
                   </div>
-                  <h3 className="text-base font-bold text-white mb-2">Tournament Mode</h3>
-                  <p className="text-yellow-400 text-xs mb-1">Entry: Koin/Permata • Bracket 8-64 pemain</p>
-                  <p className="text-purple-300 text-xs">Hadiah: Permata + Badge eksklusif</p>
+                  <h3 className="text-base font-bold text-yellow-300 mb-2">Tournament Mode</h3>
+                  <p className="text-orange-300 text-xs mb-1 font-semibold">Entry: Koin/Permata • Bracket 8-64 pemain</p>
+                  <p className="text-purple-300 text-xs font-medium">Hadiah: Permata + Badge eksklusif</p>
                 </div>
               </div>
 
               {/* Ranked Match - Live Domino */}
               <div 
-                className="bg-white/5 backdrop-blur-md rounded-xl p-4 border border-white/10 cursor-pointer hover:bg-white/10 transition-colors"
+                className="bg-black/30 backdrop-blur-md rounded-xl p-3 lg:p-4 border border-red-400/30 cursor-pointer hover:bg-black/40 transition-colors shadow-lg"
                 onClick={() => handleGameMode('ranked')}
               >
                 <div className="text-center">
                   <div className="w-14 h-14 rounded-lg flex items-center justify-center mx-auto mb-3 shadow-md">
                     <img src="/images/ranked-icon.png" alt="Ranked Match" className="w-12 h-12 object-contain" />
                   </div>
-                  <h3 className="text-base font-bold text-white mb-2">Ranked/Kompetitif</h3>
-                  <p className="text-red-400 text-xs mb-1">Entry: Koin • ±25 Rank Points + XP</p>
-                  <p className="text-orange-300 text-xs">Matchmaking MMR • Season Reset 30 hari</p>
+                  <h3 className="text-base font-bold text-yellow-300 mb-2">Ranked/Kompetitif</h3>
+                  <p className="text-red-300 text-xs mb-1 font-semibold">Entry: Koin • ±25 Rank Points + XP</p>
+                  <p className="text-orange-300 text-xs font-medium">Matchmaking MMR • Season Reset 30 hari</p>
                 </div>
               </div>
 
               {/* Training - Live Domino */}
               <div 
-                className="bg-white/5 backdrop-blur-md rounded-xl p-4 border border-white/10 cursor-pointer hover:bg-white/10 transition-colors"
+                className="bg-black/30 backdrop-blur-md rounded-xl p-3 lg:p-4 border border-green-400/30 cursor-pointer hover:bg-black/40 transition-colors shadow-lg"
                 onClick={() => handleGameMode('training')}
               >
                 <div className="text-center">
                   <div className="w-14 h-14 rounded-lg flex items-center justify-center mx-auto mb-3 shadow-md">
                     <img src="/images/training-icon.png" alt="Training" className="w-12 h-12 object-contain" />
                   </div>
-                  <h3 className="text-base font-bold text-white mb-2">Training/Practice</h3>
-                  <p className="text-green-400 text-xs mb-1">Entry: Gratis • 1 vs AI atau Private Room</p>
-                  <p className="text-cyan-300 text-xs">Latihan skill • 50% XP casual mode</p>
+                  <h3 className="text-base font-bold text-yellow-300 mb-2">Training/Practice</h3>
+                  <p className="text-green-300 text-xs mb-1 font-semibold">Entry: Gratis • 1 vs AI atau Private Room</p>
+                  <p className="text-cyan-300 text-xs font-medium">Latihan skill • 50% XP casual mode</p>
                 </div>
               </div>
             </div>
 
-            {/* Bottom Status Bar - Compact for landscape */}
-            <div className="flex justify-center items-center space-x-3 mt-4">
+            {/* Bottom Status Bar - Mobile landscape optimized */}
+            <div className="flex justify-center items-center space-x-2 lg:space-x-3 mt-2 lg:mt-4">
               {/* Daily Rewards */}
               <div className="bg-white/10 backdrop-blur-md rounded-lg px-3 py-2 border border-white/20 hover:bg-white/15 transition-all cursor-pointer shadow-lg">
                 <div className="flex items-center">
