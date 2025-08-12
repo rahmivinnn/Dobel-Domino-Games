@@ -106,8 +106,13 @@ export default function SpinWheelModal({ isOpen, onClose, onComplete }: SpinWhee
             </div>
           </div>
 
-          {/* Spin Wheel Container */}
-          <div className="relative w-40 h-40 mx-auto mb-3 landscape:w-32 landscape:h-32 landscape:mb-2">
+          {/* Spin Wheel Container - Interactive */}
+          <div 
+            className={`relative w-40 h-40 mx-auto mb-3 landscape:w-32 landscape:h-32 landscape:mb-2 transform transition-all duration-300 
+              ${!hasSpun && !isSpinning ? 'hover:scale-105 cursor-pointer' : ''}
+            `}
+            onClick={!hasSpun && !isSpinning ? handleSpin : undefined}
+          >
             
             {/* Unity-style Wheel Base with metallic effect */}
             <div 
@@ -181,10 +186,12 @@ export default function SpinWheelModal({ isOpen, onClose, onComplete }: SpinWhee
               </svg>
             </div>
 
-            {/* Unity-style Center Hub */}
+            {/* Unity-style Center Hub - Interactive */}
             <div className="absolute inset-0 flex items-center justify-center">
               <div 
-                className="w-10 h-10 rounded-full shadow-xl border-2 border-yellow-300 flex items-center justify-center relative landscape:w-8 landscape:h-8"
+                className={`w-10 h-10 rounded-full shadow-xl border-2 border-yellow-300 flex items-center justify-center relative landscape:w-8 landscape:h-8 
+                  ${!hasSpun && !isSpinning ? 'cursor-pointer' : ''}
+                `}
                 style={{
                   background: 'radial-gradient(circle at 30% 30%, #F59E0B 0%, #D97706 50%, #92400E 100%)',
                   boxShadow: '0 4px 10px rgba(0,0,0,0.4), inset 0 1px 2px rgba(255,255,255,0.3), inset 0 -1px 2px rgba(0,0,0,0.2)'
@@ -198,7 +205,7 @@ export default function SpinWheelModal({ isOpen, onClose, onComplete }: SpinWhee
                     fontWeight: 'bold'
                   }}
                 >
-                  SPIN
+                  {isSpinning ? '...' : 'SPIN'}
                 </div>
                 {/* Unity-style inner ring */}
                 <div className="absolute inset-1 border border-yellow-200 rounded-full opacity-60"></div>
@@ -206,6 +213,15 @@ export default function SpinWheelModal({ isOpen, onClose, onComplete }: SpinWhee
                 <div className="absolute top-0.5 left-0.5 w-1.5 h-1.5 bg-white/40 rounded-full blur-sm"></div>
               </div>
             </div>
+            
+            {/* Interactive glow animation for clickable state */}
+            {!hasSpun && !isSpinning && (
+              <div className="absolute inset-0 rounded-full border-2 border-yellow-400 opacity-0 animate-pulse" 
+                style={{
+                  animation: 'pulse 2s infinite'
+                }}
+              />
+            )}
 
             {/* Unity-style Pointer */}
             <div className="absolute top-1 left-1/2 transform -translate-x-1/2 z-10">
@@ -294,73 +310,9 @@ export default function SpinWheelModal({ isOpen, onClose, onComplete }: SpinWhee
             </div>
           )}
 
-          {/* Spin Button */}
+          {/* Claim Button - Only show after spin */}
           <div className="text-center">
-            {!hasSpun ? (
-              <div className="relative">
-                <UnityButton
-                  onClick={handleSpin}
-                  disabled={isSpinning}
-                  variant="primary"
-                  size="lg"
-                  className={`
-                    relative border-4 shadow-2xl transform transition-all duration-300 hover:scale-110 active:scale-95
-                    ${isSpinning 
-                      ? 'bg-gradient-to-b from-gray-500 to-gray-700 border-gray-400 cursor-not-allowed' 
-                      : 'bg-gradient-to-b from-yellow-400 via-yellow-500 to-orange-600 border-yellow-300 hover:from-yellow-300 hover:via-yellow-400 hover:to-orange-500 hover:shadow-yellow-400/50'
-                    }
-                  `}
-                  style={{
-                    boxShadow: isSpinning 
-                      ? '0 8px 25px rgba(107, 114, 128, 0.4), inset 0 1px 0 rgba(255,255,255,0.2), inset 0 -1px 0 rgba(0,0,0,0.3)'
-                      : '0 8px 25px rgba(251, 191, 36, 0.4), inset 0 1px 0 rgba(255,255,255,0.3), inset 0 -1px 0 rgba(0,0,0,0.2)'
-                  }}
-                >
-                  {/* Button inner glow effect */}
-                  <div className="absolute inset-1 bg-gradient-to-b from-white/20 to-transparent rounded-lg pointer-events-none"></div>
-                  
-                  {isSpinning ? (
-                    <div 
-                      className="relative flex items-center justify-center gap-2 px-2 py-1"
-                      style={{fontFamily: 'Arial Black, sans-serif'}}
-                    >
-                      <div className="w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin"></div>
-                      <div 
-                        className="text-white font-bold text-lg tracking-wide"
-                        style={{
-                          fontFamily: 'Arial Black, sans-serif',
-                          fontWeight: 'bold'
-                        }}
-                      >
-                        MEMUTAR RODA...
-                      </div>
-                    </div>
-                  ) : (
-                    <div 
-                      className="relative flex items-center justify-center gap-2 px-2 py-1"
-                      style={{fontFamily: 'Impact, Arial Black, sans-serif'}}
-                    >
-                      <div 
-                        className="text-white font-bold text-lg tracking-wide"
-                        style={{
-                          fontFamily: 'Impact, Arial Black, sans-serif',
-                          fontWeight: 'bold'
-                        }}
-                      >
-                        PUTAR RODA KEBERUNTUNGAN!
-                      </div>
-                    </div>
-                  )}
-                </UnityButton>
-                
-                {/* Unity-style button shine animation */}
-                {!isSpinning && (
-                  <div className="absolute inset-0 rounded-lg overflow-hidden pointer-events-none">
-                    <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/40 to-transparent transform -skew-x-12 animate-pulse"></div>
-                  </div>
-                )}
-              </div>
-            ) : (
+            {hasSpun && (
               <div className="relative">
                 {/* Unity-style claim button with enhanced styling */}
                 <UnityButton
@@ -408,6 +360,15 @@ export default function SpinWheelModal({ isOpen, onClose, onComplete }: SpinWhee
               >
                 Lewati spin wheel
               </button>
+            </div>
+          )}
+          
+          {/* Instruction text for interaction */}
+          {!hasSpun && !isSpinning && (
+            <div className="text-center mt-2">
+              <p className="text-gray-300 text-xs opacity-75">
+                Tap roda untuk memutar
+              </p>
             </div>
           )}
         </div>
