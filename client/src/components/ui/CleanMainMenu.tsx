@@ -210,8 +210,8 @@ export default function CleanMainMenu() {
               {/* Mode Kasual - Coming Soon */}
               <div className="bg-white/5 backdrop-blur-md rounded-xl p-4 border border-white/10">
                 <div className="text-center">
-                  <div className="w-14 h-14 bg-gradient-to-br from-red-500 to-amber-600 rounded-lg flex items-center justify-center mx-auto mb-3 shadow-md opacity-50">
-                    <Play className="w-7 h-7 text-white" />
+                  <div className="w-14 h-14 rounded-lg flex items-center justify-center mx-auto mb-3 shadow-md opacity-50">
+                    <img src="/images/pairing-icon.png" alt="Casual Mode" className="w-12 h-12 object-contain" />
                   </div>
                   <h3 className="text-base font-bold text-white/70 mb-2">Mode Kasual</h3>
                   <p className="text-white/50 text-sm mb-3">Coming Soon</p>
@@ -221,8 +221,8 @@ export default function CleanMainMenu() {
               {/* Tournament - Coming Soon */}
               <div className="bg-white/5 backdrop-blur-md rounded-xl p-4 border border-white/10">
                 <div className="text-center">
-                  <div className="w-14 h-14 bg-gradient-to-br from-purple-400 to-purple-600 rounded-lg flex items-center justify-center mx-auto mb-3 shadow-md opacity-50">
-                    <Trophy className="w-7 h-7 text-white" />
+                  <div className="w-14 h-14 rounded-lg flex items-center justify-center mx-auto mb-3 shadow-md opacity-50">
+                    <img src="/images/tournament-icon.png" alt="Tournament" className="w-12 h-12 object-contain" />
                   </div>
                   <h3 className="text-base font-bold text-white/70 mb-2">Tournament</h3>
                   <p className="text-white/50 text-sm mb-3">Coming Soon</p>
@@ -232,21 +232,21 @@ export default function CleanMainMenu() {
               {/* Ranked Match - Coming Soon */}
               <div className="bg-white/5 backdrop-blur-md rounded-xl p-4 border border-white/10">
                 <div className="text-center">
-                  <div className="w-14 h-14 bg-gradient-to-br from-orange-400 to-red-500 rounded-lg flex items-center justify-center mx-auto mb-3 shadow-md opacity-50">
-                    <Trophy className="w-7 h-7 text-white" />
+                  <div className="w-14 h-14 rounded-lg flex items-center justify-center mx-auto mb-3 shadow-md opacity-50">
+                    <img src="/images/ranked-icon.png" alt="Ranked Match" className="w-12 h-12 object-contain" />
                   </div>
                   <h3 className="text-base font-bold text-white/70 mb-2">Ranked Match</h3>
                   <p className="text-white/50 text-sm mb-3">Coming Soon</p>
                 </div>
               </div>
 
-              {/* Store - Coming Soon */}
+              {/* Training - Coming Soon */}
               <div className="bg-white/5 backdrop-blur-md rounded-xl p-4 border border-white/10">
                 <div className="text-center">
-                  <div className="w-14 h-14 bg-gradient-to-br from-emerald-400 to-green-600 rounded-lg flex items-center justify-center mx-auto mb-3 shadow-md opacity-50">
-                    <Gift className="w-7 h-7 text-white" />
+                  <div className="w-14 h-14 rounded-lg flex items-center justify-center mx-auto mb-3 shadow-md opacity-50">
+                    <img src="/images/training-icon.png" alt="Training" className="w-12 h-12 object-contain" />
                   </div>
-                  <h3 className="text-base font-bold text-white/70 mb-2">Store</h3>
+                  <h3 className="text-base font-bold text-white/70 mb-2">Training</h3>
                   <p className="text-white/50 text-sm mb-3">Coming Soon</p>
                 </div>
               </div>
