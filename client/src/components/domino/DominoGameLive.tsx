@@ -61,6 +61,7 @@ export default function DominoGameLive({ mode, onBack }: DominoGameLiveProps) {
   const [cardTransitions, setCardTransitions] = useState<Record<string, { show: boolean; tileData: Tile | null }>>({});
   const [aiAutoPlay, setAiAutoPlay] = useState(true);
   const [turnRotation, setTurnRotation] = useState(0);
+  const [aiActionPopup, setAiActionPopup] = useState<{ show: boolean; player: any; action: string; card?: Tile | null }>({ show: false, player: null, action: '', card: null });
   
   // Auto AI turn system
   useEffect(() => {
@@ -71,6 +72,16 @@ export default function DominoGameLive({ mode, onBack }: DominoGameLiveProps) {
       return () => clearTimeout(timer);
     }
   }, [gameState.isMyTurn, gameState.gameStarted, aiAutoPlay, loading, aiPlayingAnimation]);
+  
+  // Auto-hide AI action popup after 3 seconds
+  useEffect(() => {
+    if (aiActionPopup.show) {
+      const timer = setTimeout(() => {
+        setAiActionPopup(prev => ({ ...prev, show: false }));
+      }, 3000);
+      return () => clearTimeout(timer);
+    }
+  }, [aiActionPopup.show]);
   
   const DOMINO_API = 'http://localhost:3001/api/domino';
 
@@ -751,6 +762,14 @@ export default function DominoGameLive({ mode, onBack }: DominoGameLiveProps) {
               // Show card transition animation dengan kartu yang benar
               setCardTransitions(prev => ({ ...prev, [randomAI.id]: { show: true, tileData: randomTile } }));
               
+              // Show AI action popup
+              setAiActionPopup({ 
+                show: true, 
+                player: randomAI, 
+                action: 'place', 
+                card: randomTile 
+              });
+              
               // Add EXACT same tile to board with enhanced animation
               const newBoard = [...gameState.board, randomTile];
               const newTileIndex = newBoard.length - 1;
@@ -792,6 +811,14 @@ export default function DominoGameLive({ mode, onBack }: DominoGameLiveProps) {
             addLog(`⭐ ${randomAI.name} can't play, drawing power card...`);
             setPlayerGestures(prev => ({ ...prev, [randomAI.id]: 'reaching-boneyard' }));
             setRecentPlayerActions(prev => ({ ...prev, [randomAI.id]: 'drawing' }));
+            
+            // Show AI draw popup
+            setAiActionPopup({ 
+              show: true, 
+              player: randomAI, 
+              action: 'draw', 
+              card: null 
+            });
             
             setTimeout(() => {
               setGameState(prev => ({
@@ -1545,6 +1572,82 @@ export default function DominoGameLive({ mode, onBack }: DominoGameLiveProps) {
               {logs.slice(-6).map((log, index) => (
                 <div key={index} className="break-words leading-relaxed">{log}</div>
               ))}
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* AI Action Popup - Style seperti popup mode */}
+      {aiActionPopup.show && aiActionPopup.player && (
+        <div className="fixed inset-0 bg-black/70 backdrop-blur-sm flex items-center justify-center z-50 p-4 animate-in fade-in duration-300">
+          <div className="bg-gradient-to-b from-amber-900 via-orange-900 to-red-900 rounded-lg p-4 border-2 border-yellow-400 shadow-2xl relative overflow-hidden max-w-sm w-full animate-in zoom-in-95 duration-300">
+            
+            {/* Indonesian Batik Pattern Background */}
+            <div 
+              className="absolute inset-0 opacity-20"
+              style={{
+                backgroundImage: `url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23D97706' fill-opacity='0.3'%3E%3Cpath d='M40 40c13.807 0 25-11.193 25-25S53.807 0 40 0 15 11.193 15 25s11.193 25 25 25zm0 40c13.807 0 25-11.193 25-25S53.807 40 40 40s-25 11.193-25 25 11.193 25 25 25z'/%3E%3C/g%3E%3C/svg%3E")`
+              }}
+            ></div>
+
+            <div className="relative z-10">
+              {/* AI Player Header */}
+              <div className="text-center mb-4">
+                <div className="inline-flex items-center justify-center w-12 h-12 bg-yellow-400/20 rounded-full mb-2 border-2 border-yellow-400/30">
+                  {aiActionPopup.action === 'place' && <span className="text-yellow-200 text-2xl">🎯</span>}
+                  {aiActionPopup.action === 'draw' && <span className="text-yellow-200 text-2xl">🃏</span>}
+                </div>
+                <h2 className="text-xl font-black text-yellow-200 mb-2 drop-shadow-lg">
+                  {aiActionPopup.player.name.toUpperCase()}
+                </h2>
+                <p className="text-yellow-100/90 text-sm font-bold">
+                  {aiActionPopup.action === 'place' ? 'Cari Strategi!' : 'Power Up!'}
+                </p>
+              </div>
+
+              {/* Action Details */}
+              <div className="bg-black/30 backdrop-blur-sm rounded-lg p-3 mb-4 border border-yellow-400/30">
+                {aiActionPopup.action === 'place' && aiActionPopup.card && (
+                  <>
+                    <div className="text-yellow-100 text-xs mb-1 flex items-center">
+                      <div className="w-1.5 h-1.5 bg-yellow-400 rounded-full mr-2"></div>
+                      Kartu: {aiActionPopup.card[0]}-{aiActionPopup.card[1]}
+                    </div>
+                    <div className="text-yellow-100 text-xs mb-1 flex items-center">
+                      <div className="w-1.5 h-1.5 bg-yellow-400 rounded-full mr-2"></div>
+                      Aksi: Execute!
+                    </div>
+                  </>
+                )}
+                {aiActionPopup.action === 'draw' && (
+                  <>
+                    <div className="text-yellow-100 text-xs mb-1 flex items-center">
+                      <div className="w-1.5 h-1.5 bg-yellow-400 rounded-full mr-2"></div>
+                      No matching cards
+                    </div>
+                    <div className="text-yellow-100 text-xs mb-1 flex items-center">
+                      <div className="w-1.5 h-1.5 bg-yellow-400 rounded-full mr-2"></div>
+                      Reload strategy!
+                    </div>
+                  </>
+                )}
+              </div>
+
+              {/* Character Display */}
+              <div className="flex justify-center mb-4">
+                <img 
+                  src="/images/karakterr1.png"
+                  alt={aiActionPopup.player.name}
+                  className="w-16 h-20 object-contain drop-shadow-lg rounded-full border-2 border-yellow-400/50"
+                />
+              </div>
+
+              {/* Status */}
+              <div className="text-center">
+                <div className="text-yellow-200 font-bold text-sm">
+                  {aiActionPopup.action === 'place' ? '🚀 Perfect!' : '⭐ Reload!'}
+                </div>
+              </div>
             </div>
           </div>
         </div>
