@@ -798,18 +798,20 @@ export default function DominoGameLive({ mode, onBack }: DominoGameLiveProps) {
   const renderTile = (tile: Tile, index?: number, clickable = false, animationClass: string = '') => {
     const isSelected = selectedTile === index;
     const cardImage = getDominoCardImage(tile[0], tile[1]);
+    const isMyTurn = gameState.isMyTurn;
     
     return (
       <div
         key={index !== undefined ? `tile-${index}` : `board-${tile[0]}-${tile[1]}`}
         className={`
-          relative cursor-pointer transition-all duration-300 transform w-24 h-36
-          ${clickable ? 'hover:shadow-2xl hover:scale-110' : ''}
+          relative transition-all duration-300 transform w-24 h-36
+          ${clickable && isMyTurn ? 'cursor-pointer hover:shadow-2xl hover:scale-110' : 'cursor-not-allowed'}
+          ${!isMyTurn && clickable ? 'opacity-50 grayscale' : ''}
           ${isSelected ? 'ring-4 ring-yellow-400 scale-115 shadow-2xl' : ''}
           ${animationClass}
         `}
         onClick={() => {
-          if (clickable && gameState.isMyTurn && index !== undefined) {
+          if (clickable && isMyTurn && index !== undefined) {
             setSelectedTile(isSelected ? null : index);
             console.log('Tile clicked:', tile, 'Index:', index);
           }
@@ -834,8 +836,13 @@ export default function DominoGameLive({ mode, onBack }: DominoGameLiveProps) {
           <div className="absolute inset-0 bg-yellow-400/20 rounded-lg animate-pulse"></div>
         )}
         
-        {clickable && gameState.isMyTurn && (
+        {clickable && isMyTurn && (
           <div className="absolute -top-2 -right-2 w-4 h-4 bg-green-500 rounded-full border-2 border-white shadow-lg animate-pulse"></div>
+        )}
+        {clickable && !isMyTurn && (
+          <div className="absolute inset-0 bg-red-900/60 rounded-xl flex items-center justify-center">
+            <span className="text-red-400 text-2xl">🚫</span>
+          </div>
         )}
         {clickable && isSelected && (
           <div className="absolute -bottom-8 left-1/2 transform -translate-x-1/2 text-xs font-bold text-yellow-300 bg-black/80 px-3 py-1 rounded-full">
@@ -1308,7 +1315,18 @@ export default function DominoGameLive({ mode, onBack }: DominoGameLiveProps) {
           </div>
 
           {/* Player Hand */}
-          <div className="bg-white/10 backdrop-blur-md rounded-xl p-6 border border-white/20 mb-4">
+          <div className="bg-white/10 backdrop-blur-md rounded-xl p-6 border border-white/20 mb-4 relative">
+            {/* Overlay saat bukan giliran */}
+            {!gameState.isMyTurn && (
+              <div className="absolute inset-0 bg-red-900/70 backdrop-blur-sm rounded-xl z-20 flex items-center justify-center border-2 border-red-500">
+                <div className="text-center text-white">
+                  <div className="text-6xl mb-3">🚫</div>
+                  <div className="font-bold text-xl mb-2">BUKAN GILIRAN ANDA</div>
+                  <div className="text-sm opacity-80">Tunggu giliran untuk bermain kartu</div>
+                </div>
+              </div>
+            )}
+            
             <h3 className="text-white font-bold mb-4">Kartu Anda ({gameState.myHand.length})</h3>
             <div className="flex flex-wrap gap-2 justify-center max-h-32 overflow-y-auto p-2">
               {gameState.myHand.map((tile, index) => renderTile(tile, index, gameState.isMyTurn))}
