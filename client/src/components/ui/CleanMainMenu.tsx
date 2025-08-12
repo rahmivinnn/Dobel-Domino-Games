@@ -180,14 +180,10 @@ export default function CleanMainMenu() {
               <p className="text-white/60 text-sm mt-3">Siap untuk game yang baru!</p>
             </div>
 
-            {/* Clean Slate - Ready for New Game */}
-            <div className="text-center p-8 bg-white/5 backdrop-blur-md rounded-xl border border-white/10">
-              <div className="mb-4">
-                <div className="w-20 h-20 bg-gradient-to-br from-green-400 to-emerald-600 rounded-full mx-auto flex items-center justify-center mb-4">
-                  <Star className="w-10 h-10 text-white" />
-                </div>
-                <h3 className="text-xl font-bold text-white mb-2">Siap untuk Game Baru!</h3>
-                <p className="text-white/70 text-sm">Game engine telah dibersihkan dan siap untuk permainan baru yang seru!</p>
+            {/* Clean Area - No Game Mode Buttons */}
+            <div className="text-center">
+              <div className="text-white/60 text-sm">
+                Ready untuk game type baru yang akan dibangun!
               </div>
             </div>
 
