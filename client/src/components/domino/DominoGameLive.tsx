@@ -151,12 +151,15 @@ export default function DominoGameLive({ mode, onBack }: DominoGameLiveProps) {
     const offlinePlayer = {
       id: 'offline-player-' + Date.now(),
       name: `Player_${Math.floor(Math.random() * 9999)}`,
-      level: 1,
-      xp: 0,
-      coins: 1000,
-      gems: 50,
-      rankPoints: 0,
-      tier: 'Bronze'
+      level: 5,
+      xp: 450,
+      coins: 2500, // Sumber: Login harian, menang main, mini game
+      gems: 120, // Sumber: Top up, hadiah event, misi mingguan
+      rankPoints: 750, // Silver tier (500-999)
+      tier: 'Silver',
+      loginStreak: 3,
+      dailyCheckIn: true,
+      weeklyMissionProgress: 5
     };
     setPlayerData(offlinePlayer);
     
@@ -402,50 +405,101 @@ export default function DominoGameLive({ mode, onBack }: DominoGameLiveProps) {
       addLog(`✅ Kartu ${tile[0]}-${tile[1]} dimainkan di sisi ${side === 'left' ? 'kiri' : 'kanan'}!`);
       
       if (newHand.length === 0) {
-        // Calculate rewards based on mode
-        const calculateRewards = (mode: string, isWin: boolean) => {
+        // Calculate rewards sesuai PDF sistem koin & permata
+        const calculateRewards = (mode: string, isWin: boolean, isMVP: boolean = false) => {
+          const baseReward = {
+            xp: 0,
+            coins: 0,
+            rankPoints: 0,
+            gems: 0,
+            bonusXP: 0,
+            sources: [] as string[]
+          };
+
           switch (mode) {
             case 'casual':
-              return {
-                xp: isWin ? 100 : 30,
-                coins: isWin ? 50 : 20,
-                rankPoints: 0,
-                bonusXP: 0
-              };
+              // Casual/XP Mode - PDF: Menang +100 XP, Kalah +30 XP, MVP +50 XP
+              baseReward.xp = isWin ? 100 : 30;
+              baseReward.coins = isWin ? 75 : 25; // 🏆 Menang Main (sumber koin)
+              baseReward.rankPoints = 0; // Tidak ada rank di casual
+              if (isMVP) {
+                baseReward.bonusXP = 50; // MVP bonus
+                baseReward.sources.push('MVP Bonus +50 XP');
+              }
+              baseReward.sources.push(isWin ? '🏆 Menang Main +75 Koin' : '🎮 Partisipasi +25 Koin');
+              break;
+              
             case 'ranked':
-              return {
-                xp: isWin ? 80 : 20,
-                coins: isWin ? 30 : 10,
-                rankPoints: isWin ? 25 : -15,
-                bonusXP: 50 // MVP bonus
-              };
+              // Ranked Mode - PDF: Menang +25 RP +80 XP, Kalah -15 RP +20 XP, MVP +10 RP +50 XP
+              baseReward.xp = isWin ? 80 : 20;
+              baseReward.rankPoints = isWin ? 25 : -15;
+              baseReward.coins = isWin ? 100 : 30; // 🏆 Menang Main (lebih besar di ranked)
+              if (isMVP) {
+                baseReward.bonusXP = 50;
+                baseReward.rankPoints += 10; // MVP bonus rank
+                baseReward.sources.push('MVP Bonus +10 RP +50 XP');
+              }
+              baseReward.sources.push(isWin ? '🏆 Menang Ranked +100 Koin' : '🎮 Partisipasi +30 Koin');
+              break;
+              
             case 'tournament':
-              return {
-                xp: isWin ? 120 : 40,
-                coins: isWin ? 100 : 30,
-                rankPoints: 0,
-                gems: isWin ? 10 : 5,
-                bonusXP: 0
-              };
+              // Tournament - Premium event, hadiah permata
+              baseReward.xp = isWin ? 150 : 50;
+              baseReward.coins = isWin ? 200 : 75; // 🎟 Tiket Event Turnamen
+              baseReward.gems = isWin ? 15 : 5; // 🎁 Hadiah Event Khusus
+              if (isMVP) {
+                baseReward.gems += 10;
+                baseReward.sources.push('MVP Tournament +10 Permata');
+              }
+              baseReward.sources.push('🎟 Tournament Reward');
+              break;
+              
             case 'training':
-              return {
-                xp: isWin ? 50 : 15, // 50% of casual mode
-                coins: isWin ? 25 : 10,
-                rankPoints: 0,
-                bonusXP: 0
-              };
+              // Training - 50% casual rate
+              baseReward.xp = Math.floor((isWin ? 100 : 30) * 0.5);
+              baseReward.coins = Math.floor((isWin ? 75 : 25) * 0.5);
+              baseReward.sources.push('🎓 Training Mode (50% rate)');
+              break;
+              
             default:
-              return { xp: 50, coins: 25, rankPoints: 0, bonusXP: 0 };
+              baseReward.xp = 25;
+              baseReward.coins = 15;
           }
+
+          return baseReward;
         };
         
-        const rewards = calculateRewards(mode, true);
+        const isMVP = Math.random() < 0.3; // 30% chance MVP
+        const rewards = calculateRewards(mode, true, isMVP);
+        
         addLog('🏆 SELAMAT! Anda menang dalam permainan domino!');
-        addLog(`💰 Reward: +${rewards.xp} XP, +${rewards.coins} Koin`);
-        if (rewards.rankPoints > 0) addLog(`📈 +${rewards.rankPoints} Rank Points`);
-        if (rewards.gems) addLog(`💎 +${rewards.gems} Permata`);
-        if (rewards.bonusXP > 0) addLog(`⭐ MVP Bonus: +${rewards.bonusXP} XP`);
-        addLog('🎉 Mode offline selesai dengan kemenangan!');
+        addLog(`💰 Reward: +${rewards.xp} XP`);
+        addLog(`🪙 Koin: +${rewards.coins} (${rewards.sources.join(', ')})`);
+        
+        if (rewards.rankPoints !== 0) {
+          const sign = rewards.rankPoints > 0 ? '+' : '';
+          addLog(`📈 Rank Points: ${sign}${rewards.rankPoints} RP`);
+        }
+        
+        if (rewards.gems > 0) {
+          addLog(`💎 Permata: +${rewards.gems} (Hadiah Event Premium)`);
+        }
+        
+        if (rewards.bonusXP > 0) {
+          addLog(`⭐ MVP Bonus: +${rewards.bonusXP} XP ekstra!`);
+        }
+        
+        // Update player stats dengan sistem ekonomi
+        const updatedPlayer = {
+          ...playerData,
+          xp: playerData.xp + rewards.xp + rewards.bonusXP,
+          coins: playerData.coins + rewards.coins,
+          gems: playerData.gems + rewards.gems,
+          rankPoints: Math.max(0, playerData.rankPoints + rewards.rankPoints)
+        };
+        setPlayerData(updatedPlayer);
+        
+        addLog('🎉 Sistem ekonomi updated! Cek profil untuk melihat progress.');
         
         setGameState(prev => ({ ...prev, winner: playerData.id, gameStarted: false }));
       }
@@ -885,9 +939,24 @@ export default function DominoGameLive({ mode, onBack }: DominoGameLiveProps) {
           </div>
           
           {playerData && (
-            <div className="text-white text-sm">
-              <span className="font-bold">{playerData.name}</span> | Level {playerData.level}
-              {mode === 'ranked' && <span> | {playerData.rankTier}</span>}
+            <div className="text-white text-sm flex items-center space-x-4">
+              <div>
+                <span className="font-bold">{playerData.name}</span> | Level {playerData.level}
+                {mode === 'ranked' && <span> | {playerData.tier}</span>}
+              </div>
+              <div className="flex items-center space-x-2 text-xs">
+                <div className="bg-yellow-600/30 px-2 py-1 rounded-full border border-yellow-500">
+                  🪙 {playerData.coins?.toLocaleString() || 0}
+                </div>
+                <div className="bg-purple-600/30 px-2 py-1 rounded-full border border-purple-500">
+                  💎 {playerData.gems?.toLocaleString() || 0}
+                </div>
+                {mode === 'ranked' && (
+                  <div className="bg-blue-600/30 px-2 py-1 rounded-full border border-blue-500">
+                    📈 {playerData.rankPoints?.toLocaleString() || 0} RP
+                  </div>
+                )}
+              </div>
             </div>
           )}
         </div>
@@ -917,10 +986,10 @@ export default function DominoGameLive({ mode, onBack }: DominoGameLiveProps) {
                   👥 {gameState.players.length} pemain di meja
                 </div>
                 <div className="text-sm text-white/80">
-                  {mode === 'casual' && '🎯 Sistem mencocokkan dengan pemain lain (MMR tidak digunakan) • Menang: +100 XP, Kalah: +30 XP, MVP: +50 XP'}
-                  {mode === 'ranked' && '⚔️ Sistem mencocokkan lawan berdasarkan peringkat • Menang: +25 RP +80 XP, Kalah: -15 RP +20 XP, MVP: +10 RP +50 XP'}
-                  {mode === 'tournament' && '🏆 Turnamen • Entry: Permata • Top 100: Badge + Koin, Season Reset 30 hari'}
-                  {mode === 'training' && '🎓 Latihan • Entry: Gratis • Reward: 50% XP casual mode'}
+                  {mode === 'casual' && '🎯 Entry: Gratis • Sistem mencocokkan tanpa MMR • Reward: 🪙75 Koin, 💰100 XP (menang) | MVP: +50 XP bonus'}
+                  {mode === 'ranked' && '⚔️ Entry: 🪙 Koin • Matchmaking by rank • Reward: 📈25 RP, 🪙100 Koin, 💰80 XP (menang) | MVP: +10 RP +50 XP'}
+                  {mode === 'tournament' && '🏆 Entry: 💎 Permata • Event premium • Reward: 💎15 Permata, 🪙200 Koin, 💰150 XP (menang) | Season reset 30 hari'}
+                  {mode === 'training' && '🎓 Entry: Gratis • Latihan vs AI • Reward: 50% rate casual mode (🪙38 Koin, 💰50 XP)'}
                 </div>
               </div>
             </div>
