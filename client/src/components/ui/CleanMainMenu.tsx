@@ -212,7 +212,7 @@ export default function CleanMainMenu() {
       </div>
 
       {/* Domino and Character Images - Bottom Left, Half Screen Height */}
-      <div className="absolute bottom-4 left-4 z-40 flex items-end gap-2">
+      <div className="absolute bottom-4 left-4 z-40 flex items-end gap-6">
         {/* Domino Santai - Half screen height, positioned first (left) */}
         <img 
           src="/assets/lobby/domino.png" 
