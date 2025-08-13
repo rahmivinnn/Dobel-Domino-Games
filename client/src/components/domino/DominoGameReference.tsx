@@ -518,9 +518,9 @@ const DominoGameReference: React.FC<DominoGameReferenceProps> = ({ playerData, o
             tileToPlay = { ...tileToPlay, top: tile.bottom, bottom: tile.top };
           }
           
-          // Add rotation property for visual rendering - centered rotation
-          // Some tiles become portrait (vertical) when placed
-          const shouldRotate = Math.random() > 0.5; // 50% chance to rotate
+          // Realistic rotation pattern like Higgs Domino Island
+          // Based on position in chain - creates natural look  
+          const shouldRotate = (newBoard.length % 3 === 1); // Every 2nd and 5th card rotates
           tileToPlay = { ...tileToPlay, isRotated: shouldRotate };
           
           newBoard.unshift(tileToPlay);
@@ -530,16 +530,16 @@ const DominoGameReference: React.FC<DominoGameReferenceProps> = ({ playerData, o
             tileToPlay = { ...tileToPlay, top: tile.bottom, bottom: tile.top };
           }
           
-          // Add rotation property for visual rendering - centered rotation
-          // Some tiles become portrait (vertical) when placed
-          const shouldRotate = Math.random() > 0.5; // 50% chance to rotate
+          // Realistic rotation pattern like Higgs Domino Island
+          // Based on position in chain - creates natural look
+          const shouldRotate = (newBoard.length % 3 === 1); // Every 2nd and 5th card rotates
           tileToPlay = { ...tileToPlay, isRotated: shouldRotate };
           
           newBoard.push(tileToPlay);
         }
       } else {
-        // First tile - can be either orientation
-        const shouldRotate = Math.random() > 0.5; // 50% chance for first tile
+        // First tile is always landscape (horizontal) like in reference
+        const shouldRotate = false; // First tile stays horizontal
         tileToPlay = { ...tileToPlay, isRotated: shouldRotate };
         newBoard.push(tileToPlay);
       }
