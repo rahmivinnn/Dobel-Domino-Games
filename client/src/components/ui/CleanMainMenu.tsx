@@ -9,6 +9,7 @@ import SimpleDominoGame from "../game/SimpleDominoGame";
 import GameModeSelector from "../economy/GameModeSelector";
 import DailyRewardSystem from "../economy/DailyRewardSystem";
 import GameStore from "../economy/GameStore";
+import LeaderboardSystem from "../game/LeaderboardSystem";
 import EconomyDisplay from "../economy/EconomyDisplay";
 
 export default function CleanMainMenu() {
@@ -20,6 +21,7 @@ export default function CleanMainMenu() {
   const [showModeSelector, setShowModeSelector] = useState(false);
   const [showDailyRewards, setShowDailyRewards] = useState(false);
   const [showGameStore, setShowGameStore] = useState(false);
+  const [showLeaderboard, setShowLeaderboard] = useState(false);
 
 
   const handleGameMode = (mode: 'casual' | 'ranked' | 'tournament' | 'training') => {
@@ -122,6 +124,42 @@ export default function CleanMainMenu() {
           <PlayerProfile onClose={() => setShowProfile(false)} />
         </div>
       )}
+
+      {/* Navigation Buttons - Top Left */}
+      <div className="absolute top-4 left-4 z-40 flex items-center gap-2">
+        <button
+          onClick={() => setShowDailyRewards(true)}
+          className="bg-gradient-to-br from-green-400/20 to-emerald-500/20 backdrop-blur-xl rounded-2xl px-4 py-2 border border-green-400/30 shadow-xl hover:scale-105 transition-transform"
+          title="Daily Rewards"
+        >
+          <div className="flex items-center gap-2 text-white">
+            <Gift className="w-5 h-5 text-green-400" />
+            <span className="font-semibold text-sm">DAILY</span>
+          </div>
+        </button>
+        
+        <button
+          onClick={() => setShowGameStore(true)}
+          className="bg-gradient-to-br from-blue-400/20 to-purple-500/20 backdrop-blur-xl rounded-2xl px-4 py-2 border border-blue-400/30 shadow-xl hover:scale-105 transition-transform"
+          title="Game Store"
+        >
+          <div className="flex items-center gap-2 text-white">
+            <ShoppingBag className="w-5 h-5 text-blue-400" />
+            <span className="font-semibold text-sm">STORE</span>
+          </div>
+        </button>
+        
+        <button
+          onClick={() => setShowLeaderboard(true)}
+          className="bg-gradient-to-br from-red-400/20 to-pink-500/20 backdrop-blur-xl rounded-2xl px-4 py-2 border border-red-400/30 shadow-xl hover:scale-105 transition-transform"
+          title="Leaderboard & Rankings"
+        >
+          <div className="flex items-center gap-2 text-white">
+            <Trophy className="w-5 h-5 text-red-400" />
+            <span className="font-semibold text-sm">RANKING</span>
+          </div>
+        </button>
+      </div>
 
       {/* Floating Currency Display - Top Right */}
       <div className="absolute top-4 right-4 z-40 flex items-center gap-2">
@@ -253,6 +291,14 @@ export default function CleanMainMenu() {
         <GameStore
           isOpen={showGameStore}
           onClose={() => setShowGameStore(false)}
+        />
+      )}
+
+      {/* Leaderboard System */}
+      {showLeaderboard && (
+        <LeaderboardSystem
+          isOpen={showLeaderboard}
+          onClose={() => setShowLeaderboard(false)}
         />
       )}
     </div>

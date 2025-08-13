@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Gift, Coins, Gem, Star, Calendar, Flame, Crown, Trophy } from 'lucide-react';
 import { useEconomy } from '../../lib/stores/useEconomy';
+import { getDailyLoginReward } from '../../lib/gameRewards';
 import { toast } from 'sonner';
 
 interface DailyReward {
@@ -95,29 +96,23 @@ const DailyRewardSystem: React.FC<DailyRewardSystemProps> = ({ isOpen, onClose }
     }
 
     const nextDay = dailyLoginStreak + 1;
-    const reward = rewards.find(r => r.day === nextDay);
     
-    if (reward) {
-      // Add rewards
-      addCoins(reward.coins);
-      if (reward.gems) addGems(reward.gems);
-      if (reward.xp) addXP(reward.xp);
-      
-      // Update daily login
-      claimDailyReward();
-      
-      // Show success message
-      let message = `Berhasil claim hari ${nextDay}!\n+${reward.coins} koin`;
-      if (reward.gems) message += `\n+${reward.gems} permata`;
-      if (reward.xp) message += `\n+${reward.xp} XP`;
-      if (reward.special) message += `\n🎉 ${reward.special}`;
-      
-      toast.success(message);
-      
-      // Refresh rewards
-      generateDailyRewards();
-      setCanClaim(false);
-    }
+    // Use the systematic reward calculation
+    const loginReward = getDailyLoginReward(nextDay);
+    
+    // Add rewards using calculated amounts
+    addCoins(loginReward.coins);
+    if (loginReward.gems > 0) addGems(loginReward.gems);
+    
+    // Update daily login
+    claimDailyReward();
+    
+    // Show success message
+    toast.success(loginReward.message);
+    
+    // Refresh rewards
+    generateDailyRewards();
+    setCanClaim(false);
   };
 
   const getCurrentStreak = () => {

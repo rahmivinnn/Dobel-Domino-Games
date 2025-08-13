@@ -58,7 +58,7 @@ const RANK_TIERS = [
 ];
 
 const XP_PER_LEVEL = 1000;
-const GEMS_TO_COINS_RATIO = 1; // 1 gem = 100 coins
+const GEMS_TO_COINS_RATIO = 100; // 1 gem = 100 coins
 const COINS_TO_GEMS_RATIO = 200; // 200 coins = 1 gem
 
 export const useEconomy = create<EconomyState>()(

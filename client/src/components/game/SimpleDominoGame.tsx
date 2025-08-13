@@ -4,6 +4,7 @@ import { toast } from 'sonner';
 import { useEconomy } from '../../lib/stores/useEconomy';
 import DominoGameReference from '../domino/DominoGameReference';
 import LoadingScreen from './LoadingScreen';
+import { calculateGameReward, getGameEntryCost, GameResult } from '../../lib/gameRewards';
 
 interface SimpleDominoGameProps {
   onBack: () => void;
@@ -11,10 +12,14 @@ interface SimpleDominoGameProps {
 }
 
 const SimpleDominoGame: React.FC<SimpleDominoGameProps> = ({ onBack, mode = 'casual' }) => {
-  const { coins, gems, addCoins, addXP } = useEconomy();
+  const { 
+    coins, gems, addCoins, addXP, addGems, spendCoins, spendGems, 
+    updateRankPoints, gamesPlayed, gamesWon 
+  } = useEconomy();
   const [gameInProgress, setGameInProgress] = useState(false);
   const [showSpinner, setShowSpinner] = useState(true);
   const [loadingText, setLoadingText] = useState('Menyiapkan permainan...');
+  const [hasPayedEntry, setHasPayedEntry] = useState(false);
   
   // Simple player data
   const playerData = {
@@ -90,8 +95,25 @@ const SimpleDominoGame: React.FC<SimpleDominoGameProps> = ({ onBack, mode = 'cas
       }
     };
     
+    // Check entry cost and pay if needed
+    const entryCost = getGameEntryCost(mode);
+    if (entryCost.coins || entryCost.gems) {
+      if (entryCost.coins && !spendCoins(entryCost.coins)) {
+        toast.error(`Koin tidak cukup! Butuh ${entryCost.coins} koin untuk ${mode}`);
+        onBack();
+        return;
+      }
+      if (entryCost.gems && !spendGems(entryCost.gems)) {
+        toast.error(`Permata tidak cukup! Butuh ${entryCost.gems} permata untuk ${mode}`);
+        onBack();
+        return;
+      }
+      setHasPayedEntry(true);
+      toast.success(`Berhasil join ${mode}! Entry fee dibayar.`);
+    }
+
     runLoadingSequence();
-  }, [mode]);
+  }, [mode, spendCoins, spendGems, onBack]);
 
   const startGame = () => {
     setGameInProgress(true);
@@ -99,14 +121,56 @@ const SimpleDominoGame: React.FC<SimpleDominoGameProps> = ({ onBack, mode = 'cas
   };
 
   const handleGameEnd = (result: 'win' | 'lose' | 'draw', xpGained: number) => {
-    if (result === 'win') {
-      addCoins(50);
-      addXP(xpGained);
-      toast.success(`Menang! +${xpGained} XP, +50 koin`);
-    } else {
-      addXP(xpGained);
-      toast.info(`+${xpGained} XP`);
+    // Calculate rewards based on game mode and result
+    const gameResult: GameResult = {
+      mode,
+      outcome: result,
+      isMVP: Math.random() > 0.7, // 30% chance MVP for demo
+      isFirstWin: gamesWon === 0 && result === 'win',
+      streak: Math.floor(Math.random() * 5) + 1 // Random streak for demo
+    };
+    
+    const reward = calculateGameReward(gameResult);
+    
+    // Apply rewards
+    addXP(reward.xp);
+    addCoins(reward.coins);
+    if (reward.gems > 0) {
+      addGems(reward.gems);
     }
+    if (reward.rankPoints && mode === 'ranked') {
+      updateRankPoints(reward.rankPoints);
+    }
+    
+    // Update game statistics
+    const state = useEconomy.getState();
+    useEconomy.setState({ 
+      gamesPlayed: state.gamesPlayed + 1,
+      gamesWon: result === 'win' ? state.gamesWon + 1 : state.gamesWon
+    });
+    
+    // Show reward toast
+    let message = `${result === 'win' ? 'Menang!' : result === 'lose' ? 'Kalah' : 'Seri'} `;
+    message += `+${reward.xp} XP, +${reward.coins} koin`;
+    
+    if (reward.gems > 0) {
+      message += `, +${reward.gems} permata`;
+    }
+    
+    if (reward.rankPoints && mode === 'ranked') {
+      message += `, ${reward.rankPoints > 0 ? '+' : ''}${reward.rankPoints} rank points`;
+    }
+    
+    if (reward.bonusMessage) {
+      message += ` • ${reward.bonusMessage}`;
+    }
+    
+    if (result === 'win') {
+      toast.success(message);
+    } else {
+      toast.info(message);
+    }
+    
     setGameInProgress(false);
   };
 

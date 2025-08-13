@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
-import { ShoppingCart, Coins, Gem, Crown, Star, Sparkles, Zap, Gift, Users, ArrowRightLeft } from 'lucide-react';
+import { ShoppingBag, Crown, Sparkles, Gem, Coins, Star, Trophy, Shirt, Users, Zap } from 'lucide-react';
 import { useEconomy } from '../../lib/stores/useEconomy';
+import { getXPBoosterCost, getEMemberCardCost, getCurrencyConversion } from '../../lib/gameRewards';
 import { toast } from 'sonner';
 
 interface StoreItem {
@@ -9,10 +10,9 @@ interface StoreItem {
   description: string;
   price: number;
   currency: 'coins' | 'gems';
-  type: 'avatar' | 'frame' | 'effect' | 'cards' | 'boost' | 'premium';
-  rarity: 'common' | 'rare' | 'epic' | 'legendary';
-  icon: string;
-  preview?: string;
+  category: 'avatar' | 'frame' | 'effect' | 'cards' | 'booster' | 'membership';
+  icon: React.ReactNode;
+  benefits?: string[];
 }
 
 interface GameStoreProps {
@@ -20,186 +20,200 @@ interface GameStoreProps {
   onClose: () => void;
 }
 
-const STORE_ITEMS: StoreItem[] = [
-  // Avatars
-  {
-    id: 'avatar_wizard',
-    name: 'Wizard Avatar',
-    description: 'Avatar penyihir dengan efek magic sparkle',
-    price: 500,
-    currency: 'coins',
-    type: 'avatar',
-    rarity: 'common',
-    icon: '🧙‍♂️'
-  },
-  {
-    id: 'avatar_knight',
-    name: 'Knight Avatar',
-    description: 'Avatar kesatria dengan armor berkilau',
-    price: 15,
-    currency: 'gems',
-    type: 'avatar',
-    rarity: 'epic',
-    icon: '⚔️'
-  },
-  {
-    id: 'avatar_dragon',
-    name: 'Dragon Master',
-    description: 'Avatar master naga - sangat eksklusif!',
-    price: 50,
-    currency: 'gems',
-    type: 'avatar',
-    rarity: 'legendary',
-    icon: '🐲'
-  },
-
-  // Frames
-  {
-    id: 'frame_gold',
-    name: 'Golden Frame',
-    description: 'Frame emas berkilau untuk status premium',
-    price: 300,
-    currency: 'coins',
-    type: 'frame',
-    rarity: 'rare',
-    icon: '✨'
-  },
-  {
-    id: 'frame_diamond',
-    name: 'Diamond Frame',
-    description: 'Frame berlian dengan efek kristal',
-    price: 25,
-    currency: 'gems',
-    type: 'frame',
-    rarity: 'epic',
-    icon: '💎'
-  },
-
-  // Card Backs
-  {
-    id: 'cards_royal',
-    name: 'Royal Cards',
-    description: 'Kartu dengan desain kerajaan mewah',
-    price: 800,
-    currency: 'coins',
-    type: 'cards',
-    rarity: 'rare',
-    icon: '👑'
-  },
-  {
-    id: 'cards_galaxy',
-    name: 'Galaxy Cards',
-    description: 'Kartu dengan efek galaksi dan bintang',
-    price: 30,
-    currency: 'gems',
-    type: 'cards',
-    rarity: 'epic',
-    icon: '🌌'
-  },
-
-  // Boosts & Premium
-  {
-    id: 'xp_boost_24h',
-    name: 'XP Boost 24H',
-    description: 'Double XP selama 24 jam',
-    price: 10,
-    currency: 'gems',
-    type: 'boost',
-    rarity: 'common',
-    icon: '⚡'
-  },
-  {
-    id: 'emember_card',
-    name: 'E-Member Card',
-    description: 'Kartu member elite untuk turnamen premium',
-    price: 100,
-    currency: 'gems',
-    type: 'premium',
-    rarity: 'legendary',
-    icon: '🎫'
-  }
-];
-
 const GameStore: React.FC<GameStoreProps> = ({ isOpen, onClose }) => {
   const { 
-    coins, 
-    gems, 
-    purchaseItem, 
-    spendCoins, 
-    spendGems,
-    ownedAvatars,
-    ownedFrames,
-    ownedCards,
-    convertGemsToCoins,
-    convertCoinsToGems
+    coins, gems, spendCoins, spendGems, 
+    ownedAvatars, ownedFrames, ownedEffects, ownedCards,
+    activateXPBoost, convertGemsToCoins, convertCoinsToGems,
+    hasPremiumMembership
   } = useEconomy();
 
-  const [selectedCategory, setSelectedCategory] = useState<'all' | 'avatar' | 'frame' | 'cards' | 'boost' | 'premium'>('all');
-  const [showConverter, setShowConverter] = useState(false);
+  const [activeTab, setActiveTab] = useState<'items' | 'boosters' | 'currency'>('items');
 
-  const categories = [
-    { id: 'all', name: 'Semua', icon: <ShoppingCart className="w-4 h-4" /> },
-    { id: 'avatar', name: 'Avatar', icon: <Users className="w-4 h-4" /> },
-    { id: 'frame', name: 'Frame', icon: <Crown className="w-4 h-4" /> },
-    { id: 'cards', name: 'Kartu', icon: <Star className="w-4 h-4" /> },
-    { id: 'boost', name: 'Boost', icon: <Zap className="w-4 h-4" /> },
-    { id: 'premium', name: 'Premium', icon: <Gift className="w-4 h-4" /> }
+  // Store Items sesuai dokumen ekonomi
+  const storeItems: StoreItem[] = [
+    // Avatar & Cosmetics (koin)
+    {
+      id: 'avatar_cool',
+      name: 'Avatar Keren',
+      description: 'Avatar dengan style unik',
+      price: 500,
+      currency: 'coins',
+      category: 'avatar',
+      icon: <Users className="w-6 h-6" />
+    },
+    {
+      id: 'avatar_vip',
+      name: 'Avatar VIP',
+      description: 'Avatar eksklusif dengan efek berkilau',
+      price: 2000,
+      currency: 'coins',
+      category: 'avatar',
+      icon: <Crown className="w-6 h-6" />
+    },
+    {
+      id: 'frame_gold',
+      name: 'Frame Emas',
+      description: 'Frame profile berwarna emas',
+      price: 800,
+      currency: 'coins',
+      category: 'frame',
+      icon: <Star className="w-6 h-6" />
+    },
+    {
+      id: 'card_classic',
+      name: 'Kartu Klasik',
+      description: 'Skin kartu dengan desain klasik',
+      price: 1000,
+      currency: 'coins',
+      category: 'cards',
+      icon: <Trophy className="w-6 h-6" />
+    },
+
+    // Premium Items (permata)
+    {
+      id: 'frame_diamond',
+      name: 'Frame Diamond',
+      description: 'Frame bergengsi dengan efek berlian',
+      price: 50,
+      currency: 'gems',
+      category: 'frame',
+      icon: <Gem className="w-6 h-6" />
+    },
+    {
+      id: 'avatar_legend',
+      name: 'Avatar Legendary',
+      description: 'Avatar paling eksklusif dengan animasi',
+      price: 100,
+      currency: 'gems',
+      category: 'avatar',
+      icon: <Crown className="w-6 h-6 text-purple-400" />
+    },
+    {
+      id: 'effect_sparkle',
+      name: 'Efek Berkilau',
+      description: 'Efek visual saat bermain',
+      price: 75,
+      currency: 'gems',
+      category: 'effect',
+      icon: <Sparkles className="w-6 h-6" />
+    },
+    {
+      id: 'card_premium',
+      name: 'Kartu Premium',
+      description: 'Skin kartu dengan animasi khusus',
+      price: 120,
+      currency: 'gems',
+      category: 'cards',
+      icon: <Trophy className="w-6 h-6 text-yellow-400" />
+    }
   ];
 
-  const filteredItems = selectedCategory === 'all' 
-    ? STORE_ITEMS 
-    : STORE_ITEMS.filter(item => item.type === selectedCategory);
-
-  const getRarityColor = (rarity: string) => {
-    switch (rarity) {
-      case 'common': return 'from-gray-500 to-gray-600';
-      case 'rare': return 'from-blue-500 to-blue-600';
-      case 'epic': return 'from-purple-500 to-purple-600';
-      case 'legendary': return 'from-yellow-500 to-orange-600';
-      default: return 'from-gray-500 to-gray-600';
-    }
-  };
-
-  const isItemOwned = (item: StoreItem) => {
-    switch (item.type) {
-      case 'avatar': return ownedAvatars.includes(item.id);
-      case 'frame': return ownedFrames.includes(item.id);
-      case 'cards': return ownedCards.includes(item.id);
-      default: return false;
-    }
-  };
-
   const handlePurchase = (item: StoreItem) => {
-    if (isItemOwned(item) && item.type !== 'boost') {
+    // Check if already owned
+    let isOwned = false;
+    switch (item.category) {
+      case 'avatar':
+        isOwned = ownedAvatars.includes(item.id);
+        break;
+      case 'frame':
+        isOwned = ownedFrames.includes(item.id);
+        break;
+      case 'effect':
+        isOwned = ownedEffects.includes(item.id);
+        break;
+      case 'cards':
+        isOwned = ownedCards.includes(item.id);
+        break;
+    }
+
+    if (isOwned) {
       toast.error('Item sudah dimiliki!');
       return;
     }
 
-    const canAfford = item.currency === 'coins' ? coins >= item.price : gems >= item.price;
-    
-    if (!canAfford) {
-      toast.error(`${item.currency === 'coins' ? 'Koin' : 'Permata'} tidak cukup!`);
-      return;
+    // Check currency and purchase
+    let success = false;
+    if (item.currency === 'coins') {
+      success = spendCoins(item.price);
+      if (!success) {
+        toast.error(`Koin tidak cukup! Butuh ${item.price} koin`);
+        return;
+      }
+    } else {
+      success = spendGems(item.price);
+      if (!success) {
+        toast.error(`Permata tidak cukup! Butuh ${item.price} permata`);
+        return;
+      }
     }
 
-    if (purchaseItem(item)) {
+    if (success) {
+      // Add to owned items
+      const state = useEconomy.getState();
+      switch (item.category) {
+        case 'avatar':
+          useEconomy.setState({ ownedAvatars: [...state.ownedAvatars, item.id] });
+          break;
+        case 'frame':
+          useEconomy.setState({ ownedFrames: [...state.ownedFrames, item.id] });
+          break;
+        case 'effect':
+          useEconomy.setState({ ownedEffects: [...state.ownedEffects, item.id] });
+          break;
+        case 'cards':
+          useEconomy.setState({ ownedCards: [...state.ownedCards, item.id] });
+          break;
+      }
+
       toast.success(`Berhasil membeli ${item.name}!`);
-    } else {
-      toast.error('Pembelian gagal!');
     }
   };
 
-  const handleConvert = (type: 'gems-to-coins' | 'coins-to-gems', amount: number) => {
-    if (type === 'gems-to-coins') {
-      if (convertGemsToCoins(amount)) {
-        toast.success(`Berhasil convert ${amount} gems menjadi ${amount * 100} koin!`);
+  const handleBoosterPurchase = (duration: 'hour' | 'day' | 'week') => {
+    const booster = getXPBoosterCost(duration);
+    
+    if (spendGems(booster.gems)) {
+      activateXPBoost(booster.durationMs);
+      const durationText = duration === 'hour' ? '1 jam' : duration === 'day' ? '1 hari' : '1 minggu';
+      toast.success(`XP Booster ${durationText} aktif! +${booster.multiplier}x XP`);
+    } else {
+      toast.error(`Permata tidak cukup! Butuh ${booster.gems} permata`);
+    }
+  };
+
+  const handleEMemberPurchase = () => {
+    const membership = getEMemberCardCost();
+    
+    if (hasPremiumMembership) {
+      toast.error('Sudah memiliki E-Member Card!');
+      return;
+    }
+
+    if (spendGems(membership.gems)) {
+      useEconomy.setState({ hasPremiumMembership: true });
+      toast.success('E-Member Card berhasil dibeli! Akses turnamen elite terbuka.');
+    } else {
+      toast.error(`Permata tidak cukup! Butuh ${membership.gems} permata`);
+    }
+  };
+
+  const handleCurrencyConversion = (type: 'toCoins' | 'toGems') => {
+    const conversion = getCurrencyConversion();
+    
+    if (type === 'toCoins') {
+      // Convert 1 gem to 100 coins
+      if (spendGems(1)) {
+        useEconomy.setState(state => ({ coins: state.coins + conversion.gemsToCoins }));
+        toast.success(`1 permata → ${conversion.gemsToCoins} koin`);
       } else {
         toast.error('Permata tidak cukup!');
       }
     } else {
-      if (convertCoinsToGems(amount)) {
-        const gemsReceived = Math.floor(amount / 200);
-        toast.success(`Berhasil convert ${amount} koin menjadi ${gemsReceived} gems!`);
+      // Convert 200 coins to 1 gem
+      if (spendCoins(conversion.coinsToGems)) {
+        useEconomy.setState(state => ({ gems: state.gems + 1 }));
+        toast.success(`${conversion.coinsToGems} koin → 1 permata`);
       } else {
         toast.error('Koin tidak cukup!');
       }
@@ -210,200 +224,260 @@ const GameStore: React.FC<GameStoreProps> = ({ isOpen, onClose }) => {
 
   return (
     <div className="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 flex items-center justify-center p-4">
-      <div className="bg-gradient-to-br from-indigo-900 via-purple-900 to-pink-900 rounded-3xl shadow-2xl border border-purple-500/30 max-w-6xl w-full max-h-[90vh] overflow-y-auto">
+      <div className="bg-gradient-to-br from-purple-900 via-blue-900 to-indigo-900 rounded-3xl shadow-2xl border border-purple-500/30 max-w-4xl w-full max-h-[90vh] overflow-hidden">
         {/* Header */}
-        <div className="bg-gradient-to-r from-purple-600 via-pink-500 to-red-500 p-6 rounded-t-3xl">
+        <div className="bg-gradient-to-r from-purple-600 via-pink-500 to-red-500 p-6">
           <div className="flex justify-between items-center">
             <div className="flex items-center gap-3">
               <div className="p-3 bg-white/20 rounded-xl">
-                <ShoppingCart className="w-8 h-8 text-white" />
+                <ShoppingBag className="w-8 h-8 text-white" />
               </div>
               <div>
                 <h2 className="text-2xl font-bold text-white mb-1">Game Store</h2>
-                <p className="text-pink-100">Beli item eksklusif dan boost untuk game</p>
+                <p className="text-white/80">Beli item, booster, dan membership</p>
               </div>
             </div>
-            <button
-              onClick={onClose}
-              className="bg-white/20 hover:bg-white/30 p-2 rounded-lg transition-colors"
-            >
-              <span className="text-white text-xl">×</span>
-            </button>
-          </div>
-        </div>
-
-        {/* Economy Bar */}
-        <div className="p-4 bg-black/30 border-b border-purple-500/20">
-          <div className="flex justify-between items-center">
-            <div className="flex gap-6">
-              <div className="flex items-center gap-2 bg-yellow-500/20 px-4 py-2 rounded-lg">
+            <div className="flex items-center gap-4">
+              <div className="flex items-center gap-2 bg-white/20 px-4 py-2 rounded-xl">
                 <Coins className="w-5 h-5 text-yellow-400" />
                 <span className="text-white font-bold">{coins.toLocaleString()}</span>
               </div>
-              <div className="flex items-center gap-2 bg-purple-500/20 px-4 py-2 rounded-lg">
+              <div className="flex items-center gap-2 bg-white/20 px-4 py-2 rounded-xl">
                 <Gem className="w-5 h-5 text-purple-400" />
                 <span className="text-white font-bold">{gems.toLocaleString()}</span>
               </div>
+              <button 
+                onClick={onClose}
+                className="text-white/80 hover:text-white text-2xl font-bold"
+              >
+                ×
+              </button>
             </div>
-            <button
-              onClick={() => setShowConverter(!showConverter)}
-              className="flex items-center gap-2 bg-blue-500/20 hover:bg-blue-500/30 px-4 py-2 rounded-lg transition-colors"
-            >
-              <ArrowRightLeft className="w-4 h-4 text-blue-400" />
-              <span className="text-white text-sm">Convert</span>
-            </button>
           </div>
+        </div>
 
-          {/* Currency Converter */}
-          {showConverter && (
-            <div className="mt-4 bg-black/40 rounded-xl p-4">
-              <h3 className="text-white font-bold mb-3 text-center">Currency Converter</h3>
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                <div className="bg-yellow-500/10 p-3 rounded-lg">
-                  <p className="text-yellow-200 text-sm mb-2">1 Gem = 100 Koin</p>
-                  <div className="flex gap-2">
-                    <button 
-                      onClick={() => handleConvert('gems-to-coins', 1)}
-                      className="bg-yellow-500/20 hover:bg-yellow-500/30 px-3 py-1 rounded text-white text-sm transition-colors"
-                    >
-                      Convert 1 Gem
-                    </button>
-                    <button 
-                      onClick={() => handleConvert('gems-to-coins', 10)}
-                      className="bg-yellow-500/20 hover:bg-yellow-500/30 px-3 py-1 rounded text-white text-sm transition-colors"
-                    >
-                      Convert 10 Gems
-                    </button>
+        {/* Tabs */}
+        <div className="flex border-b border-purple-500/30">
+          {[
+            { id: 'items', label: 'Items & Cosmetics', icon: Shirt },
+            { id: 'boosters', label: 'Boosters & Premium', icon: Zap },
+            { id: 'currency', label: 'Currency Exchange', icon: Gem }
+          ].map((tab) => (
+            <button
+              key={tab.id}
+              onClick={() => setActiveTab(tab.id as any)}
+              className={`flex-1 flex items-center justify-center gap-2 py-4 px-6 transition-colors ${
+                activeTab === tab.id
+                  ? 'bg-purple-600/50 text-white border-b-2 border-purple-400'
+                  : 'text-white/70 hover:text-white hover:bg-white/10'
+              }`}
+            >
+              <tab.icon className="w-5 h-5" />
+              <span className="font-semibold">{tab.label}</span>
+            </button>
+          ))}
+        </div>
+
+        {/* Content */}
+        <div className="p-6 overflow-y-auto max-h-[60vh]">
+          {activeTab === 'items' && (
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+              {storeItems.map((item) => {
+                const isOwned = 
+                  (item.category === 'avatar' && ownedAvatars.includes(item.id)) ||
+                  (item.category === 'frame' && ownedFrames.includes(item.id)) ||
+                  (item.category === 'effect' && ownedEffects.includes(item.id)) ||
+                  (item.category === 'cards' && ownedCards.includes(item.id));
+
+                return (
+                  <div key={item.id} className="bg-white/10 rounded-xl p-4 border border-purple-500/30">
+                    <div className="flex items-center gap-3 mb-3">
+                      <div className="p-2 bg-purple-600/50 rounded-lg">
+                        {item.icon}
+                      </div>
+                      <div>
+                        <h3 className="text-white font-bold">{item.name}</h3>
+                        <p className="text-white/70 text-sm">{item.description}</p>
+                      </div>
+                    </div>
+                    
+                    <div className="flex justify-between items-center">
+                      <div className="flex items-center gap-2">
+                        {item.currency === 'coins' ? (
+                          <Coins className="w-5 h-5 text-yellow-400" />
+                        ) : (
+                          <Gem className="w-5 h-5 text-purple-400" />
+                        )}
+                        <span className="text-white font-bold">{item.price.toLocaleString()}</span>
+                      </div>
+                      
+                      <button
+                        onClick={() => handlePurchase(item)}
+                        disabled={isOwned}
+                        className={`px-4 py-2 rounded-lg font-semibold transition-colors ${
+                          isOwned
+                            ? 'bg-green-600/50 text-green-200 cursor-not-allowed'
+                            : 'bg-purple-600 hover:bg-purple-700 text-white'
+                        }`}
+                      >
+                        {isOwned ? 'Dimiliki' : 'Beli'}
+                      </button>
+                    </div>
                   </div>
+                );
+              })}
+            </div>
+          )}
+
+          {activeTab === 'boosters' && (
+            <div className="space-y-6">
+              {/* XP Boosters */}
+              <div>
+                <h3 className="text-white text-xl font-bold mb-4 flex items-center gap-2">
+                  <Zap className="w-6 h-6 text-yellow-400" />
+                  XP Boosters
+                </h3>
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                  {[
+                    { duration: 'hour' as const, label: '1 Jam', price: 5 },
+                    { duration: 'day' as const, label: '1 Hari', price: 20 },
+                    { duration: 'week' as const, label: '1 Minggu', price: 100 }
+                  ].map((booster) => (
+                    <div key={booster.duration} className="bg-white/10 rounded-xl p-4 border border-purple-500/30">
+                      <div className="text-center">
+                        <div className="p-3 bg-yellow-600/50 rounded-xl mx-auto w-fit mb-3">
+                          <Zap className="w-8 h-8 text-yellow-400" />
+                        </div>
+                        <h4 className="text-white font-bold mb-2">XP Boost {booster.label}</h4>
+                        <p className="text-white/70 text-sm mb-4">2x XP untuk semua game</p>
+                        <div className="flex items-center justify-center gap-2 mb-4">
+                          <Gem className="w-5 h-5 text-purple-400" />
+                          <span className="text-white font-bold">{booster.price}</span>
+                        </div>
+                        <button
+                          onClick={() => handleBoosterPurchase(booster.duration)}
+                          className="w-full bg-yellow-600 hover:bg-yellow-700 text-white font-semibold py-2 rounded-lg"
+                        >
+                          Beli
+                        </button>
+                      </div>
+                    </div>
+                  ))}
                 </div>
-                <div className="bg-purple-500/10 p-3 rounded-lg">
-                  <p className="text-purple-200 text-sm mb-2">200 Koin = 1 Gem</p>
-                  <div className="flex gap-2">
-                    <button 
-                      onClick={() => handleConvert('coins-to-gems', 200)}
-                      className="bg-purple-500/20 hover:bg-purple-500/30 px-3 py-1 rounded text-white text-sm transition-colors"
-                    >
-                      Convert 200 Koin
-                    </button>
-                    <button 
-                      onClick={() => handleConvert('coins-to-gems', 1000)}
-                      className="bg-purple-500/20 hover:bg-purple-500/30 px-3 py-1 rounded text-white text-sm transition-colors"
-                    >
-                      Convert 1000 Koin
-                    </button>
+              </div>
+
+              {/* E-Member Card */}
+              <div>
+                <h3 className="text-white text-xl font-bold mb-4 flex items-center gap-2">
+                  <Crown className="w-6 h-6 text-purple-400" />
+                  Premium Membership
+                </h3>
+                <div className="bg-gradient-to-r from-purple-600/30 to-pink-600/30 rounded-xl p-6 border border-purple-500/50">
+                  <div className="flex items-start gap-4">
+                    <div className="p-4 bg-purple-600/50 rounded-xl">
+                      <Crown className="w-12 h-12 text-purple-400" />
+                    </div>
+                    <div className="flex-1">
+                      <h4 className="text-white text-xl font-bold mb-2">E-Member Card</h4>
+                      <p className="text-white/80 mb-4">Akses eksklusif ke turnamen elite dan event offline</p>
+                      <ul className="text-white/70 text-sm space-y-1 mb-6">
+                        <li>• Akses ke turnamen elite</li>
+                        <li>• Undangan pertandingan offline</li>
+                        <li>• Kualifikasi event eksklusif</li>
+                        <li>• Badge premium</li>
+                        <li>• Priority matchmaking</li>
+                      </ul>
+                      <div className="flex items-center justify-between">
+                        <div className="flex items-center gap-2">
+                          <Gem className="w-6 h-6 text-purple-400" />
+                          <span className="text-white text-xl font-bold">200</span>
+                        </div>
+                        <button
+                          onClick={handleEMemberPurchase}
+                          disabled={hasPremiumMembership}
+                          className={`px-6 py-3 rounded-lg font-semibold transition-colors ${
+                            hasPremiumMembership
+                              ? 'bg-green-600/50 text-green-200 cursor-not-allowed'
+                              : 'bg-purple-600 hover:bg-purple-700 text-white'
+                          }`}
+                        >
+                          {hasPremiumMembership ? 'Sudah Dimiliki' : 'Beli E-Member'}
+                        </button>
+                      </div>
+                    </div>
                   </div>
                 </div>
               </div>
             </div>
           )}
-        </div>
 
-        {/* Categories */}
-        <div className="p-4 bg-black/20 border-b border-purple-500/20">
-          <div className="flex gap-2 overflow-x-auto">
-            {categories.map((category) => (
-              <button
-                key={category.id}
-                onClick={() => setSelectedCategory(category.id as any)}
-                className={`
-                  flex items-center gap-2 px-4 py-2 rounded-lg whitespace-nowrap transition-all
-                  ${selectedCategory === category.id
-                    ? 'bg-purple-500 text-white'
-                    : 'bg-white/10 text-gray-300 hover:bg-white/20'
-                  }
-                `}
-              >
-                {category.icon}
-                <span>{category.name}</span>
-              </button>
-            ))}
-          </div>
-        </div>
-
-        {/* Store Items */}
-        <div className="p-6">
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {filteredItems.map((item) => (
-              <div
-                key={item.id}
-                className={`
-                  relative bg-gradient-to-br ${getRarityColor(item.rarity)} p-6 rounded-2xl shadow-xl
-                  transform transition-all duration-300 hover:scale-105 hover:shadow-2xl
-                  border-2 border-white/20 hover:border-white/40
-                `}
-              >
-                {/* Item Icon & Rarity */}
-                <div className="flex justify-between items-start mb-4">
-                  <div className="text-4xl">{item.icon}</div>
-                  <div className="bg-black/30 px-2 py-1 rounded text-xs text-white capitalize">
-                    {item.rarity}
-                  </div>
-                </div>
-
-                {/* Item Info */}
-                <h3 className="text-lg font-bold text-white mb-2">{item.name}</h3>
-                <p className="text-white/80 text-sm mb-4 leading-relaxed">
-                  {item.description}
-                </p>
-
-                {/* Price */}
-                <div className="flex items-center justify-between mb-4">
-                  <div className="flex items-center gap-2">
-                    {item.currency === 'coins' ? (
-                      <Coins className="w-5 h-5 text-yellow-400" />
-                    ) : (
-                      <Gem className="w-5 h-5 text-purple-400" />
-                    )}
-                    <span className="text-white font-bold text-lg">
-                      {item.price.toLocaleString()}
-                    </span>
-                  </div>
-                  
-                  {isItemOwned(item) && item.type !== 'boost' && (
-                    <div className="bg-green-500/20 text-green-300 px-2 py-1 rounded text-xs">
-                      Dimiliki
+          {activeTab === 'currency' && (
+            <div className="space-y-6">
+              <h3 className="text-white text-xl font-bold mb-4 flex items-center gap-2">
+                <Gem className="w-6 h-6 text-purple-400" />
+                Currency Exchange
+              </h3>
+              
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                {/* Gems to Coins */}
+                <div className="bg-white/10 rounded-xl p-6 border border-purple-500/30">
+                  <div className="text-center">
+                    <div className="p-4 bg-yellow-600/50 rounded-xl mx-auto w-fit mb-4">
+                      <Coins className="w-12 h-12 text-yellow-400" />
                     </div>
-                  )}
+                    <h4 className="text-white text-xl font-bold mb-2">Permata → Koin</h4>
+                    <p className="text-white/70 mb-4">1 Permata = 100 Koin</p>
+                    <div className="flex items-center justify-center gap-2 text-lg mb-6">
+                      <Gem className="w-6 h-6 text-purple-400" />
+                      <span className="text-white">1</span>
+                      <span className="text-white/70">→</span>
+                      <Coins className="w-6 h-6 text-yellow-400" />
+                      <span className="text-white">100</span>
+                    </div>
+                    <button
+                      onClick={() => handleCurrencyConversion('toCoins')}
+                      disabled={gems < 1}
+                      className="w-full bg-yellow-600 hover:bg-yellow-700 disabled:bg-gray-600 disabled:cursor-not-allowed text-white font-semibold py-3 rounded-lg"
+                    >
+                      Convert 1 Permata
+                    </button>
+                  </div>
                 </div>
 
-                {/* Purchase Button */}
-                <button
-                  onClick={() => handlePurchase(item)}
-                  disabled={isItemOwned(item) && item.type !== 'boost'}
-                  className={`
-                    w-full py-3 rounded-lg font-bold transition-all duration-300
-                    ${isItemOwned(item) && item.type !== 'boost'
-                      ? 'bg-gray-600/50 text-gray-400 cursor-not-allowed'
-                      : 'bg-white/20 hover:bg-white/30 text-white hover:scale-105'
-                    }
-                  `}
-                >
-                  {isItemOwned(item) && item.type !== 'boost' ? 'Sudah Dimiliki' : 'Beli Sekarang'}
-                </button>
+                {/* Coins to Gems */}
+                <div className="bg-white/10 rounded-xl p-6 border border-purple-500/30">
+                  <div className="text-center">
+                    <div className="p-4 bg-purple-600/50 rounded-xl mx-auto w-fit mb-4">
+                      <Gem className="w-12 h-12 text-purple-400" />
+                    </div>
+                    <h4 className="text-white text-xl font-bold mb-2">Koin → Permata</h4>
+                    <p className="text-white/70 mb-4">200 Koin = 1 Permata</p>
+                    <div className="flex items-center justify-center gap-2 text-lg mb-6">
+                      <Coins className="w-6 h-6 text-yellow-400" />
+                      <span className="text-white">200</span>
+                      <span className="text-white/70">→</span>
+                      <Gem className="w-6 h-6 text-purple-400" />
+                      <span className="text-white">1</span>
+                    </div>
+                    <button
+                      onClick={() => handleCurrencyConversion('toGems')}
+                      disabled={coins < 200}
+                      className="w-full bg-purple-600 hover:bg-purple-700 disabled:bg-gray-600 disabled:cursor-not-allowed text-white font-semibold py-3 rounded-lg"
+                    >
+                      Convert 200 Koin
+                    </button>
+                  </div>
+                </div>
               </div>
-            ))}
-          </div>
-        </div>
 
-        {/* Footer Info */}
-        <div className="p-6 bg-black/30 rounded-b-3xl border-t border-purple-500/20">
-          <div className="text-center">
-            <h4 className="text-white font-bold mb-2">💡 Tips Store</h4>
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm text-gray-300">
-              <div className="bg-yellow-900/30 p-3 rounded-lg">
-                <Coins className="w-5 h-5 text-yellow-400 mx-auto mb-1" />
-                <p>Koin: Untuk item basic & entry fee</p>
-              </div>
-              <div className="bg-purple-900/30 p-3 rounded-lg">
-                <Gem className="w-5 h-5 text-purple-400 mx-auto mb-1" />
-                <p>Gems: Untuk item premium & exclusive</p>
-              </div>
-              <div className="bg-orange-900/30 p-3 rounded-lg">
-                <Gift className="w-5 h-5 text-orange-400 mx-auto mb-1" />
-                <p>E-Member Card diperlukan untuk turnamen elite</p>
+              <div className="bg-blue-600/20 rounded-xl p-4 border border-blue-500/30">
+                <p className="text-blue-200 text-sm">
+                  <strong>Tips:</strong> Permata lebih berharga dari koin. Gunakan untuk item premium dan turnamen elite.
+                  Koin lebih mudah didapat dan cocok untuk kebutuhan sehari-hari.
+                </p>
               </div>
             </div>
-          </div>
+          )}
         </div>
       </div>
     </div>
