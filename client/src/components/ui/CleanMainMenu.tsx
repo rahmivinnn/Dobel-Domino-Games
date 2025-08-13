@@ -290,8 +290,8 @@ export default function CleanMainMenu() {
       {/* Spin-Style Mode Selection Popup */}
       {showModePopup && (
         <div className="fixed inset-0 bg-black/70 backdrop-blur-sm flex items-center justify-center z-50 p-4 animate-in fade-in duration-300">
-          {/* Compact Popup Container - Spin Style */}
-          <div className="bg-gradient-to-b from-amber-900 via-orange-900 to-red-900 rounded-lg p-4 border-2 border-yellow-400 shadow-2xl relative overflow-hidden max-w-sm w-full animate-in zoom-in-95 duration-300">
+          {/* Extra Compact Popup Container - Spin Style */}
+          <div className="bg-gradient-to-b from-amber-900 via-orange-900 to-red-900 rounded-lg p-3 border-2 border-yellow-400 shadow-2xl relative overflow-hidden max-w-xs w-80 animate-in zoom-in-95 duration-300">
             
             {/* Indonesian Batik Pattern Background */}
             <div 
@@ -302,54 +302,54 @@ export default function CleanMainMenu() {
             ></div>
 
             <div className="relative z-10">
-              {/* Compact Header */}
-              <div className="text-center mb-4">
-                <div className="inline-flex items-center justify-center w-12 h-12 bg-yellow-400/20 rounded-full mb-2 border-2 border-yellow-400/30">
-                  {showModePopup === 'casual' && <Zap className="w-6 h-6 text-yellow-200" />}
-                  {showModePopup === 'ranked' && <Trophy className="w-6 h-6 text-yellow-200" />}
-                  {showModePopup === 'tournament' && <Star className="w-6 h-6 text-yellow-200" />}
-                  {showModePopup === 'training' && <Play className="w-6 h-6 text-yellow-200" />}
+              {/* Extra Compact Header */}
+              <div className="text-center mb-3">
+                <div className="inline-flex items-center justify-center w-10 h-10 bg-yellow-400/20 rounded-full mb-2 border-2 border-yellow-400/30">
+                  {showModePopup === 'casual' && <Zap className="w-5 h-5 text-yellow-200" />}
+                  {showModePopup === 'ranked' && <Trophy className="w-5 h-5 text-yellow-200" />}
+                  {showModePopup === 'tournament' && <Star className="w-5 h-5 text-yellow-200" />}
+                  {showModePopup === 'training' && <Play className="w-5 h-5 text-yellow-200" />}
                 </div>
-                <h2 className="text-xl font-black text-yellow-200 mb-2 drop-shadow-lg">
+                <h2 className="text-lg font-black text-yellow-200 mb-1 drop-shadow-lg">
                   {getModeInfo(showModePopup).title.toUpperCase()}
                 </h2>
-                <p className="text-yellow-100/90 text-sm font-bold">
+                <p className="text-yellow-100/90 text-xs font-bold">
                   {getModeInfo(showModePopup).description}
                 </p>
               </div>
 
-              {/* Compact Info */}
-              <div className="bg-black/30 backdrop-blur-sm rounded-lg p-3 mb-4 border border-yellow-400/30">
+              {/* Extra Compact Info */}
+              <div className="bg-black/30 backdrop-blur-sm rounded-lg p-2 mb-3 border border-yellow-400/30">
                 {getModeInfo(showModePopup).details.slice(0, 2).map((detail, index) => (
-                  <div key={index} className="text-yellow-100 text-xs mb-1 flex items-center">
-                    <div className="w-1.5 h-1.5 bg-yellow-400 rounded-full mr-2"></div>
+                  <div key={index} className="text-yellow-100 text-xs mb-0.5 flex items-center">
+                    <div className="w-1 h-1 bg-yellow-400 rounded-full mr-2"></div>
                     {detail.replace('•', '').trim()}
                   </div>
                 ))}
               </div>
 
-              {/* Character Display - Smaller */}
-              <div className="flex justify-center mb-4">
+              {/* Character Display - Extra Small */}
+              <div className="flex justify-center mb-3">
                 <img 
                   src={getModeInfo(showModePopup).character}
                   alt="Character"
-                  className="w-16 h-20 object-contain drop-shadow-lg"
+                  className="w-12 h-15 object-contain drop-shadow-lg"
                 />
               </div>
 
-              {/* Action Buttons - Compact */}
-              <div className="flex gap-3 justify-center">
+              {/* Action Buttons - Extra Compact */}
+              <div className="flex gap-2 justify-center">
                 <button
                   onClick={() => setShowModePopup(null)}
-                  className="px-4 py-2 bg-gray-700 hover:bg-gray-600 text-white font-bold rounded-lg transition-all duration-200 shadow-lg border border-gray-500 text-sm"
+                  className="px-3 py-1.5 bg-gray-700 hover:bg-gray-600 text-white font-bold rounded-lg transition-all duration-200 shadow-lg border border-gray-500 text-xs"
                 >
                   ❌ BATAL
                 </button>
                 <button
                   onClick={() => handleStartGame(showModePopup as 'casual' | 'ranked' | 'tournament' | 'training')}
-                  className="px-4 py-2 bg-yellow-500 hover:bg-yellow-400 text-black font-black rounded-lg transition-all duration-200 shadow-lg border border-yellow-300 text-sm animate-pulse"
+                  className="px-3 py-1.5 bg-yellow-500 hover:bg-yellow-400 text-black font-black rounded-lg transition-all duration-200 shadow-lg border border-yellow-300 text-xs animate-pulse"
                 >
-                  🚀 {getModeInfo(showModePopup).buttonText.toUpperCase()}
+                  🚀 MAIN
                 </button>
               </div>
             </div>
