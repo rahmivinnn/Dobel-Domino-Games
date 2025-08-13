@@ -2,6 +2,15 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Prevent scrolling on the domino game */
+body.domino-game,
+html.domino-game {
+  overflow: hidden !important;
+  height: 100vh !important;
+  position: fixed !important;
+  width: 100% !important;
+}
+
 /* Mobile-first responsive viewport - NO CROPPING */
 html, body {
   width: 100vw !important;

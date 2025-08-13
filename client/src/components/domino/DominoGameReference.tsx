@@ -42,6 +42,16 @@ interface DominoGameReferenceProps {
 }
 
 const DominoGameReference: React.FC<DominoGameReferenceProps> = ({ playerData, onGameEnd, onBack }) => {
+  // Prevent body scrolling when component mounts
+  useEffect(() => {
+    document.body.classList.add('domino-game');
+    document.documentElement.classList.add('domino-game');
+    
+    return () => {
+      document.body.classList.remove('domino-game');
+      document.documentElement.classList.remove('domino-game');
+    };
+  }, []);
   const [gameState, setGameState] = useState<GameState>({
     players: [],
     board: [],
@@ -820,7 +830,7 @@ const DominoGameReference: React.FC<DominoGameReferenceProps> = ({ playerData, o
   }, [isMyTurn, gameState, humanPlayer, playTile, draggedTile]);
 
   return (
-    <div className="w-full h-screen bg-gradient-to-br from-orange-400 via-red-500 to-pink-600 relative overflow-hidden">
+    <div className="w-full h-screen bg-gradient-to-br from-orange-400 via-red-500 to-pink-600 relative overflow-hidden fixed inset-0">
       {/* Clean Header matching Higgs Domino style */}
       <div className="absolute top-0 left-0 right-0 z-50 bg-gradient-to-r from-orange-500 to-red-600 px-4 py-4 shadow-xl border-b-2 border-orange-400">
         <div className="flex justify-between items-center max-w-7xl mx-auto">
@@ -867,9 +877,9 @@ const DominoGameReference: React.FC<DominoGameReferenceProps> = ({ playerData, o
         </div>
       </div>
 
-      {/* Clean Game Table - Minimal Design */}
-      <div className="absolute inset-0 pt-20">
-        <div className="w-full h-full bg-gradient-to-br from-green-700 via-green-600 to-emerald-700 relative">
+      {/* Clean Game Table - Fixed No-Scroll Design */}
+      <div className="absolute inset-0 pt-20 overflow-hidden">
+        <div className="w-full h-full bg-gradient-to-br from-green-700 via-green-600 to-emerald-700 relative overflow-hidden">
           {/* Subtle felt texture */}
           <div className="absolute inset-0 opacity-5">
             <div 
