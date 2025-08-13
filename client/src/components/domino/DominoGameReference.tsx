@@ -993,7 +993,7 @@ const DominoGameReference: React.FC<DominoGameReferenceProps> = ({ playerData, o
                             : 'w-32 h-16 flex-row'  // Landscape orientation
                         }`}
                         style={{
-                          transform: `${index % 3 === 0 ? 'rotate(-2deg)' : index % 3 === 1 ? 'rotate(0deg)' : 'rotate(2deg)'} ${isRotated ? 'rotate(90deg)' : ''}`
+                          transform: isRotated ? 'rotate(90deg)' : 'rotate(0deg)'
                         }}
                       >
                         {/* First half dots */}
