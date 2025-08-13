@@ -10,7 +10,7 @@ interface SimpleDominoGameProps {
 
 const SimpleDominoGame: React.FC<SimpleDominoGameProps> = ({ onBack }) => {
   const { coins, gems, addCoins, addXP } = useEconomy();
-  const [gameInProgress, setGameInProgress] = useState(false);
+  const [gameInProgress, setGameInProgress] = useState(true); // Start game immediately
   
   // Simple player data
   const playerData = {

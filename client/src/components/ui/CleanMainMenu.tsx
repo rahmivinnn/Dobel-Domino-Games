@@ -20,17 +20,14 @@ export default function CleanMainMenu() {
   const [showModeSelector, setShowModeSelector] = useState(false);
   const [showDailyRewards, setShowDailyRewards] = useState(false);
   const [showGameStore, setShowGameStore] = useState(false);
-  const [showModePopup, setShowModePopup] = useState<string | null>(null);
+
 
   const handleGameMode = (mode: 'casual' | 'ranked' | 'tournament' | 'training') => {
     console.log(`Starting ${mode} mode...`);
     setCurrentGameMode(mode);
   };
 
-  const handleStartGame = (mode: 'casual' | 'ranked' | 'tournament' | 'training') => {
-    setShowModePopup(null);
-    setCurrentGameMode(mode);
-  };
+
 
   const handleModeSelect = (mode: string) => {
     setShowModeSelector(false);
