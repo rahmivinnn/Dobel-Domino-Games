@@ -213,16 +213,18 @@ export default function CleanMainMenu() {
         </div>
       </div>
 
-      {/* Domino and Character Images - Bottom Left, Half Screen Height */}
-      <div className="absolute bottom-4 left-4 z-40 flex items-end gap-20">
-        {/* Domino Santai - Half screen height, positioned first (left) */}
+      {/* Domino Image - Bottom Left */}
+      <div className="absolute bottom-4 left-4 z-40">
         <img 
           src="/assets/lobby/domino.png" 
           alt="Domino Santai"
           className="h-[50vh] w-auto drop-shadow-lg"
           style={{ maxHeight: '50vh', width: 'auto' }}
         />
-        {/* Character - Half screen height, positioned second (right of domino) */}
+      </div>
+
+      {/* Character Image - Bottom Right Edge */}
+      <div className="absolute bottom-4 right-4 z-40">
         <img 
           src="/assets/lobby/character.png" 
           alt="Character"
