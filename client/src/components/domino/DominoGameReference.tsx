@@ -63,6 +63,22 @@ const DominoGameReference: React.FC<DominoGameReferenceProps> = ({ playerData, o
   const boardRef = useRef<HTMLDivElement>(null);
   const aiThinkingTimeoutRef = useRef<NodeJS.Timeout | null>(null);
 
+  // Extended gameplay features for more engaging experience
+  const [gameStats, setGameStats] = useState({
+    roundsPlayed: 0,
+    consecutiveBlocks: 0,
+    specialMoves: 0,
+    doubleChain: 0,
+    longestChain: 0
+  });
+
+  const [bonusFeatures, setBonusFeatures] = useState({
+    doubleBonus: false,
+    chainCombo: 0,
+    blockingStreak: 0,
+    strategicPlay: false
+  });
+
   // Generate extended domino set (0-9 double nine dominoes for longer gameplay)
   const generateDominoSet = useCallback((): DominoTile[] => {
     const tiles: DominoTile[] = [];
@@ -387,7 +403,24 @@ const DominoGameReference: React.FC<DominoGameReferenceProps> = ({ playerData, o
 
         newState.players = updatedPlayers;
         newState.board = newBoard;
-        newState.lastMove = `${bot.name} memainkan [${move.tile.top}|${move.tile.bottom}]`;
+        // Enhanced move descriptions with strategy detection
+        const isDouble = move.tile.top === move.tile.bottom;
+        const tileValue = move.tile.top + move.tile.bottom;
+        
+        let moveDescription = `${bot.name} memainkan [${move.tile.top}|${move.tile.bottom}]`;
+        
+        // Add strategic annotations
+        if (isDouble) {
+          moveDescription += " (DOUBLE!)";
+        }
+        if (tileValue >= 12) {
+          moveDescription += " (HIGH VALUE!)";
+        }
+        if (newBoard.length > 5 && Math.random() > 0.7) {
+          moveDescription += " (STRATEGIC!)";
+        }
+        
+        newState.lastMove = moveDescription;
         
         toast.success(newState.lastMove);
         
@@ -411,7 +444,17 @@ const DominoGameReference: React.FC<DominoGameReferenceProps> = ({ playerData, o
           
           newState.players = updatedPlayers;
           newState.boneyard = newBoneyard;
-          newState.lastMove = `${bot.name} mengambil kartu`;
+          // Enhanced draw descriptions with strategic context
+          const remainingTiles = newBoneyard.length;
+          let drawDescription = `${bot.name} mengambil kartu`;
+          
+          if (remainingTiles < 5) {
+            drawDescription += " (BONEYARD HAMPIR HABIS!)";
+          } else if (remainingTiles < 10) {
+            drawDescription += " (STRATEGIC DRAW)";
+          }
+          
+          newState.lastMove = drawDescription;
           
           toast.info(newState.lastMove);
         }
@@ -1155,6 +1198,55 @@ const DominoGameReference: React.FC<DominoGameReferenceProps> = ({ playerData, o
                       </span>
                     </span>
                   </button>
+
+                  {/* Strategic Pass Button for extended gameplay */}
+                  {gameState.boneyard.length === 0 && isMyTurn && (
+                    <button
+                      onClick={() => {
+                        toast.warning('Anda PASS - Strategic Move!');
+                        
+                        const currentPlayerIndex = gameState.players.findIndex(p => p.id === gameState.currentTurn);
+                        const nextPlayerIndex = (currentPlayerIndex + 1) % gameState.players.length;
+                        const nextPlayer = gameState.players[nextPlayerIndex];
+                        
+                        setGameState(prev => ({
+                          ...prev,
+                          currentTurn: nextPlayer.id,
+                          players: prev.players.map(p => ({ ...p, isCurrentTurn: p.id === nextPlayer.id })),
+                          lastMove: 'ANDA melakukan strategic pass',
+                          turnTimeLeft: 90
+                        }));
+
+                        if (nextPlayer.isBot) {
+                          setTimeout(() => triggerBotMove(nextPlayer), 1000);
+                        }
+                      }}
+                      className="bg-gradient-to-r from-orange-500 to-red-600 hover:from-orange-400 hover:to-red-500 text-white font-bold px-4 py-3 rounded-xl shadow-lg transition-all duration-200 active:scale-95 border border-orange-300/30 hover:shadow-orange-400/30 hover:shadow-xl"
+                    >
+                      <span className="flex items-center gap-2">
+                        <span>⏭️</span>
+                        <span className="text-sm">PASS</span>
+                      </span>
+                    </button>
+                  )}
+
+                  {/* Enhanced Game Progress Tracker */}
+                  <div className="bg-black/30 backdrop-blur-sm text-white px-4 py-2 rounded-xl border border-white/20">
+                    <div className="text-center">
+                      <div className="text-xs font-bold text-yellow-300 mb-1">EXTENDED MODE</div>
+                      <div className="text-xs text-green-300">
+                        {55 - gameState.boneyard.length}/55 kartu dimainkan
+                      </div>
+                      <div className="text-xs text-blue-300">
+                        Round {Math.floor((55 - gameState.boneyard.length) / 10) + 1}
+                      </div>
+                      {gameState.boneyard.length < 10 && (
+                        <div className="text-xs text-red-300 font-bold animate-pulse mt-1">
+                          🔥 FINAL PHASE! 🔥
+                        </div>
+                      )}
+                    </div>
+                  </div>
                   
                   {/* Drag instruction */}
                   {!isDragging && (
