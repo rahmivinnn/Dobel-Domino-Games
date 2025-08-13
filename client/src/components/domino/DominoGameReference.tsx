@@ -50,7 +50,7 @@ const DominoGameReference: React.FC<DominoGameReferenceProps> = ({ playerData, o
     gameStarted: false,
     gameEnded: false,
     winner: null,
-    turnTimeLeft: 30,
+    turnTimeLeft: 90, // Longer turn time for strategic play
     lastMove: null,
     gameMode: 'casual'
   });
@@ -587,17 +587,19 @@ const DominoGameReference: React.FC<DominoGameReferenceProps> = ({ playerData, o
         players: updatedPlayers,
         board: newBoard,
         currentTurn: nextPlayer.id,
-        turnTimeLeft: 30,
+        turnTimeLeft: 90, // Extended time for strategic gameplay
         lastMove: `Anda memainkan [${tileToPlay.top}|${tileToPlay.bottom}]`
       };
 
       toast.success(newState.lastMove);
       
-      // If next player is bot, trigger their move
+      // If next player is bot, trigger their move with strategic delay
       if (nextPlayer.isBot) {
+        const strategicDelay = nextPlayer.botType === 'master' ? 4000 : 
+                             nextPlayer.botType === 'pro' ? 3500 : 3000;
         setTimeout(() => {
           triggerBotMove(nextPlayer);
-        }, 500);
+        }, strategicDelay); // Extended thinking time for more strategic gameplay
       }
       
       return newState;
@@ -642,17 +644,19 @@ const DominoGameReference: React.FC<DominoGameReferenceProps> = ({ playerData, o
         players: updatedPlayers,
         boneyard: newBoneyard,
         currentTurn: nextPlayer.id,
-        turnTimeLeft: 30,
+        turnTimeLeft: 90, // Extended time for strategic gameplay
         lastMove: `Anda mengambil kartu [${drawnTile.top}|${drawnTile.bottom}]`
       };
 
       toast.success(newState.lastMove);
       
-      // If next player is bot, trigger their move
+      // If next player is bot, trigger their move with strategic delay
       if (nextPlayer.isBot) {
+        const strategicDelay = nextPlayer.botType === 'master' ? 4000 : 
+                             nextPlayer.botType === 'pro' ? 3500 : 3000;
         setTimeout(() => {
           triggerBotMove(nextPlayer);
-        }, 500);
+        }, strategicDelay); // Extended thinking time for realistic gameplay
       }
       
       return newState;
