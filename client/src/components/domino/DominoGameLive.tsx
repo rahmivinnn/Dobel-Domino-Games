@@ -490,23 +490,25 @@ const DominoGameLive: React.FC<DominoGameLiveProps> = ({ mode, playerData, onBac
             <div className="absolute top-6 left-1/2 transform -translate-x-1/2 z-20">
               {gameState.players[1] && (
                 <div className="flex flex-col items-center">
-                  {/* Player Info */}
-                  <div className={`flex items-center gap-2 px-3 py-2 rounded-full shadow-xl mb-2 transition-all duration-300 ${
+                  {/* Modern Player Badge - Top Player */}
+                  <div className={`flex items-center gap-3 px-4 py-2 rounded-full shadow-2xl mb-2 transition-all duration-300 border-2 ${
                     gameState.currentPlayer === gameState.players[1].id 
-                      ? 'bg-gradient-to-r from-yellow-300 via-yellow-400 to-yellow-300 text-black ring-3 ring-yellow-200/50 scale-105 animate-pulse shadow-yellow-400/50' 
-                      : 'bg-gradient-to-r from-white via-gray-50 to-white text-gray-800 hover:scale-105'
+                      ? 'bg-gradient-to-r from-yellow-400 via-amber-400 to-yellow-400 text-black border-yellow-300 ring-4 ring-yellow-200/50 scale-110 animate-pulse shadow-yellow-400/50' 
+                      : 'bg-gradient-to-r from-white via-gray-50 to-white text-gray-800 border-gray-200 hover:scale-105 shadow-lg'
                   }`}>
                     <div className="relative">
-                      <img
-                        src="/images/karakterr1.png"
-                        alt={gameState.players[1].name}
-                        className="w-8 h-8 rounded-full border-2 border-white shadow-lg"
-                      />
-                      <div className="absolute -bottom-1 -right-1 bg-gradient-to-br from-red-400 to-red-600 text-white text-xs font-bold rounded-full w-5 h-5 flex items-center justify-center shadow-lg border border-white">
+                      <div className="w-12 h-12 rounded-full bg-gradient-to-br from-blue-400 to-indigo-600 p-0.5 shadow-xl">
+                        <img
+                          src="/images/karakterr1.png"
+                          alt={gameState.players[1].name}
+                          className="w-full h-full rounded-full border-2 border-white object-cover"
+                        />
+                      </div>
+                      <div className="absolute -bottom-1 -right-1 bg-gradient-to-br from-red-500 to-red-700 text-white text-sm font-black rounded-full w-6 h-6 flex items-center justify-center shadow-xl border-2 border-white">
                         {gameState.handsCount[gameState.players[1].id] || 7}
                       </div>
                     </div>
-                    <div className="text-xs font-bold">{gameState.players[1].name}</div>
+                    <div className="text-sm font-black">{gameState.players[1].name}</div>
                   </div>
                   
                   {/* Player Cards - Face Down & Curved */}
