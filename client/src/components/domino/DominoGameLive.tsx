@@ -251,15 +251,28 @@ const DominoGameLive: React.FC<DominoGameLiveProps> = ({ mode, playerData, onBac
   };
 
   const handleAITurn = () => {
-    if (!aiAutoPlay || gameState.isMyTurn) return;
+    console.log('handleAITurn called:', {
+      aiAutoPlay,
+      isMyTurn: gameState.isMyTurn,
+      currentPlayer: gameState.currentPlayer,
+      playerDataId: playerData.id
+    });
+    
+    if (!aiAutoPlay || gameState.isMyTurn) {
+      console.log('Stopping AI turn: not auto play or is my turn');
+      return;
+    }
     
     setAiPlayingAnimation(true);
     
     const currentAI = gameState.players.find(p => p.id === gameState.currentPlayer);
     if (!currentAI) {
+      console.log('No current AI found, stopping');
       setAiPlayingAnimation(false);
       return;
     }
+    
+    console.log(`Current AI: ${currentAI.name} (${currentAI.id})`);
 
     // Determine if AI can play (simplified logic)
     const canPlay = gameState.board.length === 0 || Math.random() > 0.3; // 70% chance can play
@@ -306,9 +319,13 @@ const DominoGameLive: React.FC<DominoGameLiveProps> = ({ mode, playerData, onBac
           return;
         }
         
-        // Continue AI turns if next player is also AI
-        if (!gameState.players[nextPlayerIndex] || gameState.players[nextPlayerIndex].id !== playerData.id) {
+        // Continue AI turns only if next player is also AI (not the human player)
+        const isNextPlayerHuman = nextPlayer.id === playerData.id;
+        if (!isNextPlayerHuman) {
+          console.log(`Next player is AI: ${nextPlayer.name}, continuing AI turn...`);
           setTimeout(() => handleAITurn(), 1500);
+        } else {
+          console.log('Next player is human, stopping AI loop');
         }
       }, 2000);
     } else if (hasCardsInBoneyard) {
@@ -332,10 +349,24 @@ const DominoGameLive: React.FC<DominoGameLiveProps> = ({ mode, playerData, onBac
 
         setAiActionPopup(prev => ({ ...prev, show: false }));
         
-        // After drawing, AI tries to play again
-        setTimeout(() => {
-          handleAITurn();
-        }, 1000);
+        // Move to next player after drawing
+        const currentPlayerIndex = gameState.players.findIndex(p => p.id === gameState.currentPlayer);
+        const nextPlayerIndex = (currentPlayerIndex + 1) % gameState.players.length;
+        const nextPlayer = gameState.players[nextPlayerIndex];
+
+        setGameState(prev => ({
+          ...prev,
+          currentPlayer: nextPlayer.id,
+          isMyTurn: nextPlayer.id === playerData.id
+        }));
+
+        // Continue only if next player is AI
+        if (nextPlayer.id !== playerData.id) {
+          console.log(`AI ${currentAI.name} drew card, next AI: ${nextPlayer.name}`);
+          setTimeout(() => handleAITurn(), 1000);
+        } else {
+          console.log(`AI ${currentAI.name} drew card, turn goes to human player`);
+        }
       }, 1500);
     } else {
       // AI passes turn (no cards in boneyard and can't play)
@@ -359,9 +390,13 @@ const DominoGameLive: React.FC<DominoGameLiveProps> = ({ mode, playerData, onBac
         setAiActionPopup(prev => ({ ...prev, show: false }));
         setAiPlayingAnimation(false);
         
-        // Continue AI turns if next player is also AI
-        if (!gameState.players[nextPlayerIndex] || gameState.players[nextPlayerIndex].id !== playerData.id) {
+        // Continue AI turns only if next player is also AI
+        const isNextPlayerHuman = nextPlayer.id === playerData.id;
+        if (!isNextPlayerHuman) {
+          console.log(`AI ${currentAI.name} passed, next AI: ${nextPlayer.name}`);
           setTimeout(() => handleAITurn(), 1000);
+        } else {
+          console.log(`AI ${currentAI.name} passed, turn goes to human player`);
         }
       }, 1500);
     }
