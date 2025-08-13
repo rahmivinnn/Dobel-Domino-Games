@@ -1,6 +1,6 @@
 import { useState } from "react";
 import UnityButton from "../ui/UnityButton";
-import { Play, Trophy, Gift, Settings, Star, Coins, Gem, Users, Clock, Zap, X } from "lucide-react";
+import { Play, Trophy, Gift, Settings, Star, Coins, Gem, Users, Clock, Zap, X, Crown } from "lucide-react";
 import { usePlayerData } from "../../lib/stores/usePlayerData";
 import { useEconomy } from "../../lib/stores/useEconomy";
 import PlayerProfile from "./PlayerProfile";
