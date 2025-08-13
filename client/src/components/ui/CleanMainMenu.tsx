@@ -5,7 +5,7 @@ import { usePlayerData } from "../../lib/stores/usePlayerData";
 import { useEconomy } from "../../lib/stores/useEconomy";
 import PlayerProfile from "./PlayerProfile";
 import DominoGameLive from "../domino/DominoGameLive";
-import NewDominoGame from "../game/NewDominoGame";
+import SimpleDominoGame from "../game/SimpleDominoGame";
 import GameModeSelector from "../economy/GameModeSelector";
 import DailyRewardSystem from "../economy/DailyRewardSystem";
 import GameStore from "../economy/GameStore";
@@ -100,22 +100,9 @@ export default function CleanMainMenu() {
     return modeData[mode as keyof typeof modeData];
   };
 
-  // Show new game component if newgame view is selected
-  if (currentView === 'newgame') {
-    return (
-      <NewDominoGame onBack={handleBackToMenu} />
-    );
-  }
-
   // Show game component if mode is selected
   if (currentGameMode) {
-    return (
-      <DominoGameLive 
-        mode={currentGameMode as 'casual' | 'ranked'} 
-        playerData={profile}
-        onBack={handleBackToMenu} 
-      />
-    );
+    return <SimpleDominoGame onBack={handleBackToMenu} />;
   }
 
   return (
