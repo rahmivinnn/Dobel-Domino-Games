@@ -67,6 +67,10 @@ const DominoGameReference: React.FC<DominoGameReferenceProps> = ({ playerData, o
 
   const [selectedTile, setSelectedTile] = useState<string | null>(null);
   const [soundEnabled, setSoundEnabled] = useState(true);
+  const [showSpinPopup, setShowSpinPopup] = useState(false);
+  const [showMenuPopup, setShowMenuPopup] = useState(false);
+  const [isSpinning, setIsSpinning] = useState(false);
+  const [spinResult, setSpinResult] = useState<{type: 'coins' | 'xp' | 'gems', amount: number} | null>(null);
   const [botHands, setBotHands] = useState<{ [botId: string]: DominoTile[] }>({});
   const [draggedTile, setDraggedTile] = useState<string | null>(null);
   const [isDragging, setIsDragging] = useState(false);
@@ -856,22 +860,25 @@ const DominoGameReference: React.FC<DominoGameReferenceProps> = ({ playerData, o
             </div>
           </div>
 
-          {/* Right - Action buttons */}
+          {/* Right - Menu and Spin buttons */}
           <div className="flex items-center gap-3">
-            <button className="bg-purple-600 hover:bg-purple-700 p-2.5 rounded-xl transition-all duration-200 border border-white/20 shadow-lg group">
-              <Gift className="w-5 h-5 text-white group-hover:scale-110 transition-transform" />
-            </button>
-            <button className="bg-green-600 hover:bg-green-700 p-2.5 rounded-xl transition-all duration-200 border border-white/20 shadow-lg group">
-              <ShoppingCart className="w-5 h-5 text-white group-hover:scale-110 transition-transform" />
-            </button>
-            <button
-              onClick={() => setSoundEnabled(!soundEnabled)}
-              className="bg-blue-600 hover:bg-blue-700 p-2.5 rounded-xl transition-all duration-200 border border-white/20 shadow-lg group"
+            <button 
+              onClick={() => setShowSpinPopup(true)}
+              className="bg-gradient-to-r from-purple-500 to-pink-600 hover:from-purple-400 hover:to-pink-500 p-2.5 rounded-xl transition-all duration-200 border border-white/20 shadow-lg group"
             >
-              {soundEnabled ? 
-                <Volume2 className="w-5 h-5 text-white group-hover:scale-110 transition-transform" /> : 
-                <VolumeX className="w-5 h-5 text-white group-hover:scale-110 transition-transform" />
-              }
+              <div className="w-5 h-5 text-white group-hover:scale-110 transition-transform flex items-center justify-center">
+                <div className="w-4 h-4 border-2 border-white rounded-full border-t-transparent animate-spin"></div>
+              </div>
+            </button>
+            <button 
+              onClick={() => setShowMenuPopup(!showMenuPopup)}
+              className="bg-black/30 hover:bg-black/40 p-2.5 rounded-xl transition-all duration-200 border border-white/20 shadow-lg group relative"
+            >
+              <div className="w-5 h-5 text-white group-hover:scale-110 transition-transform flex flex-col justify-center items-center gap-0.5">
+                <div className="w-1 h-1 bg-white rounded-full"></div>
+                <div className="w-1 h-1 bg-white rounded-full"></div>
+                <div className="w-1 h-1 bg-white rounded-full"></div>
+              </div>
             </button>
           </div>
         </div>
@@ -1314,6 +1321,144 @@ const DominoGameReference: React.FC<DominoGameReferenceProps> = ({ playerData, o
                 className="bg-gradient-to-r from-green-500 to-green-600 hover:from-green-400 hover:to-green-500 text-white font-bold px-6 py-3 rounded-xl shadow-xl transition-all duration-300"
               >
                 Main Lagi
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Menu Popup */}
+      {showMenuPopup && (
+        <>
+          <div 
+            className="fixed inset-0 z-40" 
+            onClick={() => setShowMenuPopup(false)}
+          />
+          <div className="absolute top-20 right-4 z-50 bg-black/90 backdrop-blur-md rounded-xl border border-white/20 shadow-2xl p-4 min-w-[200px]">
+            <div className="space-y-3">
+              <button 
+                onClick={() => setSoundEnabled(!soundEnabled)}
+                className="w-full flex items-center gap-3 text-white hover:bg-white/10 p-3 rounded-lg transition-colors"
+              >
+                {soundEnabled ? <Volume2 className="w-5 h-5" /> : <VolumeX className="w-5 h-5" />}
+                <span className="font-medium">{soundEnabled ? 'Matikan Suara' : 'Nyalakan Suara'}</span>
+              </button>
+              <button className="w-full flex items-center gap-3 text-white hover:bg-white/10 p-3 rounded-lg transition-colors">
+                <Gift className="w-5 h-5" />
+                <span className="font-medium">Gift & Bonus</span>
+              </button>
+              <button className="w-full flex items-center gap-3 text-white hover:bg-white/10 p-3 rounded-lg transition-colors">
+                <ShoppingCart className="w-5 h-5" />
+                <span className="font-medium">Toko</span>
+              </button>
+              <div className="border-t border-white/20 my-2"></div>
+              <button 
+                onClick={() => setShowMenuPopup(false)}
+                className="w-full text-gray-400 hover:text-white p-2 text-sm transition-colors"
+              >
+                Tutup
+              </button>
+            </div>
+          </div>
+        </>
+      )}
+
+      {/* Spin Popup */}
+      {showSpinPopup && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-sm">
+          <div className="bg-gradient-to-br from-purple-600 via-pink-600 to-red-600 rounded-2xl border-4 border-white/30 shadow-2xl p-8 max-w-sm mx-4">
+            <div className="text-center">
+              <div className="text-white text-2xl font-bold mb-2">Event Bonus Spin</div>
+              <div className="text-white/80 text-sm mb-6">Selasa - Kamis 12:00-14:00</div>
+              
+              {!isSpinning && !spinResult && (
+                <div className="space-y-6">
+                  <div className="w-32 h-32 mx-auto relative">
+                    <div className="w-32 h-32 rounded-full bg-gradient-to-br from-yellow-400 via-orange-500 to-red-600 border-4 border-white shadow-lg flex items-center justify-center">
+                      <div className="text-white text-6xl">🎰</div>
+                    </div>
+                    <div className="absolute top-0 left-1/2 transform -translate-x-1/2 -translate-y-2">
+                      <div className="w-4 h-4 bg-white rounded-full shadow-lg"></div>
+                    </div>
+                  </div>
+                  <button
+                    onClick={() => {
+                      setIsSpinning(true);
+                      // Simulate spin delay
+                      setTimeout(() => {
+                        const rewards = [
+                          {type: 'coins' as const, amount: 250},
+                          {type: 'coins' as const, amount: 500},
+                          {type: 'xp' as const, amount: 300},
+                          {type: 'xp' as const, amount: 500},
+                          {type: 'gems' as const, amount: 10},
+                          {type: 'gems' as const, amount: 25}
+                        ];
+                        const result = rewards[Math.floor(Math.random() * rewards.length)];
+                        setSpinResult(result);
+                        setIsSpinning(false);
+                        console.log('Spin reward:', result);
+                      }, 3000);
+                    }}
+                    className="bg-white text-purple-600 font-bold px-8 py-4 rounded-xl shadow-lg hover:bg-gray-100 transition-colors text-lg"
+                  >
+                    PUTAR SEKARANG!
+                  </button>
+                </div>
+              )}
+
+              {isSpinning && (
+                <div className="space-y-6">
+                  <div className="w-32 h-32 mx-auto relative">
+                    <div className="w-32 h-32 rounded-full bg-gradient-to-br from-yellow-400 via-orange-500 to-red-600 border-4 border-white shadow-lg flex items-center justify-center animate-spin">
+                      <div className="text-white text-6xl">🎰</div>
+                    </div>
+                    <div className="absolute top-0 left-1/2 transform -translate-x-1/2 -translate-y-2">
+                      <div className="w-4 h-4 bg-white rounded-full shadow-lg"></div>
+                    </div>
+                  </div>
+                  <div className="text-white text-lg font-medium animate-pulse">
+                    Sedang memutar...
+                  </div>
+                </div>
+              )}
+
+              {spinResult && (
+                <div className="space-y-6">
+                  <div className="w-32 h-32 mx-auto relative">
+                    <div className="w-32 h-32 rounded-full bg-gradient-to-br from-green-400 via-emerald-500 to-green-600 border-4 border-white shadow-lg flex items-center justify-center">
+                      <div className="text-white text-6xl">🎉</div>
+                    </div>
+                  </div>
+                  <div className="text-white space-y-2">
+                    <div className="text-2xl font-bold">SELAMAT!</div>
+                    <div className="text-lg">
+                      Anda mendapat <span className="font-bold text-yellow-300">
+                        {spinResult.amount} {spinResult.type === 'coins' ? 'Koin' : spinResult.type === 'xp' ? 'XP' : 'Permata'}
+                      </span>
+                    </div>
+                  </div>
+                  <button
+                    onClick={() => {
+                      setShowSpinPopup(false);
+                      setSpinResult(null);
+                    }}
+                    className="bg-white text-purple-600 font-bold px-8 py-4 rounded-xl shadow-lg hover:bg-gray-100 transition-colors"
+                  >
+                    TERIMA
+                  </button>
+                </div>
+              )}
+
+              <button
+                onClick={() => {
+                  setShowSpinPopup(false);
+                  setSpinResult(null);
+                  setIsSpinning(false);
+                }}
+                className="absolute top-4 right-4 text-white/60 hover:text-white text-2xl font-bold"
+              >
+                ×
               </button>
             </div>
           </div>
