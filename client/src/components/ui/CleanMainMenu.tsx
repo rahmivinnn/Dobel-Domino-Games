@@ -156,36 +156,25 @@ export default function CleanMainMenu() {
       {/* Main Content Area - Full Screen */}
       <div className="absolute inset-0 flex items-center justify-center">
         <div className="w-full max-w-4xl px-4">
-          {/* Image-Based Game Mode Buttons - Even Smaller, All Centered */}
+          {/* Image-Based Game Mode Buttons - 2x2 Grid Layout */}
           <div className="flex justify-center">
-            <div className="grid grid-cols-4 gap-2 max-w-lg">
-              {/* Casual/Pairing Mode */}
+            <div className="grid grid-cols-2 gap-4 max-w-md">
+              {/* Top Row - XP (Casual/Pairing) and Ranked */}
+              {/* XP Mode (Casual/Pairing) */}
               <button 
-                className="group relative cursor-pointer hover:scale-105 transition-all duration-300 hover:drop-shadow-2xl w-24 lg:w-28"
+                className="group relative cursor-pointer hover:scale-105 transition-all duration-300 hover:drop-shadow-2xl w-28 lg:w-32"
                 onClick={() => handleGameMode('casual')}
               >
                 <img 
                   src="/assets/game-modes/pairing.png" 
-                  alt="Room Pairing"
-                  className="w-full h-auto group-hover:brightness-110 transition-all duration-300"
-                />
-              </button>
-
-              {/* Tournament Mode */}
-              <button 
-                className="group relative cursor-pointer hover:scale-105 transition-all duration-300 hover:drop-shadow-2xl w-24 lg:w-28"
-                onClick={() => handleGameMode('tournament')}
-              >
-                <img 
-                  src="/assets/game-modes/tournament.png" 
-                  alt="Room Tournament"
+                  alt="XP Mode"
                   className="w-full h-auto group-hover:brightness-110 transition-all duration-300"
                 />
               </button>
 
               {/* Ranked Mode */}
               <button 
-                className="group relative cursor-pointer hover:scale-105 transition-all duration-300 hover:drop-shadow-2xl w-24 lg:w-28"
+                className="group relative cursor-pointer hover:scale-105 transition-all duration-300 hover:drop-shadow-2xl w-28 lg:w-32"
                 onClick={() => handleGameMode('ranked')}
               >
                 <img 
@@ -195,14 +184,27 @@ export default function CleanMainMenu() {
                 />
               </button>
 
-              {/* Training Mode */}
+              {/* Bottom Row - Tournament and Pairing */}
+              {/* Tournament Mode */}
               <button 
-                className="group relative cursor-pointer hover:scale-105 transition-all duration-300 hover:drop-shadow-2xl w-24 lg:w-28"
+                className="group relative cursor-pointer hover:scale-105 transition-all duration-300 hover:drop-shadow-2xl w-28 lg:w-32"
+                onClick={() => handleGameMode('tournament')}
+              >
+                <img 
+                  src="/assets/game-modes/tournament.png" 
+                  alt="Tournament"
+                  className="w-full h-auto group-hover:brightness-110 transition-all duration-300"
+                />
+              </button>
+
+              {/* Training Mode (Pairing) */}
+              <button 
+                className="group relative cursor-pointer hover:scale-105 transition-all duration-300 hover:drop-shadow-2xl w-28 lg:w-32"
                 onClick={() => handleGameMode('training')}
               >
                 <img 
                   src="/assets/game-modes/training.png" 
-                  alt="Training"
+                  alt="Training/Pairing"
                   className="w-full h-auto group-hover:brightness-110 transition-all duration-300"
                 />
               </button>
