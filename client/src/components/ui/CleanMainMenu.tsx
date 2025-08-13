@@ -160,14 +160,14 @@ export default function CleanMainMenu() {
           <div className="flex justify-center">
             <div className="grid grid-cols-2 gap-8 max-w-2xl">
               {/* Top Row - XP (Casual/Pairing) and Ranked */}
-              {/* XP Mode (Casual/Pairing) */}
+              {/* Pairing Mode */}
               <button 
                 className="group relative cursor-pointer hover:scale-105 transition-all duration-300 hover:drop-shadow-2xl w-40 lg:w-48"
-                onClick={() => handleGameMode('casual')}
+                onClick={() => handleGameMode('training')}
               >
                 <img 
                   src="/assets/game-modes/pairing.png" 
-                  alt="XP Mode"
+                  alt="Pairing Mode"
                   className="w-full h-auto group-hover:brightness-110 transition-all duration-300"
                 />
               </button>
@@ -197,14 +197,14 @@ export default function CleanMainMenu() {
                 />
               </button>
 
-              {/* Training Mode (Pairing) */}
+              {/* Training Mode */}
               <button 
                 className="group relative cursor-pointer hover:scale-105 transition-all duration-300 hover:drop-shadow-2xl w-40 lg:w-48"
-                onClick={() => handleGameMode('training')}
+                onClick={() => handleGameMode('casual')}
               >
                 <img 
                   src="/assets/game-modes/training.png" 
-                  alt="Training/Pairing"
+                  alt="Training Mode"
                   className="w-full h-auto group-hover:brightness-110 transition-all duration-300"
                 />
               </button>
