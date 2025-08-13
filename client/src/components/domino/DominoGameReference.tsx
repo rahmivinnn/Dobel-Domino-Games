@@ -63,13 +63,14 @@ const DominoGameReference: React.FC<DominoGameReferenceProps> = ({ playerData, o
   const boardRef = useRef<HTMLDivElement>(null);
   const aiThinkingTimeoutRef = useRef<NodeJS.Timeout | null>(null);
 
-  // Generate domino set (0-6 double six dominoes)
+  // Generate extended domino set (0-9 double nine dominoes for longer gameplay)
   const generateDominoSet = useCallback((): DominoTile[] => {
     const tiles: DominoTile[] = [];
     let id = 0;
     
-    for (let i = 0; i <= 6; i++) {
-      for (let j = i; j <= 6; j++) {
+    // Extended set 0-9 for much longer games (55 tiles total)
+    for (let i = 0; i <= 9; i++) {
+      for (let j = i; j <= 9; j++) {
         tiles.push({
           top: i,
           bottom: j,
@@ -87,14 +88,14 @@ const DominoGameReference: React.FC<DominoGameReferenceProps> = ({ playerData, o
     return tiles;
   }, []);
 
-  // Initialize bot hands
+  // Initialize bot hands with more tiles for longer games
   const initializeBotHands = useCallback((players: Player[], tiles: DominoTile[]) => {
     const hands: { [botId: string]: DominoTile[] } = {};
-    let tileIndex = 7; // Human gets first 7 cards
+    let tileIndex = 10; // Human gets first 10 cards for extended gameplay
     
     players.filter(p => p.isBot).forEach(bot => {
-      hands[bot.id] = tiles.slice(tileIndex, tileIndex + 7);
-      tileIndex += 7;
+      hands[bot.id] = tiles.slice(tileIndex, tileIndex + 10); // Bots also get 10 cards
+      tileIndex += 10;
     });
     
     setBotHands(hands);
@@ -122,7 +123,7 @@ const DominoGameReference: React.FC<DominoGameReferenceProps> = ({ playerData, o
         name: 'Bot Pintar',
         avatar: '/images/karakterr1.png',
         cards: [],
-        cardCount: 7,
+        cardCount: 10, // Extended for longer gameplay
         position: 'top',
         isBot: true,
         botType: 'pintar',
@@ -133,7 +134,7 @@ const DominoGameReference: React.FC<DominoGameReferenceProps> = ({ playerData, o
         name: 'Master AI',
         avatar: '/images/karakterr3.png',
         cards: [],
-        cardCount: 7,
+        cardCount: 10, // Extended for longer gameplay
         position: 'left',
         isBot: true,
         botType: 'master',
@@ -144,7 +145,7 @@ const DominoGameReference: React.FC<DominoGameReferenceProps> = ({ playerData, o
         name: 'Pro Bot',
         avatar: '/images/karakterr5.png',
         cards: [],
-        cardCount: 7,
+        cardCount: 10, // Extended for longer gameplay
         position: 'right',
         isBot: true,
         botType: 'pro',
@@ -154,17 +155,17 @@ const DominoGameReference: React.FC<DominoGameReferenceProps> = ({ playerData, o
 
     const allPlayers = [humanPlayer, ...botPlayers];
     
-    // Deal cards to human player
-    const humanCards = allTiles.slice(0, 6); // Human gets 6 cards like in reference
+    // Deal more cards to human player for extended gameplay
+    const humanCards = allTiles.slice(0, 10); // Human gets 10 cards for longer games
     const updatedPlayers = allPlayers.map(player => ({
       ...player,
       cards: player.id === playerData.id ? humanCards : [],
-      cardCount: player.id === playerData.id ? 6 : 7
+      cardCount: player.id === playerData.id ? 10 : 10 // Everyone gets 10 cards
     }));
 
     // Initialize bot hands and remaining tiles go to boneyard
     const currentBotHands = initializeBotHands(allPlayers, allTiles);
-    const boneyard = allTiles.slice(27); // 6 + 7*3 = 27 total dealt
+    const boneyard = allTiles.slice(40); // 10*4 = 40 total dealt, 15 tiles left in boneyard
     
     // Start with empty board - let player drag first card
     const initialBoard: DominoTile[] = [];
@@ -178,11 +179,11 @@ const DominoGameReference: React.FC<DominoGameReferenceProps> = ({ playerData, o
       gameEnded: false,
       winner: null,
       turnTimeLeft: 30,
-      lastMove: 'Game dimulai! Drag kartu pertama ke meja.',
+      lastMove: 'EXTENDED GAME! Setiap pemain punya 10 kartu dari set domino 0-9. Gameplay akan lebih lama!',
       gameMode: 'casual'
     });
 
-    toast.success('Game CASUAL dimulai! Giliran Anda!');
+    toast.success('EXTENDED DOMINO GAME dimulai! 10 kartu per pemain, 55 kartu total!');
   }, [playerData, generateDominoSet, initializeBotHands]);
 
   // Bot AI Logic
@@ -310,16 +311,16 @@ const DominoGameReference: React.FC<DominoGameReferenceProps> = ({ playerData, o
     
     switch (bot.botType) {
       case 'master':
-        baseDelay = 1000; // Master AI thinks longer
-        randomDelay = 1500;
+        baseDelay = 4000; // Master AI deep strategic analysis with 10 cards
+        randomDelay = 3000;
         break;
       case 'pro':
-        baseDelay = 700; // Pro Bot is efficient
-        randomDelay = 1000;
+        baseDelay = 3000; // Pro Bot thorough planning
+        randomDelay = 2500;
         break;
       case 'pintar':
-        baseDelay = 600; // Bot Pintar is quick
-        randomDelay = 800;
+        baseDelay = 2500; // Bot Pintar careful consideration
+        randomDelay = 2000;
         break;
     }
     
@@ -329,7 +330,7 @@ const DominoGameReference: React.FC<DominoGameReferenceProps> = ({ playerData, o
       clearTimeout(aiThinkingTimeoutRef.current);
     }
 
-    toast.info(`${bot.name} sedang berpikir...`);
+    toast.info(`${bot.name} menganalisis 10 kartu dari set domino 0-9...`);
 
     aiThinkingTimeoutRef.current = setTimeout(() => {
       const move = getBotMove(bot, gameState.board, gameState.boneyard, botHands);
@@ -595,11 +596,11 @@ const DominoGameReference: React.FC<DominoGameReferenceProps> = ({ playerData, o
       
       // If next player is bot, trigger their move with strategic delay
       if (nextPlayer.isBot) {
-        const strategicDelay = nextPlayer.botType === 'master' ? 4000 : 
-                             nextPlayer.botType === 'pro' ? 3500 : 3000;
+        const strategicDelay = nextPlayer.botType === 'master' ? 6000 : 
+                             nextPlayer.botType === 'pro' ? 5000 : 4500;
         setTimeout(() => {
           triggerBotMove(nextPlayer);
-        }, strategicDelay); // Extended thinking time for more strategic gameplay
+        }, strategicDelay); // Extended thinking for 10-card strategic gameplay
       }
       
       return newState;
@@ -652,11 +653,11 @@ const DominoGameReference: React.FC<DominoGameReferenceProps> = ({ playerData, o
       
       // If next player is bot, trigger their move with strategic delay
       if (nextPlayer.isBot) {
-        const strategicDelay = nextPlayer.botType === 'master' ? 4000 : 
-                             nextPlayer.botType === 'pro' ? 3500 : 3000;
+        const strategicDelay = nextPlayer.botType === 'master' ? 6000 : 
+                             nextPlayer.botType === 'pro' ? 5000 : 4500;
         setTimeout(() => {
           triggerBotMove(nextPlayer);
-        }, strategicDelay); // Extended thinking time for realistic gameplay
+        }, strategicDelay); // Extended thinking for complex 10-card decisions
       }
       
       return newState;
