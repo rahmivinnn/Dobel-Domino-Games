@@ -158,11 +158,11 @@ export default function CleanMainMenu() {
         <div className="w-full max-w-4xl px-4">
           {/* Image-Based Game Mode Buttons - 2x2 Grid Layout */}
           <div className="flex justify-center">
-            <div className="grid grid-cols-2 gap-8 max-w-lg">
+            <div className="grid grid-cols-2 gap-8 max-w-2xl">
               {/* Top Row - XP (Casual/Pairing) and Ranked */}
               {/* XP Mode (Casual/Pairing) */}
               <button 
-                className="group relative cursor-pointer hover:scale-105 transition-all duration-300 hover:drop-shadow-2xl w-28 lg:w-32"
+                className="group relative cursor-pointer hover:scale-105 transition-all duration-300 hover:drop-shadow-2xl w-40 lg:w-48"
                 onClick={() => handleGameMode('casual')}
               >
                 <img 
@@ -174,7 +174,7 @@ export default function CleanMainMenu() {
 
               {/* Ranked Mode */}
               <button 
-                className="group relative cursor-pointer hover:scale-105 transition-all duration-300 hover:drop-shadow-2xl w-28 lg:w-32"
+                className="group relative cursor-pointer hover:scale-105 transition-all duration-300 hover:drop-shadow-2xl w-40 lg:w-48"
                 onClick={() => handleGameMode('ranked')}
               >
                 <img 
@@ -187,7 +187,7 @@ export default function CleanMainMenu() {
               {/* Bottom Row - Tournament and Pairing */}
               {/* Tournament Mode */}
               <button 
-                className="group relative cursor-pointer hover:scale-105 transition-all duration-300 hover:drop-shadow-2xl w-28 lg:w-32"
+                className="group relative cursor-pointer hover:scale-105 transition-all duration-300 hover:drop-shadow-2xl w-40 lg:w-48"
                 onClick={() => handleGameMode('tournament')}
               >
                 <img 
@@ -199,7 +199,7 @@ export default function CleanMainMenu() {
 
               {/* Training Mode (Pairing) */}
               <button 
-                className="group relative cursor-pointer hover:scale-105 transition-all duration-300 hover:drop-shadow-2xl w-28 lg:w-32"
+                className="group relative cursor-pointer hover:scale-105 transition-all duration-300 hover:drop-shadow-2xl w-40 lg:w-48"
                 onClick={() => handleGameMode('training')}
               >
                 <img 
