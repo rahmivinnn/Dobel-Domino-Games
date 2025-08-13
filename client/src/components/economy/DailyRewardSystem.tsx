@@ -127,9 +127,9 @@ const DailyRewardSystem: React.FC<DailyRewardSystemProps> = ({ isOpen, onClose }
 
   return (
     <div className="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 flex items-center justify-center p-4">
-      <div className="bg-gradient-to-br from-purple-900 via-blue-900 to-indigo-900 rounded-3xl shadow-2xl border border-purple-500/30 max-w-2xl w-full max-h-[90vh] overflow-y-auto">
+      <div className="bg-gradient-to-br from-amber-900 via-yellow-900 to-orange-900 rounded-3xl shadow-2xl border border-amber-500/30 max-w-2xl w-full max-h-[90vh] overflow-y-auto">
         {/* Header */}
-        <div className="bg-gradient-to-r from-purple-600 via-pink-500 to-red-500 p-6 rounded-t-3xl">
+        <div className="bg-gradient-to-r from-amber-700 via-yellow-700 to-orange-700 p-6 rounded-t-3xl">
           <div className="flex justify-between items-center">
             <div className="flex items-center gap-3">
               <div className="p-3 bg-white/20 rounded-xl">
@@ -137,7 +137,7 @@ const DailyRewardSystem: React.FC<DailyRewardSystemProps> = ({ isOpen, onClose }
               </div>
               <div>
                 <h2 className="text-2xl font-bold text-white mb-1">Daily Login Rewards</h2>
-                <div className="flex items-center gap-2 text-pink-100">
+                <div className="flex items-center gap-2 text-amber-100">
                   <Flame className="w-4 h-4" />
                   <span>Streak: {getCurrentStreak()} hari</span>
                 </div>
@@ -153,7 +153,7 @@ const DailyRewardSystem: React.FC<DailyRewardSystemProps> = ({ isOpen, onClose }
         </div>
 
         {/* Streak Progress */}
-        <div className="p-6 bg-gradient-to-r from-blue-900/50 to-purple-900/50">
+        <div className="p-6 bg-gradient-to-r from-amber-900/50 to-yellow-900/50">
           <div className="text-center mb-4">
             <h3 className="text-white font-bold mb-2">Streak Mingguan</h3>
             <div className="bg-black/30 rounded-full h-3 overflow-hidden">
@@ -162,7 +162,7 @@ const DailyRewardSystem: React.FC<DailyRewardSystemProps> = ({ isOpen, onClose }
                 style={{ width: `${(getCurrentStreak() / 7) * 100}%` }}
               ></div>
             </div>
-            <p className="text-purple-200 text-sm mt-2">
+            <p className="text-amber-200 text-sm mt-2">
               {getCurrentStreak()}/7 hari - Reset setiap minggu
             </p>
           </div>

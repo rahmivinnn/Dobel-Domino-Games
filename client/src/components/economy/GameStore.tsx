@@ -224,9 +224,9 @@ const GameStore: React.FC<GameStoreProps> = ({ isOpen, onClose }) => {
 
   return (
     <div className="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 flex items-center justify-center p-4">
-      <div className="bg-gradient-to-br from-purple-900 via-blue-900 to-indigo-900 rounded-3xl shadow-2xl border border-purple-500/30 max-w-4xl w-full max-h-[90vh] overflow-hidden">
+      <div className="bg-gradient-to-br from-amber-900 via-yellow-900 to-orange-900 rounded-3xl shadow-2xl border border-amber-500/30 max-w-4xl w-full max-h-[90vh] overflow-hidden">
         {/* Header */}
-        <div className="bg-gradient-to-r from-purple-600 via-pink-500 to-red-500 p-6">
+        <div className="bg-gradient-to-r from-amber-700 via-yellow-700 to-orange-700 p-6">
           <div className="flex justify-between items-center">
             <div className="flex items-center gap-3">
               <div className="p-3 bg-white/20 rounded-xl">
@@ -257,7 +257,7 @@ const GameStore: React.FC<GameStoreProps> = ({ isOpen, onClose }) => {
         </div>
 
         {/* Tabs */}
-        <div className="flex border-b border-purple-500/30">
+        <div className="flex border-b border-amber-500/30">
           {[
             { id: 'items', label: 'Items & Cosmetics', icon: Shirt },
             { id: 'boosters', label: 'Boosters & Premium', icon: Zap },
@@ -268,7 +268,7 @@ const GameStore: React.FC<GameStoreProps> = ({ isOpen, onClose }) => {
               onClick={() => setActiveTab(tab.id as any)}
               className={`flex-1 flex items-center justify-center gap-2 py-4 px-6 transition-colors ${
                 activeTab === tab.id
-                  ? 'bg-purple-600/50 text-white border-b-2 border-purple-400'
+                  ? 'bg-amber-600/50 text-white border-b-2 border-amber-400'
                   : 'text-white/70 hover:text-white hover:bg-white/10'
               }`}
             >
@@ -290,9 +290,9 @@ const GameStore: React.FC<GameStoreProps> = ({ isOpen, onClose }) => {
                   (item.category === 'cards' && ownedCards.includes(item.id));
 
                 return (
-                  <div key={item.id} className="bg-white/10 rounded-xl p-4 border border-purple-500/30">
+                  <div key={item.id} className="bg-white/10 rounded-xl p-4 border border-amber-500/30">
                     <div className="flex items-center gap-3 mb-3">
-                      <div className="p-2 bg-purple-600/50 rounded-lg">
+                      <div className="p-2 bg-amber-600/50 rounded-lg">
                         {item.icon}
                       </div>
                       <div>
@@ -317,7 +317,7 @@ const GameStore: React.FC<GameStoreProps> = ({ isOpen, onClose }) => {
                         className={`px-4 py-2 rounded-lg font-semibold transition-colors ${
                           isOwned
                             ? 'bg-green-600/50 text-green-200 cursor-not-allowed'
-                            : 'bg-purple-600 hover:bg-purple-700 text-white'
+                            : 'bg-amber-600 hover:bg-amber-700 text-white'
                         }`}
                       >
                         {isOwned ? 'Dimiliki' : 'Beli'}

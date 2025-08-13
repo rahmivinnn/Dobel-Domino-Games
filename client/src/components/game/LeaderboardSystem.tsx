@@ -136,9 +136,9 @@ const LeaderboardSystem: React.FC<LeaderboardSystemProps> = ({ isOpen, onClose }
 
   return (
     <div className="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 flex items-center justify-center p-4">
-      <div className="bg-gradient-to-br from-purple-900 via-blue-900 to-indigo-900 rounded-3xl shadow-2xl border border-purple-500/30 max-w-5xl w-full max-h-[90vh] overflow-hidden">
+      <div className="bg-gradient-to-br from-amber-900 via-yellow-900 to-orange-900 rounded-3xl shadow-2xl border border-amber-500/30 max-w-5xl w-full max-h-[90vh] overflow-hidden">
         {/* Header */}
-        <div className="bg-gradient-to-r from-purple-600 via-pink-500 to-red-500 p-6">
+        <div className="bg-gradient-to-r from-amber-700 via-yellow-700 to-orange-700 p-6">
           <div className="flex justify-between items-center">
             <div className="flex items-center gap-3">
               <div className="p-3 bg-white/20 rounded-xl">
@@ -174,7 +174,7 @@ const LeaderboardSystem: React.FC<LeaderboardSystemProps> = ({ isOpen, onClose }
         </div>
 
         {/* Tabs */}
-        <div className="flex border-b border-purple-500/30">
+        <div className="flex border-b border-amber-500/30">
           {[
             { id: 'global', label: 'Global Ranking', icon: Trophy },
             { id: 'seasonal', label: 'Season Rewards', icon: Award },
@@ -185,7 +185,7 @@ const LeaderboardSystem: React.FC<LeaderboardSystemProps> = ({ isOpen, onClose }
               onClick={() => setActiveTab(tab.id as any)}
               className={`flex-1 flex items-center justify-center gap-2 py-4 px-6 transition-colors ${
                 activeTab === tab.id
-                  ? 'bg-purple-600/50 text-white border-b-2 border-purple-400'
+                  ? 'bg-amber-600/50 text-white border-b-2 border-amber-400'
                   : 'text-white/70 hover:text-white hover:bg-white/10'
               }`}
             >
@@ -230,7 +230,7 @@ const LeaderboardSystem: React.FC<LeaderboardSystemProps> = ({ isOpen, onClose }
 
               {/* Full Leaderboard */}
               <div className="bg-white/10 rounded-xl overflow-hidden">
-                <div className="bg-purple-600/50 p-4">
+                <div className="bg-amber-600/50 p-4">
                   <h3 className="text-white font-bold text-lg">Global Rankings</h3>
                 </div>
                 <div className="space-y-1">
@@ -238,7 +238,7 @@ const LeaderboardSystem: React.FC<LeaderboardSystemProps> = ({ isOpen, onClose }
                     <div 
                       key={`${player.username}-${player.rank}`}
                       className={`flex items-center justify-between p-4 hover:bg-white/5 transition-colors ${
-                        player.isCurrentUser ? 'bg-purple-600/30 border-l-4 border-purple-400' : ''
+                        player.isCurrentUser ? 'bg-amber-600/30 border-l-4 border-amber-400' : ''
                       }`}
                     >
                       <div className="flex items-center gap-4">
