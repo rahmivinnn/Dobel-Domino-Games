@@ -163,7 +163,7 @@ export default function CleanMainMenu() {
               {/* Pairing Mode */}
               <button 
                 className="group relative cursor-pointer hover:scale-105 transition-all duration-300 hover:drop-shadow-2xl w-40 lg:w-48"
-                onClick={() => handleGameMode('training')}
+                onClick={() => handleGameMode('casual')}
               >
                 <img 
                   src="/assets/game-modes/pairing.png" 
@@ -200,7 +200,7 @@ export default function CleanMainMenu() {
               {/* Training Mode */}
               <button 
                 className="group relative cursor-pointer hover:scale-105 transition-all duration-300 hover:drop-shadow-2xl w-40 lg:w-48"
-                onClick={() => handleGameMode('casual')}
+                onClick={() => handleGameMode('training')}
               >
                 <img 
                   src="/assets/game-modes/training.png" 
