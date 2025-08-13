@@ -2,13 +2,22 @@ import { useState } from "react";
 import UnityButton from "../ui/UnityButton";
 import { Play, Trophy, Gift, Settings, Star, Coins, Gem, Users, Clock, Zap, X } from "lucide-react";
 import { usePlayerData } from "../../lib/stores/usePlayerData";
+import { useEconomy } from "../../lib/stores/useEconomy";
 import PlayerProfile from "./PlayerProfile";
 import DominoGameLive from "../domino/DominoGameLive";
+import GameModeSelector from "../economy/GameModeSelector";
+import DailyRewardSystem from "../economy/DailyRewardSystem";
+import GameStore from "../economy/GameStore";
+import EconomyDisplay from "../economy/EconomyDisplay";
 
 export default function CleanMainMenu() {
   const { profile } = usePlayerData();
+  const { coins, gems, level, currentRank, dailyLoginStreak } = useEconomy();
   const [showProfile, setShowProfile] = useState(false);
   const [currentGameMode, setCurrentGameMode] = useState<string | null>(null);
+  const [showModeSelector, setShowModeSelector] = useState(false);
+  const [showDailyRewards, setShowDailyRewards] = useState(false);
+  const [showGameStore, setShowGameStore] = useState(false);
   const [showModePopup, setShowModePopup] = useState<string | null>(null);
 
   const handleGameMode = (mode: 'casual' | 'ranked' | 'tournament' | 'training') => {
@@ -18,6 +27,11 @@ export default function CleanMainMenu() {
 
   const handleStartGame = (mode: 'casual' | 'ranked' | 'tournament' | 'training') => {
     setShowModePopup(null);
+    setCurrentGameMode(mode);
+  };
+
+  const handleModeSelect = (mode: string) => {
+    setShowModeSelector(false);
     setCurrentGameMode(mode);
   };
 
@@ -142,11 +156,11 @@ export default function CleanMainMenu() {
               <div className="flex items-center gap-1 lg:gap-2 text-xs lg:text-sm">
                 <div className="flex items-center bg-blue-500/80 rounded-full px-1 lg:px-2 py-0.5 font-bold text-white drop-shadow">
                   <Star className="w-2 lg:w-3 h-2 lg:h-3 mr-0.5 lg:mr-1" />
-                  <span>{profile.level}</span>
+                  <span>{level}</span>
                 </div>
-                <div className="flex items-center bg-yellow-500/80 rounded-full px-1 lg:px-2 py-0.5 font-bold text-white drop-shadow">
-                  <Zap className="w-2 lg:w-3 h-2 lg:h-3 mr-0.5 lg:mr-1" />
-                  <span>{profile.xp}</span>
+                <div className="flex items-center bg-orange-500/80 rounded-full px-1 lg:px-2 py-0.5 font-bold text-white drop-shadow">
+                  <Crown className="w-2 lg:w-3 h-2 lg:h-3 mr-0.5 lg:mr-1" />
+                  <span className="text-xs">{currentRank}</span>
                 </div>
               </div>
             </div>
@@ -163,7 +177,7 @@ export default function CleanMainMenu() {
             <div className="bg-white/15 backdrop-blur-md rounded-lg lg:rounded-xl px-2 lg:px-4 py-1 lg:py-2 border border-white/20 shadow-lg">
               <div className="flex items-center text-white">
                 <Coins className="w-3 lg:w-5 h-3 lg:h-5 text-yellow-400 mr-1 lg:mr-2 drop-shadow" />
-                <span className="font-bold text-xs lg:text-base drop-shadow-lg">{profile.coins.toLocaleString()}</span>
+                <span className="font-bold text-xs lg:text-base drop-shadow-lg">{coins.toLocaleString()}</span>
               </div>
             </div>
 
@@ -171,7 +185,15 @@ export default function CleanMainMenu() {
             <div className="bg-white/15 backdrop-blur-md rounded-lg lg:rounded-xl px-2 lg:px-4 py-1 lg:py-2 border border-white/20 shadow-lg">
               <div className="flex items-center text-white">
                 <Gem className="w-3 lg:w-5 h-3 lg:h-5 text-purple-400 mr-1 lg:mr-2 drop-shadow" />
-                <span className="font-bold text-xs lg:text-base drop-shadow-lg">{profile.gems.toLocaleString()}</span>
+                <span className="font-bold text-xs lg:text-base drop-shadow-lg">{gems.toLocaleString()}</span>
+              </div>
+            </div>
+
+            {/* Level */}
+            <div className="bg-white/15 backdrop-blur-md rounded-lg lg:rounded-xl px-2 lg:px-4 py-1 lg:py-2 border border-white/20 shadow-lg">
+              <div className="flex items-center text-white">
+                <Star className="w-3 lg:w-5 h-3 lg:h-5 text-blue-400 mr-1 lg:mr-2 drop-shadow" />
+                <span className="font-bold text-xs lg:text-base drop-shadow-lg">{level}</span>
               </div>
             </div>
 
@@ -257,18 +279,46 @@ export default function CleanMainMenu() {
             {/* Bottom Status Bar - Minimal Space */}
             <div className="flex justify-center items-center space-x-1 mt-0 lg:mt-4">
               {/* Daily - Compact */}
-              <div className="bg-white/10 backdrop-blur-md rounded-lg px-2 py-1 border border-white/20 hover:bg-white/15 transition-all cursor-pointer shadow-lg">
+              <div 
+                onClick={() => setShowDailyRewards(true)}
+                className="bg-white/10 backdrop-blur-md rounded-lg px-2 py-1 border border-white/20 hover:bg-white/15 transition-all cursor-pointer shadow-lg"
+              >
                 <div className="flex items-center">
                   <Gift className="w-3 h-3 text-yellow-400 mr-1" />
                   <div className="font-bold text-white text-xs">Daily</div>
+                  {dailyLoginStreak > 0 && (
+                    <div className="ml-1 w-2 h-2 bg-red-500 rounded-full animate-pulse"></div>
+                  )}
                 </div>
               </div>
 
-              {/* Leaderboard - Compact */}
-              <div className="bg-white/10 backdrop-blur-md rounded-lg px-2 py-1 border border-white/20 hover:bg-white/15 transition-all cursor-pointer shadow-lg">
+              {/* New Game Mode Selector */}
+              <div 
+                onClick={() => setShowModeSelector(true)}
+                className="bg-gradient-to-r from-purple-500/20 to-pink-500/20 backdrop-blur-md rounded-lg px-2 py-1 border border-purple-400/30 hover:bg-purple-500/30 transition-all cursor-pointer shadow-lg"
+              >
                 <div className="flex items-center">
-                  <Star className="w-3 h-3 text-purple-400 mr-1" />
-                  <div className="font-bold text-white text-xs">Rank</div>
+                  <Play className="w-3 h-3 text-purple-400 mr-1" />
+                  <div className="font-bold text-white text-xs">Game</div>
+                </div>
+              </div>
+
+              {/* Store */}
+              <div 
+                onClick={() => setShowGameStore(true)}
+                className="bg-white/10 backdrop-blur-md rounded-lg px-2 py-1 border border-white/20 hover:bg-white/15 transition-all cursor-pointer shadow-lg"
+              >
+                <div className="flex items-center">
+                  <Gem className="w-3 h-3 text-purple-400 mr-1" />
+                  <div className="font-bold text-white text-xs">Store</div>
+                </div>
+              </div>
+
+              {/* Rank Display */}
+              <div className="bg-white/10 backdrop-blur-md rounded-lg px-2 py-1 border border-white/20 shadow-lg">
+                <div className="flex items-center">
+                  <Star className="w-3 h-3 text-orange-400 mr-1" />
+                  <div className="font-bold text-white text-xs">{currentRank}</div>
                 </div>
               </div>
 
@@ -355,6 +405,30 @@ export default function CleanMainMenu() {
             </div>
           </div>
         </div>
+      )}
+
+      {/* Game Mode Selector */}
+      {showModeSelector && (
+        <GameModeSelector
+          onModeSelect={handleModeSelect}
+          onClose={() => setShowModeSelector(false)}
+        />
+      )}
+
+      {/* Daily Rewards System */}
+      {showDailyRewards && (
+        <DailyRewardSystem
+          isOpen={showDailyRewards}
+          onClose={() => setShowDailyRewards(false)}
+        />
+      )}
+
+      {/* Game Store */}
+      {showGameStore && (
+        <GameStore
+          isOpen={showGameStore}
+          onClose={() => setShowGameStore(false)}
+        />
       )}
     </div>
   );

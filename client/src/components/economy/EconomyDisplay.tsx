@@ -1,176 +1,156 @@
-import { useState } from "react";
-import { Coins, Gem, Star, TrendingUp, Trophy, Target } from "lucide-react";
+import React from 'react';
+import { Coins, Gem, Star, Crown, Trophy, TrendingUp } from 'lucide-react';
+import { useEconomy } from '../../lib/stores/useEconomy';
 
 interface EconomyDisplayProps {
-  coins: number;
-  gems: number;
-  xp: number;
-  level: number;
-  rankPoints: number;
-  onOpenStore: () => void;
-  onOpenDailyRewards: () => void;
+  showDetailed?: boolean;
+  className?: string;
 }
 
-export default function EconomyDisplay({ 
-  coins, 
-  gems, 
-  xp, 
-  level, 
-  rankPoints,
-  onOpenStore, 
-  onOpenDailyRewards 
-}: EconomyDisplayProps) {
-  const [showDetails, setShowDetails] = useState(false);
+const EconomyDisplay: React.FC<EconomyDisplayProps> = ({ showDetailed = false, className = '' }) => {
+  const { 
+    coins, 
+    gems, 
+    xp, 
+    level, 
+    currentRank, 
+    rankPoints,
+    dailyLoginStreak 
+  } = useEconomy();
 
-  const getRankTier = (points: number) => {
-    if (points >= 3000) return { name: 'Legend', color: 'text-red-400', icon: '👑' };
-    if (points >= 2500) return { name: 'Master', color: 'text-purple-400', icon: '🏅' };
-    if (points >= 2000) return { name: 'Diamond', color: 'text-blue-400', icon: '💎' };
-    if (points >= 1500) return { name: 'Platinum', color: 'text-gray-300', icon: '🥈' };
-    if (points >= 1000) return { name: 'Gold', color: 'text-yellow-400', icon: '🥇' };
-    if (points >= 500) return { name: 'Silver', color: 'text-gray-400', icon: '🥉' };
-    return { name: 'Bronze', color: 'text-orange-400', icon: '🔱' };
+  const getXPProgress = () => {
+    const currentLevelXP = (level - 1) * 1000;
+    const nextLevelXP = level * 1000;
+    const progress = ((xp - currentLevelXP) / (nextLevelXP - currentLevelXP)) * 100;
+    return Math.min(progress, 100);
   };
 
-  const currentRank = getRankTier(rankPoints);
-  const xpToNextLevel = (level + 1) * 100 - (xp % 100);
+  const getRankProgress = () => {
+    const rankTiers = [
+      { name: 'Bronze', min: 0, max: 499 },
+      { name: 'Silver', min: 500, max: 999 },
+      { name: 'Gold', min: 1000, max: 1499 },
+      { name: 'Platinum', min: 1500, max: 1999 },
+      { name: 'Diamond', min: 2000, max: 2499 },
+      { name: 'Master', min: 2500, max: 2999 },
+      { name: 'Legend', min: 3000, max: Infinity }
+    ];
+    
+    const currentTier = rankTiers.find(tier => 
+      rankPoints >= tier.min && rankPoints <= tier.max
+    );
+    
+    if (!currentTier || currentTier.name === 'Legend') return 100;
+    
+    const progress = ((rankPoints - currentTier.min) / (currentTier.max - currentTier.min)) * 100;
+    return Math.min(progress, 100);
+  };
+
+  if (!showDetailed) {
+    return (
+      <div className={`flex items-center gap-4 ${className}`}>
+        <div className="flex items-center gap-2 bg-yellow-500/20 px-3 py-1.5 rounded-lg">
+          <Coins className="w-4 h-4 text-yellow-400" />
+          <span className="text-white font-bold text-sm">{coins.toLocaleString()}</span>
+        </div>
+        <div className="flex items-center gap-2 bg-purple-500/20 px-3 py-1.5 rounded-lg">
+          <Gem className="w-4 h-4 text-purple-400" />
+          <span className="text-white font-bold text-sm">{gems.toLocaleString()}</span>
+        </div>
+        <div className="flex items-center gap-2 bg-blue-500/20 px-3 py-1.5 rounded-lg">
+          <Crown className="w-4 h-4 text-blue-400" />
+          <span className="text-white font-bold text-sm">{currentRank}</span>
+        </div>
+      </div>
+    );
+  }
 
   return (
-    <div className="bg-black/20 backdrop-blur-sm rounded-xl p-4 border border-yellow-400/30">
-      {/* Main Economy Bar */}
-      <div className="flex flex-wrap items-center justify-between gap-4 mb-4">
-        {/* Koin */}
-        <div 
-          className="flex items-center gap-2 bg-yellow-600/30 px-3 py-2 rounded-full cursor-pointer hover:bg-yellow-600/40 transition-all"
-          onClick={onOpenStore}
-        >
-          <Coins className="w-5 h-5 text-yellow-400" />
-          <span className="text-yellow-100 font-bold">
-            {coins.toLocaleString()}
-          </span>
-        </div>
-
-        {/* Permata */}
-        <div 
-          className="flex items-center gap-2 bg-purple-600/30 px-3 py-2 rounded-full cursor-pointer hover:bg-purple-600/40 transition-all"
-          onClick={onOpenStore}
-        >
-          <Gem className="w-5 h-5 text-purple-400" />
-          <span className="text-purple-100 font-bold">
-            {gems.toLocaleString()}
-          </span>
-        </div>
-
-        {/* XP & Level */}
-        <div className="flex items-center gap-2 bg-blue-600/30 px-3 py-2 rounded-full">
-          <Star className="w-5 h-5 text-blue-400" />
-          <span className="text-blue-100 font-bold">
-            Lv.{level} ({xp.toLocaleString()} XP)
-          </span>
-        </div>
-
-        {/* Rank */}
-        <div className="flex items-center gap-2 bg-gray-600/30 px-3 py-2 rounded-full">
-          <span className="text-lg">{currentRank.icon}</span>
-          <span className={`font-bold ${currentRank.color}`}>
-            {currentRank.name}
-          </span>
-          <span className="text-gray-300 text-sm">
-            ({rankPoints} RP)
-          </span>
+    <div className={`bg-gradient-to-br from-gray-900/90 via-gray-800/90 to-gray-900/90 rounded-2xl p-6 backdrop-blur-sm border border-gray-700/50 shadow-2xl ${className}`}>
+      {/* Header */}
+      <div className="flex items-center justify-between mb-6">
+        <h3 className="text-xl font-bold text-white">Player Economy</h3>
+        <div className="flex items-center gap-2 text-orange-400">
+          <Trophy className="w-5 h-5" />
+          <span className="text-sm font-bold">Streak: {dailyLoginStreak} hari</span>
         </div>
       </div>
 
-      {/* Quick Actions */}
-      <div className="flex flex-wrap gap-2">
-        <button
-          onClick={onOpenStore}
-          className="flex items-center gap-2 bg-orange-600/30 hover:bg-orange-600/40 px-3 py-1.5 rounded-full text-orange-200 text-sm font-bold transition-all"
-        >
-          🏪 Toko
-        </button>
-        
-        <button
-          onClick={onOpenDailyRewards}
-          className="flex items-center gap-2 bg-green-600/30 hover:bg-green-600/40 px-3 py-1.5 rounded-full text-green-200 text-sm font-bold transition-all"
-        >
-          📅 Daily
-        </button>
-
-        <button
-          onClick={() => setShowDetails(!showDetails)}
-          className="flex items-center gap-2 bg-gray-600/30 hover:bg-gray-600/40 px-3 py-1.5 rounded-full text-gray-200 text-sm font-bold transition-all"
-        >
-          📊 Stats
-        </button>
-      </div>
-
-      {/* Detailed Stats */}
-      {showDetails && (
-        <div className="mt-4 bg-black/30 rounded-lg p-3 border border-yellow-400/20">
-          <h4 className="text-yellow-200 font-bold mb-3 text-center">Detail Ekonomi</h4>
-          
-          <div className="grid grid-cols-2 gap-3 text-sm">
-            {/* XP Progress */}
-            <div className="col-span-2">
-              <div className="flex justify-between text-blue-200 mb-1">
-                <span>Progress ke Level {level + 1}</span>
-                <span>{xpToNextLevel} XP lagi</span>
-              </div>
-              <div className="bg-black/40 rounded-full h-2">
-                <div 
-                  className="bg-blue-400 h-full rounded-full transition-all"
-                  style={{ width: `${((xp % 100) / 100) * 100}%` }}
-                ></div>
-              </div>
+      {/* Currency Display */}
+      <div className="grid grid-cols-2 gap-4 mb-6">
+        <div className="bg-gradient-to-br from-yellow-600/20 to-orange-600/20 rounded-xl p-4 border border-yellow-500/30">
+          <div className="flex items-center gap-3 mb-2">
+            <div className="p-2 bg-yellow-500/30 rounded-lg">
+              <Coins className="w-5 h-5 text-yellow-400" />
             </div>
-
-            {/* Sumber Koin */}
             <div>
-              <h5 className="text-yellow-200 font-bold mb-2">💰 Sumber Koin:</h5>
-              <ul className="text-yellow-100/80 text-xs space-y-1">
-                <li>🎮 Login Harian</li>
-                <li>🏆 Menang Game</li>
-                <li>🎲 Mini Games</li>
-                <li>📈 Referral Bonus</li>
-              </ul>
-            </div>
-
-            {/* Sumber Permata */}
-            <div>
-              <h5 className="text-purple-200 font-bold mb-2">💎 Sumber Permata:</h5>
-              <ul className="text-purple-100/80 text-xs space-y-1">
-                <li>🛒 Top Up</li>
-                <li>🎁 Event Khusus</li>
-                <li>🧩 Misi Mingguan</li>
-                <li>🏆 Top Rank</li>
-              </ul>
-            </div>
-
-            {/* Penggunaan Koin */}
-            <div>
-              <h5 className="text-yellow-200 font-bold mb-2">🛍️ Pakai Koin:</h5>
-              <ul className="text-yellow-100/80 text-xs space-y-1">
-                <li>🎟️ Tiket Event</li>
-                <li>👤 Avatar & Emoji</li>
-                <li>✨ Efek Visual</li>
-                <li>🎮 Item Biasa</li>
-              </ul>
-            </div>
-
-            {/* Penggunaan Permata */}
-            <div>
-              <h5 className="text-purple-200 font-bold mb-2">💎 Pakai Permata:</h5>
-              <ul className="text-purple-100/80 text-xs space-y-1">
-                <li>🖼️ Frame Premium</li>
-                <li>🏆 Turnamen Elite</li>
-                <li>🚀 XP Booster</li>
-                <li>🎴 E-Member Card</li>
-              </ul>
+              <p className="text-yellow-200 text-sm">Koin</p>
+              <p className="text-white font-bold text-lg">{coins.toLocaleString()}</p>
             </div>
           </div>
+          <p className="text-yellow-300/70 text-xs">Mata uang dasar untuk item & entry fee</p>
         </div>
-      )}
+
+        <div className="bg-gradient-to-br from-purple-600/20 to-pink-600/20 rounded-xl p-4 border border-purple-500/30">
+          <div className="flex items-center gap-3 mb-2">
+            <div className="p-2 bg-purple-500/30 rounded-lg">
+              <Gem className="w-5 h-5 text-purple-400" />
+            </div>
+            <div>
+              <p className="text-purple-200 text-sm">Permata</p>
+              <p className="text-white font-bold text-lg">{gems.toLocaleString()}</p>
+            </div>
+          </div>
+          <p className="text-purple-300/70 text-xs">Mata uang premium untuk item eksklusif</p>
+        </div>
+      </div>
+
+      {/* Level Progress */}
+      <div className="bg-gradient-to-r from-blue-900/30 to-indigo-900/30 rounded-xl p-4 border border-blue-500/30 mb-4">
+        <div className="flex items-center justify-between mb-3">
+          <div className="flex items-center gap-2">
+            <Star className="w-5 h-5 text-blue-400" />
+            <span className="text-blue-200 font-bold">Level {level}</span>
+          </div>
+          <span className="text-blue-300 text-sm">{xp.toLocaleString()} XP</span>
+        </div>
+        <div className="bg-black/30 rounded-full h-2 overflow-hidden">
+          <div 
+            className="bg-gradient-to-r from-blue-400 to-cyan-400 h-full transition-all duration-500"
+            style={{ width: `${getXPProgress()}%` }}
+          ></div>
+        </div>
+        <p className="text-blue-300/70 text-xs mt-1">
+          {Math.max(0, (level * 1000) - xp)} XP ke level berikutnya
+        </p>
+      </div>
+
+      {/* Rank Progress */}
+      <div className="bg-gradient-to-r from-orange-900/30 to-red-900/30 rounded-xl p-4 border border-orange-500/30">
+        <div className="flex items-center justify-between mb-3">
+          <div className="flex items-center gap-2">
+            <Crown className="w-5 h-5 text-orange-400" />
+            <span className="text-orange-200 font-bold">{currentRank}</span>
+          </div>
+          <span className="text-orange-300 text-sm">{rankPoints} RP</span>
+        </div>
+        {currentRank !== 'Legend' && (
+          <>
+            <div className="bg-black/30 rounded-full h-2 overflow-hidden">
+              <div 
+                className="bg-gradient-to-r from-orange-400 to-red-400 h-full transition-all duration-500"
+                style={{ width: `${getRankProgress()}%` }}
+              ></div>
+            </div>
+            <p className="text-orange-300/70 text-xs mt-1">Progress ke rank selanjutnya</p>
+          </>
+        )}
+        {currentRank === 'Legend' && (
+          <p className="text-gold-300 text-xs font-bold">🏆 Rank Tertinggi Tercapai!</p>
+        )}
+      </div>
     </div>
   );
-}
+};
+
+export default EconomyDisplay;

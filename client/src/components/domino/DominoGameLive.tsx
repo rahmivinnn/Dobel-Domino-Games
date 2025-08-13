@@ -5,6 +5,7 @@ import UnityButton from '../ui/UnityButton';
 import EconomyDisplay from '../economy/EconomyDisplay';
 import GameStore from '../economy/GameStore';
 import DailyRewardSystem from '../economy/DailyRewardSystem';
+import { useEconomy, getRewardsForGameResult } from '../../lib/stores/useEconomy';
 
 // Types
 interface Tile {
@@ -58,6 +59,8 @@ interface DominoGameLiveProps {
 }
 
 const DominoGameLive: React.FC<DominoGameLiveProps> = ({ mode, playerData, onBack }) => {
+  const { addCoins, addGems, addXP, updateRankPoints } = useEconomy();
+  
   const [gameState, setGameState] = useState<GameState>({
     gameStarted: false,
     isMyTurn: false,
@@ -165,6 +168,12 @@ const DominoGameLive: React.FC<DominoGameLiveProps> = ({ mode, playerData, onBac
     setSelectedTile(null);
     setLoading(false);
 
+    // Check for win condition
+    if (newHand.length === 0) {
+      handleGameEnd('win');
+      return;
+    }
+
     // Start AI turn after delay
     setTimeout(() => {
       handleAITurn();
@@ -205,46 +214,157 @@ const DominoGameLive: React.FC<DominoGameLiveProps> = ({ mode, playerData, onBac
     }, 1000);
   };
 
+  const handleGameEnd = (result: 'win' | 'lose' | 'draw') => {
+    const modeMap: { [key: string]: 'casual' | 'ranked' | 'tournament' | 'competitive' } = {
+      'casual': 'casual',
+      'ranked': 'ranked',
+      'tournament': 'tournament',
+      'training': 'casual',
+      'competitive': 'competitive'
+    };
+    
+    const gameMode = modeMap[mode] || 'casual';
+    const rewards = getRewardsForGameResult(result, gameMode);
+    
+    // Apply rewards
+    addCoins(rewards.coins);
+    addXP(rewards.xp);
+    if (rewards.rankPoints !== 0) {
+      updateRankPoints(rewards.rankPoints);
+    }
+    
+    setGameState(prev => ({
+      ...prev,
+      gameEnded: true,
+      winner: result === 'win' ? playerData.id : 'ai'
+    }));
+
+    // Show result toast
+    const resultMessage = result === 'win' ? 'Selamat! Anda menang!' : 
+                         result === 'lose' ? 'Permainan selesai. Coba lagi!' : 
+                         'Permainan seri!';
+    
+    const rewardMessage = `+${rewards.coins} koin, +${rewards.xp} XP` + 
+                         (rewards.rankPoints !== 0 ? `, ${rewards.rankPoints > 0 ? '+' : ''}${rewards.rankPoints} RP` : '');
+    
+    toast.success(`${resultMessage}\nReward: ${rewardMessage}`);
+  };
+
   const handleAITurn = () => {
     if (!aiAutoPlay || gameState.isMyTurn) return;
     
     setAiPlayingAnimation(true);
     
     const currentAI = gameState.players.find(p => p.id === gameState.currentPlayer);
-    if (!currentAI) return;
+    if (!currentAI) {
+      setAiPlayingAnimation(false);
+      return;
+    }
 
-    // Show AI action popup
-    setAiActionPopup({
-      show: true,
-      player: currentAI,
-      action: 'place',
-      card: [Math.floor(Math.random() * 7), Math.floor(Math.random() * 7)]
-    });
+    // Determine if AI can play (simplified logic)
+    const canPlay = gameState.board.length === 0 || Math.random() > 0.3; // 70% chance can play
+    const hasCardsInBoneyard = gameState.boneyardCount > 0;
 
-    setTimeout(() => {
-      // Simulate AI playing a tile
-      const newBoard = [...gameState.board];
-      const aiTile: Tile = [Math.floor(Math.random() * 7), Math.floor(Math.random() * 7)];
-      newBoard.push(aiTile);
+    if (canPlay) {
+      // AI can place a tile
+      setAiActionPopup({
+        show: true,
+        player: currentAI,
+        action: 'place',
+        card: [Math.floor(Math.random() * 7), Math.floor(Math.random() * 7)]
+      });
 
-      const currentPlayerIndex = gameState.players.findIndex(p => p.id === gameState.currentPlayer);
-      const nextPlayerIndex = (currentPlayerIndex + 1) % gameState.players.length;
-      const nextPlayer = gameState.players[nextPlayerIndex];
+      setTimeout(() => {
+        // Simulate AI playing a tile
+        const newBoard = [...gameState.board];
+        const aiTile: Tile = [Math.floor(Math.random() * 7), Math.floor(Math.random() * 7)];
+        newBoard.push(aiTile);
 
-      setGameState(prev => ({
-        ...prev,
-        board: newBoard,
-        currentPlayer: nextPlayer.id,
-        isMyTurn: nextPlayer.id === playerData.id,
-        handsCount: {
+        const currentPlayerIndex = gameState.players.findIndex(p => p.id === gameState.currentPlayer);
+        const nextPlayerIndex = (currentPlayerIndex + 1) % gameState.players.length;
+        const nextPlayer = gameState.players[nextPlayerIndex];
+
+        const newHandsCount = {
           ...prev.handsCount,
           [gameState.currentPlayer]: (prev.handsCount[gameState.currentPlayer] || 7) - 1
-        }
-      }));
+        };
 
-      setAiActionPopup(prev => ({ ...prev, show: false }));
-      setAiPlayingAnimation(false);
-    }, 2000);
+        setGameState(prev => ({
+          ...prev,
+          board: newBoard,
+          currentPlayer: nextPlayer.id,
+          isMyTurn: nextPlayer.id === playerData.id,
+          handsCount: newHandsCount
+        }));
+
+        setAiActionPopup(prev => ({ ...prev, show: false }));
+        setAiPlayingAnimation(false);
+        
+        // Check for AI win condition
+        if (newHandsCount[gameState.currentPlayer] === 0) {
+          handleGameEnd('lose');
+          return;
+        }
+        
+        // Continue AI turns if next player is also AI
+        if (!gameState.players[nextPlayerIndex] || gameState.players[nextPlayerIndex].id !== playerData.id) {
+          setTimeout(() => handleAITurn(), 1500);
+        }
+      }, 2000);
+    } else if (hasCardsInBoneyard) {
+      // AI needs to draw a card
+      setAiActionPopup({
+        show: true,
+        player: currentAI,
+        action: 'draw'
+      });
+
+      setTimeout(() => {
+        // AI draws a card
+        setGameState(prev => ({
+          ...prev,
+          boneyardCount: prev.boneyardCount - 1,
+          handsCount: {
+            ...prev.handsCount,
+            [gameState.currentPlayer]: (prev.handsCount[gameState.currentPlayer] || 7) + 1
+          }
+        }));
+
+        setAiActionPopup(prev => ({ ...prev, show: false }));
+        
+        // After drawing, AI tries to play again
+        setTimeout(() => {
+          handleAITurn();
+        }, 1000);
+      }, 1500);
+    } else {
+      // AI passes turn (no cards in boneyard and can't play)
+      setAiActionPopup({
+        show: true,
+        player: currentAI,
+        action: 'waiting'
+      });
+
+      setTimeout(() => {
+        const currentPlayerIndex = gameState.players.findIndex(p => p.id === gameState.currentPlayer);
+        const nextPlayerIndex = (currentPlayerIndex + 1) % gameState.players.length;
+        const nextPlayer = gameState.players[nextPlayerIndex];
+
+        setGameState(prev => ({
+          ...prev,
+          currentPlayer: nextPlayer.id,
+          isMyTurn: nextPlayer.id === playerData.id
+        }));
+
+        setAiActionPopup(prev => ({ ...prev, show: false }));
+        setAiPlayingAnimation(false);
+        
+        // Continue AI turns if next player is also AI
+        if (!gameState.players[nextPlayerIndex] || gameState.players[nextPlayerIndex].id !== playerData.id) {
+          setTimeout(() => handleAITurn(), 1000);
+        }
+      }, 1500);
+    }
   };
 
   const handleStorePurchase = (item: any) => {
@@ -661,18 +781,15 @@ const DominoGameLive: React.FC<DominoGameLiveProps> = ({ mode, playerData, onBac
 
       {showStore && (
         <GameStore
+          isOpen={showStore}
           onClose={() => setShowStore(false)}
-          playerCoins={playerData?.coins || 0}
-          playerGems={playerData?.gems || 0}
-          onPurchase={handleStorePurchase}
         />
       )}
 
       {showDailyRewards && (
         <DailyRewardSystem
+          isOpen={showDailyRewards}
           onClose={() => setShowDailyRewards(false)}
-          loginStreak={playerData?.dailyLoginStreak || 0}
-          onClaimReward={handleDailyRewardClaim}
         />
       )}
 
