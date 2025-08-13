@@ -1,10 +1,11 @@
 # Overview
 
-Dobel Domino is an interactive 2D domino game built with React, Three.js, and Express. The application features a comprehensive game engine with real-time graphics, player progression systems, virtual economies, and competitive gameplay elements. Players can engage in casual or ranked matches against AI opponents while earning XP, climbing leaderboards, and customizing their gaming experience through an in-game store.
+Dobel Domino is an interactive 2D domino game built with React, Three.js, and Express. The application features a comprehensive game engine with manual turn-based gameplay, player progression systems, virtual economies, and competitive gameplay elements. Players can engage in 4 game modes (Casual, XP, Ranked, Competitive) with realistic human-like opponents in a manual play system, earning coins, gems, XP, and climbing leaderboards through an esports-style economy.
 
 # User Preferences
 
 Preferred communication style: Simple, everyday language.
+Game preference: Manual turn-based gameplay without automated AI bots. Players should wait for manual actions from other players, creating a more realistic gaming experience.
 
 # System Architecture
 
@@ -18,7 +19,7 @@ The client uses React with Three.js for 3D rendering, built on Vite for fast dev
 
 **UI Framework**: Shadcn/ui components with Radix UI primitives provide accessible, customizable interface elements. Tailwind CSS handles styling with a design system approach.
 
-**Game Logic**: Modular game systems handle domino rules, AI opponents, XP progression, ranking systems, and virtual currency mechanics.
+**Game Logic**: Modular game systems handle domino rules, manual turn-based gameplay, XP progression, ranking systems, and comprehensive virtual currency mechanics with coins (basic currency) and gems (premium currency) following esports economy workflow.
 
 ## Backend Architecture
 

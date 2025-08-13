@@ -3,7 +3,7 @@ import { ArrowLeft, Trophy, Star, Coins, Gem, Settings, Gift, Users, Crown, Zap 
 import { toast } from 'sonner';
 import { useEconomy } from '../../lib/stores/useEconomy';
 import GameModeSelector from '../economy/GameModeSelector';
-// Placeholder - GameBoard will be implemented inline
+import ManualDominoGame from './ManualDominoGame';
 import PlayerProfile from '../ui/PlayerProfile';
 import EconomyDisplay from '../economy/EconomyDisplay';
 
@@ -330,37 +330,16 @@ const NewDominoGame: React.FC<NewDominoGameProps> = ({ onBack }) => {
         )}
 
         {gameInProgress && currentMode && (
-          <div className="w-full h-full flex items-center justify-center">
-            <div className="bg-black/20 backdrop-blur-md rounded-2xl p-8 border border-white/20 text-center">
-              <div className="text-3xl mb-4">{modeConfig[currentMode].icon}</div>
-              <div className="text-2xl font-bold text-white mb-4">{modeConfig[currentMode].title}</div>
-              <div className="text-white/80 mb-6">Game akan dimulai...</div>
-              <div className="flex gap-4 justify-center">
-                <button
-                  onClick={() => handleGameEnd('win')}
-                  className="bg-green-500 hover:bg-green-600 text-white font-bold px-6 py-3 rounded-xl"
-                >
-                  Simulasi Menang
-                </button>
-                <button
-                  onClick={() => handleGameEnd('lose')}
-                  className="bg-red-500 hover:bg-red-600 text-white font-bold px-6 py-3 rounded-xl"
-                >
-                  Simulasi Kalah
-                </button>
-                <button
-                  onClick={() => {
-                    setGameInProgress(false);
-                    setCurrentMode(null);
-                    setShowModeSelector(true);
-                  }}
-                  className="bg-gray-500 hover:bg-gray-600 text-white font-bold px-6 py-3 rounded-xl"
-                >
-                  Kembali
-                </button>
-              </div>
-            </div>
-          </div>
+          <ManualDominoGame
+            mode={currentMode}
+            playerData={playerData}
+            onGameEnd={handleGameEnd}
+            onBack={() => {
+              setGameInProgress(false);
+              setCurrentMode(null);
+              setShowModeSelector(true);
+            }}
+          />
         )}
       </div>
     </div>
