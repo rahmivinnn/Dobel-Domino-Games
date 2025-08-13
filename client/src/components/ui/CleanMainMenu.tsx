@@ -156,11 +156,11 @@ export default function CleanMainMenu() {
       {/* Main Content Area - Full Screen */}
       <div className="absolute inset-0 flex items-center justify-center">
         <div className="w-full max-w-4xl px-4">
-          {/* Image-Based Game Mode Buttons */}
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+          {/* Image-Based Game Mode Buttons - Smaller Size */}
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-8 max-w-2xl mx-auto">
             {/* Pairing Mode */}
             <button 
-              className="group relative cursor-pointer hover:scale-105 transition-all duration-300 hover:drop-shadow-2xl"
+              className="group relative cursor-pointer hover:scale-105 transition-all duration-300 hover:drop-shadow-2xl w-32 lg:w-36"
               onClick={() => handleGameMode('casual')}
             >
               <img 
@@ -172,7 +172,7 @@ export default function CleanMainMenu() {
 
             {/* Tournament Mode */}
             <button 
-              className="group relative cursor-pointer hover:scale-105 transition-all duration-300 hover:drop-shadow-2xl"
+              className="group relative cursor-pointer hover:scale-105 transition-all duration-300 hover:drop-shadow-2xl w-32 lg:w-36"
               onClick={() => handleGameMode('tournament')}
             >
               <img 
@@ -184,7 +184,7 @@ export default function CleanMainMenu() {
 
             {/* Ranked Mode */}
             <button 
-              className="group relative cursor-pointer hover:scale-105 transition-all duration-300 hover:drop-shadow-2xl"
+              className="group relative cursor-pointer hover:scale-105 transition-all duration-300 hover:drop-shadow-2xl w-32 lg:w-36"
               onClick={() => handleGameMode('ranked')}
             >
               <img 
@@ -196,7 +196,7 @@ export default function CleanMainMenu() {
 
             {/* Training Mode */}
             <button 
-              className="group relative cursor-pointer hover:scale-105 transition-all duration-300 hover:drop-shadow-2xl"
+              className="group relative cursor-pointer hover:scale-105 transition-all duration-300 hover:drop-shadow-2xl w-32 lg:w-36"
               onClick={() => handleGameMode('training')}
             >
               <img 
@@ -209,19 +209,21 @@ export default function CleanMainMenu() {
         </div>
       </div>
 
-      {/* Character and Domino Images - Bottom Left */}
+      {/* Character and Domino Images - Bottom Left, Half Screen Height */}
       <div className="absolute bottom-4 left-4 z-40 flex items-end gap-2">
-        {/* Character */}
+        {/* Character - Half screen height */}
         <img 
           src="/assets/lobby/character.png" 
           alt="Character"
-          className="w-16 lg:w-24 h-auto drop-shadow-lg"
+          className="h-[50vh] w-auto drop-shadow-lg"
+          style={{ maxHeight: '50vh', width: 'auto' }}
         />
-        {/* Domino */}
+        {/* Domino - Half screen height */}
         <img 
           src="/assets/lobby/domino.png" 
           alt="Domino Santai"
-          className="w-20 lg:w-32 h-auto drop-shadow-lg"
+          className="h-[50vh] w-auto drop-shadow-lg"
+          style={{ maxHeight: '50vh', width: 'auto' }}
         />
       </div>
 
