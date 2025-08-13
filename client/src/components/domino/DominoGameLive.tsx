@@ -174,8 +174,9 @@ const DominoGameLive: React.FC<DominoGameLiveProps> = ({ mode, playerData, onBac
       return;
     }
 
-    // Start AI turn after delay
+    // Start AI turn after delay - use updated state
     setTimeout(() => {
+      console.log('Checking if should start AI after player move');
       handleAITurn();
     }, 1500);
   };
@@ -208,8 +209,9 @@ const DominoGameLive: React.FC<DominoGameLiveProps> = ({ mode, playerData, onBac
     setLoading(false);
     toast.success('Kartu berhasil diambil!');
     
-    // Start AI turn
+    // Start AI turn after draw
     setTimeout(() => {
+      console.log('Checking if should start AI after player draw');
       handleAITurn();
     }, 1000);
   };
@@ -258,8 +260,9 @@ const DominoGameLive: React.FC<DominoGameLiveProps> = ({ mode, playerData, onBac
       playerDataId: playerData.id
     });
     
-    if (!aiAutoPlay || gameState.isMyTurn) {
-      console.log('Stopping AI turn: not auto play or is my turn');
+    // Check if current player is human player
+    if (!aiAutoPlay || gameState.isMyTurn || gameState.currentPlayer === playerData.id) {
+      console.log('Stopping AI turn: not auto play, is my turn, or current player is human');
       return;
     }
     
