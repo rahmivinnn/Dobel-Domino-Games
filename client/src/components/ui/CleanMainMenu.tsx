@@ -5,6 +5,7 @@ import { usePlayerData } from "../../lib/stores/usePlayerData";
 import { useEconomy } from "../../lib/stores/useEconomy";
 import PlayerProfile from "./PlayerProfile";
 import DominoGameLive from "../domino/DominoGameLive";
+import NewDominoGame from "../game/NewDominoGame";
 import GameModeSelector from "../economy/GameModeSelector";
 import DailyRewardSystem from "../economy/DailyRewardSystem";
 import GameStore from "../economy/GameStore";
@@ -15,6 +16,7 @@ export default function CleanMainMenu() {
   const { coins, gems, level, currentRank, dailyLoginStreak } = useEconomy();
   const [showProfile, setShowProfile] = useState(false);
   const [currentGameMode, setCurrentGameMode] = useState<string | null>(null);
+  const [currentView, setCurrentView] = useState<string | null>(null);
   const [showModeSelector, setShowModeSelector] = useState(false);
   const [showDailyRewards, setShowDailyRewards] = useState(false);
   const [showGameStore, setShowGameStore] = useState(false);
@@ -37,6 +39,7 @@ export default function CleanMainMenu() {
 
   const handleBackToMenu = () => {
     setCurrentGameMode(null);
+    setCurrentView(null);
   };
 
   const getModeInfo = (mode: string) => {
@@ -96,6 +99,13 @@ export default function CleanMainMenu() {
     };
     return modeData[mode as keyof typeof modeData];
   };
+
+  // Show new game component if newgame view is selected
+  if (currentView === 'newgame') {
+    return (
+      <NewDominoGame onBack={handleBackToMenu} />
+    );
+  }
 
   // Show game component if mode is selected
   if (currentGameMode) {
@@ -338,12 +348,23 @@ export default function CleanMainMenu() {
 
               {/* New Game Mode Selector */}
               <div 
+                onClick={() => setCurrentView('newgame')}
+                className="bg-gradient-to-r from-emerald-500/20 to-green-500/20 backdrop-blur-md rounded-lg px-2 py-1 border border-emerald-400/30 hover:bg-emerald-500/30 transition-all cursor-pointer shadow-lg"
+              >
+                <div className="flex items-center">
+                  <Crown className="w-3 h-3 text-emerald-400 mr-1" />
+                  <div className="font-bold text-white text-xs">NEW</div>
+                </div>
+              </div>
+              
+              {/* Classic Game Mode Selector */}
+              <div 
                 onClick={() => setShowModeSelector(true)}
                 className="bg-gradient-to-r from-purple-500/20 to-pink-500/20 backdrop-blur-md rounded-lg px-2 py-1 border border-purple-400/30 hover:bg-purple-500/30 transition-all cursor-pointer shadow-lg"
               >
                 <div className="flex items-center">
                   <Play className="w-3 h-3 text-purple-400 mr-1" />
-                  <div className="font-bold text-white text-xs">Game</div>
+                  <div className="font-bold text-white text-xs">OLD</div>
                 </div>
               </div>
 
