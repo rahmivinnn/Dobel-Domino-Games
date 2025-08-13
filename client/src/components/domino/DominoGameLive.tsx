@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef, useCallback } from 'react';
-import { ArrowLeft, Users, Crown, Settings, Gift, Volume2, VolumeX, Star, Coins, Gem } from 'lucide-react';
+import { ArrowLeft, Users, Crown, Settings, Gift, Volume2, VolumeX, Star, Coins, Gem, ShoppingCart } from 'lucide-react';
 import { toast } from 'sonner';
 import UnityButton from '../ui/UnityButton';
 import EconomyDisplay from '../economy/EconomyDisplay';
@@ -300,227 +300,282 @@ const DominoGameLive: React.FC<DominoGameLiveProps> = ({ mode, playerData, onBac
         </div>
       )}
       
-      <div className={getGameAreaClass()}>
-        <div className="w-full h-full flex flex-col">
-          <div className="bg-gradient-to-r from-green-800/90 via-emerald-700/90 to-green-800/90 backdrop-blur-md border-b-2 border-yellow-400/40 p-1 sm:p-2 flex-shrink-0">
-            
-            <div className="max-w-6xl mx-auto mb-1 sm:mb-2">
-              {playerData && (
-                <EconomyDisplay
-                  coins={playerData.coins}
-                  gems={playerData.gems}
-                  xp={playerData.xp}
-                  level={playerData.level}
-                  rankPoints={playerData.rankPoints}
-                  onOpenStore={() => setShowStore(true)}
-                  onOpenDailyRewards={() => setShowDailyRewards(true)}
-                />
+      {/* Main Game Container - Higgs Domino Style */}
+      <div className="relative w-full h-full overflow-hidden">
+        {/* Top Header Bar */}
+        <div className="absolute top-0 left-0 right-0 z-50 bg-gradient-to-r from-amber-600 via-orange-500 to-red-600 p-2 shadow-xl border-b-4 border-yellow-700">
+          <div className="flex justify-between items-center">
+            {/* Left - Back Button & Game Info */}
+            <div className="flex items-center gap-3">
+              <button
+                onClick={onBack}
+                className="bg-white/20 hover:bg-white/30 p-2 rounded-lg transition-colors border border-white/30"
+              >
+                <ArrowLeft className="w-5 h-5 text-white" />
+              </button>
+              <div className="text-white">
+                <div className="text-sm font-bold">
+                  {mode === 'casual' ? 'CASUAL' : 'RANKED'}
+                </div>
+                {gameState.roomCode && (
+                  <div className="text-xs opacity-90">#{gameState.roomCode}</div>
+                )}
+              </div>
+            </div>
+
+            {/* Right - Action Buttons */}
+            <div className="flex items-center gap-2">
+              <button
+                onClick={() => setShowDailyRewards(true)}
+                className="bg-purple-500/80 hover:bg-purple-600/80 p-2 rounded-lg transition-colors border border-white/30"
+              >
+                <Gift className="w-4 h-4 text-white" />
+              </button>
+              <button
+                onClick={() => setShowStore(true)}
+                className="bg-green-500/80 hover:bg-green-600/80 p-2 rounded-lg transition-colors border border-white/30"
+              >
+                <ShoppingCart className="w-4 h-4 text-white" />
+              </button>
+            </div>
+          </div>
+        </div>
+
+        {/* Game Table Container */}
+        <div className="absolute inset-0 pt-16">
+          <div className="w-full h-full bg-gradient-to-br from-green-600 via-green-700 to-green-800 relative overflow-hidden">
+            {/* Table Pattern */}
+            <div 
+              className="absolute inset-0 opacity-20"
+              style={{
+                backgroundImage: `url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23064e3b' fill-opacity='0.2'%3E%3Cpath d='M30 30c11 0 20-9 20-20S41 0 30 0 10 9 10 20s9 20 20 20z'/%3E%3C/g%3E%3C/svg%3E")`
+              }}
+            ></div>
+
+            {/* Player Top */}
+            <div className="absolute top-4 left-1/2 transform -translate-x-1/2">
+              {gameState.players[1] && (
+                <div className="flex flex-col items-center">
+                  {/* Player Cards - Face Down & Rotated */}
+                  <div className="flex gap-0.5 mb-2">
+                    {Array.from({ length: gameState.handsCount[gameState.players[1].id] || 7 }, (_, i) => (
+                      <div key={i} className="w-6 h-10 bg-gradient-to-b from-amber-900 to-amber-800 rounded border border-amber-600 shadow-sm transform rotate-180">
+                        <div className="w-full h-full bg-gradient-to-br from-orange-800 to-red-900 rounded"></div>
+                      </div>
+                    ))}
+                  </div>
+                  {/* Player Info */}
+                  <div className={`flex items-center gap-2 px-3 py-1 rounded-lg shadow-lg ${
+                    gameState.currentPlayer === gameState.players[1].id ? 'bg-yellow-400 text-black ring-2 ring-yellow-300 animate-pulse' : 'bg-white/90 text-gray-800'
+                  }`}>
+                    <img
+                      src="/images/karakterr1.png"
+                      alt={gameState.players[1].name}
+                      className="w-8 h-8 rounded-full border-2 border-white"
+                    />
+                    <div className="text-xs font-bold">{gameState.players[1].name}</div>
+                    <div className="bg-red-500 text-white text-xs font-bold rounded-full w-5 h-5 flex items-center justify-center">
+                      {gameState.handsCount[gameState.players[1].id] || 7}
+                    </div>
+                  </div>
+                </div>
               )}
             </div>
 
-            <div className="flex items-center justify-between max-w-6xl mx-auto gap-1">
-              <UnityButton onClick={onBack} size="sm" className="bg-red-600/80 hover:bg-red-600 border border-red-400/50 px-2 py-1">
-                <ArrowLeft className="w-3 h-3 sm:w-4 sm:h-4" />
-                <span className="hidden sm:inline">KELUAR</span>
-                <span className="sm:hidden text-xs">EXIT</span>
-              </UnityButton>
-              
-              <div className="bg-gradient-to-r from-purple-900/80 to-blue-900/80 backdrop-blur-md px-2 sm:px-4 py-1 sm:py-2 rounded-lg border border-purple-400/30 shadow-lg">
-                <div className="flex items-center gap-1 sm:gap-2 text-white font-bold text-xs sm:text-sm">
-                  {mode === 'casual' && <Users className="w-3 h-3 sm:w-4 sm:h-4 text-blue-400" />}
-                  {mode === 'ranked' && <Crown className="w-3 h-3 sm:w-4 sm:h-4 text-yellow-400" />}
-                  <span>{mode === 'casual' ? 'KASUAL' : 'RANKED'}</span>
+            {/* Player Left */}
+            <div className="absolute left-4 top-1/2 transform -translate-y-1/2">
+              {gameState.players[2] && (
+                <div className="flex items-center gap-2">
+                  {/* Player Info */}
+                  <div className={`flex items-center gap-2 px-3 py-1 rounded-lg shadow-lg ${
+                    gameState.currentPlayer === gameState.players[2].id ? 'bg-yellow-400 text-black ring-2 ring-yellow-300 animate-pulse' : 'bg-white/90 text-gray-800'
+                  }`}>
+                    <img
+                      src="/images/karakterr4.png"
+                      alt={gameState.players[2].name}
+                      className="w-8 h-8 rounded-full border-2 border-white"
+                    />
+                    <div className="text-xs font-bold">{gameState.players[2].name}</div>
+                    <div className="bg-red-500 text-white text-xs font-bold rounded-full w-5 h-5 flex items-center justify-center">
+                      {gameState.handsCount[gameState.players[2].id] || 7}
+                    </div>
+                  </div>
+                  {/* Player Cards - Vertical & Face Down */}
+                  <div className="flex flex-col gap-0.5">
+                    {Array.from({ length: gameState.handsCount[gameState.players[2].id] || 7 }, (_, i) => (
+                      <div key={i} className="w-10 h-6 bg-gradient-to-r from-amber-900 to-amber-800 rounded border border-amber-600 shadow-sm transform -rotate-90">
+                        <div className="w-full h-full bg-gradient-to-br from-orange-800 to-red-900 rounded"></div>
+                      </div>
+                    ))}
+                  </div>
                 </div>
-              </div>
-
-              <div className="flex items-center gap-1">
-                <UnityButton
-                  onClick={() => setSoundEnabled(!soundEnabled)}
-                  size="sm"
-                  className="bg-gray-600/80 hover:bg-gray-600 border border-gray-400/50 p-1 sm:p-2"
-                >
-                  {soundEnabled ? <Volume2 className="w-3 h-3 sm:w-4 sm:h-4" /> : <VolumeX className="w-3 h-3 sm:w-4 sm:h-4" />}
-                </UnityButton>
-                
-                <UnityButton
-                  onClick={() => {}}
-                  size="sm"
-                  className="bg-gray-600/80 hover:bg-gray-600 border border-gray-400/50 p-1 sm:p-2"
-                >
-                  <Settings className="w-3 h-3 sm:w-4 sm:h-4" />
-                </UnityButton>
-              </div>
+              )}
             </div>
-          </div>
 
-          <div className="flex-1 relative">
-            <div className="absolute inset-0 p-4">
-              <div className="h-full flex flex-col justify-center items-center">
-                
-                <div className="flex-1 flex items-center justify-center mb-4">
-                  {gameState.board.length > 0 ? (
-                    <div className="flex items-center justify-center gap-1 px-4">
-                      {gameState.board.map((tile, index) => (
-                        <div
-                          key={index}
-                          className={`
-                            relative transition-all duration-500 transform w-8 h-16 flex-shrink-0
-                            ${justPlacedTileIndex === index ? 'animate-bounce scale-110' : ''}
-                            ${animatingTiles.has(index) ? 'animate-pulse shadow-lg shadow-yellow-400/50' : ''}
-                          `}
-                        >
-                          <div className="w-full h-full bg-gradient-to-br from-amber-900 via-orange-800 to-amber-900 rounded-lg border-2 border-amber-700 shadow-lg flex flex-col items-center justify-center relative overflow-hidden">
-                            <div className="flex-1 flex items-center justify-center">
-                              <div className="grid grid-cols-3 gap-0.5">
-                                {Array.from({ length: tile[0] }, (_, i) => (
-                                  <div key={i} className="w-2 h-2 bg-yellow-200 rounded-full shadow-sm"></div>
-                                ))}
-                              </div>
+            {/* Player Right */}
+            <div className="absolute right-4 top-1/2 transform -translate-y-1/2">
+              {gameState.players[3] && (
+                <div className="flex items-center gap-2">
+                  {/* Player Cards - Vertical & Face Down */}
+                  <div className="flex flex-col gap-0.5">
+                    {Array.from({ length: gameState.handsCount[gameState.players[3].id] || 7 }, (_, i) => (
+                      <div key={i} className="w-10 h-6 bg-gradient-to-r from-amber-900 to-amber-800 rounded border border-amber-600 shadow-sm transform rotate-90">
+                        <div className="w-full h-full bg-gradient-to-br from-orange-800 to-red-900 rounded"></div>
+                      </div>
+                    ))}
+                  </div>
+                  {/* Player Info */}
+                  <div className={`flex items-center gap-2 px-3 py-1 rounded-lg shadow-lg ${
+                    gameState.currentPlayer === gameState.players[3].id ? 'bg-yellow-400 text-black ring-2 ring-yellow-300 animate-pulse' : 'bg-white/90 text-gray-800'
+                  }`}>
+                    <img
+                      src="/images/karakterr5.png"
+                      alt={gameState.players[3].name}
+                      className="w-8 h-8 rounded-full border-2 border-white"
+                    />
+                    <div className="text-xs font-bold">{gameState.players[3].name}</div>
+                    <div className="bg-red-500 text-white text-xs font-bold rounded-full w-5 h-5 flex items-center justify-center">
+                      {gameState.handsCount[gameState.players[3].id] || 7}
+                    </div>
+                  </div>
+                </div>
+              )}
+            </div>
+
+            {/* Center Playing Area */}
+            <div className="absolute inset-0 flex items-center justify-center px-32 py-24">
+              <div className="w-full h-full flex items-center justify-center">
+                {gameState.board.length > 0 ? (
+                  <div className="flex gap-1 max-w-full overflow-x-auto p-4 bg-black/10 rounded-xl backdrop-blur-sm">
+                    {gameState.board.map((tile, index) => (
+                      <div key={index} className="relative w-12 h-24 flex-shrink-0">
+                        <div className="w-full h-full bg-gradient-to-br from-amber-100 via-orange-100 to-amber-200 rounded-lg border-2 border-amber-600 shadow-xl flex flex-col items-center justify-center">
+                          <div className="flex-1 flex items-center justify-center">
+                            <div className="grid grid-cols-3 gap-0.5">
+                              {Array.from({ length: tile[0] }, (_, i) => (
+                                <div key={i} className="w-2 h-2 bg-gray-800 rounded-full shadow-sm"></div>
+                              ))}
                             </div>
-                            
-                            <div className="w-full h-px bg-amber-600"></div>
-                            
-                            <div className="flex-1 flex items-center justify-center">
-                              <div className="grid grid-cols-3 gap-0.5">
-                                {Array.from({ length: tile[1] }, (_, i) => (
-                                  <div key={i} className="w-2 h-2 bg-yellow-200 rounded-full shadow-sm"></div>
-                                ))}
-                              </div>
+                          </div>
+                          <div className="w-full h-px bg-amber-600"></div>
+                          <div className="flex-1 flex items-center justify-center">
+                            <div className="grid grid-cols-3 gap-0.5">
+                              {Array.from({ length: tile[1] }, (_, i) => (
+                                <div key={i} className="w-2 h-2 bg-gray-800 rounded-full shadow-sm"></div>
+                              ))}
                             </div>
                           </div>
                         </div>
-                      ))}
+                      </div>
+                    ))}
+                  </div>
+                ) : (
+                  <div className="text-center text-white/70 bg-black/20 p-8 rounded-xl backdrop-blur-sm">
+                    <div className="text-lg font-bold">Area Bermain</div>
+                    <div className="text-sm">Letakkan domino pertama untuk memulai</div>
+                  </div>
+                )}
+              </div>
+            </div>
+
+            {/* Player Bottom (Main Player) */}
+            <div className="absolute bottom-4 left-1/2 transform -translate-x-1/2">
+              {gameState.players[0] && (
+                <div className="flex flex-col items-center">
+                  {/* Player Info */}
+                  <div className={`flex items-center gap-2 px-3 py-2 rounded-lg shadow-lg mb-3 ${
+                    gameState.isMyTurn ? 'bg-yellow-400 text-black ring-2 ring-yellow-300 animate-pulse' : 'bg-white/90 text-gray-800'
+                  }`}>
+                    <img
+                      src="/images/karakterr.png"
+                      alt="ANDA"
+                      className="w-10 h-10 rounded-full border-2 border-white"
+                    />
+                    <div className="text-sm font-bold">ANDA</div>
+                    <div className="bg-red-500 text-white text-xs font-bold rounded-full w-6 h-6 flex items-center justify-center">
+                      {gameState.myHand.length}
                     </div>
-                  ) : (
-                    <div className="text-center text-white/70">
-                      <div className="text-sm">Papan Kosong</div>
+                  </div>
+
+                  {/* Turn Indicator */}
+                  {gameState.isMyTurn && (
+                    <div className="mb-2">
+                      <div className="bg-yellow-400 text-black font-bold px-4 py-2 rounded-lg shadow-lg animate-pulse">
+                        GILIRAN ANDA!
+                      </div>
+                    </div>
+                  )}
+
+                  {/* Player Cards - Face Up */}
+                  <div className="flex gap-1 mb-4">
+                    {gameState.myHand.map((tile, index) => (
+                      <div
+                        key={index}
+                        className={`
+                          relative transition-all duration-300 transform w-10 h-20 cursor-pointer hover:scale-105 hover:-translate-y-2 flex-shrink-0
+                          ${selectedTile === index ? 'scale-105 -translate-y-2 ring-2 ring-yellow-400' : ''}
+                        `}
+                        onClick={() => gameState.isMyTurn && setSelectedTile(selectedTile === index ? null : index)}
+                      >
+                        <div className="w-full h-full bg-gradient-to-br from-amber-100 via-orange-100 to-amber-200 rounded-lg border-2 border-amber-600 shadow-lg flex flex-col items-center justify-center">
+                          <div className="flex-1 flex items-center justify-center">
+                            <div className="grid grid-cols-3 gap-0.5">
+                              {Array.from({ length: tile[0] }, (_, i) => (
+                                <div key={i} className="w-1.5 h-1.5 bg-gray-800 rounded-full"></div>
+                              ))}
+                            </div>
+                          </div>
+                          <div className="w-full h-px bg-amber-600"></div>
+                          <div className="flex-1 flex items-center justify-center">
+                            <div className="grid grid-cols-3 gap-0.5">
+                              {Array.from({ length: tile[1] }, (_, i) => (
+                                <div key={i} className="w-1.5 h-1.5 bg-gray-800 rounded-full"></div>
+                              ))}
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+
+                  {/* Action Buttons */}
+                  {gameState.isMyTurn && (
+                    <div className="flex justify-center gap-3">
+                      {selectedTile !== null && gameState.board.length > 0 && (
+                        <React.Fragment>
+                          <button
+                            onClick={() => playTile(selectedTile, 'left')}
+                            className="bg-gradient-to-b from-blue-400 to-blue-600 hover:from-blue-500 hover:to-blue-700 text-white font-bold px-6 py-3 rounded-lg shadow-xl border-2 border-blue-300 transition-all active:scale-95"
+                          >
+                            KIRI
+                          </button>
+                          <button
+                            onClick={() => playTile(selectedTile, 'right')}
+                            className="bg-gradient-to-b from-blue-400 to-blue-600 hover:from-blue-500 hover:to-blue-700 text-white font-bold px-6 py-3 rounded-lg shadow-xl border-2 border-blue-300 transition-all active:scale-95"
+                          >
+                            KANAN
+                          </button>
+                        </React.Fragment>
+                      )}
+                      {selectedTile !== null && gameState.board.length === 0 && (
+                        <button
+                          onClick={() => playTile(selectedTile, 'left')}
+                          className="bg-gradient-to-b from-green-400 to-green-600 hover:from-green-500 hover:to-green-700 text-white font-bold px-8 py-3 rounded-lg shadow-xl border-2 border-green-300 transition-all active:scale-95"
+                        >
+                          LETAKKAN
+                        </button>
+                      )}
+                      <button
+                        onClick={drawTile}
+                        disabled={gameState.boneyardCount === 0}
+                        className="bg-gradient-to-b from-gray-500 to-gray-700 hover:from-gray-600 hover:to-gray-800 disabled:opacity-50 text-white font-bold px-6 py-3 rounded-lg shadow-xl border-2 border-gray-400 transition-all active:scale-95"
+                      >
+                        AMBIL ({gameState.boneyardCount})
+                      </button>
                     </div>
                   )}
                 </div>
-
-                {gameState.players.map((player, index) => {
-                  const isCurrentPlayer = player.id === playerData?.id;
-                  const avatarImages = ['/images/karakterr.png', '/images/karakterr1.png', '/images/karakterr4.png', '/images/karakterr5.png'];
-                  
-                  const positions = [
-                    { bottom: '20px', left: '20px' },
-                    { top: '20px', left: '50%', transform: 'translateX(-50%)' },
-                    { bottom: '20px', right: '20px' },
-                    { top: '20px', right: '20px' }
-                  ];
-                  
-                  const position = positions[index] || positions[0];
-                  
-                  return (
-                    <div
-                      key={player.id}
-                      className="absolute"
-                      style={position}
-                    >
-                      <div className="flex flex-col items-center">
-                        <div className="relative mb-1">
-                          <img
-                            src={avatarImages[index] || avatarImages[0]}
-                            alt={player.name}
-                            className="w-12 h-12 rounded-lg object-cover border-2 border-white shadow-md"
-                          />
-                          {(isCurrentPlayer ? gameState.isMyTurn : gameState.currentPlayer === player.id) && (
-                            <div className="absolute -top-1 -right-1 w-4 h-4 bg-green-400 rounded-full border border-white animate-pulse"></div>
-                          )}
-                          <div className="absolute -bottom-1 -right-1 bg-red-500 text-white text-xs font-bold rounded-full w-5 h-5 flex items-center justify-center border border-white">
-                            {isCurrentPlayer ? gameState.myHand.length : (gameState.handsCount[player.id] || 7)}
-                          </div>
-                        </div>
-                        
-                        <div className={`text-xs font-bold px-2 py-1 rounded ${
-                          isCurrentPlayer ? 'bg-yellow-300 text-black' : 'bg-white text-gray-800'
-                        }`}>
-                          {isCurrentPlayer ? 'ANDA' : player.name}
-                        </div>
-                      </div>
-                    </div>
-                  );
-                })}
-              </div>
-
-              <div className="absolute bottom-0 left-0 right-0 p-4">
-                {gameState.isMyTurn && (
-                  <div className="text-center mb-2">
-                    <div className="bg-yellow-400 text-black font-bold px-4 py-2 rounded-lg shadow-lg animate-pulse">
-                      GILIRAN ANDA!
-                    </div>
-                  </div>
-                )}
-                
-                <div className="flex justify-center gap-1 mb-3">
-                  {gameState.myHand.map((tile, index) => (
-                    <div
-                      key={index}
-                      className={`
-                        relative transition-all duration-300 transform w-8 h-16 cursor-pointer hover:scale-105 hover:-translate-y-2 flex-shrink-0
-                        ${selectedTile === index ? 'scale-105 -translate-y-2 ring-2 ring-yellow-400' : ''}
-                      `}
-                      onClick={() => gameState.isMyTurn && setSelectedTile(selectedTile === index ? null : index)}
-                    >
-                      <div className="w-full h-full bg-gradient-to-br from-amber-900 via-orange-800 to-amber-900 rounded-lg border-2 border-amber-700 shadow-lg flex flex-col items-center justify-center">
-                        <div className="flex-1 flex items-center justify-center">
-                          <div className="grid grid-cols-3 gap-0.5">
-                            {Array.from({ length: tile[0] }, (_, i) => (
-                              <div key={i} className="w-1.5 h-1.5 bg-yellow-200 rounded-full"></div>
-                            ))}
-                          </div>
-                        </div>
-                        
-                        <div className="w-full h-px bg-amber-600"></div>
-                        
-                        <div className="flex-1 flex items-center justify-center">
-                          <div className="grid grid-cols-3 gap-0.5">
-                            {Array.from({ length: tile[1] }, (_, i) => (
-                              <div key={i} className="w-1.5 h-1.5 bg-yellow-200 rounded-full"></div>
-                            ))}
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-                
-                {gameState.isMyTurn && (
-                  <div className="flex justify-center gap-3">
-                    {selectedTile !== null && gameState.board.length > 0 && (
-                      <React.Fragment>
-                        <button
-                          onClick={() => playTile(selectedTile, 'left')}
-                          className="bg-gradient-to-b from-blue-400 to-blue-600 hover:from-blue-500 hover:to-blue-700 text-white font-bold px-6 py-3 rounded-lg shadow-xl border-2 border-blue-300 transition-all active:scale-95"
-                        >
-                          KIRI
-                        </button>
-                        <button
-                          onClick={() => playTile(selectedTile, 'right')}
-                          className="bg-gradient-to-b from-blue-400 to-blue-600 hover:from-blue-500 hover:to-blue-700 text-white font-bold px-6 py-3 rounded-lg shadow-xl border-2 border-blue-300 transition-all active:scale-95"
-                        >
-                          KANAN
-                        </button>
-                      </React.Fragment>
-                    )}
-                    {selectedTile !== null && gameState.board.length === 0 && (
-                      <button
-                        onClick={() => playTile(selectedTile, 'left')}
-                        className="bg-gradient-to-b from-green-400 to-green-600 hover:from-green-500 hover:to-green-700 text-white font-bold px-8 py-3 rounded-lg shadow-xl border-2 border-green-300 transition-all active:scale-95"
-                      >
-                        LETAKKAN
-                      </button>
-                    )}
-                    <button
-                      onClick={drawTile}
-                      disabled={gameState.boneyardCount === 0}
-                      className="bg-gradient-to-b from-gray-500 to-gray-700 hover:from-gray-600 hover:to-gray-800 disabled:opacity-50 text-white font-bold px-6 py-3 rounded-lg shadow-xl border-2 border-gray-400 transition-all active:scale-95"
-                    >
-                      AMBIL ({gameState.boneyardCount})
-                    </button>
-                  </div>
-                )}
-              </div>
+              )}
             </div>
           </div>
         </div>
