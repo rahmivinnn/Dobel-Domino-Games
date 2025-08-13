@@ -165,15 +165,8 @@ const DominoGameReference: React.FC<DominoGameReferenceProps> = ({ playerData, o
     const currentBotHands = initializeBotHands(allPlayers, allTiles);
     const boneyard = allTiles.slice(27); // 6 + 7*3 = 27 total dealt
     
-    // Set up initial board like in reference (6 tiles already played)
-    const initialBoard = [
-      { top: 6, bottom: 6, id: 'board-0' },
-      { top: 6, bottom: 5, id: 'board-1' },
-      { top: 5, bottom: 4, id: 'board-2' },
-      { top: 4, bottom: 3, id: 'board-3' },
-      { top: 3, bottom: 1, id: 'board-4' },
-      { top: 1, bottom: 0, id: 'board-5' }
-    ];
+    // Start with empty board - let player drag first card
+    const initialBoard: DominoTile[] = [];
 
     setGameState({
       players: updatedPlayers,
@@ -184,7 +177,7 @@ const DominoGameReference: React.FC<DominoGameReferenceProps> = ({ playerData, o
       gameEnded: false,
       winner: null,
       turnTimeLeft: 30,
-      lastMove: 'Game dimulai - Giliran Anda!',
+      lastMove: 'Game dimulai! Drag kartu pertama ke meja.',
       gameMode: 'casual'
     });
 
