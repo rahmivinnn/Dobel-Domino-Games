@@ -114,34 +114,8 @@ const SimpleDominoGame: React.FC<SimpleDominoGameProps> = ({ onBack }) => {
              }}>
         </div>
 
-        {/* Header with back button */}
-        <div className="absolute top-0 left-0 right-0 z-50 bg-gradient-to-r from-orange-500 to-red-600 px-4 py-3 shadow-2xl">
-          <div className="flex justify-between items-center">
-            <div className="flex items-center gap-3">
-              <button
-                onClick={onBack}
-                className="bg-white/20 hover:bg-white/30 p-2 rounded-lg transition-colors border border-white/30"
-              >
-                <ArrowLeft className="w-6 h-6 text-white" />
-              </button>
-              <div className="text-white text-2xl font-black">DOMINO GAME</div>
-            </div>
-            
-            <div className="flex items-center gap-4 text-white">
-              <div className="flex items-center gap-2 bg-white/20 px-4 py-2 rounded-full">
-                <span className="text-yellow-300">🪙</span>
-                <span className="font-bold">{coins.toLocaleString()}</span>
-              </div>
-              <div className="flex items-center gap-2 bg-white/20 px-4 py-2 rounded-full">
-                <span className="text-blue-300">💎</span>
-                <span className="font-bold">{gems.toLocaleString()}</span>
-              </div>
-            </div>
-          </div>
-        </div>
-
         {/* Spinning loader content */}
-        <div className="flex flex-col items-center justify-center z-10 pt-20">
+        <div className="flex flex-col items-center justify-center z-10">
           {/* Spinning domino icon */}
           <div className="relative mb-8">
             <div className="w-24 h-24 bg-white rounded-xl shadow-2xl flex items-center justify-center animate-spin">
