@@ -3,7 +3,7 @@ import { ArrowLeft, Trophy, Star, Coins, Gem, Settings, Gift, Users, Crown, Zap 
 import { toast } from 'sonner';
 import { useEconomy } from '../../lib/stores/useEconomy';
 import GameModeSelector from '../economy/GameModeSelector';
-import ManualDominoGame from './ManualDominoGame';
+import DominoGameNew from '../domino/DominoGameNew';
 import PlayerProfile from '../ui/PlayerProfile';
 import EconomyDisplay from '../economy/EconomyDisplay';
 
@@ -330,8 +330,8 @@ const NewDominoGame: React.FC<NewDominoGameProps> = ({ onBack }) => {
         )}
 
         {gameInProgress && currentMode && (
-          <ManualDominoGame
-            mode={currentMode}
+          <DominoGameNew
+            mode={currentMode === 'xp' ? 'training' : currentMode}
             playerData={playerData}
             onGameEnd={handleGameEnd}
             onBack={() => {

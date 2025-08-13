@@ -1,0 +1,117 @@
+ Bangun game Domino multiplayer berbasis web dengan tampilan/UX/animasi 1:1 seperti referensi gambar yang diberikan. Harus mendukung mode offline dengan lawan AI yang dapat bergerak, bermain, dan menyelesaikan ronde seperti player asli. Sertakan semua sistem XP/Level, Rank, Ekonomi, Season, Anti-Cheat, Shop, dan Turnamen sesuai spesifikasi sebelumnya.
+Target platform: Replit (Node.js + React) — monorepo (server+client).
+Hasil: Pixel-perfect, interaktif real-time (untuk online), responsif mobile/desktop, dan AI offline tetap berjalan smooth.
+
+1) Mode Permainan
+Casual (Online XP Mode) — tanpa MMR; matchmaking random.
+
+Ranked (Online) — matchmaking berbasis Rank Point.
+
+Kompetitif (Online Tournament) — tiket masuk + hadiah besar.
+
+Training (Offline AI Mode) — lawan bot, XP kecil, tidak mempengaruhi Rank. HARUS:
+
+3 bot AI dengan gaya bermain berbeda:
+
+Bot A (Agresif): memprioritaskan menutup peluang lawan.
+
+Bot B (Defensif): menghemat kartu besar, memblokir ujung.
+
+Bot C (Random): bermain semi-acak untuk variasi.
+
+AI harus mematuhi aturan domino (draw jika tidak ada langkah).
+
+AI punya delay natural (0.5–1.5 detik) untuk meniru pemain manusia.
+
+Animasi giliran & timer tetap aktif seperti mode online.
+
+Bisa dimainkan tanpa internet (semua logika di sisi client).
+
+2) Sistem XP, Level, Rank
+Tidak berubah dari versi sebelumnya, tapi untuk Offline AI Mode:
+
+Menang: +60 XP
+
+Kalah: +15 XP
+
+MVP: +30 XP
+
+Tidak ada perubahan Rank Point.
+
+3) UI & Gameplay Offline
+Layout meja identik 1:1 dengan gambar referensi.
+
+Semua panel, avatar bot, timer, rantai domino, dan tombol sama seperti mode online.
+
+Avatar bot diberi label “BOT” + nama acak (misal: “Chanis-Bot”, “Riamin-Bot”).
+
+Timer giliran bot tetap terlihat, tapi bot biasanya bermain sebelum timer habis.
+
+Jika pemain keluar/menutup tab → permainan disimpan lokal (localStorage) dan bisa dilanjutkan.
+
+4) Engine AI
+AI melihat kartu sendiri + ujung rantai domino.
+
+Algoritma:
+
+Cek langkah yang mungkin.
+
+Jika ada banyak opsi:
+
+Agresif → pilih tile dengan pip besar yang cocok.
+
+Defensif → pilih tile dengan pip kecil, tahan kartu besar.
+
+Random → pilih tile acak dari opsi.
+
+Jika tidak ada langkah → ambil tile dari boneyard.
+
+AI tidak perlu “sempurna” tapi harus terasa seperti manusia.
+
+5) Arsitektur Offline
+Mode offline dijalankan 100% di client (React + state machine).
+
+Tidak perlu WebSocket, tapi state management tetap sama seperti online supaya UI konsisten.
+
+Komponen game bisa menerima data pemain dari:
+
+API (online mode)
+
+Generator lokal (offline mode, bot AI)
+
+6) Workflow Offline Mode
+Pemain pilih “Training (Offline)”.
+
+Sistem membuat meja dengan:
+
+Pemain manusia (posisi bawah).
+
+3 bot AI di posisi kiri, atas, kanan.
+
+Bagi kartu awal (7 setiap pemain).
+
+Giliran dimulai dari dealer (acak).
+
+AI memutuskan langkah dengan delay natural.
+
+Permainan berakhir sesuai aturan domino.
+
+Beri XP offline sesuai hasil.
+
+7) Integrasi Ekonomi & Offline
+Koin & permata masih bisa didapat di offline mode (jumlah kecil).
+
+Progress XP & Level sinkron ke server saat online kembali (simpan di localStorage saat offline).
+
+Leaderboard tidak berubah dari versi online.
+
+8) Acceptance Criteria Tambahan untuk Offline Mode
+Bot selalu merespons dalam < 2 detik setelah giliran.
+
+Animasi giliran/timer tetap sinkron.
+
+XP offline disimpan lokal & disinkron saat online.
+
+Tidak ada crash walaupun koneksi putus.
+
+Layout & UI tidak berbeda dari online mode.
