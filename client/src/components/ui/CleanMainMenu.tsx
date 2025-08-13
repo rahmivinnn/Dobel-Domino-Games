@@ -158,7 +158,7 @@ export default function CleanMainMenu() {
         <div className="w-full max-w-4xl px-4">
           {/* Image-Based Game Mode Buttons - 2x2 Grid Layout */}
           <div className="flex justify-center">
-            <div className="grid grid-cols-2 gap-4 max-w-md">
+            <div className="grid grid-cols-2 gap-4 max-w-md ml-8">
               {/* Top Row - XP (Casual/Pairing) and Ranked */}
               {/* XP Mode (Casual/Pairing) */}
               <button 
