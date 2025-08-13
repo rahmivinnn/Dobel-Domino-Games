@@ -285,8 +285,8 @@ const DominoGameLive: React.FC<DominoGameLiveProps> = ({ mode, playerData, onBac
         const nextPlayer = gameState.players[nextPlayerIndex];
 
         const newHandsCount = {
-          ...prev.handsCount,
-          [gameState.currentPlayer]: (prev.handsCount[gameState.currentPlayer] || 7) - 1
+          ...gameState.handsCount,
+          [gameState.currentPlayer]: (gameState.handsCount[gameState.currentPlayer] || 7) - 1
         };
 
         setGameState(prev => ({
@@ -463,18 +463,28 @@ const DominoGameLive: React.FC<DominoGameLiveProps> = ({ mode, playerData, onBac
 
         {/* Game Table Container */}
         <div className="absolute inset-0 pt-16">
-          <div className="w-full h-full bg-gradient-to-br from-green-500 via-emerald-600 to-green-700 relative overflow-hidden">
-            {/* Felt Table Texture */}
-            <div className="absolute inset-0 bg-gradient-to-b from-transparent via-green-800/20 to-green-900/30"></div>
+          <div className="w-full h-full bg-gradient-to-br from-emerald-600 via-green-600 to-emerald-700 relative overflow-hidden">
+            {/* Modern Felt Table Texture */}
+            <div className="absolute inset-0 bg-gradient-to-br from-transparent via-emerald-800/30 to-green-900/40"></div>
+            <div className="absolute inset-0 bg-gradient-radial from-transparent via-transparent to-black/10"></div>
             
-            {/* Table Highlight Border */}
-            <div className="absolute inset-4 border-4 border-yellow-400/20 rounded-3xl shadow-inner"></div>
+            {/* Dynamic Table Border with Glow */}
+            <div className="absolute inset-4 border-4 border-gradient-to-r from-yellow-400/40 via-amber-500/40 to-yellow-400/40 rounded-3xl shadow-inner backdrop-blur-sm">
+              <div className="absolute inset-0 border-2 border-yellow-300/20 rounded-3xl animate-pulse"></div>
+            </div>
             
-            {/* Corner Decorations */}
-            <div className="absolute top-8 left-8 w-16 h-16 bg-gradient-to-br from-yellow-400/30 to-amber-600/30 rounded-full blur-sm"></div>
-            <div className="absolute top-8 right-8 w-16 h-16 bg-gradient-to-br from-yellow-400/30 to-amber-600/30 rounded-full blur-sm"></div>
-            <div className="absolute bottom-8 left-8 w-16 h-16 bg-gradient-to-br from-yellow-400/30 to-amber-600/30 rounded-full blur-sm"></div>
-            <div className="absolute bottom-8 right-8 w-16 h-16 bg-gradient-to-br from-yellow-400/30 to-amber-600/30 rounded-full blur-sm"></div>
+            {/* Floating Corner Decorations with Animation */}
+            <div className="absolute top-8 left-8 w-20 h-20 bg-gradient-to-br from-yellow-400/40 to-amber-600/40 rounded-full blur-lg animate-pulse"></div>
+            <div className="absolute top-8 right-8 w-20 h-20 bg-gradient-to-bl from-orange-400/40 to-red-500/40 rounded-full blur-lg animate-pulse" style={{ animationDelay: '0.5s' }}></div>
+            <div className="absolute bottom-8 left-8 w-20 h-20 bg-gradient-to-tr from-emerald-400/40 to-green-500/40 rounded-full blur-lg animate-pulse" style={{ animationDelay: '1s' }}></div>
+            <div className="absolute bottom-8 right-8 w-20 h-20 bg-gradient-to-tl from-blue-400/40 to-indigo-500/40 rounded-full blur-lg animate-pulse" style={{ animationDelay: '1.5s' }}></div>
+            
+            {/* Subtle Pattern Overlay */}
+            <div className="absolute inset-0 opacity-10" style={{
+              backgroundImage: `radial-gradient(circle at 25% 25%, rgba(255,255,255,0.1) 1px, transparent 1px),
+                               radial-gradient(circle at 75% 75%, rgba(255,255,255,0.1) 1px, transparent 1px)`,
+              backgroundSize: '40px 40px'
+            }}></div>
 
             {/* Player Top */}
             <div className="absolute top-6 left-1/2 transform -translate-x-1/2 z-20">
@@ -615,13 +625,15 @@ const DominoGameLive: React.FC<DominoGameLiveProps> = ({ mode, playerData, onBac
             <div className="absolute inset-0 flex items-center justify-center px-20 py-20 z-10">
               <div className="max-w-2xl max-h-96 flex items-center justify-center">
                 {gameState.board.length > 0 ? (
-                  <div className="flex gap-1 max-w-full overflow-x-auto p-4 bg-gradient-to-br from-black/15 via-green-900/20 to-black/15 rounded-2xl backdrop-blur-sm border border-yellow-400/20 shadow-xl">
+                  <div className="flex gap-2 max-w-full overflow-x-auto p-6 bg-gradient-to-br from-black/20 via-emerald-800/20 to-black/20 rounded-3xl backdrop-blur-md border-2 border-yellow-400/30 shadow-2xl">
                     {gameState.board.map((tile, index) => (
                       <div 
                         key={index} 
-                        className="relative w-10 h-20 flex-shrink-0 transition-all duration-300 hover:scale-105"
+                        className={`relative w-12 h-24 flex-shrink-0 transition-all duration-500 hover:scale-110 ${
+                          justPlacedTileIndex === index ? 'animate-bounce scale-110' : ''
+                        }`}
                         style={{
-                          transform: `rotateY(${Math.sin(index * 0.2) * 1}deg)`
+                          transform: `rotateY(${Math.sin(index * 0.3) * 3}deg) translateZ(${index % 2 === 0 ? '2px' : '-2px'})`
                         }}
                       >
                         <div className="w-full h-full bg-gradient-to-br from-amber-50 via-white to-amber-100 rounded-lg border-2 border-amber-600 shadow-xl flex flex-col items-center justify-center relative overflow-hidden">
@@ -635,15 +647,25 @@ const DominoGameLive: React.FC<DominoGameLiveProps> = ({ mode, playerData, onBac
                             </div>
                           </div>
                           
-                          <div className="w-full h-0.5 bg-gradient-to-r from-amber-500 via-amber-600 to-amber-500"></div>
+                          {/* Center divider */}
+                          <div className="w-full h-0.5 bg-gradient-to-r from-amber-500 via-amber-600 to-amber-500 z-10"></div>
                           
-                          <div className="flex-1 flex items-center justify-center z-10">
-                            <div className="grid grid-cols-3 gap-0.5">
+                          {/* Bottom half */}
+                          <div className="flex-1 flex items-center justify-center z-10 w-full bg-gradient-to-t from-amber-50 to-white">
+                            <div className="grid gap-0.5" style={{
+                              gridTemplateColumns: tile[1] <= 3 ? 'repeat(2, 1fr)' : 'repeat(3, 1fr)',
+                              gridTemplateRows: tile[1] <= 1 ? '1fr' : tile[1] <= 3 ? 'repeat(2, 1fr)' : 'repeat(2, 1fr)'
+                            }}>
                               {Array.from({ length: tile[1] }, (_, i) => (
-                                <div key={i} className="w-1.5 h-1.5 bg-gradient-to-br from-gray-800 to-gray-900 rounded-full shadow-sm"></div>
+                                <div key={i} className="w-1.5 h-1.5 bg-gradient-to-br from-gray-800 to-black rounded-full shadow-md"></div>
                               ))}
                             </div>
                           </div>
+                          
+                          {/* Glow effect for recently placed tile */}
+                          {justPlacedTileIndex === index && (
+                            <div className="absolute inset-0 border-2 border-yellow-400 rounded-xl animate-pulse shadow-yellow-400/50 shadow-lg"></div>
+                          )}
                         </div>
                       </div>
                     ))}
@@ -686,19 +708,24 @@ const DominoGameLive: React.FC<DominoGameLiveProps> = ({ mode, playerData, onBac
                         }}
                         onClick={() => gameState.isMyTurn && setSelectedTile(selectedTile === index ? null : index)}
                       >
-                        <div className="w-full h-full bg-gradient-to-br from-amber-50 via-white to-amber-100 rounded-lg border-2 border-amber-600 shadow-xl flex flex-col items-center justify-center relative overflow-hidden">
-                          {/* Card Shine Effect */}
-                          <div className="absolute inset-0 bg-gradient-to-br from-white/40 via-transparent to-transparent"></div>
+                        <div className="w-full h-full bg-gradient-to-br from-amber-50 via-white to-amber-100 rounded-xl border-2 border-amber-600 shadow-xl flex flex-col items-center justify-center relative overflow-hidden transform-gpu">
+                          {/* Modern card shine effect */}
+                          <div className="absolute inset-0 bg-gradient-to-br from-white/50 via-transparent to-transparent"></div>
                           {selectedTile === index && (
-                            <div className="absolute inset-0 bg-gradient-to-br from-yellow-200/30 via-yellow-100/20 to-transparent animate-pulse"></div>
+                            <div className="absolute inset-0 bg-gradient-to-br from-yellow-300/40 via-yellow-200/30 to-transparent animate-pulse border-2 border-yellow-400 rounded-xl"></div>
                           )}
                           
-                          <div className="flex-1 flex items-center justify-center z-10">
-                            <div className="grid grid-cols-3 gap-0.5">
+                          {/* Top half */}
+                          <div className="flex-1 flex items-center justify-center z-10 w-full bg-gradient-to-b from-amber-50 to-white relative">
+                            <div className="grid gap-0.5" style={{
+                              gridTemplateColumns: tile[0] <= 3 ? 'repeat(2, 1fr)' : 'repeat(3, 1fr)',
+                              gridTemplateRows: tile[0] <= 1 ? '1fr' : tile[0] <= 3 ? 'repeat(2, 1fr)' : 'repeat(2, 1fr)'
+                            }}>
                               {Array.from({ length: tile[0] }, (_, i) => (
-                                <div key={i} className="w-1.5 h-1.5 bg-gradient-to-br from-gray-800 to-gray-900 rounded-full shadow-sm"></div>
+                                <div key={i} className="w-1.5 h-1.5 bg-gradient-to-br from-gray-800 to-black rounded-full shadow-md"></div>
                               ))}
                             </div>
+                            <div className="absolute bottom-0 left-1/2 transform -translate-x-1/2 w-4 h-0.5 bg-gradient-to-r from-transparent via-amber-500 to-transparent"></div>
                           </div>
                           
                           <div className="w-full h-0.5 bg-gradient-to-r from-amber-500 via-amber-600 to-amber-500 relative">
@@ -743,32 +770,48 @@ const DominoGameLive: React.FC<DominoGameLiveProps> = ({ mode, playerData, onBac
                         <React.Fragment>
                           <button
                             onClick={() => playTile(selectedTile, 'left')}
-                            className="bg-gradient-to-br from-blue-400 via-blue-500 to-blue-600 hover:from-blue-500 hover:to-blue-700 text-white font-bold px-8 py-4 rounded-2xl shadow-2xl border-3 border-blue-300 transition-all active:scale-95 hover:scale-105"
+                            className="group relative bg-gradient-to-r from-emerald-500 via-green-500 to-emerald-600 hover:from-emerald-400 hover:to-green-500 text-white font-bold px-8 py-4 rounded-2xl shadow-xl border-2 border-emerald-300/50 transition-all duration-300 active:scale-95 hover:scale-105 hover:shadow-emerald-400/50 overflow-hidden"
                           >
-                            ⬅️ KIRI
+                            <div className="absolute inset-0 bg-gradient-to-r from-white/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                            <span className="relative z-10 flex items-center gap-2">
+                              <span className="text-lg">⬅️</span>
+                              <span>KIRI</span>
+                            </span>
                           </button>
                           <button
                             onClick={() => playTile(selectedTile, 'right')}
-                            className="bg-gradient-to-br from-blue-400 via-blue-500 to-blue-600 hover:from-blue-500 hover:to-blue-700 text-white font-bold px-8 py-4 rounded-2xl shadow-2xl border-3 border-blue-300 transition-all active:scale-95 hover:scale-105"
+                            className="group relative bg-gradient-to-r from-blue-500 via-indigo-500 to-blue-600 hover:from-blue-400 hover:to-indigo-500 text-white font-bold px-8 py-4 rounded-2xl shadow-xl border-2 border-blue-300/50 transition-all duration-300 active:scale-95 hover:scale-105 hover:shadow-blue-400/50 overflow-hidden"
                           >
-                            KANAN ➡️
+                            <div className="absolute inset-0 bg-gradient-to-r from-white/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                            <span className="relative z-10 flex items-center gap-2">
+                              <span>KANAN</span>
+                              <span className="text-lg">➡️</span>
+                            </span>
                           </button>
                         </React.Fragment>
                       )}
                       {selectedTile !== null && gameState.board.length === 0 && (
                         <button
                           onClick={() => playTile(selectedTile, 'left')}
-                          className="bg-gradient-to-br from-green-400 via-green-500 to-green-600 hover:from-green-500 hover:to-green-700 text-white font-bold px-10 py-4 rounded-2xl shadow-2xl border-3 border-green-300 transition-all active:scale-95 hover:scale-105"
+                          className="group relative bg-gradient-to-r from-yellow-500 via-amber-500 to-orange-500 hover:from-yellow-400 hover:to-orange-400 text-white font-bold px-10 py-4 rounded-2xl shadow-xl border-2 border-yellow-300/50 transition-all duration-300 active:scale-95 hover:scale-105 hover:shadow-yellow-400/50 overflow-hidden"
                         >
-                          🎯 LETAKKAN
+                          <div className="absolute inset-0 bg-gradient-to-r from-white/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                          <span className="relative z-10 flex items-center gap-2">
+                            <span className="text-lg">🎯</span>
+                            <span>LETAKKAN</span>
+                          </span>
                         </button>
                       )}
                       <button
                         onClick={drawTile}
                         disabled={gameState.boneyardCount === 0}
-                        className="bg-gradient-to-br from-gray-500 via-gray-600 to-gray-700 hover:from-gray-600 hover:to-gray-800 disabled:opacity-50 text-white font-bold px-6 py-4 rounded-2xl shadow-2xl border-3 border-gray-400 transition-all active:scale-95 hover:scale-105 disabled:hover:scale-100"
+                        className="group relative bg-gradient-to-r from-purple-500 via-violet-500 to-purple-600 hover:from-purple-400 hover:to-violet-500 disabled:from-gray-400 disabled:to-gray-500 disabled:cursor-not-allowed text-white font-bold px-6 py-4 rounded-2xl shadow-xl border-2 border-purple-300/50 disabled:border-gray-300/50 transition-all duration-300 active:scale-95 hover:scale-105 disabled:hover:scale-100 hover:shadow-purple-400/50 overflow-hidden disabled:opacity-60"
                       >
-                        🎲 AMBIL ({gameState.boneyardCount})
+                        <div className="absolute inset-0 bg-gradient-to-r from-white/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                        <span className="relative z-10 flex items-center gap-2">
+                          <span className="text-lg">🎲</span>
+                          <span>AMBIL ({gameState.boneyardCount})</span>
+                        </span>
                       </button>
                     </div>
                   )}
