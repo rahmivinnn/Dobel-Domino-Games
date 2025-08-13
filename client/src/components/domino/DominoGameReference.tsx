@@ -57,6 +57,9 @@ const DominoGameReference: React.FC<DominoGameReferenceProps> = ({ playerData, o
   const [selectedTile, setSelectedTile] = useState<string | null>(null);
   const [soundEnabled, setSoundEnabled] = useState(true);
   const [botHands, setBotHands] = useState<{ [botId: string]: DominoTile[] }>({});
+  const [draggedTile, setDraggedTile] = useState<string | null>(null);
+  const [isDragging, setIsDragging] = useState(false);
+  const boardRef = useRef<HTMLDivElement>(null);
   const aiThinkingTimeoutRef = useRef<NodeJS.Timeout | null>(null);
 
   // Generate domino set (0-6 double six dominoes)
@@ -558,6 +561,8 @@ const DominoGameReference: React.FC<DominoGameReferenceProps> = ({ playerData, o
     setSelectedTile(null);
   }, [gameState, playerData.id, onGameEnd, triggerBotMove]);
 
+
+
   // Human player draws from boneyard
   const drawTile = useCallback(() => {
     const humanPlayer = gameState.players.find(p => p.id === playerData.id);
@@ -638,6 +643,69 @@ const DominoGameReference: React.FC<DominoGameReferenceProps> = ({ playerData, o
   const currentPlayer = gameState.players.find(p => p.id === gameState.currentTurn);
   const humanPlayer = gameState.players.find(p => p.id === playerData.id);
   const isMyTurn = currentPlayer?.id === playerData.id;
+
+  // Drag & Drop handlers (defined after isMyTurn)
+  const handleDragStart = useCallback((e: React.DragEvent, tileId: string) => {
+    if (!isMyTurn) {
+      e.preventDefault();
+      return;
+    }
+    setDraggedTile(tileId);
+    setIsDragging(true);
+    e.dataTransfer.setData('text/plain', tileId);
+    e.dataTransfer.effectAllowed = 'move';
+  }, [isMyTurn]);
+
+  const handleDragEnd = useCallback(() => {
+    setDraggedTile(null);
+    setIsDragging(false);
+  }, []);
+
+  const handleDragOver = useCallback((e: React.DragEvent, dropZone: 'left' | 'right' | 'center') => {
+    e.preventDefault();
+    if (!draggedTile || !isMyTurn) return;
+    
+    const tile = humanPlayer?.cards.find(t => t.id === draggedTile);
+    if (!tile) return;
+
+    let canDrop = false;
+    if (gameState.board.length === 0) {
+      canDrop = dropZone === 'center';
+    } else {
+      const leftEnd = gameState.board[0];
+      const rightEnd = gameState.board[gameState.board.length - 1];
+      
+      if (dropZone === 'left') {
+        canDrop = tile.bottom === leftEnd.top || tile.top === leftEnd.top;
+      } else if (dropZone === 'right') {
+        canDrop = tile.top === rightEnd.bottom || tile.bottom === rightEnd.bottom;
+      }
+    }
+    
+    e.dataTransfer.dropEffect = canDrop ? 'move' : 'none';
+  }, [draggedTile, isMyTurn, gameState, humanPlayer]);
+
+  const handleDrop = useCallback((e: React.DragEvent, dropZone: 'left' | 'right' | 'center') => {
+    e.preventDefault();
+    const tileId = e.dataTransfer.getData('text/plain');
+    if (!tileId || !isMyTurn) return;
+
+    const tile = humanPlayer?.cards.find(t => t.id === tileId);
+    if (!tile) return;
+
+    if (gameState.board.length === 0) {
+      playTile(tileId, 'left'); // Side doesn't matter for first tile
+    } else {
+      if (dropZone === 'left') {
+        playTile(tileId, 'left');
+      } else if (dropZone === 'right') {
+        playTile(tileId, 'right');
+      }
+    }
+    
+    setDraggedTile(null);
+    setIsDragging(false);
+  }, [isMyTurn, gameState, humanPlayer, playTile]);
 
   return (
     <div className="w-full h-screen bg-gradient-to-br from-orange-400 via-red-500 to-pink-600 relative overflow-hidden">
@@ -817,46 +885,81 @@ const DominoGameReference: React.FC<DominoGameReferenceProps> = ({ playerData, o
             )}
           </div>
 
-          {/* Clean Center Board - Focus on Cards Only */}
+          {/* Clean Center Board with Drag Drop Zones */}
           <div className="absolute inset-0 flex items-center justify-center z-10 px-16 py-32">
-            <div className="flex gap-1 max-w-full overflow-x-auto">
-              {gameState.board.length === 0 ? (
-                <div className="flex items-center justify-center p-6">
-                  <div className="text-white/70 text-base font-medium bg-black/10 px-4 py-2 rounded-xl">
-                    Pilih kartu untuk mulai
-                  </div>
+            <div className="flex items-center gap-4 max-w-full overflow-x-auto">
+              {/* Left Drop Zone */}
+              {gameState.board.length > 0 && (
+                <div 
+                  className={`w-12 h-20 border-2 border-dashed rounded-lg flex items-center justify-center transition-all duration-200 ${
+                    isDragging && draggedTile ? 'border-blue-400 bg-blue-400/10 scale-110' : 'border-white/30 bg-white/5'
+                  }`}
+                  onDragOver={(e) => handleDragOver(e, 'left')}
+                  onDrop={(e) => handleDrop(e, 'left')}
+                >
+                  <div className="text-white/50 text-xs font-medium">KIRI</div>
                 </div>
-              ) : (
-                gameState.board.map((tile, index) => (
+              )}
+              
+              {/* Board Cards */}
+              <div className="flex gap-1">
+                {gameState.board.length === 0 ? (
                   <div 
-                    key={tile.id} 
-                    className="w-16 h-32 bg-gradient-to-br from-white via-gray-50 to-gray-100 rounded-lg border-2 border-gray-800 shadow-lg flex flex-col items-center justify-center relative flex-shrink-0"
-                    style={{
-                      transform: index % 3 === 0 ? 'rotate(-0.5deg)' : index % 3 === 1 ? 'rotate(0deg)' : 'rotate(0.5deg)'
-                    }}
+                    className={`flex items-center justify-center p-6 border-2 border-dashed rounded-xl transition-all duration-200 ${
+                      isDragging && draggedTile ? 'border-blue-400 bg-blue-400/10' : 'border-white/30 bg-white/5'
+                    }`}
+                    onDragOver={(e) => handleDragOver(e, 'center')}
+                    onDrop={(e) => handleDrop(e, 'center')}
                   >
-                    {/* Top half dots */}
-                    <div className="flex-1 flex items-center justify-center">
-                      <div className="grid grid-cols-3 gap-1 p-2">
-                        {Array.from({ length: tile.top }, (_, i) => (
-                          <div key={i} className="w-2.5 h-2.5 bg-black rounded-full"></div>
-                        ))}
-                      </div>
-                    </div>
-                    
-                    {/* Center divider */}
-                    <div className="w-full h-0.5 bg-black"></div>
-                    
-                    {/* Bottom half dots */}
-                    <div className="flex-1 flex items-center justify-center">
-                      <div className="grid grid-cols-3 gap-1 p-2">
-                        {Array.from({ length: tile.bottom }, (_, i) => (
-                          <div key={i} className="w-2.5 h-2.5 bg-black rounded-full"></div>
-                        ))}
-                      </div>
+                    <div className="text-white/70 text-base font-medium">
+                      {isDragging ? 'Letakkan di sini' : 'Drag kartu ke sini'}
                     </div>
                   </div>
-                ))
+                ) : (
+                  gameState.board.map((tile, index) => (
+                    <div 
+                      key={tile.id} 
+                      className="w-16 h-32 bg-gradient-to-br from-white via-gray-50 to-gray-100 rounded-lg border-2 border-gray-800 shadow-lg flex flex-col items-center justify-center relative flex-shrink-0"
+                      style={{
+                        transform: index % 3 === 0 ? 'rotate(-0.5deg)' : index % 3 === 1 ? 'rotate(0deg)' : 'rotate(0.5deg)'
+                      }}
+                    >
+                      {/* Top half dots */}
+                      <div className="flex-1 flex items-center justify-center">
+                        <div className="grid grid-cols-3 gap-1 p-2">
+                          {Array.from({ length: tile.top }, (_, i) => (
+                            <div key={i} className="w-2.5 h-2.5 bg-black rounded-full"></div>
+                          ))}
+                        </div>
+                      </div>
+                      
+                      {/* Center divider */}
+                      <div className="w-full h-0.5 bg-black"></div>
+                      
+                      {/* Bottom half dots */}
+                      <div className="flex-1 flex items-center justify-center">
+                        <div className="grid grid-cols-3 gap-1 p-2">
+                          {Array.from({ length: tile.bottom }, (_, i) => (
+                            <div key={i} className="w-2.5 h-2.5 bg-black rounded-full"></div>
+                          ))}
+                        </div>
+                      </div>
+                    </div>
+                  ))
+                )}
+              </div>
+              
+              {/* Right Drop Zone */}
+              {gameState.board.length > 0 && (
+                <div 
+                  className={`w-12 h-20 border-2 border-dashed rounded-lg flex items-center justify-center transition-all duration-200 ${
+                    isDragging && draggedTile ? 'border-blue-400 bg-blue-400/10 scale-110' : 'border-white/30 bg-white/5'
+                  }`}
+                  onDragOver={(e) => handleDragOver(e, 'right')}
+                  onDrop={(e) => handleDrop(e, 'right')}
+                >
+                  <div className="text-white/50 text-xs font-medium">KANAN</div>
+                </div>
               )}
             </div>
           </div>
@@ -907,16 +1010,20 @@ const DominoGameReference: React.FC<DominoGameReferenceProps> = ({ playerData, o
                 {humanPlayer?.cards.map((tile, index) => (
                   <div
                     key={tile.id}
+                    draggable={isMyTurn}
+                    onDragStart={(e) => handleDragStart(e, tile.id)}
+                    onDragEnd={handleDragEnd}
                     className={`
                       w-14 h-28 bg-gradient-to-br from-white via-gray-50 to-gray-100 rounded-lg border-2 border-gray-800 shadow-lg cursor-pointer transition-all duration-200 flex-shrink-0 flex flex-col items-center justify-center relative
-                      ${selectedTile === tile.id ? 'scale-110 -translate-y-4 ring-2 ring-blue-400' : 'hover:scale-105 hover:-translate-y-2'}
-                      ${!isMyTurn ? 'cursor-not-allowed opacity-60' : ''}
+                      ${draggedTile === tile.id ? 'scale-75 opacity-50' : 'hover:scale-105 hover:-translate-y-2'}
+                      ${!isMyTurn ? 'cursor-not-allowed opacity-60' : 'cursor-grab active:cursor-grabbing'}
                     `}
-                    onClick={() => isMyTurn && setSelectedTile(selectedTile === tile.id ? null : tile.id)}
                   >
-                    {/* Selection indicator */}
-                    {selectedTile === tile.id && (
-                      <div className="absolute inset-0 bg-blue-400/20 rounded-lg"></div>
+                    {/* Drag indicator */}
+                    {isMyTurn && (
+                      <div className="absolute -top-2 -right-2 w-4 h-4 bg-blue-500 rounded-full flex items-center justify-center">
+                        <div className="w-2 h-2 bg-white rounded-full"></div>
+                      </div>
                     )}
                     
                     {/* Top half dots */}
@@ -943,55 +1050,33 @@ const DominoGameReference: React.FC<DominoGameReferenceProps> = ({ playerData, o
                 ))}
               </div>
 
-              {/* Professional Action buttons */}
+              {/* Clean Action buttons - Drag & Drop replaces KIRI/KANAN */}
               {isMyTurn && !gameState.gameEnded && (
-                <div className="flex justify-center gap-3 mb-2">
-                  {selectedTile && gameState.board.length > 0 && (
-                    <>
-                      <button
-                        onClick={() => selectedTile && playTile(selectedTile, 'left')}
-                        className="bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-400 hover:to-blue-500 text-white font-bold px-4 py-2 rounded-xl shadow-lg transition-all duration-200 active:scale-95 border border-blue-300/30 hover:shadow-blue-400/30 hover:shadow-xl"
-                      >
-                        <span className="flex items-center gap-1">
-                          <span>⬅️</span>
-                          <span className="text-xs">KIRI</span>
-                        </span>
-                      </button>
-                      <button
-                        onClick={() => selectedTile && playTile(selectedTile, 'right')}
-                        className="bg-gradient-to-r from-green-500 to-green-600 hover:from-green-400 hover:to-green-500 text-white font-bold px-4 py-2 rounded-xl shadow-lg transition-all duration-200 active:scale-95 border border-green-300/30 hover:shadow-green-400/30 hover:shadow-xl"
-                      >
-                        <span className="flex items-center gap-1">
-                          <span className="text-xs">KANAN</span>
-                          <span>➡️</span>
-                        </span>
-                      </button>
-                    </>
-                  )}
-                  {selectedTile && gameState.board.length === 0 && (
-                    <button
-                      onClick={() => selectedTile && playTile(selectedTile, 'left')}
-                      className="bg-gradient-to-r from-purple-500 to-purple-600 hover:from-purple-400 hover:to-purple-500 text-white font-bold px-5 py-2 rounded-xl shadow-lg transition-all duration-200 active:scale-95 border border-purple-300/30 hover:shadow-purple-400/30 hover:shadow-xl animate-pulse"
-                    >
-                      <span className="flex items-center gap-1">
-                        <span>🎯</span>
-                        <span className="text-xs">MULAI</span>
-                      </span>
-                    </button>
-                  )}
+                <div className="flex justify-center gap-4 mb-2">
+                  {/* Draw button - Only button needed now */}
                   <button
                     onClick={drawTile}
                     disabled={gameState.boneyard.length === 0}
-                    className="bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 disabled:from-gray-400 disabled:to-gray-500 disabled:cursor-not-allowed text-white font-bold px-3 py-2 rounded-xl shadow-lg transition-all duration-200 active:scale-95 disabled:opacity-60 border border-amber-300/30 hover:shadow-amber-400/30 hover:shadow-xl disabled:hover:shadow-none"
+                    className="bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 disabled:from-gray-400 disabled:to-gray-500 disabled:cursor-not-allowed text-white font-bold px-6 py-3 rounded-xl shadow-lg transition-all duration-200 active:scale-95 disabled:opacity-60 border border-amber-300/30 hover:shadow-amber-400/30 hover:shadow-xl disabled:hover:shadow-none"
                   >
-                    <span className="flex items-center gap-1">
+                    <span className="flex items-center gap-2">
                       <span>🎲</span>
-                      <span className="text-xs">AMBIL</span>
-                      <span className="bg-black/20 px-1.5 py-0.5 rounded-full text-xs">
+                      <span className="text-sm">AMBIL</span>
+                      <span className="bg-black/20 px-2 py-1 rounded-full text-sm">
                         {gameState.boneyard.length}
                       </span>
                     </span>
                   </button>
+                  
+                  {/* Drag instruction */}
+                  {!isDragging && (
+                    <div className="bg-black/20 backdrop-blur-sm px-4 py-3 rounded-xl">
+                      <div className="text-white/80 text-sm font-medium flex items-center gap-2">
+                        <span>👆</span>
+                        <span>Drag kartu ke area meja untuk bermain</span>
+                      </div>
+                    </div>
+                  )}
                 </div>
               )}
             </div>
