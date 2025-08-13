@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { ArrowLeft } from 'lucide-react';
 import { toast } from 'sonner';
 import { useEconomy } from '../../lib/stores/useEconomy';
@@ -10,7 +10,9 @@ interface SimpleDominoGameProps {
 
 const SimpleDominoGame: React.FC<SimpleDominoGameProps> = ({ onBack }) => {
   const { coins, gems, addCoins, addXP } = useEconomy();
-  const [gameInProgress, setGameInProgress] = useState(true); // Start game immediately
+  const [gameInProgress, setGameInProgress] = useState(false);
+  const [showSpinner, setShowSpinner] = useState(true);
+  const [loadingText, setLoadingText] = useState('Menyiapkan permainan...');
   
   // Simple player data
   const playerData = {
@@ -22,6 +24,37 @@ const SimpleDominoGame: React.FC<SimpleDominoGameProps> = ({ onBack }) => {
     coins: coins,
     gems: gems,
   };
+
+  // Loading sequence with spin animation
+  useEffect(() => {
+    const loadingSteps = [
+      { text: 'Menyiapkan meja domino...', delay: 800 },
+      { text: 'Mengacak kartu domino...', delay: 1000 },
+      { text: 'Menunggu pemain lain...', delay: 1200 },
+      { text: 'Memulai permainan...', delay: 800 }
+    ];
+    
+    let currentStep = 0;
+    
+    const runLoadingSequence = () => {
+      if (currentStep < loadingSteps.length) {
+        setLoadingText(loadingSteps[currentStep].text);
+        setTimeout(() => {
+          currentStep++;
+          runLoadingSequence();
+        }, loadingSteps[currentStep].delay);
+      } else {
+        // Complete loading and start game
+        setTimeout(() => {
+          setShowSpinner(false);
+          setGameInProgress(true);
+          toast.success('Game dimulai!');
+        }, 500);
+      }
+    };
+    
+    runLoadingSequence();
+  }, []);
 
   const startGame = () => {
     setGameInProgress(true);
@@ -39,6 +72,79 @@ const SimpleDominoGame: React.FC<SimpleDominoGameProps> = ({ onBack }) => {
     }
     setGameInProgress(false);
   };
+
+  // Show spinning loader
+  if (showSpinner) {
+    return (
+      <div className="w-full h-screen bg-gradient-to-br from-orange-500 via-red-500 to-pink-600 flex flex-col items-center justify-center relative overflow-hidden">
+        {/* Background pattern */}
+        <div className="absolute inset-0 opacity-20">
+          <div 
+            className="w-full h-full"
+            style={{
+              backgroundImage: `radial-gradient(circle at 20% 50%, rgba(255, 255, 255, 0.3) 0%, transparent 50%), 
+                               radial-gradient(circle at 80% 50%, rgba(255, 255, 255, 0.2) 0%, transparent 50%)`
+            }}
+          />
+        </div>
+
+        {/* Header with back button */}
+        <div className="absolute top-0 left-0 right-0 z-50 bg-gradient-to-r from-orange-500 to-red-600 px-4 py-3 shadow-2xl">
+          <div className="flex justify-between items-center">
+            <div className="flex items-center gap-3">
+              <button
+                onClick={onBack}
+                className="bg-white/20 hover:bg-white/30 p-2 rounded-lg transition-colors border border-white/30"
+              >
+                <ArrowLeft className="w-6 h-6 text-white" />
+              </button>
+              <div className="text-white text-2xl font-black">DOMINO GAME</div>
+            </div>
+            
+            <div className="flex items-center gap-4 text-white">
+              <div className="flex items-center gap-2 bg-white/20 px-4 py-2 rounded-full">
+                <span className="text-yellow-300">🪙</span>
+                <span className="font-bold">{coins.toLocaleString()}</span>
+              </div>
+              <div className="flex items-center gap-2 bg-white/20 px-4 py-2 rounded-full">
+                <span className="text-blue-300">💎</span>
+                <span className="font-bold">{gems.toLocaleString()}</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* Spinning loader content */}
+        <div className="flex flex-col items-center justify-center z-10 pt-20">
+          {/* Spinning domino icon */}
+          <div className="relative mb-8">
+            <div className="w-24 h-24 bg-white rounded-xl shadow-2xl flex items-center justify-center animate-spin">
+              <div className="text-4xl">🀫</div>
+            </div>
+            {/* Glow effect */}
+            <div className="absolute inset-0 w-24 h-24 bg-white/20 rounded-xl blur-xl animate-pulse"></div>
+          </div>
+          
+          {/* Loading text */}
+          <div className="text-center">
+            <div className="text-2xl font-bold text-white mb-2">
+              {loadingText}
+            </div>
+            <div className="text-white/70">
+              Mohon tunggu sebentar...
+            </div>
+          </div>
+          
+          {/* Loading dots animation */}
+          <div className="flex space-x-2 mt-6">
+            <div className="w-3 h-3 bg-white/60 rounded-full animate-bounce" style={{animationDelay: '0ms'}}></div>
+            <div className="w-3 h-3 bg-white/60 rounded-full animate-bounce" style={{animationDelay: '150ms'}}></div>
+            <div className="w-3 h-3 bg-white/60 rounded-full animate-bounce" style={{animationDelay: '300ms'}}></div>
+          </div>
+        </div>
+      </div>
+    );
+  }
 
   if (gameInProgress) {
     return (
