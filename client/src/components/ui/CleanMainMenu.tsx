@@ -106,7 +106,7 @@ export default function CleanMainMenu() {
 
   return (
     <div 
-      className="w-full h-screen relative overflow-hidden"
+      className="fixed inset-0 w-full h-screen relative overflow-hidden overscroll-none touch-none"
       style={{
         backgroundImage: 'url(/images/village-background-bright.png)',
         backgroundSize: 'cover',
@@ -115,7 +115,9 @@ export default function CleanMainMenu() {
         width: '100vw',
         height: '100vh',
         minWidth: '100vw',
-        minHeight: '100vh'
+        minHeight: '100vh',
+        overscrollBehavior: 'none',
+        touchAction: 'none'
       }}
     >
       {/* Profile Modal */}

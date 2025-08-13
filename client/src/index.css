@@ -25,10 +25,12 @@ html, body {
   min-width: 320px !important; /* Minimum mobile width */
   min-height: 568px !important; /* Minimum mobile height */
   overflow-x: hidden !important;
-  overflow-y: auto !important;
+  overflow-y: hidden !important; /* Prevent vertical scrolling */
   margin: 0 !important;
   padding: 0 !important;
   box-sizing: border-box !important;
+  overscroll-behavior: none !important; /* Prevent overscroll bounce */
+  touch-action: pan-x pan-y !important; /* Prevent pull-to-refresh */
 }
 
 #root {
@@ -38,8 +40,10 @@ html, body {
   min-width: 320px !important;
   min-height: 568px !important;
   overflow-x: hidden !important;
-  overflow-y: auto !important;
+  overflow-y: hidden !important; /* Prevent scrolling */
   box-sizing: border-box !important;
+  overscroll-behavior: none !important; /* Prevent overscroll bounce */
+  position: fixed !important; /* Fix position to prevent scroll */
 }
 
 @layer base {
@@ -52,11 +56,14 @@ html, body {
     margin: 0;
     padding: 0;
     overflow-x: hidden;
-    overflow-y: auto;
+    overflow-y: hidden; /* Prevent scrolling */
     width: 100vw;
     height: 100vh;
     height: 100dvh; /* Dynamic viewport height for mobile */
     box-sizing: border-box;
+    overscroll-behavior: none; /* Prevent overscroll bounce */
+    touch-action: pan-x pan-y; /* Prevent pull-to-refresh */
+    position: fixed; /* Fix position */
   }
 }
 
@@ -64,10 +71,26 @@ html, body {
   width: 100%;
   height: 100%;
   height: 100dvh; /* Dynamic viewport height */
-  position: relative;
+  position: fixed;
+  top: 0;
+  left: 0;
   box-sizing: border-box;
   overflow-x: hidden;
-  overflow-y: auto;
+  overflow-y: hidden; /* Prevent scrolling */
+  overscroll-behavior: none; /* Prevent overscroll bounce */
+}
+
+/* Prevent pull-to-refresh and overscroll effects */
+* {
+  overscroll-behavior: none !important;
+  touch-action: pan-x pan-y !important;
+}
+
+/* Specific overscroll prevention for main container */
+body, html {
+  overscroll-behavior-y: none !important;
+  overscroll-behavior-x: none !important;
+  -webkit-overflow-scrolling: auto !important;
 }
 
 canvas {
