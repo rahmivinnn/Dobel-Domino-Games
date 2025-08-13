@@ -122,6 +122,8 @@ const SimpleDominoGame: React.FC<SimpleDominoGameProps> = ({ onBack, mode = 'cas
         onGameEnd={handleGameEnd}
         onBack={() => {
           setGameInProgress(false);
+          setShowSpinner(false);
+          onBack(); // Call the main onBack to return to menu
         }}
       />
     );
