@@ -835,57 +835,54 @@ const DominoGameReference: React.FC<DominoGameReferenceProps> = ({ playerData, o
 
   return (
     <div className="w-full h-screen bg-gradient-to-br from-orange-400 via-red-500 to-pink-600 relative overflow-hidden fixed inset-0">
-      {/* Clean Header matching Higgs Domino style */}
-      <div className="absolute top-0 left-0 right-0 z-50 bg-gradient-to-r from-orange-500 to-red-600 px-4 py-4 shadow-xl border-b-2 border-orange-400">
-        <div className="flex justify-between items-center max-w-7xl mx-auto">
-          {/* Left - Back button and CASUAL title */}
-          <div className="flex items-center gap-4">
-            <button
-              onClick={onBack}
-              className="bg-black/20 hover:bg-black/30 p-2.5 rounded-full transition-all duration-200 border border-white/20 shadow-lg"
-            >
-              <ArrowLeft className="w-5 h-5 text-white" />
-            </button>
-            <div className="text-white text-3xl font-black tracking-wide drop-shadow-lg">CASUAL</div>
+      {/* Floating Control Buttons - Top Right */}
+      <div className="absolute top-4 right-4 z-50 flex items-center gap-3">
+        <button 
+          onClick={() => setShowSpinPopup(true)}
+          className="bg-gradient-to-r from-amber-600 to-orange-700 hover:from-amber-500 hover:to-orange-600 p-3 rounded-xl transition-all duration-200 border border-white/20 shadow-lg group"
+        >
+          <div className="w-5 h-5 text-white group-hover:scale-110 transition-transform flex items-center justify-center">
+            <div className="w-4 h-4 border-2 border-white rounded-full border-t-transparent animate-spin"></div>
           </div>
+        </button>
+        <button 
+          onClick={() => setShowMenuPopup(!showMenuPopup)}
+          className="bg-black/40 hover:bg-black/60 p-3 rounded-xl transition-all duration-200 border border-white/20 shadow-lg group relative"
+        >
+          <div className="w-5 h-5 text-white group-hover:scale-110 transition-transform flex flex-col justify-center items-center gap-0.5">
+            <div className="w-1 h-1 bg-white rounded-full"></div>
+            <div className="w-1 h-1 bg-white rounded-full"></div>
+            <div className="w-1 h-1 bg-white rounded-full"></div>
+          </div>
+        </button>
+      </div>
 
-          {/* Center - Game Info */}
-          <div className="hidden md:flex items-center gap-6 text-white/90 text-sm">
+      {/* Back Button - Top Left */}
+      <div className="absolute top-4 left-4 z-50">
+        <button
+          onClick={onBack}
+          className="bg-black/40 hover:bg-black/60 p-3 rounded-full transition-all duration-200 border border-white/20 shadow-lg"
+        >
+          <ArrowLeft className="w-5 h-5 text-white" />
+        </button>
+      </div>
+
+      {/* Game Status - Top Center */}
+      <div className="absolute top-4 left-1/2 transform -translate-x-1/2 z-50">
+        <div className="bg-black/40 backdrop-blur-sm text-white px-4 py-2 rounded-xl border border-white/20 shadow-lg">
+          <div className="flex items-center gap-4 text-sm">
             <div className="flex items-center gap-2">
               <div className="w-2 h-2 bg-green-400 rounded-full animate-pulse"></div>
               <span className="font-medium">Online</span>
             </div>
-            <div className="flex items-center gap-2">
-              <span className="font-medium">Turn: {gameState.turnTimeLeft}s</span>
-            </div>
-          </div>
-
-          {/* Right - Menu and Spin buttons */}
-          <div className="flex items-center gap-3">
-            <button 
-              onClick={() => setShowSpinPopup(true)}
-              className="bg-gradient-to-r from-purple-500 to-pink-600 hover:from-purple-400 hover:to-pink-500 p-2.5 rounded-xl transition-all duration-200 border border-white/20 shadow-lg group"
-            >
-              <div className="w-5 h-5 text-white group-hover:scale-110 transition-transform flex items-center justify-center">
-                <div className="w-4 h-4 border-2 border-white rounded-full border-t-transparent animate-spin"></div>
-              </div>
-            </button>
-            <button 
-              onClick={() => setShowMenuPopup(!showMenuPopup)}
-              className="bg-black/30 hover:bg-black/40 p-2.5 rounded-xl transition-all duration-200 border border-white/20 shadow-lg group relative"
-            >
-              <div className="w-5 h-5 text-white group-hover:scale-110 transition-transform flex flex-col justify-center items-center gap-0.5">
-                <div className="w-1 h-1 bg-white rounded-full"></div>
-                <div className="w-1 h-1 bg-white rounded-full"></div>
-                <div className="w-1 h-1 bg-white rounded-full"></div>
-              </div>
-            </button>
+            <div className="text-white/60">|</div>
+            <div className="font-medium">Turn: {gameState.turnTimeLeft}s</div>
           </div>
         </div>
       </div>
 
-      {/* Clean Game Table - Fixed No-Scroll Design */}
-      <div className="absolute inset-0 pt-20 overflow-hidden">
+      {/* Clean Game Table - Full Screen Design */}
+      <div className="absolute inset-0 overflow-hidden">
         <div className="w-full h-full bg-gradient-to-br from-green-700 via-green-600 to-emerald-700 relative overflow-hidden">
           {/* Subtle felt texture */}
           <div className="absolute inset-0 opacity-5">
@@ -1334,7 +1331,7 @@ const DominoGameReference: React.FC<DominoGameReferenceProps> = ({ playerData, o
             className="fixed inset-0 z-40" 
             onClick={() => setShowMenuPopup(false)}
           />
-          <div className="absolute top-20 right-4 z-50 bg-black/90 backdrop-blur-md rounded-xl border border-white/20 shadow-2xl p-4 min-w-[200px]">
+          <div className="absolute top-16 right-4 z-50 bg-black/90 backdrop-blur-md rounded-xl border border-white/20 shadow-2xl p-4 min-w-[200px]">
             <div className="space-y-3">
               <button 
                 onClick={() => setSoundEnabled(!soundEnabled)}
@@ -1409,16 +1406,24 @@ const DominoGameReference: React.FC<DominoGameReferenceProps> = ({ playerData, o
 
               {isSpinning && (
                 <div className="space-y-6">
-                  <div className="w-32 h-32 mx-auto relative">
-                    <div className="w-32 h-32 rounded-full bg-gradient-to-br from-yellow-400 via-orange-500 to-red-600 border-4 border-white shadow-lg flex items-center justify-center animate-spin">
-                      <div className="text-white text-6xl">🎰</div>
+                  <div className="w-40 h-40 mx-auto relative">
+                    <div className="w-40 h-40 rounded-full bg-gradient-to-br from-yellow-400 via-orange-500 to-red-600 border-4 border-white shadow-lg flex items-center justify-center animate-spin">
+                      {/* Spinning wheel segments */}
+                      <div className="w-36 h-36 rounded-full relative overflow-hidden">
+                        <div className="absolute inset-0 bg-gradient-conic from-red-500 via-yellow-500 via-green-500 via-blue-500 to-red-500"></div>
+                        <div className="absolute inset-2 bg-gradient-to-br from-yellow-300 to-orange-400 rounded-full flex items-center justify-center">
+                          <div className="text-white text-2xl font-bold">SPIN</div>
+                        </div>
+                      </div>
                     </div>
-                    <div className="absolute top-0 left-1/2 transform -translate-x-1/2 -translate-y-2">
-                      <div className="w-4 h-4 bg-white rounded-full shadow-lg"></div>
+                    {/* Pointer */}
+                    <div className="absolute top-0 left-1/2 transform -translate-x-1/2 -translate-y-1">
+                      <div className="w-0 h-0 border-l-[8px] border-r-[8px] border-b-[16px] border-l-transparent border-r-transparent border-b-white drop-shadow-lg"></div>
                     </div>
                   </div>
-                  <div className="text-white text-lg font-medium animate-pulse">
-                    Sedang memutar...
+                  <div className="text-white space-y-2">
+                    <div className="text-xl font-bold animate-pulse">Sedang memutar...</div>
+                    <div className="text-sm opacity-80">Tunggu sebentar ya!</div>
                   </div>
                 </div>
               )}
