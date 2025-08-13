@@ -451,6 +451,33 @@ const DominoGameReference: React.FC<DominoGameReferenceProps> = ({ playerData, o
   }, [onGameEnd, triggerBotMove]);
 
   // Human player plays a tile
+  // Enhanced reward system based on comprehensive economy
+  const calculateGameRewards = useCallback((result: 'win' | 'lose' | 'draw') => {
+    let coinReward = 0;
+    let xpReward = 0;
+    let gemReward = 0;
+
+    switch (result) {
+      case 'win':
+        coinReward = Math.floor(Math.random() * 100) + 50; // 50-150 coins
+        xpReward = 100;
+        gemReward = Math.random() > 0.8 ? Math.floor(Math.random() * 5) + 1 : 0; // 20% chance for gems
+        break;
+      case 'lose':
+        coinReward = Math.floor(Math.random() * 30) + 10; // 10-40 coins (participation)
+        xpReward = 30;
+        gemReward = 0;
+        break;
+      case 'draw':
+        coinReward = Math.floor(Math.random() * 50) + 25; // 25-75 coins
+        xpReward = 60;
+        gemReward = Math.random() > 0.9 ? 1 : 0; // 10% chance for 1 gem
+        break;
+    }
+
+    return { coinReward, xpReward, gemReward };
+  }, []);
+
   const playTile = useCallback((tileId: string, side: 'left' | 'right') => {
     const humanPlayer = gameState.players.find(p => p.id === playerData.id);
     if (!humanPlayer || !humanPlayer.isCurrentTurn || gameState.gameEnded) return;
@@ -491,9 +518,9 @@ const DominoGameReference: React.FC<DominoGameReferenceProps> = ({ playerData, o
             tileToPlay = { ...tileToPlay, top: tile.bottom, bottom: tile.top };
           }
           
-          // Add rotation property for visual rendering
+          // Add rotation property for visual rendering - centered rotation
           // Some tiles become portrait (vertical) when placed
-          const shouldRotate = Math.random() > 0.6; // 40% chance to rotate
+          const shouldRotate = Math.random() > 0.5; // 50% chance to rotate
           tileToPlay = { ...tileToPlay, isRotated: shouldRotate };
           
           newBoard.unshift(tileToPlay);
@@ -503,9 +530,9 @@ const DominoGameReference: React.FC<DominoGameReferenceProps> = ({ playerData, o
             tileToPlay = { ...tileToPlay, top: tile.bottom, bottom: tile.top };
           }
           
-          // Add rotation property for visual rendering
+          // Add rotation property for visual rendering - centered rotation
           // Some tiles become portrait (vertical) when placed
-          const shouldRotate = Math.random() > 0.6; // 40% chance to rotate
+          const shouldRotate = Math.random() > 0.5; // 50% chance to rotate
           tileToPlay = { ...tileToPlay, isRotated: shouldRotate };
           
           newBoard.push(tileToPlay);
@@ -533,8 +560,10 @@ const DominoGameReference: React.FC<DominoGameReferenceProps> = ({ playerData, o
       // Check for win
       const humanPlayerUpdated = updatedPlayers.find(p => p.id === playerData.id);
       if (humanPlayerUpdated?.cardCount === 0) {
-        onGameEnd('win', 60);
-        toast.success('Selamat! Anda menang!');
+        const rewards = calculateGameRewards('win');
+        onGameEnd('win', rewards.xpReward);
+        
+        toast.success(`🎉 Selamat! Anda menang! +${rewards.coinReward} Koin, +${rewards.xpReward} XP${rewards.gemReward > 0 ? `, +${rewards.gemReward} Permata` : ''}!`);
         
         return {
           ...prevState,
@@ -542,7 +571,7 @@ const DominoGameReference: React.FC<DominoGameReferenceProps> = ({ playerData, o
           board: newBoard,
           gameEnded: true,
           winner: playerData.id,
-          lastMove: 'Anda menang!'
+          lastMove: `Anda menang! Reward: ${rewards.coinReward} Koin, ${rewards.xpReward} XP${rewards.gemReward > 0 ? `, ${rewards.gemReward} Permata` : ''}`
         };
       }
 
@@ -964,7 +993,7 @@ const DominoGameReference: React.FC<DominoGameReferenceProps> = ({ playerData, o
                             : 'w-32 h-16 flex-row'  // Landscape orientation
                         }`}
                         style={{
-                          transform: index % 3 === 0 ? 'rotate(-0.5deg)' : index % 3 === 1 ? 'rotate(0deg)' : 'rotate(0.5deg)'
+                          transform: `${index % 3 === 0 ? 'rotate(-2deg)' : index % 3 === 1 ? 'rotate(0deg)' : 'rotate(2deg)'} ${isRotated ? 'rotate(90deg)' : ''}`
                         }}
                       >
                         {/* First half dots */}

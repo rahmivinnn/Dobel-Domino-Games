@@ -21,6 +21,17 @@ The client uses React with Three.js for 3D rendering, built on Vite for fast dev
 
 **Game Logic**: Modular game systems handle domino rules, manual turn-based gameplay, XP progression, ranking systems, and comprehensive virtual currency mechanics with coins (basic currency) and gems (premium currency) following esports economy workflow.
 
+**Economy System**: Comprehensive dual-currency system:
+- **Koin (Basic Currency)**: Earned through daily login, winning games, mini-games, referrals, ads, and purchases. Used for event tickets, basic items, and avatars.
+- **Permata (Premium Currency)**: Obtained through top-up, event rewards, weekly missions, and conversion from coins. Used for premium items, elite tournament tickets, boosters, and E-Member cards.
+
+**XP & Ranking System**: Multiple game modes with progression:
+- **Casual Mode**: XP-focused gameplay for leveling up and unlocking features
+- **Ranked Mode**: Competitive play with tier-based ranking (Bronze to Legend)
+- **XP Rewards**: Win (+100 XP), Lose (+30 XP), MVP (+50 XP bonus)
+- **Rank Points**: Win (+25), Lose (-15), MVP (+10 bonus)
+- **Season System**: 30-day cycles with leaderboard rewards and tier-based season rewards
+
 ## Backend Architecture
 
 The server implements a REST API using Express.js with PostgreSQL database integration through Drizzle ORM. The architecture supports both development and production environments with proper middleware for logging, error handling, and static file serving.
