@@ -840,37 +840,31 @@ const DominoGameReference: React.FC<DominoGameReferenceProps> = ({ playerData, o
           <div className="absolute top-6 left-1/2 transform -translate-x-1/2 z-20">
             {gameState.players.find(p => p.position === 'top') && (
               <div className="flex flex-col items-center">
-                <div className={`relative bg-white/95 backdrop-blur-sm ${
-                  gameState.players.find(p => p.position === 'top')?.isCurrentTurn 
-                    ? 'ring-4 ring-yellow-400 shadow-2xl shadow-yellow-400/30' 
-                    : 'shadow-xl'
-                } px-5 py-3 rounded-2xl border-2 border-gray-200 transition-all duration-500`}>
-                  {gameState.players.find(p => p.position === 'top')?.isCurrentTurn && (
-                    <div className="absolute -top-1 left-1/2 transform -translate-x-1/2 bg-yellow-400 text-black text-xs font-bold px-3 py-1 rounded-full">
-                      GILIRAN
-                    </div>
-                  )}
-                  <div className="flex items-center gap-3">
-                    <div className="relative">
-                      <div className="w-14 h-14 rounded-full bg-gradient-to-br from-blue-400 to-blue-600 p-0.5 shadow-lg">
-                        <div className="w-full h-full rounded-full bg-gradient-to-br from-gray-100 to-gray-200 flex items-center justify-center overflow-hidden">
-                          <img 
-                            src="/assets/characters/bot-pintar.png" 
-                            alt="Bot Pintar"
-                            className="w-12 h-12 object-contain"
-                            onError={(e) => {
-                              console.log('Bot Pintar image failed to load');
-                              e.currentTarget.style.display = 'none';
-                            }}
-                          />
-                        </div>
-                      </div>
-                      <div className="absolute -bottom-1 -right-1 bg-red-500 text-white text-sm font-bold rounded-full w-7 h-7 flex items-center justify-center border-2 border-white shadow-lg">
-                        {gameState.players.find(p => p.position === 'top')?.cardCount}
-                      </div>
-                    </div>
-                    <div className="text-gray-800 font-bold text-sm">Bot Pintar</div>
+                {gameState.players.find(p => p.position === 'top')?.isCurrentTurn && (
+                  <div className="bg-yellow-400 text-black text-xs font-bold px-3 py-1 rounded-full mb-2">
+                    GILIRAN
                   </div>
+                )}
+                <div className="flex items-center gap-3">
+                  <div className="relative">
+                    <div className="w-14 h-14 rounded-full bg-gradient-to-br from-blue-400 to-blue-600 p-0.5 shadow-lg">
+                      <div className="w-full h-full rounded-full bg-gradient-to-br from-gray-100 to-gray-200 flex items-center justify-center overflow-hidden">
+                        <img 
+                          src="/assets/characters/bot-pintar.png" 
+                          alt="Bot Pintar"
+                          className="w-12 h-12 object-contain"
+                          onError={(e) => {
+                            console.log('Bot Pintar image failed to load');
+                            e.currentTarget.style.display = 'none';
+                          }}
+                        />
+                      </div>
+                    </div>
+                    <div className="absolute -bottom-1 -right-1 bg-red-500 text-white text-sm font-bold rounded-full w-7 h-7 flex items-center justify-center border-2 border-white shadow-lg">
+                      {gameState.players.find(p => p.position === 'top')?.cardCount}
+                    </div>
+                  </div>
+                  <div className="text-white font-bold text-sm drop-shadow-lg">Bot Pintar</div>
                 </div>
                 
                 {/* Simple card count indicator */}
@@ -887,37 +881,31 @@ const DominoGameReference: React.FC<DominoGameReferenceProps> = ({ playerData, o
           <div className="absolute left-6 top-1/2 transform -translate-y-1/2 z-20">
             {gameState.players.find(p => p.position === 'left') && (
               <div className="flex flex-col items-center">
-                <div className={`relative bg-white/95 backdrop-blur-sm ${
-                  gameState.players.find(p => p.position === 'left')?.isCurrentTurn 
-                    ? 'ring-4 ring-yellow-400 shadow-2xl shadow-yellow-400/30' 
-                    : 'shadow-xl'
-                } px-4 py-3 rounded-2xl border-2 border-gray-200 transition-all duration-500 -rotate-90`}>
+                <div className="flex items-center gap-2 -rotate-90">
                   {gameState.players.find(p => p.position === 'left')?.isCurrentTurn && (
-                    <div className="absolute -top-1 left-1/2 transform -translate-x-1/2 bg-yellow-400 text-black text-xs font-bold px-2 py-1 rounded-full">
+                    <div className="bg-yellow-400 text-black text-xs font-bold px-2 py-1 rounded-full">
                       TURN
                     </div>
                   )}
-                  <div className="flex items-center gap-2">
-                    <div className="relative">
-                      <div className="w-12 h-12 rounded-full bg-gradient-to-br from-purple-400 to-purple-600 p-0.5 shadow-lg">
-                        <div className="w-full h-full rounded-full bg-gradient-to-br from-gray-100 to-gray-200 flex items-center justify-center overflow-hidden">
-                          <img 
-                            src="/assets/characters/master-bot.png" 
-                            alt="Master Bot"
-                            className="w-10 h-10 object-contain"
-                            onError={(e) => {
-                              console.log('Master Bot image failed to load');
-                              e.currentTarget.style.display = 'none';
-                            }}
-                          />
-                        </div>
-                      </div>
-                      <div className="absolute -bottom-1 -right-1 bg-red-500 text-white text-xs font-bold rounded-full w-6 h-6 flex items-center justify-center border-2 border-white shadow-lg">
-                        {gameState.players.find(p => p.position === 'left')?.cardCount}
+                  <div className="relative">
+                    <div className="w-12 h-12 rounded-full bg-gradient-to-br from-purple-400 to-purple-600 p-0.5 shadow-lg">
+                      <div className="w-full h-full rounded-full bg-gradient-to-br from-gray-100 to-gray-200 flex items-center justify-center overflow-hidden">
+                        <img 
+                          src="/assets/characters/master-bot.png" 
+                          alt="Master Bot"
+                          className="w-10 h-10 object-contain"
+                          onError={(e) => {
+                            console.log('Master Bot image failed to load');
+                            e.currentTarget.style.display = 'none';
+                          }}
+                        />
                       </div>
                     </div>
-                    <div className="text-gray-800 font-bold text-xs">Master</div>
+                    <div className="absolute -bottom-1 -right-1 bg-red-500 text-white text-xs font-bold rounded-full w-6 h-6 flex items-center justify-center border-2 border-white shadow-lg">
+                      {gameState.players.find(p => p.position === 'left')?.cardCount}
+                    </div>
                   </div>
+                  <div className="text-white font-bold text-xs drop-shadow-lg">Master</div>
                 </div>
                 
                 {/* Simple card count indicator */}
@@ -934,37 +922,31 @@ const DominoGameReference: React.FC<DominoGameReferenceProps> = ({ playerData, o
           <div className="absolute right-6 top-1/2 transform -translate-y-1/2 z-20">
             {gameState.players.find(p => p.position === 'right') && (
               <div className="flex flex-col items-center">
-                <div className={`relative bg-white/95 backdrop-blur-sm ${
-                  gameState.players.find(p => p.position === 'right')?.isCurrentTurn 
-                    ? 'ring-4 ring-yellow-400 shadow-2xl shadow-yellow-400/30' 
-                    : 'shadow-xl'
-                } px-4 py-3 rounded-2xl border-2 border-gray-200 transition-all duration-500 rotate-90`}>
+                <div className="flex items-center gap-2 rotate-90">
                   {gameState.players.find(p => p.position === 'right')?.isCurrentTurn && (
-                    <div className="absolute -top-1 left-1/2 transform -translate-x-1/2 bg-yellow-400 text-black text-xs font-bold px-2 py-1 rounded-full">
+                    <div className="bg-yellow-400 text-black text-xs font-bold px-2 py-1 rounded-full">
                       TURN
                     </div>
                   )}
-                  <div className="flex items-center gap-2">
-                    <div className="relative">
-                      <div className="w-12 h-12 rounded-full bg-gradient-to-br from-orange-400 to-orange-600 p-0.5 shadow-lg">
-                        <div className="w-full h-full rounded-full bg-gradient-to-br from-gray-100 to-gray-200 flex items-center justify-center overflow-hidden">
-                          <img 
-                            src="/assets/characters/pro-bot.png" 
-                            alt="Pro Bot"
-                            className="w-10 h-10 object-contain"
-                            onError={(e) => {
-                              console.log('Pro Bot image failed to load');
-                              e.currentTarget.style.display = 'none';
-                            }}
-                          />
-                        </div>
-                      </div>
-                      <div className="absolute -bottom-1 -right-1 bg-red-500 text-white text-xs font-bold rounded-full w-6 h-6 flex items-center justify-center border-2 border-white shadow-lg">
-                        {gameState.players.find(p => p.position === 'right')?.cardCount}
+                  <div className="relative">
+                    <div className="w-12 h-12 rounded-full bg-gradient-to-br from-orange-400 to-orange-600 p-0.5 shadow-lg">
+                      <div className="w-full h-full rounded-full bg-gradient-to-br from-gray-100 to-gray-200 flex items-center justify-center overflow-hidden">
+                        <img 
+                          src="/assets/characters/pro-bot.png" 
+                          alt="Pro Bot"
+                          className="w-10 h-10 object-contain"
+                          onError={(e) => {
+                            console.log('Pro Bot image failed to load');
+                            e.currentTarget.style.display = 'none';
+                          }}
+                        />
                       </div>
                     </div>
-                    <div className="text-gray-800 font-bold text-xs">Pro Bot</div>
+                    <div className="absolute -bottom-1 -right-1 bg-red-500 text-white text-xs font-bold rounded-full w-6 h-6 flex items-center justify-center border-2 border-white shadow-lg">
+                      {gameState.players.find(p => p.position === 'right')?.cardCount}
+                    </div>
                   </div>
+                  <div className="text-white font-bold text-xs drop-shadow-lg">Pro Bot</div>
                 </div>
                 
                 {/* Simple card count indicator */}
@@ -1077,13 +1059,9 @@ const DominoGameReference: React.FC<DominoGameReferenceProps> = ({ playerData, o
             )}
 
             {/* Clean Human player info */}
-            <div className={`relative bg-white/95 backdrop-blur-sm ${
-              isMyTurn 
-                ? 'ring-4 ring-yellow-400 shadow-2xl shadow-yellow-400/30' 
-                : 'shadow-xl'
-            } px-5 py-3 rounded-2xl border-2 border-gray-200 transition-all duration-500`}>
+            <div className="flex flex-col items-center">
               {isMyTurn && (
-                <div className="absolute -top-2 left-1/2 transform -translate-x-1/2 bg-yellow-400 text-black text-xs font-bold px-3 py-1 rounded-full">
+                <div className="bg-yellow-400 text-black text-xs font-bold px-3 py-1 rounded-full mb-2">
                   AKTIF
                 </div>
               )}
@@ -1106,7 +1084,7 @@ const DominoGameReference: React.FC<DominoGameReferenceProps> = ({ playerData, o
                     {humanPlayer?.cardCount || 0}
                   </div>
                 </div>
-                <div className="text-gray-800 font-black text-lg">ANDA</div>
+                <div className="text-white font-black text-lg drop-shadow-lg">ANDA</div>
               </div>
             </div>
           </div>
