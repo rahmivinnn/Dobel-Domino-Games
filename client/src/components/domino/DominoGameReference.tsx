@@ -464,6 +464,13 @@ const DominoGameReference: React.FC<DominoGameReferenceProps> = ({ playerData, o
     const tile = humanPlayer.cards.find(t => t.id === tileId);
     if (!tile) return;
 
+    // Check if tile is already on board to prevent duplicates
+    const tileAlreadyOnBoard = gameState.board.some(boardTile => boardTile.id === tileId);
+    if (tileAlreadyOnBoard) {
+      console.log('Tile already on board, preventing duplicate');
+      return;
+    }
+
     // Validate move
     if (gameState.board.length > 0) {
       const leftEnd = gameState.board[0].top;
@@ -688,11 +695,33 @@ const DominoGameReference: React.FC<DominoGameReferenceProps> = ({ playerData, o
   const handleDrop = useCallback((e: React.DragEvent, dropZone: 'left' | 'right' | 'center') => {
     e.preventDefault();
     const tileId = e.dataTransfer.getData('text/plain');
-    if (!tileId || !isMyTurn) return;
+    if (!tileId || !isMyTurn || !draggedTile) return;
 
     const tile = humanPlayer?.cards.find(t => t.id === tileId);
-    if (!tile) return;
+    if (!tile || tileId !== draggedTile) return;
 
+    // Validate drop is allowed
+    let canDrop = false;
+    if (gameState.board.length === 0) {
+      canDrop = dropZone === 'center';
+    } else {
+      const leftEnd = gameState.board[0];
+      const rightEnd = gameState.board[gameState.board.length - 1];
+      
+      if (dropZone === 'left') {
+        canDrop = tile.bottom === leftEnd.top || tile.top === leftEnd.top;
+      } else if (dropZone === 'right') {
+        canDrop = tile.top === rightEnd.bottom || tile.bottom === rightEnd.bottom;
+      }
+    }
+
+    if (!canDrop) return;
+
+    // Clear drag state immediately to prevent double execution
+    setDraggedTile(null);
+    setIsDragging(false);
+
+    // Play the tile
     if (gameState.board.length === 0) {
       playTile(tileId, 'left'); // Side doesn't matter for first tile
     } else {
@@ -702,10 +731,7 @@ const DominoGameReference: React.FC<DominoGameReferenceProps> = ({ playerData, o
         playTile(tileId, 'right');
       }
     }
-    
-    setDraggedTile(null);
-    setIsDragging(false);
-  }, [isMyTurn, gameState, humanPlayer, playTile]);
+  }, [isMyTurn, gameState, humanPlayer, playTile, draggedTile]);
 
   return (
     <div className="w-full h-screen bg-gradient-to-br from-orange-400 via-red-500 to-pink-600 relative overflow-hidden">
