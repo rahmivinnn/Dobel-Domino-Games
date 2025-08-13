@@ -640,67 +640,103 @@ const DominoGameReference: React.FC<DominoGameReferenceProps> = ({ playerData, o
   const isMyTurn = currentPlayer?.id === playerData.id;
 
   return (
-    <div className="w-full h-screen bg-gradient-to-br from-orange-500 via-red-500 to-pink-600 relative overflow-hidden">
-      {/* Header matching reference */}
-      <div className="absolute top-0 left-0 right-0 z-50 bg-gradient-to-r from-orange-500 to-red-600 px-4 py-3 shadow-2xl">
-        <div className="flex justify-between items-center">
+    <div className="w-full h-screen bg-gradient-to-br from-orange-400 via-red-500 to-pink-600 relative overflow-hidden">
+      {/* Clean Header matching Higgs Domino style */}
+      <div className="absolute top-0 left-0 right-0 z-50 bg-gradient-to-r from-orange-500 to-red-600 px-4 py-4 shadow-xl border-b-2 border-orange-400">
+        <div className="flex justify-between items-center max-w-7xl mx-auto">
           {/* Left - Back button and CASUAL title */}
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-4">
             <button
               onClick={onBack}
-              className="bg-white/20 hover:bg-white/30 p-2 rounded-lg transition-colors border border-white/30"
+              className="bg-black/20 hover:bg-black/30 p-2.5 rounded-full transition-all duration-200 border border-white/20 shadow-lg"
             >
-              <ArrowLeft className="w-6 h-6 text-white" />
+              <ArrowLeft className="w-5 h-5 text-white" />
             </button>
-            <div className="text-white text-2xl font-black">CASUAL</div>
+            <div className="text-white text-3xl font-black tracking-wide drop-shadow-lg">CASUAL</div>
           </div>
 
-          {/* Right - Gift and Shop buttons like in reference */}
-          <div className="flex items-center gap-2">
-            <button className="bg-purple-500 hover:bg-purple-600 p-3 rounded-xl transition-colors border-2 border-white/20">
-              <Gift className="w-6 h-6 text-white" />
+          {/* Center - Game Info */}
+          <div className="hidden md:flex items-center gap-6 text-white/90 text-sm">
+            <div className="flex items-center gap-2">
+              <div className="w-2 h-2 bg-green-400 rounded-full animate-pulse"></div>
+              <span className="font-medium">Online</span>
+            </div>
+            <div className="flex items-center gap-2">
+              <span className="font-medium">Turn: {gameState.turnTimeLeft}s</span>
+            </div>
+          </div>
+
+          {/* Right - Action buttons */}
+          <div className="flex items-center gap-3">
+            <button className="bg-purple-600 hover:bg-purple-700 p-2.5 rounded-xl transition-all duration-200 border border-white/20 shadow-lg group">
+              <Gift className="w-5 h-5 text-white group-hover:scale-110 transition-transform" />
             </button>
-            <button className="bg-green-500 hover:bg-green-600 p-3 rounded-xl transition-colors border-2 border-white/20">
-              <ShoppingCart className="w-6 h-6 text-white" />
+            <button className="bg-green-600 hover:bg-green-700 p-2.5 rounded-xl transition-all duration-200 border border-white/20 shadow-lg group">
+              <ShoppingCart className="w-5 h-5 text-white group-hover:scale-110 transition-transform" />
+            </button>
+            <button
+              onClick={() => setSoundEnabled(!soundEnabled)}
+              className="bg-blue-600 hover:bg-blue-700 p-2.5 rounded-xl transition-all duration-200 border border-white/20 shadow-lg group"
+            >
+              {soundEnabled ? 
+                <Volume2 className="w-5 h-5 text-white group-hover:scale-110 transition-transform" /> : 
+                <VolumeX className="w-5 h-5 text-white group-hover:scale-110 transition-transform" />
+              }
             </button>
           </div>
         </div>
       </div>
 
-      {/* Game Table - Green felt like reference */}
-      <div className="absolute inset-0 pt-16">
-        <div className="w-full h-full bg-gradient-to-br from-green-600 via-green-500 to-emerald-600 relative rounded-t-3xl border-4 border-black shadow-2xl">
+      {/* Professional Game Table */}
+      <div className="absolute inset-0 pt-20">
+        <div className="w-full h-full bg-gradient-to-br from-green-700 via-green-600 to-emerald-700 relative shadow-inner">
+          {/* Table Pattern */}
+          <div className="absolute inset-0 opacity-10">
+            <div 
+              className="w-full h-full"
+              style={{
+                backgroundImage: `radial-gradient(circle at 25% 25%, rgba(255,255,255,0.1) 0%, transparent 50%), 
+                                 radial-gradient(circle at 75% 75%, rgba(255,255,255,0.1) 0%, transparent 50%)`
+              }}
+            />
+          </div>
+          
+          {/* Table Border */}
+          <div className="absolute inset-4 border-4 border-yellow-600/30 rounded-3xl"></div>
           
           {/* Top Player - Bot Pintar */}
-          <div className="absolute top-8 left-1/2 transform -translate-x-1/2 z-20">
+          <div className="absolute top-6 left-1/2 transform -translate-x-1/2 z-20">
             {gameState.players.find(p => p.position === 'top') && (
               <div className="flex flex-col items-center">
-                <div className={`bg-gradient-to-r ${
+                <div className={`relative bg-white/95 backdrop-blur-sm ${
                   gameState.players.find(p => p.position === 'top')?.isCurrentTurn 
-                    ? 'from-yellow-400 to-amber-500 ring-4 ring-yellow-300/60 scale-110' 
-                    : 'from-lime-400 to-green-500'
-                } px-6 py-3 rounded-full shadow-xl border-2 border-white/20 transition-all duration-300`}>
+                    ? 'ring-4 ring-yellow-400 shadow-2xl shadow-yellow-400/30' 
+                    : 'shadow-xl'
+                } px-5 py-3 rounded-2xl border-2 border-gray-200 transition-all duration-500`}>
+                  {gameState.players.find(p => p.position === 'top')?.isCurrentTurn && (
+                    <div className="absolute -top-1 left-1/2 transform -translate-x-1/2 bg-yellow-400 text-black text-xs font-bold px-3 py-1 rounded-full">
+                      GILIRAN
+                    </div>
+                  )}
                   <div className="flex items-center gap-3">
                     <div className="relative">
-                      <div className="w-12 h-12 rounded-full bg-white p-0.5">
-                        <img
-                          src="/images/karakterr1.png"
-                          alt="Bot Pintar"
-                          className="w-full h-full rounded-full object-cover"
-                        />
+                      <div className="w-14 h-14 rounded-full bg-gradient-to-br from-blue-400 to-blue-600 p-0.5 shadow-lg">
+                        <div className="w-full h-full rounded-full bg-white flex items-center justify-center">
+                          <span className="text-2xl">🤖</span>
+                        </div>
                       </div>
-                      <div className="absolute -bottom-1 -right-1 bg-red-500 text-white text-sm font-bold rounded-full w-6 h-6 flex items-center justify-center border-2 border-white">
+                      <div className="absolute -bottom-1 -right-1 bg-red-500 text-white text-sm font-bold rounded-full w-7 h-7 flex items-center justify-center border-2 border-white shadow-lg">
                         {gameState.players.find(p => p.position === 'top')?.cardCount}
                       </div>
                     </div>
-                    <div className="text-black font-bold text-sm">Bot Pintar</div>
+                    <div className="text-gray-800 font-bold text-sm">Bot Pintar</div>
                   </div>
                 </div>
                 
-                {/* Bot's cards (face down) */}
-                <div className="flex gap-1 mt-3">
+                {/* Bot's cards (face down) - More organized */}
+                <div className="flex gap-0.5 mt-4">
                   {Array.from({ length: gameState.players.find(p => p.position === 'top')?.cardCount || 0 }, (_, i) => (
-                    <div key={i} className="w-6 h-10 bg-gradient-to-br from-orange-600 to-red-700 rounded border border-black shadow-lg"></div>
+                    <div key={i} className="w-5 h-8 bg-gradient-to-br from-red-600 to-red-800 rounded border border-red-900 shadow-md transform -rotate-2 hover:rotate-0 transition-transform"></div>
                   ))}
                 </div>
               </div>
@@ -708,35 +744,38 @@ const DominoGameReference: React.FC<DominoGameReferenceProps> = ({ playerData, o
           </div>
 
           {/* Left Player - Master AI */}
-          <div className="absolute left-8 top-1/2 transform -translate-y-1/2 z-20 -rotate-90">
+          <div className="absolute left-6 top-1/2 transform -translate-y-1/2 z-20">
             {gameState.players.find(p => p.position === 'left') && (
               <div className="flex flex-col items-center">
-                <div className={`bg-gradient-to-r ${
+                <div className={`relative bg-white/95 backdrop-blur-sm ${
                   gameState.players.find(p => p.position === 'left')?.isCurrentTurn 
-                    ? 'from-yellow-400 to-amber-500 ring-4 ring-yellow-300/60 scale-110' 
-                    : 'from-white to-gray-100'
-                } px-6 py-3 rounded-full shadow-xl border-2 border-black transition-all duration-300`}>
-                  <div className="flex items-center gap-3 rotate-90">
+                    ? 'ring-4 ring-yellow-400 shadow-2xl shadow-yellow-400/30' 
+                    : 'shadow-xl'
+                } px-4 py-3 rounded-2xl border-2 border-gray-200 transition-all duration-500 -rotate-90`}>
+                  {gameState.players.find(p => p.position === 'left')?.isCurrentTurn && (
+                    <div className="absolute -top-1 left-1/2 transform -translate-x-1/2 bg-yellow-400 text-black text-xs font-bold px-2 py-1 rounded-full">
+                      TURN
+                    </div>
+                  )}
+                  <div className="flex items-center gap-2">
                     <div className="relative">
-                      <div className="w-12 h-12 rounded-full bg-white p-0.5">
-                        <img
-                          src="/images/karakterr3.png"
-                          alt="Master AI"
-                          className="w-full h-full rounded-full object-cover"
-                        />
+                      <div className="w-12 h-12 rounded-full bg-gradient-to-br from-purple-400 to-purple-600 p-0.5 shadow-lg">
+                        <div className="w-full h-full rounded-full bg-white flex items-center justify-center">
+                          <span className="text-xl">🎯</span>
+                        </div>
                       </div>
-                      <div className="absolute -bottom-1 -right-1 bg-red-500 text-white text-sm font-bold rounded-full w-6 h-6 flex items-center justify-center border-2 border-white">
+                      <div className="absolute -bottom-1 -right-1 bg-red-500 text-white text-xs font-bold rounded-full w-6 h-6 flex items-center justify-center border-2 border-white shadow-lg">
                         {gameState.players.find(p => p.position === 'left')?.cardCount}
                       </div>
                     </div>
-                    <div className="text-black font-bold text-sm">Master AI</div>
+                    <div className="text-gray-800 font-bold text-xs">Master</div>
                   </div>
                 </div>
                 
-                {/* Bot's cards (face down) */}
-                <div className="flex gap-1 mt-3 rotate-90">
-                  {Array.from({ length: gameState.players.find(p => p.position === 'left')?.cardCount || 0 }, (_, i) => (
-                    <div key={i} className="w-6 h-10 bg-gradient-to-br from-orange-600 to-red-700 rounded border border-black shadow-lg"></div>
+                {/* Bot's cards (vertical stack) */}
+                <div className="flex flex-col gap-0.5 mt-4">
+                  {Array.from({ length: Math.min(gameState.players.find(p => p.position === 'left')?.cardCount || 0, 7) }, (_, i) => (
+                    <div key={i} className="w-8 h-5 bg-gradient-to-br from-red-600 to-red-800 rounded border border-red-900 shadow-md transform rotate-90"></div>
                   ))}
                 </div>
               </div>
@@ -744,183 +783,246 @@ const DominoGameReference: React.FC<DominoGameReferenceProps> = ({ playerData, o
           </div>
 
           {/* Right Player - Pro Bot */}
-          <div className="absolute right-8 top-1/2 transform -translate-y-1/2 z-20 rotate-90">
+          <div className="absolute right-6 top-1/2 transform -translate-y-1/2 z-20">
             {gameState.players.find(p => p.position === 'right') && (
               <div className="flex flex-col items-center">
-                <div className={`bg-gradient-to-r ${
+                <div className={`relative bg-white/95 backdrop-blur-sm ${
                   gameState.players.find(p => p.position === 'right')?.isCurrentTurn 
-                    ? 'from-yellow-400 to-amber-500 ring-4 ring-yellow-300/60 scale-110' 
-                    : 'from-white to-gray-100'
-                } px-6 py-3 rounded-full shadow-xl border-2 border-black transition-all duration-300`}>
-                  <div className="flex items-center gap-3 -rotate-90">
+                    ? 'ring-4 ring-yellow-400 shadow-2xl shadow-yellow-400/30' 
+                    : 'shadow-xl'
+                } px-4 py-3 rounded-2xl border-2 border-gray-200 transition-all duration-500 rotate-90`}>
+                  {gameState.players.find(p => p.position === 'right')?.isCurrentTurn && (
+                    <div className="absolute -top-1 left-1/2 transform -translate-x-1/2 bg-yellow-400 text-black text-xs font-bold px-2 py-1 rounded-full">
+                      TURN
+                    </div>
+                  )}
+                  <div className="flex items-center gap-2">
                     <div className="relative">
-                      <div className="w-12 h-12 rounded-full bg-white p-0.5">
-                        <img
-                          src="/images/karakterr5.png"
-                          alt="Pro Bot"
-                          className="w-full h-full rounded-full object-cover"
-                        />
+                      <div className="w-12 h-12 rounded-full bg-gradient-to-br from-orange-400 to-orange-600 p-0.5 shadow-lg">
+                        <div className="w-full h-full rounded-full bg-white flex items-center justify-center">
+                          <span className="text-xl">⚡</span>
+                        </div>
                       </div>
-                      <div className="absolute -bottom-1 -right-1 bg-red-500 text-white text-sm font-bold rounded-full w-6 h-6 flex items-center justify-center border-2 border-white">
+                      <div className="absolute -bottom-1 -right-1 bg-red-500 text-white text-xs font-bold rounded-full w-6 h-6 flex items-center justify-center border-2 border-white shadow-lg">
                         {gameState.players.find(p => p.position === 'right')?.cardCount}
                       </div>
                     </div>
-                    <div className="text-black font-bold text-sm">Pro Bot</div>
+                    <div className="text-gray-800 font-bold text-xs">Pro Bot</div>
                   </div>
                 </div>
                 
-                {/* Bot's cards (face down) */}
-                <div className="flex gap-1 mt-3 -rotate-90">
-                  {Array.from({ length: gameState.players.find(p => p.position === 'right')?.cardCount || 0 }, (_, i) => (
-                    <div key={i} className="w-6 h-10 bg-gradient-to-br from-orange-600 to-red-700 rounded border border-black shadow-lg"></div>
+                {/* Bot's cards (vertical stack) */}
+                <div className="flex flex-col gap-0.5 mt-4">
+                  {Array.from({ length: Math.min(gameState.players.find(p => p.position === 'right')?.cardCount || 0, 7) }, (_, i) => (
+                    <div key={i} className="w-8 h-5 bg-gradient-to-br from-red-600 to-red-800 rounded border border-red-900 shadow-md transform -rotate-90"></div>
                   ))}
                 </div>
               </div>
             )}
           </div>
 
-          {/* Center - Board (horizontal layout like reference) */}
-          <div className="absolute inset-0 flex items-center justify-center z-10 px-24 py-24">
-            <div className="flex gap-1 max-w-full overflow-x-auto">
-              {gameState.board.map((tile, index) => (
-                <div 
-                  key={tile.id} 
-                  className="w-16 h-32 bg-gradient-to-br from-white via-gray-50 to-gray-100 rounded-lg border-2 border-black shadow-xl flex flex-col items-center justify-center relative flex-shrink-0"
-                >
-                  {/* Top half dots */}
-                  <div className="flex-1 flex items-center justify-center">
-                    <div className="grid grid-cols-3 gap-1">
-                      {Array.from({ length: tile.top }, (_, i) => (
-                        <div key={i} className="w-2.5 h-2.5 bg-black rounded-full"></div>
-                      ))}
-                    </div>
-                  </div>
-                  
-                  {/* Center divider */}
-                  <div className="w-full h-0.5 bg-black"></div>
-                  
-                  {/* Bottom half dots */}
-                  <div className="flex-1 flex items-center justify-center">
-                    <div className="grid grid-cols-3 gap-1">
-                      {Array.from({ length: tile.bottom }, (_, i) => (
-                        <div key={i} className="w-2.5 h-2.5 bg-black rounded-full"></div>
-                      ))}
-                    </div>
+          {/* Professional Center Board */}
+          <div className="absolute inset-0 flex items-center justify-center z-10 px-20 py-20">
+            <div className="flex gap-1 max-w-full overflow-x-auto p-4 bg-green-800/20 backdrop-blur-sm rounded-3xl border border-green-600/30">
+              {gameState.board.length === 0 ? (
+                <div className="flex items-center justify-center p-8">
+                  <div className="text-white/60 text-lg font-bold bg-black/20 px-6 py-3 rounded-2xl border-2 border-dashed border-white/30">
+                    Mulai dengan kartu pertama
                   </div>
                 </div>
-              ))}
-            </div>
-          </div>
-
-          {/* Bottom Player (Human) - ANDA */}
-          <div className="absolute bottom-8 left-1/2 transform -translate-x-1/2 z-30 w-full max-w-4xl">
-            <div className="flex flex-col items-center">
-              {/* Turn indicator for human */}
-              {isMyTurn && (
-                <div className="mb-4">
-                  <div className="bg-gradient-to-r from-yellow-300 via-yellow-400 to-yellow-300 text-black font-bold px-8 py-3 rounded-2xl shadow-2xl animate-pulse ring-4 ring-yellow-200/60">
-                    ✨ GILIRAN ANDA! ✨
-                  </div>
-                </div>
-              )}
-
-              {/* Human player info */}
-              <div className={`bg-gradient-to-r ${
-                isMyTurn 
-                  ? 'from-yellow-400 to-amber-500 ring-4 ring-yellow-300/60 scale-110' 
-                  : 'from-white to-gray-100'
-              } px-8 py-4 rounded-full shadow-xl border-2 border-black transition-all duration-300 mb-4`}>
-                <div className="flex items-center gap-4">
-                  <div className="relative">
-                    <div className="w-16 h-16 rounded-full bg-white p-0.5">
-                      <img
-                        src="/images/karakterr.png"
-                        alt="ANDA"
-                        className="w-full h-full rounded-full object-cover"
-                      />
-                    </div>
-                    <div className="absolute -bottom-1 -right-1 bg-red-500 text-white text-lg font-bold rounded-full w-8 h-8 flex items-center justify-center border-2 border-white">
-                      {humanPlayer?.cardCount || 0}
-                    </div>
-                  </div>
-                  <div className="text-black font-black text-xl">ANDA</div>
-                </div>
-              </div>
-
-              {/* Human player cards */}
-              <div className="flex gap-1 mb-4 max-w-full overflow-x-auto p-2">
-                {humanPlayer?.cards.map((tile, index) => (
-                  <div
-                    key={tile.id}
-                    className={`
-                      w-14 h-28 bg-gradient-to-br from-white via-gray-50 to-gray-100 rounded-lg border-2 border-black shadow-xl cursor-pointer transition-all duration-300 flex-shrink-0 flex flex-col items-center justify-center relative
-                      ${selectedTile === tile.id ? 'scale-110 -translate-y-4 ring-4 ring-blue-400' : 'hover:scale-105 hover:-translate-y-2'}
-                      ${!isMyTurn ? 'cursor-not-allowed opacity-60' : ''}
-                    `}
-                    onClick={() => isMyTurn && setSelectedTile(selectedTile === tile.id ? null : tile.id)}
+              ) : (
+                gameState.board.map((tile, index) => (
+                  <div 
+                    key={tile.id} 
+                    className="w-14 h-28 bg-gradient-to-br from-white via-gray-50 to-gray-100 rounded-xl border-2 border-gray-800 shadow-2xl flex flex-col items-center justify-center relative flex-shrink-0 hover:scale-105 transition-transform duration-200"
+                    style={{
+                      transform: index % 2 === 0 ? 'rotate(-1deg)' : 'rotate(1deg)'
+                    }}
                   >
-                    {selectedTile === tile.id && (
-                      <div className="absolute inset-0 bg-blue-400/30 rounded-lg animate-pulse"></div>
-                    )}
+                    {/* Gloss effect */}
+                    <div className="absolute inset-0 bg-gradient-to-br from-white/20 via-transparent to-transparent rounded-xl pointer-events-none"></div>
                     
                     {/* Top half dots */}
-                    <div className="flex-1 flex items-center justify-center z-10">
-                      <div className="grid grid-cols-3 gap-0.5">
+                    <div className="flex-1 flex items-center justify-center">
+                      <div className="grid grid-cols-3 gap-1 p-1">
                         {Array.from({ length: tile.top }, (_, i) => (
-                          <div key={i} className="w-2 h-2 bg-black rounded-full"></div>
+                          <div key={i} className="w-2 h-2 bg-black rounded-full shadow-sm"></div>
                         ))}
                       </div>
                     </div>
                     
                     {/* Center divider */}
-                    <div className="w-full h-0.5 bg-black z-10"></div>
+                    <div className="w-full h-1 bg-gradient-to-r from-gray-700 via-black to-gray-700"></div>
                     
                     {/* Bottom half dots */}
-                    <div className="flex-1 flex items-center justify-center z-10">
-                      <div className="grid grid-cols-3 gap-0.5">
+                    <div className="flex-1 flex items-center justify-center">
+                      <div className="grid grid-cols-3 gap-1 p-1">
                         {Array.from({ length: tile.bottom }, (_, i) => (
-                          <div key={i} className="w-2 h-2 bg-black rounded-full"></div>
+                          <div key={i} className="w-2 h-2 bg-black rounded-full shadow-sm"></div>
                         ))}
                       </div>
                     </div>
+                    
+                    {/* Tile number indicator for debugging */}
+                    <div className="absolute -top-2 -left-2 w-4 h-4 bg-blue-500 text-white text-xs rounded-full flex items-center justify-center font-bold opacity-70">
+                      {index + 1}
+                    </div>
+                  </div>
+                ))
+              )}
+            </div>
+          </div>
+
+          {/* Professional Bottom Player (Human) - ANDA */}
+          <div className="absolute bottom-4 left-1/2 transform -translate-x-1/2 z-30 w-full max-w-6xl">
+            <div className="flex flex-col items-center">
+              {/* Turn indicator for human */}
+              {isMyTurn && (
+                <div className="mb-3">
+                  <div className="bg-gradient-to-r from-yellow-400 via-yellow-500 to-yellow-400 text-black font-black px-6 py-2 rounded-full shadow-xl animate-pulse border-2 border-yellow-300">
+                    <span className="text-lg">⏰ GILIRAN ANDA! ({gameState.turnTimeLeft}s)</span>
+                  </div>
+                </div>
+              )}
+
+              {/* Clean Human player info */}
+              <div className={`relative bg-white/95 backdrop-blur-sm ${
+                isMyTurn 
+                  ? 'ring-4 ring-yellow-400 shadow-2xl shadow-yellow-400/30' 
+                  : 'shadow-xl'
+              } px-6 py-3 rounded-2xl border-2 border-gray-200 transition-all duration-500 mb-3`}>
+                {isMyTurn && (
+                  <div className="absolute -top-2 left-1/2 transform -translate-x-1/2 bg-yellow-400 text-black text-xs font-bold px-3 py-1 rounded-full">
+                    AKTIF
+                  </div>
+                )}
+                <div className="flex items-center gap-4">
+                  <div className="relative">
+                    <div className="w-16 h-16 rounded-full bg-gradient-to-br from-green-400 to-green-600 p-0.5 shadow-lg">
+                      <div className="w-full h-full rounded-full bg-white flex items-center justify-center">
+                        <span className="text-2xl">👤</span>
+                      </div>
+                    </div>
+                    <div className="absolute -bottom-1 -right-1 bg-red-500 text-white text-lg font-bold rounded-full w-8 h-8 flex items-center justify-center border-2 border-white shadow-lg">
+                      {humanPlayer?.cardCount || 0}
+                    </div>
+                  </div>
+                  <div className="text-gray-800 font-black text-xl">ANDA</div>
+                </div>
+              </div>
+
+              {/* Professional Human player cards */}
+              <div className="flex gap-1 mb-3 max-w-full overflow-x-auto p-2 bg-black/10 backdrop-blur-sm rounded-2xl">
+                {humanPlayer?.cards.map((tile, index) => (
+                  <div
+                    key={tile.id}
+                    className={`
+                      w-12 h-24 bg-gradient-to-br from-white via-gray-50 to-gray-100 rounded-xl border-2 border-gray-800 shadow-xl cursor-pointer transition-all duration-300 flex-shrink-0 flex flex-col items-center justify-center relative
+                      ${selectedTile === tile.id ? 'scale-125 -translate-y-6 ring-4 ring-blue-400 shadow-2xl shadow-blue-400/50' : 'hover:scale-110 hover:-translate-y-3'}
+                      ${!isMyTurn ? 'cursor-not-allowed opacity-50' : ''}
+                    `}
+                    onClick={() => isMyTurn && setSelectedTile(selectedTile === tile.id ? null : tile.id)}
+                    style={{
+                      transform: `rotate(${(index - humanPlayer.cards.length / 2) * 3}deg) ${selectedTile === tile.id ? 'translateY(-24px) scale(1.25)' : ''}`
+                    }}
+                  >
+                    {/* Selection glow effect */}
+                    {selectedTile === tile.id && (
+                      <div className="absolute inset-0 bg-gradient-to-br from-blue-400/40 via-blue-500/20 to-blue-600/40 rounded-xl animate-pulse"></div>
+                    )}
+                    
+                    {/* Gloss effect */}
+                    <div className="absolute inset-0 bg-gradient-to-br from-white/30 via-transparent to-transparent rounded-xl pointer-events-none"></div>
+                    
+                    {/* Top half dots */}
+                    <div className="flex-1 flex items-center justify-center z-10">
+                      <div className="grid grid-cols-3 gap-0.5 p-1">
+                        {Array.from({ length: tile.top }, (_, i) => (
+                          <div key={i} className="w-1.5 h-1.5 bg-black rounded-full shadow-sm"></div>
+                        ))}
+                      </div>
+                    </div>
+                    
+                    {/* Center divider */}
+                    <div className="w-full h-0.5 bg-gradient-to-r from-gray-700 via-black to-gray-700 z-10"></div>
+                    
+                    {/* Bottom half dots */}
+                    <div className="flex-1 flex items-center justify-center z-10">
+                      <div className="grid grid-cols-3 gap-0.5 p-1">
+                        {Array.from({ length: tile.bottom }, (_, i) => (
+                          <div key={i} className="w-1.5 h-1.5 bg-black rounded-full shadow-sm"></div>
+                        ))}
+                      </div>
+                    </div>
+                    
+                    {/* Card value indicator */}
+                    {selectedTile === tile.id && (
+                      <div className="absolute -top-3 left-1/2 transform -translate-x-1/2 bg-blue-500 text-white text-xs font-bold px-2 py-1 rounded-full">
+                        [{tile.top}|{tile.bottom}]
+                      </div>
+                    )}
                   </div>
                 ))}
               </div>
 
-              {/* Action buttons */}
+              {/* Professional Action buttons */}
               {isMyTurn && !gameState.gameEnded && (
-                <div className="flex justify-center gap-4">
+                <div className="flex justify-center gap-3">
                   {selectedTile && gameState.board.length > 0 && (
                     <>
                       <button
                         onClick={() => selectedTile && playTile(selectedTile, 'left')}
-                        className="bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-400 hover:to-blue-500 text-white font-bold px-6 py-3 rounded-xl shadow-xl transition-all duration-300 active:scale-95"
+                        className="bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-400 hover:to-blue-500 text-white font-bold px-5 py-2.5 rounded-xl shadow-lg transition-all duration-200 active:scale-95 border border-blue-300/30 hover:shadow-blue-400/30 hover:shadow-xl"
                       >
-                        KIRI ⬅️
+                        <span className="flex items-center gap-2">
+                          <span>⬅️</span>
+                          <span className="text-sm">KIRI</span>
+                        </span>
                       </button>
                       <button
                         onClick={() => selectedTile && playTile(selectedTile, 'right')}
-                        className="bg-gradient-to-r from-green-500 to-green-600 hover:from-green-400 hover:to-green-500 text-white font-bold px-6 py-3 rounded-xl shadow-xl transition-all duration-300 active:scale-95"
+                        className="bg-gradient-to-r from-green-500 to-green-600 hover:from-green-400 hover:to-green-500 text-white font-bold px-5 py-2.5 rounded-xl shadow-lg transition-all duration-200 active:scale-95 border border-green-300/30 hover:shadow-green-400/30 hover:shadow-xl"
                       >
-                        ➡️ KANAN
+                        <span className="flex items-center gap-2">
+                          <span className="text-sm">KANAN</span>
+                          <span>➡️</span>
+                        </span>
                       </button>
                     </>
                   )}
                   {selectedTile && gameState.board.length === 0 && (
                     <button
                       onClick={() => selectedTile && playTile(selectedTile, 'left')}
-                      className="bg-gradient-to-r from-purple-500 to-purple-600 hover:from-purple-400 hover:to-purple-500 text-white font-bold px-8 py-3 rounded-xl shadow-xl transition-all duration-300 active:scale-95"
+                      className="bg-gradient-to-r from-purple-500 to-purple-600 hover:from-purple-400 hover:to-purple-500 text-white font-bold px-6 py-2.5 rounded-xl shadow-lg transition-all duration-200 active:scale-95 border border-purple-300/30 hover:shadow-purple-400/30 hover:shadow-xl animate-pulse"
                     >
-                      🎯 MULAI
+                      <span className="flex items-center gap-2">
+                        <span>🎯</span>
+                        <span className="text-sm">MULAI GAME</span>
+                      </span>
                     </button>
                   )}
                   <button
                     onClick={drawTile}
                     disabled={gameState.boneyard.length === 0}
-                    className="bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 disabled:from-gray-400 disabled:to-gray-500 disabled:cursor-not-allowed text-white font-bold px-5 py-3 rounded-xl shadow-xl transition-all duration-300 active:scale-95 disabled:opacity-60"
+                    className="bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 disabled:from-gray-400 disabled:to-gray-500 disabled:cursor-not-allowed text-white font-bold px-4 py-2.5 rounded-xl shadow-lg transition-all duration-200 active:scale-95 disabled:opacity-60 border border-amber-300/30 hover:shadow-amber-400/30 hover:shadow-xl disabled:hover:shadow-none"
                   >
-                    🎲 AMBIL ({gameState.boneyard.length})
+                    <span className="flex items-center gap-2">
+                      <span>🎲</span>
+                      <span className="text-sm">AMBIL</span>
+                      <span className="bg-black/20 px-2 py-0.5 rounded-full text-xs">
+                        {gameState.boneyard.length}
+                      </span>
+                    </span>
                   </button>
+                </div>
+              )}
+
+              {/* Game status info */}
+              {gameState.lastMove && (
+                <div className="mt-2 text-center">
+                  <div className="bg-black/20 backdrop-blur-sm text-white px-4 py-2 rounded-full text-sm font-medium max-w-md mx-auto border border-white/20">
+                    {gameState.lastMove}
+                  </div>
                 </div>
               )}
             </div>
