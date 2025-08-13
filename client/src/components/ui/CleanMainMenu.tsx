@@ -99,7 +99,7 @@ export default function CleanMainMenu() {
 
   // Show game component if mode is selected
   if (currentGameMode) {
-    return <SimpleDominoGame onBack={handleBackToMenu} />;
+    return <SimpleDominoGame onBack={handleBackToMenu} mode={currentGameMode as 'casual' | 'ranked' | 'tournament' | 'training'} />;
   }
 
   return (
