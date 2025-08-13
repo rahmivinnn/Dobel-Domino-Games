@@ -7,6 +7,7 @@ interface DominoTile {
   top: number;
   bottom: number;
   id: string;
+  isRotated?: boolean;
 }
 
 interface Player {
@@ -482,22 +483,37 @@ const DominoGameReference: React.FC<DominoGameReferenceProps> = ({ playerData, o
       const newBoard = [...prevState.board];
       let tileToPlay = { ...tile };
       
-      // Adjust tile orientation
+      // Realistic domino rotation like Higgs Domino Island
       if (newBoard.length > 0) {
         if (side === 'left') {
           const leftEnd = newBoard[0].top;
           if (tileToPlay.bottom !== leftEnd && tileToPlay.top === leftEnd) {
             tileToPlay = { ...tileToPlay, top: tile.bottom, bottom: tile.top };
           }
+          
+          // Add rotation property for visual rendering
+          // Some tiles become portrait (vertical) when placed
+          const shouldRotate = Math.random() > 0.6; // 40% chance to rotate
+          tileToPlay = { ...tileToPlay, isRotated: shouldRotate };
+          
           newBoard.unshift(tileToPlay);
         } else {
           const rightEnd = newBoard[newBoard.length - 1].bottom;
           if (tileToPlay.top !== rightEnd && tileToPlay.bottom === rightEnd) {
             tileToPlay = { ...tileToPlay, top: tile.bottom, bottom: tile.top };
           }
+          
+          // Add rotation property for visual rendering
+          // Some tiles become portrait (vertical) when placed
+          const shouldRotate = Math.random() > 0.6; // 40% chance to rotate
+          tileToPlay = { ...tileToPlay, isRotated: shouldRotate };
+          
           newBoard.push(tileToPlay);
         }
       } else {
+        // First tile - can be either orientation
+        const shouldRotate = Math.random() > 0.5; // 50% chance for first tile
+        tileToPlay = { ...tileToPlay, isRotated: shouldRotate };
         newBoard.push(tileToPlay);
       }
 
@@ -935,36 +951,45 @@ const DominoGameReference: React.FC<DominoGameReferenceProps> = ({ playerData, o
                     </div>
                   </div>
                 ) : (
-                  gameState.board.map((tile, index) => (
-                    <div 
-                      key={tile.id} 
-                      className="w-16 h-32 bg-gradient-to-br from-white via-gray-50 to-gray-100 rounded-lg border-2 border-gray-800 shadow-lg flex flex-col items-center justify-center relative flex-shrink-0"
-                      style={{
-                        transform: index % 3 === 0 ? 'rotate(-0.5deg)' : index % 3 === 1 ? 'rotate(0deg)' : 'rotate(0.5deg)'
-                      }}
-                    >
-                      {/* Top half dots */}
-                      <div className="flex-1 flex items-center justify-center">
-                        <div className="grid grid-cols-3 gap-1 p-2">
-                          {Array.from({ length: tile.top }, (_, i) => (
-                            <div key={i} className="w-2.5 h-2.5 bg-black rounded-full"></div>
-                          ))}
+                  gameState.board.map((tile, index) => {
+                    // Realistic rotation like Higgs Domino Island - some portrait, some landscape
+                    const isRotated = tile.isRotated || false;
+                    
+                    return (
+                      <div 
+                        key={tile.id} 
+                        className={`bg-gradient-to-br from-white via-gray-50 to-gray-100 rounded-lg border-2 border-gray-800 shadow-lg flex items-center justify-center relative flex-shrink-0 transition-all duration-300 ${
+                          isRotated 
+                            ? 'w-16 h-32 flex-col' // Portrait orientation
+                            : 'w-32 h-16 flex-row'  // Landscape orientation
+                        }`}
+                        style={{
+                          transform: index % 3 === 0 ? 'rotate(-0.5deg)' : index % 3 === 1 ? 'rotate(0deg)' : 'rotate(0.5deg)'
+                        }}
+                      >
+                        {/* First half dots */}
+                        <div className="flex-1 flex items-center justify-center">
+                          <div className="grid grid-cols-3 gap-1 p-2">
+                            {Array.from({ length: tile.top }, (_, i) => (
+                              <div key={i} className="w-2.5 h-2.5 bg-black rounded-full"></div>
+                            ))}
+                          </div>
+                        </div>
+                        
+                        {/* Center divider */}
+                        <div className={`bg-black ${isRotated ? 'w-full h-0.5' : 'w-0.5 h-full'}`}></div>
+                        
+                        {/* Second half dots */}
+                        <div className="flex-1 flex items-center justify-center">
+                          <div className="grid grid-cols-3 gap-1 p-2">
+                            {Array.from({ length: tile.bottom }, (_, i) => (
+                              <div key={i} className="w-2.5 h-2.5 bg-black rounded-full"></div>
+                            ))}
+                          </div>
                         </div>
                       </div>
-                      
-                      {/* Center divider */}
-                      <div className="w-full h-0.5 bg-black"></div>
-                      
-                      {/* Bottom half dots */}
-                      <div className="flex-1 flex items-center justify-center">
-                        <div className="grid grid-cols-3 gap-1 p-2">
-                          {Array.from({ length: tile.bottom }, (_, i) => (
-                            <div key={i} className="w-2.5 h-2.5 bg-black rounded-full"></div>
-                          ))}
-                        </div>
-                      </div>
-                    </div>
-                  ))
+                    );
+                  })
                 )}
               </div>
               
