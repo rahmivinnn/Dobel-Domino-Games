@@ -76,16 +76,42 @@ const SimpleDominoGame: React.FC<SimpleDominoGameProps> = ({ onBack }) => {
   // Show spinning loader
   if (showSpinner) {
     return (
-      <div className="w-full h-screen bg-gradient-to-br from-orange-500 via-red-500 to-pink-600 flex flex-col items-center justify-center relative overflow-hidden">
-        {/* Background pattern */}
-        <div className="absolute inset-0 opacity-20">
-          <div 
-            className="w-full h-full"
-            style={{
-              backgroundImage: `radial-gradient(circle at 20% 50%, rgba(255, 255, 255, 0.3) 0%, transparent 50%), 
-                               radial-gradient(circle at 80% 50%, rgba(255, 255, 255, 0.2) 0%, transparent 50%)`
-            }}
-          />
+      <div className="w-full h-screen relative overflow-hidden"
+           style={{
+             background: 'linear-gradient(135deg, #1a5f3f 0%, #0d4f37 25%, #1a5f3f 50%, #0d4f37 75%, #1a5f3f 100%)',
+             backgroundSize: '400% 400%',
+             animation: 'gradientShift 8s ease infinite'
+           }}>
+        {/* Green table texture overlay */}
+        <div className="absolute inset-0 opacity-60"
+             style={{
+               backgroundImage: `
+                 repeating-linear-gradient(
+                   45deg,
+                   rgba(34, 197, 94, 0.1) 0px,
+                   rgba(34, 197, 94, 0.1) 2px,
+                   transparent 2px,
+                   transparent 20px
+                 ),
+                 repeating-linear-gradient(
+                   -45deg,
+                   rgba(22, 163, 74, 0.1) 0px,
+                   rgba(22, 163, 74, 0.1) 2px,
+                   transparent 2px,
+                   transparent 20px
+                 )
+               `
+             }}>
+        </div>
+        
+        {/* Subtle fabric texture */}
+        <div className="absolute inset-0 opacity-30"
+             style={{
+               backgroundImage: `
+                 radial-gradient(circle at 25% 25%, rgba(34, 197, 94, 0.1) 0%, transparent 50%),
+                 radial-gradient(circle at 75% 75%, rgba(22, 163, 74, 0.1) 0%, transparent 50%)
+               `
+             }}>
         </div>
 
         {/* Header with back button */}
