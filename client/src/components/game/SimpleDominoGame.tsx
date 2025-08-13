@@ -1,10 +1,11 @@
-import React, { useState, useEffect } from 'react';
-import { ArrowLeft } from 'lucide-react';
+import React, { useState, useEffect, useRef } from 'react';
+import { ArrowLeft, Crown, Gift, Star, Zap, Trophy } from 'lucide-react';
 import { toast } from 'sonner';
 import { useEconomy } from '../../lib/stores/useEconomy';
 import DominoGameReference from '../domino/DominoGameReference';
 import LoadingScreen from './LoadingScreen';
 import { calculateGameReward, getGameEntryCost, GameResult } from '../../lib/gameRewards';
+import { motion, AnimatePresence } from 'framer-motion';
 
 interface SimpleDominoGameProps {
   onBack: () => void;

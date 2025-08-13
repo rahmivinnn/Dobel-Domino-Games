@@ -1,6 +1,15 @@
 import React, { useState, useEffect, useCallback, useRef } from 'react';
 import { ArrowLeft, Volume2, VolumeX, Settings, Gift, ShoppingCart } from 'lucide-react';
 import { toast } from 'sonner';
+import { motion, AnimatePresence } from 'framer-motion';
+import { 
+  SimpleFloatingParticles, 
+  SimpleCoinAnimation, 
+  SimpleVictoryAnimation, 
+  SimpleCardBounce,
+  SimpleScreenShake,
+  SimpleComboAnimation
+} from '../animations/SimpleHiggsAnimations';
 
 // Types for the reference-based domino game
 interface DominoTile {
@@ -73,6 +82,17 @@ const DominoGameReference: React.FC<DominoGameReferenceProps> = ({ playerData, o
   const [spinResult, setSpinResult] = useState<{type: 'coins' | 'xp' | 'gems', amount: number} | null>(null);
   const [botHands, setBotHands] = useState<{ [botId: string]: DominoTile[] }>({});
   const [draggedTile, setDraggedTile] = useState<string | null>(null);
+  
+  // Animation states for Higgs Domino effects
+  const [showVictory, setShowVictory] = useState(false);
+  const [showCoinRain, setShowCoinRain] = useState(false);
+  const [showGemScatter, setShowGemScatter] = useState(false);
+  const [showCombo, setShowCombo] = useState(false);
+  const [comboMultiplier, setComboMultiplier] = useState(1);
+  const [screenShake, setScreenShake] = useState(false);
+  const [coinRainAmount, setCoinRainAmount] = useState(0);
+  const [gemScatterCount, setGemScatterCount] = useState(0);
+  const [consecutiveWins, setConsecutiveWins] = useState(0);
   const [isDragging, setIsDragging] = useState(false);
   const boardRef = useRef<HTMLDivElement>(null);
   const aiThinkingTimeoutRef = useRef<NodeJS.Timeout | null>(null);
@@ -834,7 +854,25 @@ const DominoGameReference: React.FC<DominoGameReferenceProps> = ({ playerData, o
   }, [isMyTurn, gameState, humanPlayer, playTile, draggedTile]);
 
   return (
-    <div className="w-full h-screen bg-gradient-to-br from-orange-400 via-red-500 to-pink-600 relative overflow-hidden fixed inset-0">
+    <SimpleScreenShake trigger={screenShake}>
+      <div className="w-full h-screen bg-gradient-to-br from-orange-400 via-red-500 to-pink-600 relative overflow-hidden fixed inset-0">
+        {/* Floating Particles Background */}
+        <SimpleFloatingParticles />
+        
+        {/* Victory Animation */}
+        <SimpleVictoryAnimation 
+          show={showVictory} 
+          onComplete={() => setShowVictory(false)}
+        />
+        
+        {/* Coin Rain */}
+        <SimpleCoinAnimation show={showCoinRain} amount={coinRainAmount} />
+        
+        {/* Combo Animation */}
+        <SimpleComboAnimation 
+          show={showCombo} 
+          multiplier={comboMultiplier}
+        />
       {/* Floating Control Buttons - Top Right */}
       <div className="absolute top-4 right-4 z-50 flex items-center gap-3">
         <button 
@@ -1153,17 +1191,18 @@ const DominoGameReference: React.FC<DominoGameReferenceProps> = ({ playerData, o
               {/* Clean Human player cards - No background interference */}
               <div className="flex gap-2 mb-2 max-w-full overflow-x-auto px-4">
                 {humanPlayer?.cards.map((tile, index) => (
-                  <div
-                    key={tile.id}
-                    draggable={isMyTurn}
-                    onDragStart={(e) => handleDragStart(e, tile.id)}
-                    onDragEnd={handleDragEnd}
-                    className={`
-                      w-14 h-28 bg-gradient-to-br from-white via-gray-50 to-gray-100 rounded-lg border-2 border-gray-800 shadow-lg cursor-pointer transition-all duration-200 flex-shrink-0 flex flex-col items-center justify-center relative
-                      ${draggedTile === tile.id ? 'scale-75 opacity-50' : 'hover:scale-105 hover:-translate-y-2'}
-                      ${!isMyTurn ? 'cursor-not-allowed opacity-60' : 'cursor-grab active:cursor-grabbing'}
-                    `}
-                  >
+                  <SimpleCardBounce key={tile.id} delay={index * 0.1}>
+                    <div
+                      draggable={isMyTurn}
+                      onDragStart={(e) => handleDragStart(e, tile.id)}
+                      onDragEnd={handleDragEnd}
+                      className={`
+                        w-14 h-28 bg-gradient-to-br from-white via-gray-50 to-gray-100 rounded-lg border-2 border-gray-800 shadow-lg cursor-pointer transition-all duration-200 flex-shrink-0 flex flex-col items-center justify-center relative
+                        ${draggedTile === tile.id ? 'scale-75 opacity-50' : 'hover:scale-105 hover:-translate-y-2'}
+                        ${!isMyTurn ? 'cursor-not-allowed opacity-60' : 'cursor-grab active:cursor-grabbing'}
+                        ${isMyTurn ? 'animate-pulse' : ''}
+                      `}
+                    >
                     {/* Drag indicator */}
                     {isMyTurn && (
                       <div className="absolute -top-2 -right-2 w-4 h-4 bg-blue-500 rounded-full flex items-center justify-center">
@@ -1191,7 +1230,8 @@ const DominoGameReference: React.FC<DominoGameReferenceProps> = ({ playerData, o
                         ))}
                       </div>
                     </div>
-                  </div>
+                    </div>
+                  </SimpleCardBounce>
                 ))}
               </div>
 
@@ -1469,7 +1509,8 @@ const DominoGameReference: React.FC<DominoGameReferenceProps> = ({ playerData, o
           </div>
         </div>
       )}
-    </div>
+      </div>
+    </SimpleScreenShake>
   );
 };
 
