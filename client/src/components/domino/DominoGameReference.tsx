@@ -687,22 +687,18 @@ const DominoGameReference: React.FC<DominoGameReferenceProps> = ({ playerData, o
         </div>
       </div>
 
-      {/* Professional Game Table */}
+      {/* Clean Game Table - Minimal Design */}
       <div className="absolute inset-0 pt-20">
-        <div className="w-full h-full bg-gradient-to-br from-green-700 via-green-600 to-emerald-700 relative shadow-inner">
-          {/* Table Pattern */}
-          <div className="absolute inset-0 opacity-10">
+        <div className="w-full h-full bg-gradient-to-br from-green-700 via-green-600 to-emerald-700 relative">
+          {/* Subtle felt texture */}
+          <div className="absolute inset-0 opacity-5">
             <div 
               className="w-full h-full"
               style={{
-                backgroundImage: `radial-gradient(circle at 25% 25%, rgba(255,255,255,0.1) 0%, transparent 50%), 
-                                 radial-gradient(circle at 75% 75%, rgba(255,255,255,0.1) 0%, transparent 50%)`
+                backgroundImage: `radial-gradient(circle at 30% 40%, rgba(0,0,0,0.1) 0%, transparent 70%)`
               }}
             />
           </div>
-          
-          {/* Table Border */}
-          <div className="absolute inset-4 border-4 border-yellow-600/30 rounded-3xl"></div>
           
           {/* Top Player - Bot Pintar */}
           <div className="absolute top-6 left-1/2 transform -translate-x-1/2 z-20">
@@ -733,11 +729,11 @@ const DominoGameReference: React.FC<DominoGameReferenceProps> = ({ playerData, o
                   </div>
                 </div>
                 
-                {/* Bot's cards (face down) - More organized */}
-                <div className="flex gap-0.5 mt-4">
-                  {Array.from({ length: gameState.players.find(p => p.position === 'top')?.cardCount || 0 }, (_, i) => (
-                    <div key={i} className="w-5 h-8 bg-gradient-to-br from-red-600 to-red-800 rounded border border-red-900 shadow-md transform -rotate-2 hover:rotate-0 transition-transform"></div>
-                  ))}
+                {/* Simple card count indicator */}
+                <div className="mt-3">
+                  <div className="bg-black/20 backdrop-blur-sm px-3 py-1 rounded-full text-xs text-white/80 font-medium">
+                    {gameState.players.find(p => p.position === 'top')?.cardCount} kartu
+                  </div>
                 </div>
               </div>
             )}
@@ -772,11 +768,11 @@ const DominoGameReference: React.FC<DominoGameReferenceProps> = ({ playerData, o
                   </div>
                 </div>
                 
-                {/* Bot's cards (vertical stack) */}
-                <div className="flex flex-col gap-0.5 mt-4">
-                  {Array.from({ length: Math.min(gameState.players.find(p => p.position === 'left')?.cardCount || 0, 7) }, (_, i) => (
-                    <div key={i} className="w-8 h-5 bg-gradient-to-br from-red-600 to-red-800 rounded border border-red-900 shadow-md transform rotate-90"></div>
-                  ))}
+                {/* Simple card count indicator */}
+                <div className="mt-3 transform rotate-90">
+                  <div className="bg-black/20 backdrop-blur-sm px-2 py-1 rounded-full text-xs text-white/80 font-medium">
+                    {gameState.players.find(p => p.position === 'left')?.cardCount}
+                  </div>
                 </div>
               </div>
             )}
@@ -811,61 +807,53 @@ const DominoGameReference: React.FC<DominoGameReferenceProps> = ({ playerData, o
                   </div>
                 </div>
                 
-                {/* Bot's cards (vertical stack) */}
-                <div className="flex flex-col gap-0.5 mt-4">
-                  {Array.from({ length: Math.min(gameState.players.find(p => p.position === 'right')?.cardCount || 0, 7) }, (_, i) => (
-                    <div key={i} className="w-8 h-5 bg-gradient-to-br from-red-600 to-red-800 rounded border border-red-900 shadow-md transform -rotate-90"></div>
-                  ))}
+                {/* Simple card count indicator */}
+                <div className="mt-3 transform -rotate-90">
+                  <div className="bg-black/20 backdrop-blur-sm px-2 py-1 rounded-full text-xs text-white/80 font-medium">
+                    {gameState.players.find(p => p.position === 'right')?.cardCount}
+                  </div>
                 </div>
               </div>
             )}
           </div>
 
-          {/* Professional Center Board */}
-          <div className="absolute inset-0 flex items-center justify-center z-10 px-20 py-20">
-            <div className="flex gap-1 max-w-full overflow-x-auto p-4 bg-green-800/20 backdrop-blur-sm rounded-3xl border border-green-600/30">
+          {/* Clean Center Board - Focus on Cards Only */}
+          <div className="absolute inset-0 flex items-center justify-center z-10 px-16 py-32">
+            <div className="flex gap-1 max-w-full overflow-x-auto">
               {gameState.board.length === 0 ? (
-                <div className="flex items-center justify-center p-8">
-                  <div className="text-white/60 text-lg font-bold bg-black/20 px-6 py-3 rounded-2xl border-2 border-dashed border-white/30">
-                    Mulai dengan kartu pertama
+                <div className="flex items-center justify-center p-6">
+                  <div className="text-white/70 text-base font-medium bg-black/10 px-4 py-2 rounded-xl">
+                    Pilih kartu untuk mulai
                   </div>
                 </div>
               ) : (
                 gameState.board.map((tile, index) => (
                   <div 
                     key={tile.id} 
-                    className="w-14 h-28 bg-gradient-to-br from-white via-gray-50 to-gray-100 rounded-xl border-2 border-gray-800 shadow-2xl flex flex-col items-center justify-center relative flex-shrink-0 hover:scale-105 transition-transform duration-200"
+                    className="w-16 h-32 bg-gradient-to-br from-white via-gray-50 to-gray-100 rounded-lg border-2 border-gray-800 shadow-lg flex flex-col items-center justify-center relative flex-shrink-0"
                     style={{
-                      transform: index % 2 === 0 ? 'rotate(-1deg)' : 'rotate(1deg)'
+                      transform: index % 3 === 0 ? 'rotate(-0.5deg)' : index % 3 === 1 ? 'rotate(0deg)' : 'rotate(0.5deg)'
                     }}
                   >
-                    {/* Gloss effect */}
-                    <div className="absolute inset-0 bg-gradient-to-br from-white/20 via-transparent to-transparent rounded-xl pointer-events-none"></div>
-                    
                     {/* Top half dots */}
                     <div className="flex-1 flex items-center justify-center">
-                      <div className="grid grid-cols-3 gap-1 p-1">
+                      <div className="grid grid-cols-3 gap-1 p-2">
                         {Array.from({ length: tile.top }, (_, i) => (
-                          <div key={i} className="w-2 h-2 bg-black rounded-full shadow-sm"></div>
+                          <div key={i} className="w-2.5 h-2.5 bg-black rounded-full"></div>
                         ))}
                       </div>
                     </div>
                     
                     {/* Center divider */}
-                    <div className="w-full h-1 bg-gradient-to-r from-gray-700 via-black to-gray-700"></div>
+                    <div className="w-full h-0.5 bg-black"></div>
                     
                     {/* Bottom half dots */}
                     <div className="flex-1 flex items-center justify-center">
-                      <div className="grid grid-cols-3 gap-1 p-1">
+                      <div className="grid grid-cols-3 gap-1 p-2">
                         {Array.from({ length: tile.bottom }, (_, i) => (
-                          <div key={i} className="w-2 h-2 bg-black rounded-full shadow-sm"></div>
+                          <div key={i} className="w-2.5 h-2.5 bg-black rounded-full"></div>
                         ))}
                       </div>
-                    </div>
-                    
-                    {/* Tile number indicator for debugging */}
-                    <div className="absolute -top-2 -left-2 w-4 h-4 bg-blue-500 text-white text-xs rounded-full flex items-center justify-center font-bold opacity-70">
-                      {index + 1}
                     </div>
                   </div>
                 ))
@@ -911,59 +899,46 @@ const DominoGameReference: React.FC<DominoGameReferenceProps> = ({ playerData, o
             </div>
           </div>
 
-          {/* Player Cards - Bottom Center (Moved Down) */}
-          <div className="absolute bottom-2 left-1/2 transform -translate-x-1/2 z-30 w-full max-w-5xl">
+          {/* Clean Player Cards - Bottom Center */}
+          <div className="absolute bottom-2 left-1/2 transform -translate-x-1/2 z-30 w-full max-w-6xl">
             <div className="flex flex-col items-center">
-              {/* Professional Human player cards */}
-              <div className="flex gap-1 mb-2 max-w-full overflow-x-auto p-3 bg-black/15 backdrop-blur-sm rounded-2xl border border-white/20">
+              {/* Clean Human player cards - No background interference */}
+              <div className="flex gap-2 mb-2 max-w-full overflow-x-auto px-4">
                 {humanPlayer?.cards.map((tile, index) => (
                   <div
                     key={tile.id}
                     className={`
-                      w-12 h-24 bg-gradient-to-br from-white via-gray-50 to-gray-100 rounded-xl border-2 border-gray-800 shadow-xl cursor-pointer transition-all duration-300 flex-shrink-0 flex flex-col items-center justify-center relative
-                      ${selectedTile === tile.id ? 'scale-125 -translate-y-6 ring-4 ring-blue-400 shadow-2xl shadow-blue-400/50' : 'hover:scale-110 hover:-translate-y-3'}
-                      ${!isMyTurn ? 'cursor-not-allowed opacity-50' : ''}
+                      w-14 h-28 bg-gradient-to-br from-white via-gray-50 to-gray-100 rounded-lg border-2 border-gray-800 shadow-lg cursor-pointer transition-all duration-200 flex-shrink-0 flex flex-col items-center justify-center relative
+                      ${selectedTile === tile.id ? 'scale-110 -translate-y-4 ring-2 ring-blue-400' : 'hover:scale-105 hover:-translate-y-2'}
+                      ${!isMyTurn ? 'cursor-not-allowed opacity-60' : ''}
                     `}
                     onClick={() => isMyTurn && setSelectedTile(selectedTile === tile.id ? null : tile.id)}
-                    style={{
-                      transform: `rotate(${(index - (humanPlayer?.cards.length || 0) / 2) * 2}deg) ${selectedTile === tile.id ? 'translateY(-24px) scale(1.25)' : ''}`
-                    }}
                   >
-                    {/* Selection glow effect */}
+                    {/* Selection indicator */}
                     {selectedTile === tile.id && (
-                      <div className="absolute inset-0 bg-gradient-to-br from-blue-400/40 via-blue-500/20 to-blue-600/40 rounded-xl animate-pulse"></div>
+                      <div className="absolute inset-0 bg-blue-400/20 rounded-lg"></div>
                     )}
-                    
-                    {/* Gloss effect */}
-                    <div className="absolute inset-0 bg-gradient-to-br from-white/30 via-transparent to-transparent rounded-xl pointer-events-none"></div>
                     
                     {/* Top half dots */}
                     <div className="flex-1 flex items-center justify-center z-10">
-                      <div className="grid grid-cols-3 gap-0.5 p-1">
+                      <div className="grid grid-cols-3 gap-1 p-2">
                         {Array.from({ length: tile.top }, (_, i) => (
-                          <div key={i} className="w-1.5 h-1.5 bg-black rounded-full shadow-sm"></div>
+                          <div key={i} className="w-2.5 h-2.5 bg-black rounded-full"></div>
                         ))}
                       </div>
                     </div>
                     
                     {/* Center divider */}
-                    <div className="w-full h-0.5 bg-gradient-to-r from-gray-700 via-black to-gray-700 z-10"></div>
+                    <div className="w-full h-0.5 bg-black z-10"></div>
                     
                     {/* Bottom half dots */}
                     <div className="flex-1 flex items-center justify-center z-10">
-                      <div className="grid grid-cols-3 gap-0.5 p-1">
+                      <div className="grid grid-cols-3 gap-1 p-2">
                         {Array.from({ length: tile.bottom }, (_, i) => (
-                          <div key={i} className="w-1.5 h-1.5 bg-black rounded-full shadow-sm"></div>
+                          <div key={i} className="w-2.5 h-2.5 bg-black rounded-full"></div>
                         ))}
                       </div>
                     </div>
-                    
-                    {/* Card value indicator */}
-                    {selectedTile === tile.id && (
-                      <div className="absolute -top-3 left-1/2 transform -translate-x-1/2 bg-blue-500 text-white text-xs font-bold px-2 py-1 rounded-full">
-                        [{tile.top}|{tile.bottom}]
-                      </div>
-                    )}
                   </div>
                 ))}
               </div>
