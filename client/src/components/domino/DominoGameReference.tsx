@@ -855,7 +855,7 @@ const DominoGameReference: React.FC<DominoGameReferenceProps> = ({ playerData, o
                       <div className="w-14 h-14 rounded-full bg-gradient-to-br from-blue-400 to-blue-600 p-0.5 shadow-lg">
                         <div className="w-full h-full rounded-full bg-white flex items-center justify-center overflow-hidden">
                           <img 
-                            src="/attached_assets/karakterr1_1755066276299.png" 
+                            src="/assets/characters/bot-pintar.png" 
                             alt="Bot Pintar"
                             className="w-full h-full object-cover rounded-full"
                           />
@@ -898,7 +898,7 @@ const DominoGameReference: React.FC<DominoGameReferenceProps> = ({ playerData, o
                       <div className="w-12 h-12 rounded-full bg-gradient-to-br from-purple-400 to-purple-600 p-0.5 shadow-lg">
                         <div className="w-full h-full rounded-full bg-white flex items-center justify-center overflow-hidden">
                           <img 
-                            src="/attached_assets/karakterr4_1755066276299.png" 
+                            src="/assets/characters/master-bot.png" 
                             alt="Master Bot"
                             className="w-full h-full object-cover rounded-full"
                           />
@@ -941,7 +941,7 @@ const DominoGameReference: React.FC<DominoGameReferenceProps> = ({ playerData, o
                       <div className="w-12 h-12 rounded-full bg-gradient-to-br from-orange-400 to-orange-600 p-0.5 shadow-lg">
                         <div className="w-full h-full rounded-full bg-white flex items-center justify-center overflow-hidden">
                           <img 
-                            src="/attached_assets/karakterr5_1755066276300.png" 
+                            src="/assets/characters/pro-bot.png" 
                             alt="Pro Bot"
                             className="w-full h-full object-cover rounded-full"
                           />
@@ -1080,7 +1080,7 @@ const DominoGameReference: React.FC<DominoGameReferenceProps> = ({ playerData, o
                   <div className="w-14 h-14 rounded-full bg-gradient-to-br from-green-400 to-green-600 p-0.5 shadow-lg">
                     <div className="w-full h-full rounded-full bg-white flex items-center justify-center overflow-hidden">
                       <img 
-                        src="/attached_assets/karakterr_1755066276268.png" 
+                        src="/assets/characters/player.png" 
                         alt="Anda"
                         className="w-full h-full object-cover rounded-full"
                       />
