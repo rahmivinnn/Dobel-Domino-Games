@@ -24,7 +24,7 @@ export default function CleanMainMenu() {
 
   const handleGameMode = (mode: 'casual' | 'ranked' | 'tournament' | 'training') => {
     console.log(`Starting ${mode} mode...`);
-    setShowModePopup(mode);
+    setCurrentGameMode(mode);
   };
 
   const handleStartGame = (mode: 'casual' | 'ranked' | 'tournament' | 'training') => {
@@ -233,75 +233,7 @@ export default function CleanMainMenu() {
         />
       </div>
 
-      {/* Spin-Style Mode Selection Popup */}
-      {showModePopup && (
-        <div className="fixed inset-0 bg-black/70 backdrop-blur-sm flex items-center justify-center z-50 p-4 animate-in fade-in duration-300">
-          {/* Extra Compact Popup Container - Spin Style */}
-          <div className="bg-gradient-to-b from-amber-900 via-orange-900 to-red-900 rounded-lg p-3 border-2 border-yellow-400 shadow-2xl relative overflow-hidden max-w-xs w-80 animate-in zoom-in-95 duration-300">
-            
-            {/* Indonesian Batik Pattern Background */}
-            <div 
-              className="absolute inset-0 opacity-20"
-              style={{
-                backgroundImage: `url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23D97706' fill-opacity='0.3'%3E%3Cpath d='M40 40c13.807 0 25-11.193 25-25S53.807 0 40 0 15 11.193 15 25s11.193 25 25 25zm0 40c13.807 0 25-11.193 25-25S53.807 40 40 40s-25 11.193-25 25 11.193 25 25 25z'/%3E%3C/g%3E%3C/svg%3E")`
-              }}
-            ></div>
 
-            <div className="relative z-10">
-              {/* Extra Compact Header */}
-              <div className="text-center mb-3">
-                <div className="inline-flex items-center justify-center w-10 h-10 bg-yellow-400/20 rounded-full mb-2 border-2 border-yellow-400/30">
-                  {showModePopup === 'casual' && <Zap className="w-5 h-5 text-yellow-200" />}
-                  {showModePopup === 'ranked' && <Trophy className="w-5 h-5 text-yellow-200" />}
-                  {showModePopup === 'tournament' && <Star className="w-5 h-5 text-yellow-200" />}
-                  {showModePopup === 'training' && <Play className="w-5 h-5 text-yellow-200" />}
-                </div>
-                <h2 className="text-lg font-black text-yellow-200 mb-1 drop-shadow-lg">
-                  {getModeInfo(showModePopup).title.toUpperCase()}
-                </h2>
-                <p className="text-yellow-100/90 text-xs font-bold">
-                  {getModeInfo(showModePopup).description}
-                </p>
-              </div>
-
-              {/* Extra Compact Info */}
-              <div className="bg-black/30 backdrop-blur-sm rounded-lg p-2 mb-3 border border-yellow-400/30">
-                {getModeInfo(showModePopup).details.slice(0, 2).map((detail, index) => (
-                  <div key={index} className="text-yellow-100 text-xs mb-0.5 flex items-center">
-                    <div className="w-1 h-1 bg-yellow-400 rounded-full mr-2"></div>
-                    {detail.replace('•', '').trim()}
-                  </div>
-                ))}
-              </div>
-
-              {/* Character Display - Extra Small */}
-              <div className="flex justify-center mb-3">
-                <img 
-                  src={getModeInfo(showModePopup).character}
-                  alt="Character"
-                  className="w-12 h-15 object-contain drop-shadow-lg"
-                />
-              </div>
-
-              {/* Action Buttons - Extra Compact */}
-              <div className="flex gap-2 justify-center">
-                <button
-                  onClick={() => setShowModePopup(null)}
-                  className="px-3 py-1.5 bg-gray-700 hover:bg-gray-600 text-white font-bold rounded-lg transition-all duration-200 shadow-lg border border-gray-500 text-xs"
-                >
-                  ❌ BATAL
-                </button>
-                <button
-                  onClick={() => handleStartGame(showModePopup as 'casual' | 'ranked' | 'tournament' | 'training')}
-                  className="px-3 py-1.5 bg-yellow-500 hover:bg-yellow-400 text-black font-black rounded-lg transition-all duration-200 shadow-lg border border-yellow-300 text-xs animate-pulse"
-                >
-                  🚀 MAIN
-                </button>
-              </div>
-            </div>
-          </div>
-        </div>
-      )}
 
       {/* Game Mode Selector */}
       {showModeSelector && (
