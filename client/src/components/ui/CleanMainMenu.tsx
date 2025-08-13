@@ -129,34 +129,34 @@ export default function CleanMainMenu() {
       <div className="absolute top-4 left-4 z-40 flex items-center gap-2">
         <button
           onClick={() => setShowDailyRewards(true)}
-          className="bg-gradient-to-br from-green-400/20 to-emerald-500/20 backdrop-blur-xl rounded-2xl px-4 py-2 border border-green-400/30 shadow-xl hover:scale-105 transition-transform"
+          className="bg-gradient-to-br from-amber-700/80 to-yellow-800/80 backdrop-blur-xl rounded-2xl px-4 py-2 border border-amber-500/50 shadow-xl hover:scale-105 transition-transform"
           title="Daily Rewards"
         >
           <div className="flex items-center gap-2 text-white">
-            <Gift className="w-5 h-5 text-green-400" />
-            <span className="font-semibold text-sm">DAILY</span>
+            <Gift className="w-5 h-5 text-white" />
+            <span className="font-semibold text-sm text-white">DAILY</span>
           </div>
         </button>
         
         <button
           onClick={() => setShowGameStore(true)}
-          className="bg-gradient-to-br from-blue-400/20 to-purple-500/20 backdrop-blur-xl rounded-2xl px-4 py-2 border border-blue-400/30 shadow-xl hover:scale-105 transition-transform"
+          className="bg-gradient-to-br from-amber-700/80 to-yellow-800/80 backdrop-blur-xl rounded-2xl px-4 py-2 border border-amber-500/50 shadow-xl hover:scale-105 transition-transform"
           title="Game Store"
         >
           <div className="flex items-center gap-2 text-white">
-            <ShoppingBag className="w-5 h-5 text-blue-400" />
-            <span className="font-semibold text-sm">STORE</span>
+            <ShoppingBag className="w-5 h-5 text-white" />
+            <span className="font-semibold text-sm text-white">STORE</span>
           </div>
         </button>
         
         <button
           onClick={() => setShowLeaderboard(true)}
-          className="bg-gradient-to-br from-red-400/20 to-pink-500/20 backdrop-blur-xl rounded-2xl px-4 py-2 border border-red-400/30 shadow-xl hover:scale-105 transition-transform"
+          className="bg-gradient-to-br from-amber-700/80 to-yellow-800/80 backdrop-blur-xl rounded-2xl px-4 py-2 border border-amber-500/50 shadow-xl hover:scale-105 transition-transform"
           title="Leaderboard & Rankings"
         >
           <div className="flex items-center gap-2 text-white">
-            <Trophy className="w-5 h-5 text-red-400" />
-            <span className="font-semibold text-sm">RANKING</span>
+            <Trophy className="w-5 h-5 text-white" />
+            <span className="font-semibold text-sm text-white">RANKING</span>
           </div>
         </button>
       </div>

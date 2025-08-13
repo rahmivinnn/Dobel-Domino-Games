@@ -369,13 +369,13 @@ const GameStore: React.FC<GameStoreProps> = ({ isOpen, onClose }) => {
               {/* E-Member Card */}
               <div>
                 <h3 className="text-white text-xl font-bold mb-4 flex items-center gap-2">
-                  <Crown className="w-6 h-6 text-purple-400" />
+                  <Crown className="w-6 h-6 text-amber-400" />
                   Premium Membership
                 </h3>
-                <div className="bg-gradient-to-r from-purple-600/30 to-pink-600/30 rounded-xl p-6 border border-purple-500/50">
+                <div className="bg-gradient-to-r from-amber-600/30 to-yellow-600/30 rounded-xl p-6 border border-amber-500/50">
                   <div className="flex items-start gap-4">
-                    <div className="p-4 bg-purple-600/50 rounded-xl">
-                      <Crown className="w-12 h-12 text-purple-400" />
+                    <div className="p-4 bg-amber-600/50 rounded-xl">
+                      <Crown className="w-12 h-12 text-amber-400" />
                     </div>
                     <div className="flex-1">
                       <h4 className="text-white text-xl font-bold mb-2">E-Member Card</h4>
@@ -389,7 +389,7 @@ const GameStore: React.FC<GameStoreProps> = ({ isOpen, onClose }) => {
                       </ul>
                       <div className="flex items-center justify-between">
                         <div className="flex items-center gap-2">
-                          <Gem className="w-6 h-6 text-purple-400" />
+                          <Gem className="w-6 h-6 text-amber-400" />
                           <span className="text-white text-xl font-bold">200</span>
                         </div>
                         <button
@@ -398,7 +398,7 @@ const GameStore: React.FC<GameStoreProps> = ({ isOpen, onClose }) => {
                           className={`px-6 py-3 rounded-lg font-semibold transition-colors ${
                             hasPremiumMembership
                               ? 'bg-green-600/50 text-green-200 cursor-not-allowed'
-                              : 'bg-purple-600 hover:bg-purple-700 text-white'
+                              : 'bg-amber-600 hover:bg-amber-700 text-white'
                           }`}
                         >
                           {hasPremiumMembership ? 'Sudah Dimiliki' : 'Beli E-Member'}
@@ -414,13 +414,13 @@ const GameStore: React.FC<GameStoreProps> = ({ isOpen, onClose }) => {
           {activeTab === 'currency' && (
             <div className="space-y-6">
               <h3 className="text-white text-xl font-bold mb-4 flex items-center gap-2">
-                <Gem className="w-6 h-6 text-purple-400" />
+                <Gem className="w-6 h-6 text-amber-400" />
                 Currency Exchange
               </h3>
               
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 {/* Gems to Coins */}
-                <div className="bg-white/10 rounded-xl p-6 border border-purple-500/30">
+                <div className="bg-white/10 rounded-xl p-6 border border-amber-500/30">
                   <div className="text-center">
                     <div className="p-4 bg-yellow-600/50 rounded-xl mx-auto w-fit mb-4">
                       <Coins className="w-12 h-12 text-yellow-400" />
@@ -428,7 +428,7 @@ const GameStore: React.FC<GameStoreProps> = ({ isOpen, onClose }) => {
                     <h4 className="text-white text-xl font-bold mb-2">Permata → Koin</h4>
                     <p className="text-white/70 mb-4">1 Permata = 100 Koin</p>
                     <div className="flex items-center justify-center gap-2 text-lg mb-6">
-                      <Gem className="w-6 h-6 text-purple-400" />
+                      <Gem className="w-6 h-6 text-amber-400" />
                       <span className="text-white">1</span>
                       <span className="text-white/70">→</span>
                       <Coins className="w-6 h-6 text-yellow-400" />
@@ -445,10 +445,10 @@ const GameStore: React.FC<GameStoreProps> = ({ isOpen, onClose }) => {
                 </div>
 
                 {/* Coins to Gems */}
-                <div className="bg-white/10 rounded-xl p-6 border border-purple-500/30">
+                <div className="bg-white/10 rounded-xl p-6 border border-amber-500/30">
                   <div className="text-center">
-                    <div className="p-4 bg-purple-600/50 rounded-xl mx-auto w-fit mb-4">
-                      <Gem className="w-12 h-12 text-purple-400" />
+                    <div className="p-4 bg-amber-600/50 rounded-xl mx-auto w-fit mb-4">
+                      <Gem className="w-12 h-12 text-amber-400" />
                     </div>
                     <h4 className="text-white text-xl font-bold mb-2">Koin → Permata</h4>
                     <p className="text-white/70 mb-4">200 Koin = 1 Permata</p>
@@ -456,13 +456,13 @@ const GameStore: React.FC<GameStoreProps> = ({ isOpen, onClose }) => {
                       <Coins className="w-6 h-6 text-yellow-400" />
                       <span className="text-white">200</span>
                       <span className="text-white/70">→</span>
-                      <Gem className="w-6 h-6 text-purple-400" />
+                      <Gem className="w-6 h-6 text-amber-400" />
                       <span className="text-white">1</span>
                     </div>
                     <button
                       onClick={() => handleCurrencyConversion('toGems')}
                       disabled={coins < 200}
-                      className="w-full bg-purple-600 hover:bg-purple-700 disabled:bg-gray-600 disabled:cursor-not-allowed text-white font-semibold py-3 rounded-lg"
+                      className="w-full bg-amber-600 hover:bg-amber-700 disabled:bg-gray-600 disabled:cursor-not-allowed text-white font-semibold py-3 rounded-lg"
                     >
                       Convert 200 Koin
                     </button>
