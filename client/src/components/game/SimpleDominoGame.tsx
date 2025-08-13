@@ -22,16 +22,16 @@ const SimpleDominoGame: React.FC<SimpleDominoGameProps> = ({ onBack, mode = 'cas
   const [loadingText, setLoadingText] = useState('Menyiapkan permainan...');
   const [hasPayedEntry, setHasPayedEntry] = useState(false);
   
-  // Simple player data
-  const playerData = {
-    id: 'player_' + Date.now(),
+  // Simple player data - stable ID with useMemo
+  const playerData = React.useMemo(() => ({
+    id: 'player_stable',
     username: 'ANDA',
     level: 15,
     xp: 2450,
     rank: 'Gold III',
     coins: coins,
     gems: gems,
-  };
+  }), [coins, gems]);
 
   // Loading sequence with spin animation
   useEffect(() => {
@@ -96,25 +96,27 @@ const SimpleDominoGame: React.FC<SimpleDominoGameProps> = ({ onBack, mode = 'cas
       }
     };
     
-    // Check entry cost and pay if needed
-    const entryCost = getGameEntryCost(mode);
-    if (entryCost.coins || entryCost.gems) {
-      if (entryCost.coins && !spendCoins(entryCost.coins)) {
-        toast.error(`Koin tidak cukup! Butuh ${entryCost.coins} koin untuk ${mode}`);
-        onBack();
-        return;
+    // Check entry cost and pay if needed (only if not already paid)
+    if (!hasPayedEntry) {
+      const entryCost = getGameEntryCost(mode);
+      if (entryCost.coins || entryCost.gems) {
+        if (entryCost.coins && !spendCoins(entryCost.coins)) {
+          toast.error(`Koin tidak cukup! Butuh ${entryCost.coins} koin untuk ${mode}`);
+          onBack();
+          return;
+        }
+        if (entryCost.gems && !spendGems(entryCost.gems)) {
+          toast.error(`Permata tidak cukup! Butuh ${entryCost.gems} permata untuk ${mode}`);
+          onBack();
+          return;
+        }
+        setHasPayedEntry(true);
+        toast.success(`Berhasil join ${mode}! Entry fee dibayar.`);
       }
-      if (entryCost.gems && !spendGems(entryCost.gems)) {
-        toast.error(`Permata tidak cukup! Butuh ${entryCost.gems} permata untuk ${mode}`);
-        onBack();
-        return;
-      }
-      setHasPayedEntry(true);
-      toast.success(`Berhasil join ${mode}! Entry fee dibayar.`);
     }
 
     runLoadingSequence();
-  }, [mode, spendCoins, spendGems, onBack]);
+  }, [mode, hasPayedEntry]); // Removed spendCoins/spendGems to prevent infinite loop
 
   const startGame = () => {
     setGameInProgress(true);
