@@ -853,11 +853,15 @@ const DominoGameReference: React.FC<DominoGameReferenceProps> = ({ playerData, o
                   <div className="flex items-center gap-3">
                     <div className="relative">
                       <div className="w-14 h-14 rounded-full bg-gradient-to-br from-blue-400 to-blue-600 p-0.5 shadow-lg">
-                        <div className="w-full h-full rounded-full bg-white flex items-center justify-center overflow-hidden">
+                        <div className="w-full h-full rounded-full bg-gradient-to-br from-gray-100 to-gray-200 flex items-center justify-center overflow-hidden">
                           <img 
                             src="/assets/characters/bot-pintar.png" 
                             alt="Bot Pintar"
-                            className="w-full h-full object-cover rounded-full"
+                            className="w-12 h-12 object-contain"
+                            onError={(e) => {
+                              console.log('Bot Pintar image failed to load');
+                              e.currentTarget.style.display = 'none';
+                            }}
                           />
                         </div>
                       </div>
@@ -896,11 +900,15 @@ const DominoGameReference: React.FC<DominoGameReferenceProps> = ({ playerData, o
                   <div className="flex items-center gap-2">
                     <div className="relative">
                       <div className="w-12 h-12 rounded-full bg-gradient-to-br from-purple-400 to-purple-600 p-0.5 shadow-lg">
-                        <div className="w-full h-full rounded-full bg-white flex items-center justify-center overflow-hidden">
+                        <div className="w-full h-full rounded-full bg-gradient-to-br from-gray-100 to-gray-200 flex items-center justify-center overflow-hidden">
                           <img 
                             src="/assets/characters/master-bot.png" 
                             alt="Master Bot"
-                            className="w-full h-full object-cover rounded-full"
+                            className="w-10 h-10 object-contain"
+                            onError={(e) => {
+                              console.log('Master Bot image failed to load');
+                              e.currentTarget.style.display = 'none';
+                            }}
                           />
                         </div>
                       </div>
@@ -939,11 +947,15 @@ const DominoGameReference: React.FC<DominoGameReferenceProps> = ({ playerData, o
                   <div className="flex items-center gap-2">
                     <div className="relative">
                       <div className="w-12 h-12 rounded-full bg-gradient-to-br from-orange-400 to-orange-600 p-0.5 shadow-lg">
-                        <div className="w-full h-full rounded-full bg-white flex items-center justify-center overflow-hidden">
+                        <div className="w-full h-full rounded-full bg-gradient-to-br from-gray-100 to-gray-200 flex items-center justify-center overflow-hidden">
                           <img 
                             src="/assets/characters/pro-bot.png" 
                             alt="Pro Bot"
-                            className="w-full h-full object-cover rounded-full"
+                            className="w-10 h-10 object-contain"
+                            onError={(e) => {
+                              console.log('Pro Bot image failed to load');
+                              e.currentTarget.style.display = 'none';
+                            }}
                           />
                         </div>
                       </div>
@@ -1078,11 +1090,15 @@ const DominoGameReference: React.FC<DominoGameReferenceProps> = ({ playerData, o
               <div className="flex items-center gap-3">
                 <div className="relative">
                   <div className="w-14 h-14 rounded-full bg-gradient-to-br from-green-400 to-green-600 p-0.5 shadow-lg">
-                    <div className="w-full h-full rounded-full bg-white flex items-center justify-center overflow-hidden">
+                    <div className="w-full h-full rounded-full bg-gradient-to-br from-gray-100 to-gray-200 flex items-center justify-center overflow-hidden">
                       <img 
                         src="/assets/characters/player.png" 
                         alt="Anda"
-                        className="w-full h-full object-cover rounded-full"
+                        className="w-12 h-12 object-contain"
+                        onError={(e) => {
+                          console.log('Player image failed to load');
+                          e.currentTarget.style.display = 'none';
+                        }}
                       />
                     </div>
                   </div>
