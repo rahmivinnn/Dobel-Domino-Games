@@ -84,12 +84,24 @@ export default function SpinWheelModal({ isOpen, onClose, onComplete }: SpinWhee
 
         {/* Modal Content - Smaller Size */}
         <div 
-          className="rounded-lg p-3 pt-10 border-2 border-yellow-400 shadow-xl relative overflow-hidden landscape:p-2 landscape:pt-8"
+          className="rounded-lg p-3 pt-10 border-4 border-amber-600 shadow-xl relative overflow-hidden landscape:p-2 landscape:pt-8"
           style={{
-            background: `linear-gradient(135deg, rgba(146, 64, 14, 0.95) 0%, rgba(180, 83, 9, 0.95) 50%, rgba(124, 45, 18, 0.95) 100%), url('/attached_assets/ChatGPT_Image_Aug_11__2025__07_25_49_PM-removebg-preview_1755003893289.png')`,
-            backgroundSize: 'cover',
-            backgroundPosition: 'center',
-            backgroundBlendMode: 'overlay'
+            background: `
+              linear-gradient(135deg, #92400e, #78350f),
+              radial-gradient(circle at 30% 30%, rgba(252, 211, 77, 0.2) 0%, transparent 50%),
+              repeating-linear-gradient(45deg, 
+                rgba(120, 53, 15, 0.1) 0px, 
+                rgba(120, 53, 15, 0.1) 2px, 
+                transparent 2px, 
+                transparent 8px
+              ),
+              repeating-linear-gradient(-45deg, 
+                rgba(146, 64, 14, 0.1) 0px, 
+                rgba(146, 64, 14, 0.1) 1px, 
+                transparent 1px, 
+                transparent 6px
+              )
+            `
           }}
         >
           

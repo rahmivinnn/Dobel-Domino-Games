@@ -935,44 +935,8 @@ export default function DominoGameLive({ mode, onBack }: DominoGameLiveProps) {
 
   // Fungsi untuk mendapatkan gambar kartu domino yang sesuai berdasarkan dots
   const getDominoCardImage = (left: number, right: number) => {
-    // Mapping berdasarkan analisis visual gambar d1-d16
-    const dominoMap: Record<string, string> = {
-      // Berdasarkan analisis visual gambar:
-      '0-1': 'd1', // d1 = 1 dot atas, kosong bawah
-      '1-2': 'd2', // d2 = 5 dots total (1 atas + 4 bawah)
-      '2-4': 'd3', // d3 = 10 dots (4+6 pattern)
-      '3-3': 'd4', // d4 = 12 dots (6+6 double pattern)
-      '0-2': 'd5', // d5 = 4 dots (2 atas, 2 bawah diagonal)
-      '1-3': 'd6', // d6 = 8 dots (3+5 pattern)
-      '2-3': 'd7', // d7 = 10 dots (4+6 even pattern)
-      '4-4': 'd8', // d8 = 12 dots (6+6 symmetric)
-      '0-3': 'd9', // d9 = 4 dots minimal (1+3)
-      '1-4': 'd10', // d10 = 6 dots (2+4 uneven)
-      '2-5': 'd11', // d11 = 10 dots (4+6 pattern)
-      '3-5': 'd12', // d12 = 12 dots (6+6 pattern)
-      '0-5': 'd13', // d13 = 6 dots (single side)
-      '4-5': 'd14', // d14 = 12 dots (6+6 even)
-      '3-6': 'd15', // d15 = 12 dots (6+6 mixed)
-      '6-6': 'd16', // d16 = 16 dots (8+8 double)
-      // Tambahan untuk variasi yang mungkin
-      '0-0': 'd1', // blank-blank menggunakan d1
-      '1-1': 'd2', // double 1
-      '2-2': 'd4', // double 2
-      '5-5': 'd11', // double 5
-      '0-4': 'd9', // blank-4
-      '0-6': 'd13', // blank-6
-      '1-5': 'd10', // 1-5
-      '1-6': 'd15', // 1-6
-      '2-6': 'd14', // 2-6
-      '3-4': 'd7', // 3-4
-      '4-6': 'd16', // 4-6
-      '5-6': 'd16', // 5-6
-    };
-
-    const key1 = `${left}-${right}`;
-    const key2 = `${right}-${left}`;
-    
-    return dominoMap[key1] || dominoMap[key2] || 'd1';
+    // All dominoes now use the wooden domino style
+    return 'wooden-domino';
   };
 
   const renderTile = (tile: Tile, index?: number, clickable = false, animationClass: string = '') => {
