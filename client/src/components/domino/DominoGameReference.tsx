@@ -1189,7 +1189,7 @@ const DominoGameReference: React.FC<DominoGameReferenceProps> = ({ playerData, o
           <div className="absolute bottom-2 left-1/2 transform -translate-x-1/2 z-30 w-full max-w-6xl">
             <div className="flex flex-col items-center">
               {/* Clean Human player cards - No background interference */}
-              <div className="flex gap-2 mb-2 max-w-full overflow-x-auto px-4">
+              <div className="flex gap-2 mb-2 max-w-full overflow-x-auto px-4 py-4">
                 {humanPlayer?.cards.map((tile, index) => (
                   <SimpleCardBounce key={tile.id} delay={index * 0.1}>
                     <div
@@ -1198,7 +1198,7 @@ const DominoGameReference: React.FC<DominoGameReferenceProps> = ({ playerData, o
                       onDragEnd={handleDragEnd}
                       className={`
                         w-14 h-28 bg-gradient-to-br from-white via-gray-50 to-gray-100 rounded-lg border-2 border-gray-800 shadow-lg cursor-pointer transition-all duration-200 flex-shrink-0 flex flex-col items-center justify-center relative
-                        ${draggedTile === tile.id ? 'scale-75 opacity-50' : 'hover:scale-105 hover:-translate-y-2 hover:shadow-xl'}
+                        ${draggedTile === tile.id ? 'scale-75 opacity-50' : 'hover:scale-102 hover:shadow-lg hover:z-10'}
                         ${!isMyTurn ? 'cursor-not-allowed opacity-60' : 'cursor-grab active:cursor-grabbing'}
                       `}
                     >
