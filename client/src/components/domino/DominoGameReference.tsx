@@ -1198,7 +1198,7 @@ const DominoGameReference: React.FC<DominoGameReferenceProps> = ({ playerData, o
                       onDragEnd={handleDragEnd}
                       className={`
                         w-14 h-28 bg-gradient-to-br from-white via-gray-50 to-gray-100 rounded-lg border-2 border-gray-800 shadow-lg cursor-pointer transition-all duration-200 flex-shrink-0 flex flex-col items-center justify-center relative
-                        ${draggedTile === tile.id ? 'scale-75 opacity-50' : 'hover:scale-102 hover:shadow-lg hover:z-10'}
+                        ${draggedTile === tile.id ? 'scale-75 opacity-50' : 'hover:scale-101 hover:shadow-md hover:z-10'}
                         ${!isMyTurn ? 'cursor-not-allowed opacity-60' : 'cursor-grab active:cursor-grabbing'}
                       `}
                     >
