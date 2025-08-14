@@ -1373,7 +1373,7 @@ const DominoGameReference: React.FC<DominoGameReferenceProps> = ({ playerData, o
             <div className="flex gap-4 justify-center">
               <button
                 onClick={onBack}
-                className="bg-gradient-to-r from-gray-500 to-gray-600 hover:from-gray-400 hover:to-gray-500 text-white font-bold px-6 py-3 rounded-xl shadow-xl transition-all duration-300"
+                className="bg-gradient-to-r from-gray-500 to-gray-600 hover:from-gray-400 hover:to-gray-500 text-white font-bold px-6 py-3 rounded-2xl shadow-xl transition-all duration-300"
               >
                 Kembali
               </button>
@@ -1382,7 +1382,7 @@ const DominoGameReference: React.FC<DominoGameReferenceProps> = ({ playerData, o
                   setGameState(prev => ({ ...prev, gameStarted: false, gameEnded: false }));
                   initializeGame();
                 }}
-                className="bg-gradient-to-r from-green-500 to-green-600 hover:from-green-400 hover:to-green-500 text-white font-bold px-6 py-3 rounded-xl shadow-xl transition-all duration-300"
+                className="bg-gradient-to-r from-green-500 to-green-600 hover:from-green-400 hover:to-green-500 text-white font-bold px-6 py-3 rounded-2xl shadow-xl transition-all duration-300"
               >
                 Main Lagi
               </button>
@@ -1398,20 +1398,20 @@ const DominoGameReference: React.FC<DominoGameReferenceProps> = ({ playerData, o
             className="fixed inset-0 z-40" 
             onClick={() => setShowMenuPopup(false)}
           />
-          <div className="absolute top-16 right-4 z-50 bg-black/90 backdrop-blur-md rounded-xl border border-white/20 shadow-2xl p-4 min-w-[200px]">
+          <div className="absolute top-16 right-4 z-50 bg-black/90 backdrop-blur-md rounded-3xl border border-white/20 shadow-2xl p-4 min-w-[200px]">
             <div className="space-y-3">
               <button 
                 onClick={() => setSoundEnabled(!soundEnabled)}
-                className="w-full flex items-center gap-3 text-white hover:bg-white/10 p-3 rounded-lg transition-colors"
+                className="w-full flex items-center gap-3 text-white hover:bg-white/10 p-3 rounded-2xl transition-colors"
               >
                 {soundEnabled ? <Volume2 className="w-5 h-5" /> : <VolumeX className="w-5 h-5" />}
                 <span className="font-medium">{soundEnabled ? 'Matikan Suara' : 'Nyalakan Suara'}</span>
               </button>
-              <button className="w-full flex items-center gap-3 text-white hover:bg-white/10 p-3 rounded-lg transition-colors">
+              <button className="w-full flex items-center gap-3 text-white hover:bg-white/10 p-3 rounded-2xl transition-colors">
                 <Gift className="w-5 h-5" />
                 <span className="font-medium">Gift & Bonus</span>
               </button>
-              <button className="w-full flex items-center gap-3 text-white hover:bg-white/10 p-3 rounded-lg transition-colors">
+              <button className="w-full flex items-center gap-3 text-white hover:bg-white/10 p-3 rounded-2xl transition-colors">
                 <ShoppingCart className="w-5 h-5" />
                 <span className="font-medium">Toko</span>
               </button>
@@ -1431,7 +1431,7 @@ const DominoGameReference: React.FC<DominoGameReferenceProps> = ({ playerData, o
       {showSpinPopup && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-sm">
           <div 
-            className="rounded-2xl border-4 border-amber-600 shadow-2xl p-8 max-w-sm mx-4"
+            className="rounded-3xl border-4 border-amber-600 shadow-2xl p-8 max-w-sm mx-4"
             style={{
               background: `
                 linear-gradient(135deg, #92400e, #78350f),

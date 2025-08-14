@@ -153,7 +153,7 @@ const DailyRewardSystem: React.FC<DailyRewardSystemProps> = ({ isOpen, onClose }
         <div className="bg-gradient-to-r from-amber-700 via-yellow-700 to-orange-700 p-6 rounded-t-3xl">
           <div className="flex justify-between items-center">
             <div className="flex items-center gap-3">
-              <div className="p-3 bg-white/20 rounded-xl">
+              <div className="p-3 bg-white/20 rounded-full">
                 <Gift className="w-8 h-8 text-white" />
               </div>
               <div>
@@ -166,7 +166,7 @@ const DailyRewardSystem: React.FC<DailyRewardSystemProps> = ({ isOpen, onClose }
             </div>
             <button
               onClick={onClose}
-              className="bg-white/20 hover:bg-white/30 p-2 rounded-lg transition-colors"
+              className="bg-white/20 hover:bg-white/30 p-2 rounded-full transition-colors"
             >
               <span className="text-white text-xl">×</span>
             </button>
@@ -196,7 +196,7 @@ const DailyRewardSystem: React.FC<DailyRewardSystemProps> = ({ isOpen, onClose }
               <div
                 key={reward.day}
                 className={`
-                  relative bg-gradient-to-br p-4 rounded-xl border-2 text-center transition-all duration-300
+                  relative bg-gradient-to-br p-4 rounded-3xl border-2 text-center transition-all duration-300
                   ${reward.claimed 
                     ? 'from-green-600 to-emerald-700 border-green-400/50 shadow-green-400/20' 
                     : reward.day === getCurrentStreak() + 1 && canClaim
@@ -242,7 +242,7 @@ const DailyRewardSystem: React.FC<DailyRewardSystemProps> = ({ isOpen, onClose }
 
                 {/* Status */}
                 {reward.claimed && (
-                  <div className="absolute inset-0 flex items-center justify-center bg-black/50 rounded-xl">
+                  <div className="absolute inset-0 flex items-center justify-center bg-black/50 rounded-3xl">
                     <div className="bg-green-500 rounded-full p-1">
                       <span className="text-white text-xs">✓</span>
                     </div>
@@ -271,7 +271,7 @@ const DailyRewardSystem: React.FC<DailyRewardSystemProps> = ({ isOpen, onClose }
           </div>
 
           {/* Tips */}
-          <div className="mt-6 bg-gray-100 rounded-xl p-4">
+          <div className="mt-6 bg-gray-100 rounded-3xl p-4">
             <h4 className="text-gray-800 font-bold mb-2 text-center">💡 Tips Streak</h4>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-sm text-gray-600">
               <div className="text-center">
