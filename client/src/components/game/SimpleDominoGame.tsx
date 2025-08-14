@@ -4,7 +4,7 @@ import { toast } from 'sonner';
 import { useEconomy } from '../../lib/stores/useEconomy';
 import DominoGameReference from '../domino/DominoGameReference';
 import LoadingScreen from './LoadingScreen';
-import { calculateGameReward, getGameEntryCost, GameResult } from '../../lib/gameRewards';
+import { calculateExactRewards, GameMode, GameResult } from '../../lib/gameSystem';
 import { motion, AnimatePresence } from 'framer-motion';
 
 interface SimpleDominoGameProps {
@@ -133,17 +133,15 @@ const SimpleDominoGame: React.FC<SimpleDominoGameProps> = ({ onBack, mode = 'cas
       streak: Math.floor(Math.random() * 5) + 1 // Random streak for demo
     };
     
-    const reward = calculateGameReward(gameResult);
+    const reward = calculateExactRewards('casual', gameResult as GameResult, false);
     
-    // Apply rewards
+    // Apply rewards - XP only for casual mode
     addXP(reward.xp);
-    addCoins(reward.coins);
-    if (reward.gems > 0) {
-      addGems(reward.gems);
-    }
-    if (reward.rankPoints && mode === 'ranked') {
+    if (reward.rankPoints) {
       updateRankPoints(reward.rankPoints);
     }
+    // Log the exact reward given
+    console.log(`CASUAL GAME ${gameResult.toUpperCase()}:`, reward);
     
     // Update game statistics
     const state = useEconomy.getState();

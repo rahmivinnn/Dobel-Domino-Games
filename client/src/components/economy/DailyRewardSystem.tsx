@@ -101,8 +101,11 @@ const DailyRewardSystem: React.FC<DailyRewardSystemProps> = ({ isOpen, onClose }
     const loginReward = getDailyLoginReward(nextDay);
     
     // Add rewards using calculated amounts
-    addCoins(loginReward.coins);
-    if (loginReward.gems > 0) addGems(loginReward.gems);
+    if (loginReward.type === 'coins') {
+      addCoins(loginReward.amount);
+    } else {
+      addGems(loginReward.amount);
+    }
     
     // Update daily login
     claimDailyReward();

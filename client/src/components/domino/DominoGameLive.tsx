@@ -5,7 +5,8 @@ import UnityButton from '../ui/UnityButton';
 import EconomyDisplay from '../economy/EconomyDisplay';
 import GameStore from '../economy/GameStore';
 import DailyRewardSystem from '../economy/DailyRewardSystem';
-import { useEconomy, getRewardsForGameResult } from '../../lib/stores/useEconomy';
+import { useEconomy } from '../../lib/stores/useEconomy';
+import { calculateExactRewards, GameMode, GameResult } from '../../lib/gameSystem';
 
 // Types
 interface Tile {

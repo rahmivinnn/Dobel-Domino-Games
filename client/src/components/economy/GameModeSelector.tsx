@@ -11,7 +11,7 @@ interface GameMode {
   entryFee: { coins?: number; gems?: number };
   rewards: {
     win: { coins: number; xp: number; special?: string };
-    participate: { coins: number; xp: number };
+    participate: { coins: number; xp: number; special?: string };
   };
   requirements?: string;
   color: string;
@@ -21,26 +21,26 @@ interface GameMode {
 const GAME_MODES: GameMode[] = [
   {
     id: 'casual',
-    name: 'Casual Mode',
-    description: 'Mode santai untuk berlatih dan mengumpulkan XP. Cocok untuk pemain baru!',
+    name: 'Casual/XP Mode',
+    description: 'Mode santai untuk farming XP tanpa risiko rank! Matchmaking acak 2-4 pemain.',
     icon: <Users className="w-8 h-8" />,
     entryFee: {},
     rewards: {
-      win: { coins: 150, xp: 100 },
-      participate: { coins: 50, xp: 30 }
+      win: { coins: 0, xp: 100 },
+      participate: { coins: 0, xp: 30 }
     },
     color: 'text-green-600',
     bgGradient: 'from-green-400 to-emerald-500'
   },
   {
     id: 'ranked',
-    name: 'Ranked Mode', 
-    description: 'Mode kompetitif dengan sistem peringkat. Naik rank dan tampil di leaderboard!',
+    name: 'Ranked/Kompetitif', 
+    description: 'Mode serius dengan tier Bronze-Legend! Matchmaking berdasarkan rank, reset season 30 hari.',
     icon: <Crown className="w-8 h-8" />,
-    entryFee: { coins: 100 },
+    entryFee: {},
     rewards: {
-      win: { coins: 200, xp: 80, special: '+25 Rank Points' },
-      participate: { coins: 75, xp: 20 }
+      win: { coins: 0, xp: 80, special: '+25 Rank Points' },
+      participate: { coins: 0, xp: 20, special: '-15 Rank Points (kalah)' }
     },
     color: 'text-yellow-600',
     bgGradient: 'from-yellow-400 to-orange-500'

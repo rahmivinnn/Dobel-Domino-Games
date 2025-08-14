@@ -1,196 +1,249 @@
-// Game Rewards System - Mengikuti dokumen XP & Ranked System
+// Game Rewards System - Exact implementation as specified
+import { useEconomy } from './stores/useEconomy';
+import { usePlayerData } from './stores/usePlayerData';
 
-export interface GameReward {
+export type GameMode = 'casual' | 'ranked';
+export type GameResult = 'win' | 'loss' | 'mvp';
+
+interface GameRewardData {
   xp: number;
-  coins: number;
-  gems: number;
   rankPoints?: number;
-  bonusMessage?: string;
+  coins?: number;
+  gems?: number;
 }
 
-export interface GameResult {
-  mode: 'casual' | 'ranked' | 'tournament' | 'training';
-  outcome: 'win' | 'lose' | 'draw';
-  isMVP?: boolean;
-  isFirstWin?: boolean;
-  streak?: number;
-}
+// Exact XP and Rank Point values as specified
+export const GAME_REWARDS = {
+  casual: {
+    win: { xp: 100 },
+    loss: { xp: 30 },
+    mvp: { xp: 50 } // Bonus XP for MVP
+  },
+  ranked: {
+    win: { xp: 80, rankPoints: 25 },
+    loss: { xp: 20, rankPoints: -15 },
+    mvp: { xp: 50, rankPoints: 10 } // Bonus for MVP
+  }
+} as const;
 
-export const calculateGameReward = (result: GameResult): GameReward => {
-  const { mode, outcome, isMVP = false, isFirstWin = false, streak = 0 } = result;
+// Level reward system - every 5 levels gives chest
+export const LEVEL_REWARDS = {
+  regularLevel: {
+    coins: 100,
+    description: "Level up bonus"
+  },
+  chestLevel: { // Every 5 levels
+    coins: 500,
+    gems: 25,
+    item: "treasure_chest",
+    description: "Peti hadiah level!"
+  }
+} as const;
+
+// Season system - 30 day cycles
+export const SEASON_CONFIG = {
+  durationDays: 30,
+  leaderboardSize: 100,
+  resetRewards: {
+    top10: { coins: 10000, gems: 500, badge: "legend_champion" },
+    top50: { coins: 5000, gems: 250, badge: "season_elite" },
+    top100: { coins: 2500, gems: 100, badge: "season_warrior" }
+  },
+  tierRewards: {
+    Bronze: { coins: 500, gems: 10 },
+    Silver: { coins: 1000, gems: 25 },
+    Gold: { coins: 2000, gems: 50 },
+    Platinum: { coins: 4000, gems: 100 },
+    Diamond: { coins: 6000, gems: 150 },
+    Master: { coins: 8000, gems: 200 },
+    Legend: { coins: 10000, gems: 300 }
+  }
+} as const;
+
+// Tier point ranges - Bronze to Legend (0 to 3000+)
+export const RANK_TIERS = [
+  { name: 'Bronze', min: 0, max: 499, color: '#CD7F32' },
+  { name: 'Silver', min: 500, max: 999, color: '#C0C0C0' },
+  { name: 'Gold', min: 1000, max: 1499, color: '#FFD700' },
+  { name: 'Platinum', min: 1500, max: 1999, color: '#E5E4E2' },
+  { name: 'Diamond', min: 2000, max: 2499, color: '#B9F2FF' },
+  { name: 'Master', min: 2500, max: 2999, color: '#9932CC' },
+  { name: 'Legend', min: 3000, max: Infinity, color: '#FF6347' }
+] as const;
+
+/**
+ * Award game completion rewards based on mode and result
+ */
+export function awardGameRewards(
+  mode: GameMode, 
+  result: GameResult, 
+  isMVP: boolean = false
+): GameRewardData {
+  const baseReward = GAME_REWARDS[mode][result];
+  const mvpBonus = isMVP ? GAME_REWARDS[mode].mvp : { xp: 0, rankPoints: 0 };
   
-  let reward: GameReward = {
-    xp: 0,
-    coins: 0,
-    gems: 0,
-    rankPoints: 0
+  const totalReward: GameRewardData = {
+    xp: baseReward.xp + mvpBonus.xp
   };
 
-  switch (mode) {
-    case 'casual':
-      // XP Mode - Sistem seperti di dokumen
-      if (outcome === 'win') {
-        reward.xp = 100;
-        reward.coins = 50; // Koin untuk menang
-        if (isMVP) {
-          reward.xp += 50; // MVP bonus +50 XP
-          reward.bonusMessage = "MVP Bonus! +50 XP tambahan";
-        }
-        if (isFirstWin) {
-          reward.coins += 100; // First win bonus
-          reward.bonusMessage = "First Win Bonus! +100 koin tambahan";
-        }
-      } else if (outcome === 'lose') {
-        reward.xp = 30; // Partisipasi XP
-        reward.coins = 10; // Koin kecil untuk partisipasi
-      } else {
-        reward.xp = 50; // Draw
-        reward.coins = 25;
-      }
-      break;
-
-    case 'ranked':
-      // Ranked Mode - Kompetitif dengan sistem point
-      if (outcome === 'win') {
-        reward.xp = 80;
-        reward.coins = 75;
-        reward.rankPoints = 25; // +25 rank points
-        if (isMVP) {
-          reward.xp += 50; // MVP bonus
-          reward.rankPoints += 10; // MVP rank bonus
-          reward.bonusMessage = "MVP Ranked! +10 rank points bonus";
-        }
-      } else if (outcome === 'lose') {
-        reward.xp = 20;
-        reward.coins = 15;
-        reward.rankPoints = -15; // -15 rank points (tidak bisa minus di Bronze)
-      } else {
-        reward.xp = 40;
-        reward.coins = 30;
-        reward.rankPoints = 5; // Draw dapat sedikit point
-      }
-      break;
-
-    case 'tournament':
-      // Tournament Mode - Hadiah lebih besar
-      if (outcome === 'win') {
-        reward.xp = 150;
-        reward.coins = 200;
-        reward.gems = 5; // Permata untuk tournament
-        if (isMVP) {
-          reward.gems += 3; // MVP bonus permata
-          reward.bonusMessage = "MVP Tournament! +3 permata bonus";
-        }
-        // Tournament streak bonus
-        if (streak && streak > 1) {
-          reward.gems += Math.min(streak, 10); // Max 10 gems streak
-          reward.bonusMessage = `Win Streak ${streak}! +${Math.min(streak, 10)} permata`;
-        }
-      } else if (outcome === 'lose') {
-        reward.xp = 50;
-        reward.coins = 50; // Tournament participation
-        reward.gems = 1; // Participation gem
-      } else {
-        reward.xp = 75;
-        reward.coins = 100;
-        reward.gems = 2;
-      }
-      break;
-
-    case 'training':
-      // Training Mode - 50% XP dari casual (sesuai dokumen)
-      if (outcome === 'win') {
-        reward.xp = 50; // 50% dari casual (100 * 0.5)
-        reward.coins = 25; // 50% dari casual
-        if (isMVP) {
-          reward.xp += 25; // 50% dari MVP bonus
-          reward.bonusMessage = "Training MVP! +25 XP";
-        }
-      } else if (outcome === 'lose') {
-        reward.xp = 15; // 50% dari casual lose
-        reward.coins = 5;
-      } else {
-        reward.xp = 25;
-        reward.coins = 12;
-      }
-      break;
+  // Add rank points only for ranked mode
+  if (mode === 'ranked') {
+    const baseRankPoints = 'rankPoints' in baseReward ? baseReward.rankPoints : 0;
+    const mvpRankPoints = 'rankPoints' in mvpBonus ? mvpBonus.rankPoints : 0;
+    totalReward.rankPoints = baseRankPoints + (isMVP ? mvpRankPoints : 0);
   }
 
-  return reward;
-};
-
-// Daily Login Rewards sesuai dokumen
-export const getDailyLoginReward = (streak: number): { coins: number; gems: number; message: string } => {
-  const baseCoins = 100;
-  const streakBonus = Math.min(streak * 50, 500); // Max 500 bonus
-  const totalCoins = baseCoins + streakBonus;
+  // Apply rewards to player
+  const { addXP, updateRankPoints } = useEconomy.getState();
+  const { updateXP, updateRankPoints: updatePlayerRankPoints } = usePlayerData.getState();
   
-  // Setiap 7 hari dapat permata (sesuai dokumen)
-  const gems = streak % 7 === 0 ? 10 : 0;
+  // Update XP
+  addXP(totalReward.xp);
+  updateXP(totalReward.xp);
   
-  let message = `Login harian: +${totalCoins} koin`;
-  if (gems > 0) {
-    message += `, +${gems} permata (7 hari berturut-turut!)`;
+  // Update rank points for ranked mode only
+  if (mode === 'ranked' && totalReward.rankPoints !== undefined) {
+    updateRankPoints(totalReward.rankPoints);
+    updatePlayerRankPoints(totalReward.rankPoints);
   }
-  if (streak > 1) {
-    message += ` (Streak: ${streak} hari)`;
+
+  console.log(`${mode.toUpperCase()} ${result.toUpperCase()}:`, totalReward);
+  return totalReward;
+}
+
+/**
+ * Check and award level up rewards
+ */
+export function checkLevelRewards(newLevel: number, oldLevel: number) {
+  if (newLevel <= oldLevel) return;
+
+  const { addCoins, addGems } = useEconomy.getState();
+  const { updateCoins, updateGems } = usePlayerData.getState();
+
+  // Regular level up reward
+  addCoins(LEVEL_REWARDS.regularLevel.coins);
+  updateCoins(LEVEL_REWARDS.regularLevel.coins);
+
+  // Every 5 levels - chest reward
+  if (newLevel % 5 === 0) {
+    addCoins(LEVEL_REWARDS.chestLevel.coins);
+    addGems(LEVEL_REWARDS.chestLevel.gems);
+    updateCoins(LEVEL_REWARDS.chestLevel.coins);
+    updateGems(LEVEL_REWARDS.chestLevel.gems);
+    
+    console.log(`LEVEL ${newLevel} CHEST REWARD:`, {
+      coins: LEVEL_REWARDS.chestLevel.coins,
+      gems: LEVEL_REWARDS.chestLevel.gems,
+      item: LEVEL_REWARDS.chestLevel.item
+    });
+  }
+}
+
+/**
+ * Get current rank tier from points
+ */
+export function getRankTier(points: number) {
+  return RANK_TIERS.find(tier => 
+    points >= tier.min && points <= tier.max
+  ) || RANK_TIERS[0];
+}
+
+/**
+ * Calculate days remaining in current season
+ */
+export function getDaysUntilSeasonReset(): number {
+  const now = new Date();
+  const seasonStart = new Date(now.getFullYear(), now.getMonth(), 1);
+  const seasonEnd = new Date(seasonStart);
+  seasonEnd.setDate(seasonEnd.getDate() + SEASON_CONFIG.durationDays);
+  
+  const daysRemaining = Math.ceil((seasonEnd.getTime() - now.getTime()) / (1000 * 60 * 60 * 24));
+  return Math.max(0, daysRemaining);
+}
+
+/**
+ * Check if player qualifies for season rewards (top 100)
+ */
+export function checkSeasonRewards(leaderboardPosition: number, currentTier: string) {
+  const { addCoins, addGems } = useEconomy.getState();
+  
+  // Leaderboard rewards (top 100)
+  if (leaderboardPosition <= 10) {
+    const reward = SEASON_CONFIG.resetRewards.top10;
+    addCoins(reward.coins);
+    addGems(reward.gems);
+    return { type: 'leaderboard', position: leaderboardPosition, ...reward };
+  } else if (leaderboardPosition <= 50) {
+    const reward = SEASON_CONFIG.resetRewards.top50;
+    addCoins(reward.coins);
+    addGems(reward.gems);
+    return { type: 'leaderboard', position: leaderboardPosition, ...reward };
+  } else if (leaderboardPosition <= 100) {
+    const reward = SEASON_CONFIG.resetRewards.top100;
+    addCoins(reward.coins);
+    addGems(reward.gems);
+    return { type: 'leaderboard', position: leaderboardPosition, ...reward };
   }
   
-  return { coins: totalCoins, gems, message };
-};
-
-// Entry fees untuk tournament dan ranked
-export const getGameEntryCost = (mode: string): { coins?: number; gems?: number } => {
-  switch (mode) {
-    case 'casual':
-    case 'training':
-      return {}; // Gratis
-    case 'ranked':
-      return { coins: 100 }; // Entry fee koin
-    case 'tournament':
-      return { coins: 500 }; // Tournament entry fee
-    default:
-      return {};
+  // Tier rewards for all ranked players
+  const tierReward = SEASON_CONFIG.tierRewards[currentTier as keyof typeof SEASON_CONFIG.tierRewards];
+  if (tierReward) {
+    addCoins(tierReward.coins);
+    addGems(tierReward.gems);
+    return { type: 'tier', tier: currentTier, ...tierReward };
   }
-};
+  
+  return null;
+}
 
-// Premium tournament entry (elite)
-export const getPremiumTournamentCost = (): { gems: number } => {
-  return { gems: 50 }; // Elite tournament dengan permata
-};
+/**
+ * Simulate game completion with proper rewards
+ */
+export function simulateGameComplete(
+  mode: GameMode,
+  won: boolean,
+  isMVP: boolean = false
+) {
+  const result: GameResult = won ? 'win' : 'loss';
+  return awardGameRewards(mode, result, isMVP);
+}
 
-// XP Booster cost
-export const getXPBoosterCost = (duration: 'hour' | 'day' | 'week'): { gems: number; multiplier: number; durationMs: number } => {
-  switch (duration) {
-    case 'hour':
-      return { gems: 5, multiplier: 2, durationMs: 3600000 }; // 1 hour
-    case 'day':
-      return { gems: 20, multiplier: 2, durationMs: 86400000 }; // 24 hours
-    case 'week':
-      return { gems: 100, multiplier: 2, durationMs: 604800000 }; // 7 days
-    default:
-      return { gems: 5, multiplier: 2, durationMs: 3600000 };
-  }
-};
+/**
+ * Get currency conversion rates
+ */
+export function getCurrencyConversion() {
+  return {
+    gemsToCoins: 100,  // 1 gem = 100 coins
+    coinsToGems: 200   // 200 coins = 1 gem
+  };
+}
 
-// E-Member Card cost (sesuai dokumen)
-export const getEMemberCardCost = (): { gems: number; benefits: string[] } => {
+/**
+ * Get XP Booster cost
+ */
+export function getXPBoosterCost() {
+  return {
+    gems: 50,
+    duration: 24 * 60 * 60 * 1000 // 24 hours in milliseconds
+  };
+}
+
+/**
+ * Get E-Member Card cost
+ */
+export function getEMemberCardCost() {
   return {
     gems: 200,
-    benefits: [
-      'Akses ke turnamen elite',
-      'Undangan pertandingan offline',
-      'Kualifikasi event eksklusif',
-      'Badge premium',
-      'Priority matchmaking'
-    ]
+    duration: 30 * 24 * 60 * 60 * 1000 // 30 days in milliseconds
   };
-};
+}
 
-// Convert currencies (sesuai rasio di dokumen)
-export const getCurrencyConversion = () => {
+/**
+ * Get daily login reward
+ */
+export function getDailyLoginReward(day: number) {
   return {
-    gemsToCoins: 100, // 1 permata = 100 koin
-    coinsToGems: 200, // 200 koin = 1 permata
+    type: day % 7 === 0 ? 'gems' : 'coins',
+    amount: day % 7 === 0 ? 25 : 100 + (day * 50)
   };
-};
+}

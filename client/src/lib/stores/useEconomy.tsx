@@ -234,29 +234,39 @@ export const useEconomy = create<EconomyState>()(
   )
 );
 
-export const getRewardsForGameResult = (result: 'win' | 'lose' | 'draw', mode: 'casual' | 'ranked' | 'tournament' | 'competitive') => {
-  const baseRewards = {
-    casual: { 
-      win: { coins: 150, xp: 100, rankPoints: 0 },
-      lose: { coins: 50, xp: 30, rankPoints: 0 },
-      draw: { coins: 75, xp: 50, rankPoints: 0 }
+// Apply game completion rewards according to exact specification
+export const applyGameRewards = (mode: 'casual' | 'ranked', won: boolean, isMVP: boolean = false) => {
+  // Exact rewards as specified
+  const rewardData = {
+    casual: {
+      win: { xp: 100 },
+      loss: { xp: 30 },
+      mvp: { xp: 50 } // bonus
     },
     ranked: {
-      win: { coins: 200, xp: 80, rankPoints: 25 },
-      lose: { coins: 75, xp: 20, rankPoints: -15 },
-      draw: { coins: 100, xp: 40, rankPoints: 5 }
-    },
-    tournament: {
-      win: { coins: 500, xp: 200, rankPoints: 50 },
-      lose: { coins: 100, xp: 50, rankPoints: 0 },
-      draw: { coins: 200, xp: 100, rankPoints: 10 }
-    },
-    competitive: {
-      win: { coins: 300, xp: 150, rankPoints: 35 },
-      lose: { coins: 100, xp: 40, rankPoints: -10 },
-      draw: { coins: 150, xp: 75, rankPoints: 15 }
+      win: { xp: 80, rankPoints: 25 },
+      loss: { xp: 20, rankPoints: -15 },
+      mvp: { xp: 50, rankPoints: 10 } // bonus
     }
   };
   
-  return baseRewards[mode][result];
+  const baseReward = rewardData[mode][won ? 'win' : 'loss'];
+  const mvpBonus = isMVP ? rewardData[mode].mvp : { xp: 0, rankPoints: 0 };
+  
+  const totalXP = baseReward.xp + mvpBonus.xp;
+  
+  const result: any = {
+    xp: totalXP,
+    mvp: isMVP
+  };
+  
+  // Add rank points only for ranked mode  
+  if (mode === 'ranked') {
+    const baseRankPoints = 'rankPoints' in baseReward ? baseReward.rankPoints : 0;
+    const mvpRankPoints = 'rankPoints' in mvpBonus ? mvpBonus.rankPoints : 0;
+    result.rankPoints = baseRankPoints + mvpRankPoints;
+  }
+  
+  console.log(`${mode.toUpperCase()} ${won ? 'WIN' : 'LOSS'}${isMVP ? ' (MVP)' : ''}:`, result);
+  return result;
 };
