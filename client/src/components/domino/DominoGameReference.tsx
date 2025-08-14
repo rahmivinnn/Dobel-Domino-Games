@@ -1268,7 +1268,11 @@ const DominoGameReference: React.FC<DominoGameReferenceProps> = ({ playerData, o
                     className="bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 disabled:from-gray-400 disabled:to-gray-500 disabled:cursor-not-allowed text-white font-bold px-6 py-3 rounded-xl shadow-lg transition-all duration-200 active:scale-95 disabled:opacity-60 border border-amber-300/30 hover:shadow-amber-400/30 hover:shadow-xl disabled:hover:shadow-none"
                   >
                     <span className="flex items-center gap-2">
-                      <span>🎲</span>
+                      <img 
+                        src="/images/wooden-domino.png" 
+                        alt="Domino" 
+                        className="w-4 h-4 object-contain"
+                      />
                       <span className="text-sm">AMBIL</span>
                       <span className="bg-black/20 px-2 py-1 rounded-full text-sm">
                         {gameState.boneyard.length}

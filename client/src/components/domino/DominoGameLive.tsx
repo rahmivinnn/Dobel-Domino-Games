@@ -849,7 +849,11 @@ const DominoGameLive: React.FC<DominoGameLiveProps> = ({ mode, playerData, onBac
                       >
                         <div className="absolute inset-0 bg-gradient-to-r from-white/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
                         <span className="relative z-10 flex items-center gap-2">
-                          <span className="text-lg">🎲</span>
+                          <img 
+                            src="/images/wooden-domino.png" 
+                            alt="Domino" 
+                            className="w-5 h-5 object-contain"
+                          />
                           <span>AMBIL ({gameState.boneyardCount})</span>
                         </span>
                       </button>
