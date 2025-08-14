@@ -977,18 +977,18 @@ const DominoGameReference: React.FC<DominoGameReferenceProps> = ({ playerData, o
                   <div className="relative">
                     <div className="w-14 h-14 rounded-full bg-gradient-to-br from-blue-400 to-blue-600 p-0.5 shadow-lg">
                       <div className="w-full h-full rounded-full bg-gradient-to-br from-gray-100 to-gray-200 flex items-center justify-center overflow-hidden">
-                        <img 
-                          src="/assets/characters/bot-pintar.png" 
-                          alt="Bot Pintar"
-                          className="w-12 h-12 object-contain"
-                          onError={(e) => {
-                            console.log('Bot Pintar image failed to load');
-                            e.currentTarget.style.display = 'none';
-                          }}
-                        />
+                        <div className="w-12 h-12 flex items-center justify-center">
+                          <svg viewBox="0 0 100 100" className="w-10 h-10">
+                            <circle cx="50" cy="35" r="15" fill="#4A90E2"/>
+                            <rect x="35" y="45" width="30" height="35" rx="15" fill="#4A90E2"/>
+                            <circle cx="42" cy="30" r="2" fill="white"/>
+                            <circle cx="58" cy="30" r="2" fill="white"/>
+                            <path d="M40 38 Q50 42 60 38" stroke="white" strokeWidth="2" fill="none"/>
+                          </svg>
+                        </div>
                       </div>
                     </div>
-                    <div className="absolute -bottom-1 -right-1 bg-red-500 text-white text-sm font-bold rounded-full w-7 h-7 flex items-center justify-center border-2 border-white shadow-lg">
+                    <div className="absolute -bottom-1 -right-1 bg-amber-600 text-white text-sm font-bold rounded-full w-7 h-7 flex items-center justify-center border-2 border-white shadow-lg">
                       {gameState.players.find(p => p.position === 'top')?.cardCount}
                     </div>
                     <AvatarReaction 
@@ -1014,27 +1014,28 @@ const DominoGameReference: React.FC<DominoGameReferenceProps> = ({ playerData, o
           <div className="absolute left-6 top-1/2 transform -translate-y-1/2 z-20">
             {gameState.players.find(p => p.position === 'left') && (
               <div className="flex flex-col items-center">
-                <div className="flex items-center gap-2 -rotate-90">
-                  {gameState.players.find(p => p.position === 'left')?.isCurrentTurn && (
-                    <div className="bg-yellow-400 text-black text-xs font-bold px-2 py-1 rounded-full">
-                      TURN
-                    </div>
-                  )}
+                {gameState.players.find(p => p.position === 'left')?.isCurrentTurn && (
+                  <div className="bg-yellow-400 text-black text-xs font-bold px-2 py-1 rounded-full mb-2">
+                    TURN
+                  </div>
+                )}
+                <div className="flex flex-col items-center gap-3">
                   <div className="relative">
-                    <div className="w-12 h-12 rounded-full bg-gradient-to-br from-purple-400 to-purple-600 p-0.5 shadow-lg">
+                    <div className="w-14 h-14 rounded-full bg-gradient-to-br from-purple-400 to-purple-600 p-0.5 shadow-lg">
                       <div className="w-full h-full rounded-full bg-gradient-to-br from-gray-100 to-gray-200 flex items-center justify-center overflow-hidden">
-                        <img 
-                          src="/assets/characters/master-bot.png" 
-                          alt="Master Bot"
-                          className="w-10 h-10 object-contain"
-                          onError={(e) => {
-                            console.log('Master Bot image failed to load');
-                            e.currentTarget.style.display = 'none';
-                          }}
-                        />
+                        <div className="w-12 h-12 flex items-center justify-center">
+                          <svg viewBox="0 0 100 100" className="w-10 h-10">
+                            <circle cx="50" cy="35" r="15" fill="#8B5CF6"/>
+                            <rect x="35" y="45" width="30" height="35" rx="15" fill="#8B5CF6"/>
+                            <circle cx="42" cy="30" r="2" fill="white"/>
+                            <circle cx="58" cy="30" r="2" fill="white"/>
+                            <path d="M40 38 Q50 42 60 38" stroke="white" strokeWidth="2" fill="none"/>
+                            <rect x="40" y="20" width="20" height="8" rx="4" fill="#FFD700"/>
+                          </svg>
+                        </div>
                       </div>
                     </div>
-                    <div className="absolute -bottom-1 -right-1 bg-red-500 text-white text-xs font-bold rounded-full w-6 h-6 flex items-center justify-center border-2 border-white shadow-lg">
+                    <div className="absolute -bottom-1 -right-1 bg-amber-600 text-white text-sm font-bold rounded-full w-7 h-7 flex items-center justify-center border-2 border-white shadow-lg">
                       {gameState.players.find(p => p.position === 'left')?.cardCount}
                     </div>
                     <AvatarReaction 
@@ -1043,14 +1044,7 @@ const DominoGameReference: React.FC<DominoGameReferenceProps> = ({ playerData, o
                       trigger={gameState.players.find(p => p.position === 'left')?.isCurrentTurn ? 'turn' : ''} 
                     />
                   </div>
-                  <div className="text-white font-bold text-xs drop-shadow-lg">Master</div>
-                </div>
-                
-                {/* Simple card count indicator */}
-                <div className="mt-3 transform rotate-90">
-                  <div className="bg-black/20 backdrop-blur-sm px-2 py-1 rounded-full text-xs text-white/80 font-medium">
-                    {gameState.players.find(p => p.position === 'left')?.cardCount}
-                  </div>
+                  <div className="text-white font-bold text-sm drop-shadow-lg">Master Bot</div>
                 </div>
               </div>
             )}
@@ -1060,27 +1054,28 @@ const DominoGameReference: React.FC<DominoGameReferenceProps> = ({ playerData, o
           <div className="absolute right-6 top-1/2 transform -translate-y-1/2 z-20">
             {gameState.players.find(p => p.position === 'right') && (
               <div className="flex flex-col items-center">
-                <div className="flex items-center gap-2 rotate-90">
-                  {gameState.players.find(p => p.position === 'right')?.isCurrentTurn && (
-                    <div className="bg-yellow-400 text-black text-xs font-bold px-2 py-1 rounded-full">
-                      TURN
-                    </div>
-                  )}
+                {gameState.players.find(p => p.position === 'right')?.isCurrentTurn && (
+                  <div className="bg-yellow-400 text-black text-xs font-bold px-2 py-1 rounded-full mb-2">
+                    TURN
+                  </div>
+                )}
+                <div className="flex flex-col items-center gap-3">
                   <div className="relative">
-                    <div className="w-12 h-12 rounded-full bg-gradient-to-br from-orange-400 to-orange-600 p-0.5 shadow-lg">
+                    <div className="w-14 h-14 rounded-full bg-gradient-to-br from-orange-400 to-orange-600 p-0.5 shadow-lg">
                       <div className="w-full h-full rounded-full bg-gradient-to-br from-gray-100 to-gray-200 flex items-center justify-center overflow-hidden">
-                        <img 
-                          src="/assets/characters/pro-bot.png" 
-                          alt="Pro Bot"
-                          className="w-10 h-10 object-contain"
-                          onError={(e) => {
-                            console.log('Pro Bot image failed to load');
-                            e.currentTarget.style.display = 'none';
-                          }}
-                        />
+                        <div className="w-12 h-12 flex items-center justify-center">
+                          <svg viewBox="0 0 100 100" className="w-10 h-10">
+                            <circle cx="50" cy="35" r="15" fill="#F97316"/>
+                            <rect x="35" y="45" width="30" height="35" rx="15" fill="#F97316"/>
+                            <circle cx="42" cy="30" r="2" fill="white"/>
+                            <circle cx="58" cy="30" r="2" fill="white"/>
+                            <path d="M40 38 Q50 42 60 38" stroke="white" strokeWidth="2" fill="none"/>
+                            <polygon points="45,25 50,20 55,25" fill="#FFD700"/>
+                          </svg>
+                        </div>
                       </div>
                     </div>
-                    <div className="absolute -bottom-1 -right-1 bg-red-500 text-white text-xs font-bold rounded-full w-6 h-6 flex items-center justify-center border-2 border-white shadow-lg">
+                    <div className="absolute -bottom-1 -right-1 bg-amber-600 text-white text-sm font-bold rounded-full w-7 h-7 flex items-center justify-center border-2 border-white shadow-lg">
                       {gameState.players.find(p => p.position === 'right')?.cardCount}
                     </div>
                     <AvatarReaction 
@@ -1089,14 +1084,7 @@ const DominoGameReference: React.FC<DominoGameReferenceProps> = ({ playerData, o
                       trigger={gameState.players.find(p => p.position === 'right')?.isCurrentTurn ? 'turn' : ''} 
                     />
                   </div>
-                  <div className="text-white font-bold text-xs drop-shadow-lg">Pro Bot</div>
-                </div>
-                
-                {/* Simple card count indicator */}
-                <div className="mt-3 transform -rotate-90">
-                  <div className="bg-black/20 backdrop-blur-sm px-2 py-1 rounded-full text-xs text-white/80 font-medium">
-                    {gameState.players.find(p => p.position === 'right')?.cardCount}
-                  </div>
+                  <div className="text-white font-bold text-sm drop-shadow-lg">Pro Bot</div>
                 </div>
               </div>
             )}
@@ -1212,18 +1200,19 @@ const DominoGameReference: React.FC<DominoGameReferenceProps> = ({ playerData, o
                 <div className="relative">
                   <div className="w-14 h-14 rounded-full bg-gradient-to-br from-green-400 to-green-600 p-0.5 shadow-lg">
                     <div className="w-full h-full rounded-full bg-gradient-to-br from-gray-100 to-gray-200 flex items-center justify-center overflow-hidden">
-                      <img 
-                        src="/assets/characters/player.png" 
-                        alt="Anda"
-                        className="w-12 h-12 object-contain"
-                        onError={(e) => {
-                          console.log('Player image failed to load');
-                          e.currentTarget.style.display = 'none';
-                        }}
-                      />
+                      <div className="w-12 h-12 flex items-center justify-center">
+                        <svg viewBox="0 0 100 100" className="w-10 h-10">
+                          <circle cx="50" cy="35" r="15" fill="#10B981"/>
+                          <rect x="35" y="45" width="30" height="35" rx="15" fill="#10B981"/>
+                          <circle cx="42" cy="30" r="2" fill="white"/>
+                          <circle cx="58" cy="30" r="2" fill="white"/>
+                          <path d="M40 38 Q50 42 60 38" stroke="white" strokeWidth="2" fill="none"/>
+                          <circle cx="50" cy="22" r="8" fill="#FFD700" opacity="0.8"/>
+                        </svg>
+                      </div>
                     </div>
                   </div>
-                  <div className="absolute -bottom-1 -right-1 bg-red-500 text-white text-sm font-bold rounded-full w-7 h-7 flex items-center justify-center border-2 border-white shadow-lg">
+                  <div className="absolute -bottom-1 -right-1 bg-amber-600 text-white text-sm font-bold rounded-full w-7 h-7 flex items-center justify-center border-2 border-white shadow-lg">
                     {humanPlayer?.cardCount || 0}
                   </div>
                   <AvatarReaction 
@@ -1232,7 +1221,7 @@ const DominoGameReference: React.FC<DominoGameReferenceProps> = ({ playerData, o
                     trigger={isMyTurn ? 'turn' : ''} 
                   />
                 </div>
-                <div className="text-white font-black text-lg drop-shadow-lg">ANDA</div>
+                <div className="text-white font-bold text-sm drop-shadow-lg">{playerData.username}</div>
               </div>
             </div>
           </div>
