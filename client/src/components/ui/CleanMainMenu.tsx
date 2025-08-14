@@ -281,7 +281,7 @@ export default function CleanMainMenu() {
       )}
 
       {/* HGI Style Bottom Navigation - Lower Position */}
-      <div className="absolute bottom-2 left-12 z-40 flex items-center gap-2">
+      <div className="absolute bottom-2 left-20 z-40 flex items-center gap-2">
         {/* Profile Button */}
         <button
           onClick={() => setShowProfile(true)}
