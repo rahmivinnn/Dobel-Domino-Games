@@ -1430,7 +1430,27 @@ const DominoGameReference: React.FC<DominoGameReferenceProps> = ({ playerData, o
       {/* Spin Popup */}
       {showSpinPopup && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-sm">
-          <div className="bg-gradient-to-br from-purple-600 via-pink-600 to-red-600 rounded-2xl border-4 border-white/30 shadow-2xl p-8 max-w-sm mx-4">
+          <div 
+            className="rounded-2xl border-4 border-amber-600 shadow-2xl p-8 max-w-sm mx-4"
+            style={{
+              background: `
+                linear-gradient(135deg, #92400e, #78350f),
+                radial-gradient(circle at 30% 30%, rgba(252, 211, 77, 0.3) 0%, transparent 50%),
+                repeating-linear-gradient(45deg, 
+                  rgba(120, 53, 15, 0.1) 0px, 
+                  rgba(120, 53, 15, 0.1) 2px, 
+                  transparent 2px, 
+                  transparent 8px
+                ),
+                repeating-linear-gradient(-45deg, 
+                  rgba(146, 64, 14, 0.1) 0px, 
+                  rgba(146, 64, 14, 0.1) 1px, 
+                  transparent 1px, 
+                  transparent 6px
+                )
+              `
+            }}
+          >
             <div className="text-center">
               <div className="text-white text-2xl font-bold mb-2">Event Bonus Spin</div>
               <div className="text-white/80 text-sm mb-6">Selasa - Kamis 12:00-14:00</div>
@@ -1464,7 +1484,7 @@ const DominoGameReference: React.FC<DominoGameReferenceProps> = ({ playerData, o
                         console.log('Spin reward:', result);
                       }, 3000);
                     }}
-                    className="bg-white text-purple-600 font-bold px-8 py-4 rounded-xl shadow-lg hover:bg-gray-100 transition-colors text-lg"
+                    className="bg-white text-amber-800 font-bold px-8 py-4 rounded-xl shadow-lg hover:bg-amber-50 transition-colors text-lg border-2 border-amber-600"
                   >
                     PUTAR SEKARANG!
                   </button>
