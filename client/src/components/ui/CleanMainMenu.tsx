@@ -166,53 +166,137 @@ export default function CleanMainMenu() {
             <div className="grid grid-cols-2 gap-8 max-w-2xl">
               {/* Top Row - XP (Casual/Pairing) and Ranked */}
               {/* Pairing Mode */}
-              <button 
-                className="group relative cursor-pointer hover:scale-105 transition-all duration-300 hover:drop-shadow-2xl w-40 lg:w-48"
-                onClick={() => handleGameMode('casual')}
+              <div className="relative bg-gradient-to-br from-amber-700 via-yellow-800 to-orange-900 p-6 rounded-3xl shadow-2xl border-4 border-amber-600/50"
+                style={{
+                  background: `
+                    linear-gradient(135deg, #92400e, #78350f),
+                    radial-gradient(circle at 30% 30%, rgba(252, 211, 77, 0.3) 0%, transparent 50%),
+                    repeating-linear-gradient(45deg, 
+                      rgba(120, 53, 15, 0.1) 0px, 
+                      rgba(120, 53, 15, 0.1) 2px, 
+                      transparent 2px, 
+                      transparent 8px
+                    ),
+                    repeating-linear-gradient(-45deg, 
+                      rgba(146, 64, 14, 0.1) 0px, 
+                      rgba(146, 64, 14, 0.1) 1px, 
+                      transparent 1px, 
+                      transparent 6px
+                    )
+                  `
+                }}
               >
-                <img 
-                  src="/assets/game-modes/pairing.png" 
-                  alt="Pairing Mode"
-                  className="w-full h-auto group-hover:brightness-110 transition-all duration-300"
-                />
-              </button>
+                <button 
+                  className="group relative cursor-pointer hover:scale-105 transition-all duration-300 hover:drop-shadow-2xl w-20 lg:w-24 mx-auto block"
+                  onClick={() => handleGameMode('casual')}
+                >
+                  <img 
+                    src="/assets/game-modes/pairing.png" 
+                    alt="Pairing Mode"
+                    className="w-full h-auto group-hover:brightness-110 transition-all duration-300"
+                  />
+                </button>
+              </div>
 
               {/* Ranked Mode */}
-              <button 
-                className="group relative cursor-pointer hover:scale-105 transition-all duration-300 hover:drop-shadow-2xl w-40 lg:w-48"
-                onClick={() => handleGameMode('ranked')}
+              <div className="relative bg-gradient-to-br from-amber-700 via-yellow-800 to-orange-900 p-6 rounded-3xl shadow-2xl border-4 border-amber-600/50"
+                style={{
+                  background: `
+                    linear-gradient(135deg, #92400e, #78350f),
+                    radial-gradient(circle at 30% 30%, rgba(252, 211, 77, 0.3) 0%, transparent 50%),
+                    repeating-linear-gradient(45deg, 
+                      rgba(120, 53, 15, 0.1) 0px, 
+                      rgba(120, 53, 15, 0.1) 2px, 
+                      transparent 2px, 
+                      transparent 8px
+                    ),
+                    repeating-linear-gradient(-45deg, 
+                      rgba(146, 64, 14, 0.1) 0px, 
+                      rgba(146, 64, 14, 0.1) 1px, 
+                      transparent 1px, 
+                      transparent 6px
+                    )
+                  `
+                }}
               >
-                <img 
-                  src="/assets/game-modes/ranked.png" 
-                  alt="Ranked"
-                  className="w-full h-auto group-hover:brightness-110 transition-all duration-300"
-                />
-              </button>
+                <button 
+                  className="group relative cursor-pointer hover:scale-105 transition-all duration-300 hover:drop-shadow-2xl w-20 lg:w-24 mx-auto block"
+                  onClick={() => handleGameMode('ranked')}
+                >
+                  <img 
+                    src="/assets/game-modes/ranked.png" 
+                    alt="Ranked"
+                    className="w-full h-auto group-hover:brightness-110 transition-all duration-300"
+                  />
+                </button>
+              </div>
 
-              {/* Bottom Row - Tournament and Pairing */}
+              {/* Bottom Row - Tournament and Training */}
               {/* Tournament Mode */}
-              <button 
-                className="group relative cursor-pointer hover:scale-105 transition-all duration-300 hover:drop-shadow-2xl w-40 lg:w-48"
-                onClick={() => handleGameMode('tournament')}
+              <div className="relative bg-gradient-to-br from-amber-700 via-yellow-800 to-orange-900 p-6 rounded-3xl shadow-2xl border-4 border-amber-600/50"
+                style={{
+                  background: `
+                    linear-gradient(135deg, #92400e, #78350f),
+                    radial-gradient(circle at 30% 30%, rgba(252, 211, 77, 0.3) 0%, transparent 50%),
+                    repeating-linear-gradient(45deg, 
+                      rgba(120, 53, 15, 0.1) 0px, 
+                      rgba(120, 53, 15, 0.1) 2px, 
+                      transparent 2px, 
+                      transparent 8px
+                    ),
+                    repeating-linear-gradient(-45deg, 
+                      rgba(146, 64, 14, 0.1) 0px, 
+                      rgba(146, 64, 14, 0.1) 1px, 
+                      transparent 1px, 
+                      transparent 6px
+                    )
+                  `
+                }}
               >
-                <img 
-                  src="/assets/game-modes/tournament.png" 
-                  alt="Tournament"
-                  className="w-full h-auto group-hover:brightness-110 transition-all duration-300"
-                />
-              </button>
+                <button 
+                  className="group relative cursor-pointer hover:scale-105 transition-all duration-300 hover:drop-shadow-2xl w-20 lg:w-24 mx-auto block"
+                  onClick={() => handleGameMode('tournament')}
+                >
+                  <img 
+                    src="/assets/game-modes/tournament.png" 
+                    alt="Tournament"
+                    className="w-full h-auto group-hover:brightness-110 transition-all duration-300"
+                  />
+                </button>
+              </div>
 
               {/* Training Mode */}
-              <button 
-                className="group relative cursor-pointer hover:scale-105 transition-all duration-300 hover:drop-shadow-2xl w-40 lg:w-48"
-                onClick={() => handleGameMode('training')}
+              <div className="relative bg-gradient-to-br from-amber-700 via-yellow-800 to-orange-900 p-6 rounded-3xl shadow-2xl border-4 border-amber-600/50"
+                style={{
+                  background: `
+                    linear-gradient(135deg, #92400e, #78350f),
+                    radial-gradient(circle at 30% 30%, rgba(252, 211, 77, 0.3) 0%, transparent 50%),
+                    repeating-linear-gradient(45deg, 
+                      rgba(120, 53, 15, 0.1) 0px, 
+                      rgba(120, 53, 15, 0.1) 2px, 
+                      transparent 2px, 
+                      transparent 8px
+                    ),
+                    repeating-linear-gradient(-45deg, 
+                      rgba(146, 64, 14, 0.1) 0px, 
+                      rgba(146, 64, 14, 0.1) 1px, 
+                      transparent 1px, 
+                      transparent 6px
+                    )
+                  `
+                }}
               >
-                <img 
-                  src="/assets/game-modes/training.png" 
-                  alt="Training Mode"
-                  className="w-full h-auto group-hover:brightness-110 transition-all duration-300"
-                />
-              </button>
+                <button 
+                  className="group relative cursor-pointer hover:scale-105 transition-all duration-300 hover:drop-shadow-2xl w-20 lg:w-24 mx-auto block"
+                  onClick={() => handleGameMode('training')}
+                >
+                  <img 
+                    src="/assets/game-modes/training.png" 
+                    alt="Training Mode"
+                    className="w-full h-auto group-hover:brightness-110 transition-all duration-300"
+                  />
+                </button>
+              </div>
             </div>
           </div>
         </div>
