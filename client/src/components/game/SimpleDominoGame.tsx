@@ -5,6 +5,7 @@ import { useEconomy } from '../../lib/stores/useEconomy';
 import DominoGameReference from '../domino/DominoGameReference';
 import LoadingScreen from './LoadingScreen';
 import { calculateExactRewards, GameMode, GameResult } from '../../lib/gameSystem';
+import { getGameEntryCost } from '../../lib/gameRewards';
 import { motion, AnimatePresence } from 'framer-motion';
 
 interface SimpleDominoGameProps {

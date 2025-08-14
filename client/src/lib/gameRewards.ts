@@ -247,3 +247,17 @@ export function getDailyLoginReward(day: number) {
     amount: day % 7 === 0 ? 25 : 100 + (day * 50)
   };
 }
+
+/**
+ * Get game entry cost by mode
+ */
+export function getGameEntryCost(mode: string) {
+  const costs = {
+    casual: { coins: 0, gems: 0 },
+    ranked: { coins: 100, gems: 0 },
+    tournament: { coins: 500, gems: 10 },
+    competitive: { coins: 1000, gems: 25 }
+  };
+  
+  return costs[mode as keyof typeof costs] || { coins: 0, gems: 0 };
+}
