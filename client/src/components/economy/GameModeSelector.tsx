@@ -119,19 +119,19 @@ const GameModeSelector: React.FC<GameModeSelectorProps> = ({ onModeSelect, onClo
 
   return (
     <div className="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 flex items-center justify-center p-4">
-      <div className="bg-gradient-to-br from-gray-900 via-gray-800 to-gray-900 rounded-3xl shadow-2xl border border-gray-700 max-w-4xl w-full max-h-[90vh] overflow-y-auto">
-        {/* Header */}
-        <div className="bg-gradient-to-r from-amber-600 via-orange-500 to-red-600 p-6 rounded-t-3xl">
+      <div className="bg-white rounded-3xl shadow-2xl border-4 border-orange-300 max-w-md w-full max-h-[90vh] overflow-y-auto">
+        {/* HGI Style Header */}
+        <div className="bg-gradient-to-r from-orange-500 via-red-500 to-pink-500 p-6 rounded-t-3xl border-b-4 border-white/20">
           <div className="flex justify-between items-center">
             <div>
-              <h2 className="text-2xl font-bold text-white mb-2">Pilih Mode Game</h2>
-              <p className="text-amber-100">Setiap mode memiliki reward dan tantangan berbeda</p>
+              <h2 className="text-2xl font-black text-white drop-shadow-lg">Mode Offline</h2>
+              <p className="text-white/90 font-medium">Tidak perlu internet</p>
             </div>
             <button
               onClick={onClose}
-              className="bg-white/20 hover:bg-white/30 p-2 rounded-lg transition-colors"
+              className="bg-white/20 hover:bg-white/30 p-2 rounded-xl transition-colors border border-white/30"
             >
-              <span className="text-white text-xl">×</span>
+              <X className="w-6 h-6 text-white" />
             </button>
           </div>
         </div>
