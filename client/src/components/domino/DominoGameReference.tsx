@@ -910,7 +910,7 @@ const DominoGameReference: React.FC<DominoGameReferenceProps> = ({ playerData, o
         <div className="bg-black/40 backdrop-blur-sm text-white px-4 py-2 rounded-xl border border-white/20 shadow-lg">
           <div className="flex items-center gap-4 text-sm">
             <div className="flex items-center gap-2">
-              <div className="w-2 h-2 bg-green-400 rounded-full animate-pulse"></div>
+              <div className="w-2 h-2 bg-green-400 rounded-full"></div>
               <span className="font-medium">Online</span>
             </div>
             <div className="text-white/60">|</div>
@@ -1148,7 +1148,7 @@ const DominoGameReference: React.FC<DominoGameReferenceProps> = ({ playerData, o
             {/* Turn indicator for human */}
             {isMyTurn && (
               <div className="mb-3">
-                <div className="bg-gradient-to-r from-yellow-400 via-yellow-500 to-yellow-400 text-black font-black px-4 py-2 rounded-full shadow-xl animate-pulse border-2 border-yellow-300">
+                <div className="bg-gradient-to-r from-yellow-400 via-yellow-500 to-yellow-400 text-black font-black px-4 py-2 rounded-full shadow-xl border-2 border-yellow-300">
                   <span className="text-sm">⏰ GILIRAN ANDA! ({gameState.turnTimeLeft}s)</span>
                 </div>
               </div>
@@ -1198,9 +1198,8 @@ const DominoGameReference: React.FC<DominoGameReferenceProps> = ({ playerData, o
                       onDragEnd={handleDragEnd}
                       className={`
                         w-14 h-28 bg-gradient-to-br from-white via-gray-50 to-gray-100 rounded-lg border-2 border-gray-800 shadow-lg cursor-pointer transition-all duration-200 flex-shrink-0 flex flex-col items-center justify-center relative
-                        ${draggedTile === tile.id ? 'scale-75 opacity-50' : 'hover:scale-105 hover:-translate-y-2'}
+                        ${draggedTile === tile.id ? 'scale-75 opacity-50' : 'hover:scale-105 hover:-translate-y-2 hover:shadow-xl'}
                         ${!isMyTurn ? 'cursor-not-allowed opacity-60' : 'cursor-grab active:cursor-grabbing'}
-                        ${isMyTurn ? 'animate-pulse' : ''}
                       `}
                     >
                     {/* Drag indicator */}
@@ -1295,7 +1294,7 @@ const DominoGameReference: React.FC<DominoGameReferenceProps> = ({ playerData, o
                         Round {Math.floor((55 - gameState.boneyard.length) / 10) + 1}
                       </div>
                       {gameState.boneyard.length < 10 && (
-                        <div className="text-xs text-red-300 font-bold animate-pulse mt-1">
+                        <div className="text-xs text-red-300 font-bold mt-1">
                           🔥 FINAL PHASE! 🔥
                         </div>
                       )}
@@ -1462,7 +1461,7 @@ const DominoGameReference: React.FC<DominoGameReferenceProps> = ({ playerData, o
                     </div>
                   </div>
                   <div className="text-white space-y-2">
-                    <div className="text-xl font-bold animate-pulse">Sedang memutar...</div>
+                    <div className="text-xl font-bold">Sedang memutar...</div>
                     <div className="text-sm opacity-80">Tunggu sebentar ya!</div>
                   </div>
                 </div>
