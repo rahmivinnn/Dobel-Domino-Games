@@ -6,6 +6,7 @@ export type GameResult = 'win' | 'loss';
 interface RewardResult {
   xp: number;
   rankPoints?: number;
+  coins?: number;
   mode: GameMode;
   result: GameResult;
   mvp: boolean;
@@ -77,6 +78,7 @@ export function calculateExactRewards(
     const mvpXP = isMVP ? EXACT_GAME_REWARDS.casual.mvp : 0;
     return {
       xp: baseXP + mvpXP,
+      coins: (result === 'win' ? 50 : 25) + (isMVP ? 25 : 0), // Basic coin reward
       mode: 'casual',
       result,
       mvp: isMVP
@@ -90,6 +92,7 @@ export function calculateExactRewards(
     return {
       xp: baseReward.xp + mvpBonus.xp,
       rankPoints: baseReward.rankPoints + mvpBonus.rankPoints,
+      coins: (result === 'win' ? 75 : 35) + (isMVP ? 35 : 0), // Higher coin reward for ranked
       mode: 'ranked',
       result,
       mvp: isMVP

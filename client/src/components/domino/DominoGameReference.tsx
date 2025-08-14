@@ -231,11 +231,11 @@ const DominoGameReference: React.FC<DominoGameReferenceProps> = ({ playerData, o
       gameEnded: false,
       winner: null,
       turnTimeLeft: 30,
-      lastMove: 'Game dimulai! Setiap pemain mendapat 10 kartu.',
+      lastMove: '',
       gameMode: 'casual'
     });
 
-    toast.success('Game Domino dimulai! 10 kartu per pemain.');
+    // Game started silently
   }, [playerData, generateDominoSet, initializeBotHands]);
 
   // Bot AI Logic
@@ -382,7 +382,7 @@ const DominoGameReference: React.FC<DominoGameReferenceProps> = ({ playerData, o
       clearTimeout(aiThinkingTimeoutRef.current);
     }
 
-    toast.info(`${bot.name} menganalisis 10 kartu dari set domino 0-9...`);
+    // Bot analyzing silently
 
     aiThinkingTimeoutRef.current = setTimeout(() => {
       const move = getBotMove(bot, gameState.board, gameState.boneyard, botHands);
@@ -433,7 +433,7 @@ const DominoGameReference: React.FC<DominoGameReferenceProps> = ({ playerData, o
           };
           
           onGameEnd('lose', 15);
-          toast.error(`${bot.name} menang!`);
+          // Bot victory processed silently
           return newState;
         }
 
@@ -458,7 +458,7 @@ const DominoGameReference: React.FC<DominoGameReferenceProps> = ({ playerData, o
         
         newState.lastMove = moveDescription;
         
-        toast.success(newState.lastMove);
+        // Move executed silently
         
       } else if (move.type === 'draw') {
         // Bot draws from boneyard
@@ -492,7 +492,7 @@ const DominoGameReference: React.FC<DominoGameReferenceProps> = ({ playerData, o
           
           newState.lastMove = drawDescription;
           
-          toast.info(newState.lastMove);
+          // Draw executed silently
         }
         
       } else if (move.type === 'pass') {
@@ -505,7 +505,7 @@ const DominoGameReference: React.FC<DominoGameReferenceProps> = ({ playerData, o
         newState.players = updatedPlayers;
         newState.lastMove = `${bot.name} melewati giliran`;
         
-        toast.warning(newState.lastMove);
+        // Pass executed silently
       }
 
       // Move to next player
@@ -671,7 +671,7 @@ const DominoGameReference: React.FC<DominoGameReferenceProps> = ({ playerData, o
         lastMove: `Anda memainkan [${tileToPlay.top}|${tileToPlay.bottom}]`
       };
 
-      toast.success(newState.lastMove);
+      // Human move executed silently
       
       // If next player is bot, trigger their move with strategic delay
       if (nextPlayer.isBot) {
@@ -728,7 +728,7 @@ const DominoGameReference: React.FC<DominoGameReferenceProps> = ({ playerData, o
         lastMove: `Anda mengambil kartu [${drawnTile.top}|${drawnTile.bottom}]`
       };
 
-      toast.success(newState.lastMove);
+      // Human draw executed silently
       
       // If next player is bot, trigger their move with strategic delay
       if (nextPlayer.isBot) {
@@ -794,7 +794,7 @@ const DominoGameReference: React.FC<DominoGameReferenceProps> = ({ playerData, o
     if (!canPlay && gameState.boneyard.length > 0) {
       const autoDrawTimer = setTimeout(() => {
         drawTile();
-        toast.info('Kartu otomatis diambil karena tidak bisa bermain');
+        // Auto draw executed silently
       }, 2000); // Give 2 seconds for player to see they can't play
       
       return () => clearTimeout(autoDrawTimer);
@@ -1286,17 +1286,7 @@ const DominoGameReference: React.FC<DominoGameReferenceProps> = ({ playerData, o
                 ))}
               </div>
 
-              {/* Drag instruction only */}
-              {isMyTurn && !gameState.gameEnded && !isDragging && (
-                <div className="flex justify-center mb-2">
-                  <div className="bg-black/20 backdrop-blur-sm px-4 py-3 rounded-xl">
-                    <div className="text-white/80 text-sm font-medium flex items-center gap-2">
-                      <span>👆</span>
-                      <span>Drag kartu ke area meja untuk bermain</span>
-                    </div>
-                  </div>
-                </div>
-              )}
+
             </div>
           </div>
 

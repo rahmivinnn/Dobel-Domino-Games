@@ -208,7 +208,7 @@ const DominoGameLive: React.FC<DominoGameLiveProps> = ({ mode, playerData, onBac
     }));
     
     setLoading(false);
-    toast.success('Kartu berhasil diambil!');
+    // Card drawn silently
     
     // Start AI turn after draw
     setTimeout(() => {
@@ -218,19 +218,19 @@ const DominoGameLive: React.FC<DominoGameLiveProps> = ({ mode, playerData, onBac
   };
 
   const handleGameEnd = (result: 'win' | 'lose' | 'draw') => {
-    const modeMap: { [key: string]: 'casual' | 'ranked' | 'tournament' | 'competitive' } = {
+    const modeMap: { [key: string]: GameMode } = {
       'casual': 'casual',
       'ranked': 'ranked',
-      'tournament': 'tournament',
+      'tournament': 'casual',
       'training': 'casual',
-      'competitive': 'competitive'
+      'competitive': 'ranked'
     };
     
     const gameMode = modeMap[mode] || 'casual';
     const rewards = calculateExactRewards(gameMode, result as GameResult, false);
     
     // Apply rewards
-    addCoins(rewards.coins);
+    addCoins(rewards.coins || 0);
     addXP(rewards.xp);
     if (rewards.rankPoints && rewards.rankPoints !== 0) {
       updateRankPoints(rewards.rankPoints);
@@ -247,7 +247,7 @@ const DominoGameLive: React.FC<DominoGameLiveProps> = ({ mode, playerData, onBac
                          result === 'lose' ? 'Permainan selesai. Coba lagi!' : 
                          'Permainan seri!';
     
-    const rewardMessage = `+${rewards.coins} koin, +${rewards.xp} XP` + 
+    const rewardMessage = `+${rewards.coins || 0} koin, +${rewards.xp} XP` + 
                          (rewards.rankPoints && rewards.rankPoints !== 0 ? `, ${rewards.rankPoints > 0 ? '+' : ''}${rewards.rankPoints} RP` : '');
     
     toast.success(`${resultMessage}\nReward: ${rewardMessage}`);
