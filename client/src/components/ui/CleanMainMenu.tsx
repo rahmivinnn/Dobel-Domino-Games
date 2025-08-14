@@ -160,7 +160,7 @@ export default function CleanMainMenu() {
 
       {/* Main Content Area - Full Screen */}
       <div className="absolute inset-0 flex items-center justify-center">
-        <div className="w-full max-w-4xl px-4 ml-16">
+        <div className="w-full max-w-4xl px-4 ml-32">
           {/* Image-Based Game Mode Buttons - 2x2 Grid Layout */}
           <div className="flex justify-center">
             <div className="grid grid-cols-2 gap-8 max-w-2xl">
