@@ -879,7 +879,7 @@ const DominoGameReference: React.FC<DominoGameReferenceProps> = ({ playerData, o
       <div className="absolute top-4 right-4 z-50 flex items-center gap-3">
         <button 
           onClick={() => setShowSpinPopup(true)}
-          className="bg-gradient-to-r from-amber-600 to-orange-700 hover:from-amber-500 hover:to-orange-600 p-3 rounded-xl transition-all duration-200 border border-amber-300/30 shadow-lg group"
+          className="bg-gradient-to-r from-amber-600 to-orange-700 hover:from-amber-500 hover:to-orange-600 p-3 rounded-full transition-all duration-200 border border-amber-300/30 shadow-lg group"
         >
           <div className="w-5 h-5 text-amber-100 group-hover:scale-110 transition-transform flex items-center justify-center">
             <div className="w-4 h-4 border-2 border-amber-100 rounded-full border-t-transparent animate-spin"></div>
@@ -887,7 +887,7 @@ const DominoGameReference: React.FC<DominoGameReferenceProps> = ({ playerData, o
         </button>
         <button 
           onClick={() => setShowMenuPopup(!showMenuPopup)}
-          className="bg-black/40 hover:bg-black/60 p-3 rounded-xl transition-all duration-200 border border-white/20 shadow-lg group relative"
+          className="bg-black/40 hover:bg-black/60 p-3 rounded-full transition-all duration-200 border border-white/20 shadow-lg group relative"
         >
           <div className="w-5 h-5 text-white group-hover:scale-110 transition-transform flex flex-col justify-center items-center gap-0.5">
             <div className="w-1 h-1 bg-white rounded-full"></div>
@@ -909,7 +909,7 @@ const DominoGameReference: React.FC<DominoGameReferenceProps> = ({ playerData, o
 
       {/* Game Status - Top Center */}
       <div className="absolute top-4 left-1/2 transform -translate-x-1/2 z-50">
-        <div className="bg-black/40 backdrop-blur-sm text-white px-4 py-2 rounded-xl border border-white/20 shadow-lg">
+        <div className="bg-black/40 backdrop-blur-sm text-white px-4 py-2 rounded-full border border-white/20 shadow-lg">
           <div className="flex items-center gap-4 text-sm">
             <div className="flex items-center gap-2">
               <div className="w-2 h-2 bg-green-400 rounded-full"></div>

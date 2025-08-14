@@ -285,7 +285,7 @@ export default function CleanMainMenu() {
         {/* Profile Button */}
         <button
           onClick={() => setShowProfile(true)}
-          className="w-12 h-12 rounded-lg flex items-center justify-center shadow-lg hover:scale-105 transition-all duration-200 border-2 border-amber-600 relative overflow-hidden"
+          className="w-12 h-12 rounded-full flex items-center justify-center shadow-lg hover:scale-105 transition-all duration-200 border-2 border-amber-600 relative overflow-hidden"
           style={{
             background: `
               linear-gradient(135deg, #92400e, #78350f),
@@ -311,7 +311,7 @@ export default function CleanMainMenu() {
         {/* Daily Rewards Button */}
         <button
           onClick={() => setShowDailyRewards(true)}
-          className="w-12 h-12 rounded-lg flex items-center justify-center shadow-lg hover:scale-105 transition-all duration-200 border-2 border-amber-600 relative overflow-hidden"
+          className="w-12 h-12 rounded-full flex items-center justify-center shadow-lg hover:scale-105 transition-all duration-200 border-2 border-amber-600 relative overflow-hidden"
           style={{
             background: `
               linear-gradient(135deg, #92400e, #78350f),
@@ -337,7 +337,7 @@ export default function CleanMainMenu() {
         {/* Store Button */}
         <button
           onClick={() => setShowGameStore(true)}
-          className="w-12 h-12 rounded-lg flex items-center justify-center shadow-lg hover:scale-105 transition-all duration-200 border-2 border-amber-600 relative overflow-hidden"
+          className="w-12 h-12 rounded-full flex items-center justify-center shadow-lg hover:scale-105 transition-all duration-200 border-2 border-amber-600 relative overflow-hidden"
           style={{
             background: `
               linear-gradient(135deg, #92400e, #78350f),
@@ -363,7 +363,7 @@ export default function CleanMainMenu() {
         {/* Leaderboard Button */}
         <button
           onClick={() => setShowLeaderboard(true)}
-          className="w-12 h-12 rounded-lg flex items-center justify-center shadow-lg hover:scale-105 transition-all duration-200 border-2 border-amber-600 relative overflow-hidden"
+          className="w-12 h-12 rounded-full flex items-center justify-center shadow-lg hover:scale-105 transition-all duration-200 border-2 border-amber-600 relative overflow-hidden"
           style={{
             background: `
               linear-gradient(135deg, #92400e, #78350f),
@@ -389,7 +389,7 @@ export default function CleanMainMenu() {
         {/* Settings Button */}
         <button
           onClick={() => setShowSettings(true)}
-          className="w-12 h-12 rounded-lg flex items-center justify-center shadow-lg hover:scale-105 transition-all duration-200 border-2 border-amber-600 relative overflow-hidden"
+          className="w-12 h-12 rounded-full flex items-center justify-center shadow-lg hover:scale-105 transition-all duration-200 border-2 border-amber-600 relative overflow-hidden"
           style={{
             background: `
               linear-gradient(135deg, #92400e, #78350f),
