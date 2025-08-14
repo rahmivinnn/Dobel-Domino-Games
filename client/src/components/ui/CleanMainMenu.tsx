@@ -11,6 +11,7 @@ import DailyRewardSystem from "../economy/DailyRewardSystem";
 import GameStore from "../economy/GameStore";
 import LeaderboardSystem from "../game/LeaderboardSystem";
 import EconomyDisplay from "../economy/EconomyDisplay";
+import SettingsPanel from "./SettingsPanel";
 
 export default function CleanMainMenu() {
   const { profile } = usePlayerData();
@@ -22,6 +23,7 @@ export default function CleanMainMenu() {
   const [showDailyRewards, setShowDailyRewards] = useState(false);
   const [showGameStore, setShowGameStore] = useState(false);
   const [showLeaderboard, setShowLeaderboard] = useState(false);
+  const [showSettings, setShowSettings] = useState(false);
 
 
   const handleGameMode = (mode: 'casual' | 'ranked' | 'tournament' | 'training') => {
@@ -127,14 +129,7 @@ export default function CleanMainMenu() {
         </div>
       )}
 
-      {/* Game Title - Top Left */}
-      <div className="absolute top-4 left-4 z-40">
-        <div className="bg-gradient-to-br from-amber-700/80 to-yellow-800/80 backdrop-blur-xl rounded-2xl px-6 py-3 border border-amber-500/50 shadow-xl">
-          <div className="text-white font-black text-xl tracking-wide">
-            DOMINO GAME
-          </div>
-        </div>
-      </div>
+
 
       {/* Floating Currency Display - Top Right */}
       <div className="absolute top-4 right-4 z-40 flex items-center gap-2">
@@ -277,13 +272,21 @@ export default function CleanMainMenu() {
         />
       )}
 
-      {/* HGI Style Bottom Navigation */}
-      <div className="absolute bottom-4 left-1/2 transform -translate-x-1/2 z-40">
-        <div className="flex items-center gap-4 bg-black/60 backdrop-blur-xl rounded-2xl px-6 py-3 border border-white/20 shadow-2xl">
+      {/* Settings Panel */}
+      {showSettings && (
+        <SettingsPanel
+          isOpen={showSettings}
+          onClose={() => setShowSettings(false)}
+        />
+      )}
+
+      {/* HGI Style Bottom Navigation - Left Bottom */}
+      <div className="absolute bottom-4 left-4 z-40">
+        <div className="flex items-center gap-2 bg-gradient-to-br from-amber-700/90 to-yellow-800/90 backdrop-blur-xl rounded-2xl px-4 py-3 border border-amber-500/50 shadow-2xl">
           {/* Profile Button */}
           <button
             onClick={() => setShowProfile(true)}
-            className="w-12 h-12 bg-gradient-to-br from-blue-500 to-blue-600 rounded-xl flex items-center justify-center shadow-lg hover:scale-105 transition-all duration-200"
+            className="w-12 h-12 bg-blue-500 rounded-lg flex items-center justify-center shadow-lg hover:scale-105 transition-all duration-200"
           >
             <Users className="w-6 h-6 text-white" />
           </button>
@@ -291,7 +294,7 @@ export default function CleanMainMenu() {
           {/* Daily Rewards Button */}
           <button
             onClick={() => setShowDailyRewards(true)}
-            className="w-12 h-12 bg-gradient-to-br from-green-500 to-emerald-600 rounded-xl flex items-center justify-center shadow-lg hover:scale-105 transition-all duration-200"
+            className="w-12 h-12 bg-green-500 rounded-lg flex items-center justify-center shadow-lg hover:scale-105 transition-all duration-200"
           >
             <Gift className="w-6 h-6 text-white" />
           </button>
@@ -299,7 +302,7 @@ export default function CleanMainMenu() {
           {/* Store Button */}
           <button
             onClick={() => setShowGameStore(true)}
-            className="w-12 h-12 bg-gradient-to-br from-purple-500 to-purple-600 rounded-xl flex items-center justify-center shadow-lg hover:scale-105 transition-all duration-200"
+            className="w-12 h-12 bg-purple-500 rounded-lg flex items-center justify-center shadow-lg hover:scale-105 transition-all duration-200"
           >
             <ShoppingBag className="w-6 h-6 text-white" />
           </button>
@@ -307,14 +310,15 @@ export default function CleanMainMenu() {
           {/* Leaderboard Button */}
           <button
             onClick={() => setShowLeaderboard(true)}
-            className="w-12 h-12 bg-gradient-to-br from-yellow-500 to-amber-600 rounded-xl flex items-center justify-center shadow-lg hover:scale-105 transition-all duration-200"
+            className="w-12 h-12 bg-yellow-500 rounded-lg flex items-center justify-center shadow-lg hover:scale-105 transition-all duration-200"
           >
             <Trophy className="w-6 h-6 text-white" />
           </button>
 
           {/* Settings Button */}
           <button
-            className="w-12 h-12 bg-gradient-to-br from-gray-500 to-gray-600 rounded-xl flex items-center justify-center shadow-lg hover:scale-105 transition-all duration-200"
+            onClick={() => setShowSettings(true)}
+            className="w-12 h-12 bg-gray-500 rounded-lg flex items-center justify-center shadow-lg hover:scale-105 transition-all duration-200"
           >
             <Settings className="w-6 h-6 text-white" />
           </button>
