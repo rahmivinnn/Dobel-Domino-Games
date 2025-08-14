@@ -229,7 +229,7 @@ export default function CleanMainMenu() {
       </div>
 
       {/* Character Image - Left Side of DOMINO SANTAI Box */}
-      <div className="absolute bottom-4 left-56 z-40">
+      <div className="absolute bottom-4 left-40 z-40">
         <img 
           src="/assets/lobby/character.png" 
           alt="Character"
