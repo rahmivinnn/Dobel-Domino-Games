@@ -281,48 +281,46 @@ export default function CleanMainMenu() {
       )}
 
       {/* HGI Style Bottom Navigation - Left Bottom */}
-      <div className="absolute bottom-4 left-4 z-40">
-        <div className="flex items-center gap-2 bg-gradient-to-br from-amber-700/90 to-yellow-800/90 backdrop-blur-xl rounded-2xl px-4 py-3 border border-amber-500/50 shadow-2xl">
-          {/* Profile Button */}
-          <button
-            onClick={() => setShowProfile(true)}
-            className="w-12 h-12 bg-blue-500 rounded-lg flex items-center justify-center shadow-lg hover:scale-105 transition-all duration-200"
-          >
-            <Users className="w-6 h-6 text-white" />
-          </button>
+      <div className="absolute bottom-4 left-4 z-40 flex items-center gap-2">
+        {/* Profile Button */}
+        <button
+          onClick={() => setShowProfile(true)}
+          className="w-12 h-12 bg-gradient-to-br from-amber-700 to-amber-800 rounded-lg flex items-center justify-center shadow-lg hover:scale-105 transition-all duration-200 border-2 border-amber-600"
+        >
+          <Users className="w-6 h-6 text-white" />
+        </button>
 
-          {/* Daily Rewards Button */}
-          <button
-            onClick={() => setShowDailyRewards(true)}
-            className="w-12 h-12 bg-green-500 rounded-lg flex items-center justify-center shadow-lg hover:scale-105 transition-all duration-200"
-          >
-            <Gift className="w-6 h-6 text-white" />
-          </button>
+        {/* Daily Rewards Button */}
+        <button
+          onClick={() => setShowDailyRewards(true)}
+          className="w-12 h-12 bg-gradient-to-br from-amber-700 to-amber-800 rounded-lg flex items-center justify-center shadow-lg hover:scale-105 transition-all duration-200 border-2 border-amber-600"
+        >
+          <Gift className="w-6 h-6 text-white" />
+        </button>
 
-          {/* Store Button */}
-          <button
-            onClick={() => setShowGameStore(true)}
-            className="w-12 h-12 bg-purple-500 rounded-lg flex items-center justify-center shadow-lg hover:scale-105 transition-all duration-200"
-          >
-            <ShoppingBag className="w-6 h-6 text-white" />
-          </button>
+        {/* Store Button */}
+        <button
+          onClick={() => setShowGameStore(true)}
+          className="w-12 h-12 bg-gradient-to-br from-amber-700 to-amber-800 rounded-lg flex items-center justify-center shadow-lg hover:scale-105 transition-all duration-200 border-2 border-amber-600"
+        >
+          <ShoppingBag className="w-6 h-6 text-white" />
+        </button>
 
-          {/* Leaderboard Button */}
-          <button
-            onClick={() => setShowLeaderboard(true)}
-            className="w-12 h-12 bg-yellow-500 rounded-lg flex items-center justify-center shadow-lg hover:scale-105 transition-all duration-200"
-          >
-            <Trophy className="w-6 h-6 text-white" />
-          </button>
+        {/* Leaderboard Button */}
+        <button
+          onClick={() => setShowLeaderboard(true)}
+          className="w-12 h-12 bg-gradient-to-br from-amber-700 to-amber-800 rounded-lg flex items-center justify-center shadow-lg hover:scale-105 transition-all duration-200 border-2 border-amber-600"
+        >
+          <Trophy className="w-6 h-6 text-white" />
+        </button>
 
-          {/* Settings Button */}
-          <button
-            onClick={() => setShowSettings(true)}
-            className="w-12 h-12 bg-gray-500 rounded-lg flex items-center justify-center shadow-lg hover:scale-105 transition-all duration-200"
-          >
-            <Settings className="w-6 h-6 text-white" />
-          </button>
-        </div>
+        {/* Settings Button */}
+        <button
+          onClick={() => setShowSettings(true)}
+          className="w-12 h-12 bg-gradient-to-br from-amber-700 to-amber-800 rounded-lg flex items-center justify-center shadow-lg hover:scale-105 transition-all duration-200 border-2 border-amber-600"
+        >
+          <Settings className="w-6 h-6 text-white" />
+        </button>
       </div>
     </div>
   );
