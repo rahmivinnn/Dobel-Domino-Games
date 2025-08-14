@@ -749,16 +749,17 @@ const ManualDominoGame: React.FC<ManualDominoGameProps> = ({ mode, playerData, o
                     </span>
                   </button>
                 )}
-                <button
-                  onClick={drawTile}
-                  disabled={gameState.boneyardCount === 0}
-                  className="group relative bg-gradient-to-r from-purple-500 via-violet-500 to-purple-600 hover:from-purple-400 hover:to-violet-500 disabled:from-gray-400 disabled:to-gray-500 disabled:cursor-not-allowed text-white font-bold px-5 py-3 rounded-xl shadow-xl border-2 border-purple-300/50 disabled:border-gray-300/50 transition-all duration-300 active:scale-95 hover:scale-105 disabled:hover:scale-100 disabled:opacity-60"
-                >
-                  <span className="relative z-10 flex items-center gap-2">
-                    <span className="text-lg">🎲</span>
-                    <span>AMBIL ({gameState.boneyardCount})</span>
-                  </span>
-                </button>
+                {gameState.boneyardCount > 0 && (
+                  <div className="bg-black/20 backdrop-blur-sm px-4 py-3 rounded-xl border border-white/20">
+                    <div className="text-white/80 text-sm font-medium flex items-center gap-2">
+                      <span>🎲</span>
+                      <span>Kartu otomatis diambil jika tidak bisa main</span>
+                      <span className="bg-black/20 px-2 py-1 rounded-full text-sm">
+                        {gameState.boneyardCount} tersisa
+                      </span>
+                    </div>
+                  </div>
+                )}
                 {gameState.boneyardCount === 0 && (
                   <button
                     onClick={passTurn}

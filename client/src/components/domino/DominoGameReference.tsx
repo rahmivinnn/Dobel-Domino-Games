@@ -231,11 +231,11 @@ const DominoGameReference: React.FC<DominoGameReferenceProps> = ({ playerData, o
       gameEnded: false,
       winner: null,
       turnTimeLeft: 30,
-      lastMove: 'EXTENDED GAME! Setiap pemain punya 10 kartu dari set domino 0-9. Gameplay akan lebih lama!',
+      lastMove: 'Game dimulai! Setiap pemain mendapat 10 kartu.',
       gameMode: 'casual'
     });
 
-    toast.success('EXTENDED DOMINO GAME dimulai! 10 kartu per pemain, 55 kartu total!');
+    toast.success('Game Domino dimulai! 10 kartu per pemain.');
   }, [playerData, generateDominoSet, initializeBotHands]);
 
   // Bot AI Logic
@@ -760,6 +760,8 @@ const DominoGameReference: React.FC<DominoGameReferenceProps> = ({ playerData, o
     }
   }, [gameState.turnTimeLeft, gameState.gameStarted, gameState.gameEnded]);
 
+
+
   // Cleanup on unmount
   useEffect(() => {
     return () => {
@@ -772,6 +774,32 @@ const DominoGameReference: React.FC<DominoGameReferenceProps> = ({ playerData, o
   const currentPlayer = gameState.players.find(p => p.id === gameState.currentTurn);
   const humanPlayer = gameState.players.find(p => p.id === playerData.id);
   const isMyTurn = currentPlayer?.id === playerData.id;
+
+  // Auto-draw logic for player when they can't make a move
+  useEffect(() => {
+    if (!isMyTurn || gameState.gameEnded || gameState.board.length === 0) return;
+    
+    const humanCards = humanPlayer?.cards || [];
+    if (humanCards.length === 0) return;
+    
+    const leftEnd = gameState.board[0].top;
+    const rightEnd = gameState.board[gameState.board.length - 1].bottom;
+    
+    const canPlay = humanCards.some(card => 
+      card.top === leftEnd || card.bottom === leftEnd ||
+      card.top === rightEnd || card.bottom === rightEnd
+    );
+    
+    // Auto-draw if player can't play and boneyard has cards
+    if (!canPlay && gameState.boneyard.length > 0) {
+      const autoDrawTimer = setTimeout(() => {
+        drawTile();
+        toast.info('Kartu otomatis diambil karena tidak bisa bermain');
+      }, 2000); // Give 2 seconds for player to see they can't play
+      
+      return () => clearTimeout(autoDrawTimer);
+    }
+  }, [isMyTurn, gameState.board, gameState.boneyard.length, humanPlayer?.cards, gameState.gameEnded, drawTile]);
 
   // Drag & Drop handlers (defined after isMyTurn)
   const handleDragStart = useCallback((e: React.DragEvent, tileId: string) => {
@@ -1258,76 +1286,21 @@ const DominoGameReference: React.FC<DominoGameReferenceProps> = ({ playerData, o
                 ))}
               </div>
 
-              {/* Clean Action buttons - Drag & Drop replaces KIRI/KANAN */}
+              {/* Auto Draw Message - No more manual buttons */}
               {isMyTurn && !gameState.gameEnded && (
                 <div className="flex justify-center gap-4 mb-2">
-                  {/* Draw button - Only button needed now */}
-                  <button
-                    onClick={drawTile}
-                    disabled={gameState.boneyard.length === 0}
-                    className="bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 disabled:from-gray-400 disabled:to-gray-500 disabled:cursor-not-allowed text-white font-bold px-6 py-3 rounded-xl shadow-lg transition-all duration-200 active:scale-95 disabled:opacity-60 border border-amber-300/30 hover:shadow-amber-400/30 hover:shadow-xl disabled:hover:shadow-none"
-                  >
-                    <span className="flex items-center gap-2">
-                      <img 
-                        src="/images/wooden-domino.png" 
-                        alt="Domino" 
-                        className="w-4 h-4 object-contain"
-                      />
-                      <span className="text-sm">AMBIL</span>
-                      <span className="bg-black/20 px-2 py-1 rounded-full text-sm">
-                        {gameState.boneyard.length}
-                      </span>
-                    </span>
-                  </button>
-
-                  {/* Strategic Pass Button for extended gameplay */}
-                  {gameState.boneyard.length === 0 && isMyTurn && (
-                    <button
-                      onClick={() => {
-                        toast.warning('Anda PASS - Strategic Move!');
-                        
-                        const currentPlayerIndex = gameState.players.findIndex(p => p.id === gameState.currentTurn);
-                        const nextPlayerIndex = (currentPlayerIndex + 1) % gameState.players.length;
-                        const nextPlayer = gameState.players[nextPlayerIndex];
-                        
-                        setGameState(prev => ({
-                          ...prev,
-                          currentTurn: nextPlayer.id,
-                          players: prev.players.map(p => ({ ...p, isCurrentTurn: p.id === nextPlayer.id })),
-                          lastMove: 'ANDA melakukan strategic pass',
-                          turnTimeLeft: 90
-                        }));
-
-                        if (nextPlayer.isBot) {
-                          setTimeout(() => triggerBotMove(nextPlayer), 1000);
-                        }
-                      }}
-                      className="bg-gradient-to-r from-orange-500 to-red-600 hover:from-orange-400 hover:to-red-500 text-white font-bold px-4 py-3 rounded-xl shadow-lg transition-all duration-200 active:scale-95 border border-orange-300/30 hover:shadow-orange-400/30 hover:shadow-xl"
-                    >
-                      <span className="flex items-center gap-2">
-                        <span>⏭️</span>
-                        <span className="text-sm">PASS</span>
-                      </span>
-                    </button>
-                  )}
-
-                  {/* Enhanced Game Progress Tracker */}
-                  <div className="bg-black/30 backdrop-blur-sm text-white px-4 py-2 rounded-xl border border-white/20">
-                    <div className="text-center">
-                      <div className="text-xs font-bold text-yellow-300 mb-1">EXTENDED MODE</div>
-                      <div className="text-xs text-green-300">
-                        {55 - gameState.boneyard.length}/55 kartu dimainkan
+                  {/* Auto-draw notification */}
+                  {gameState.boneyard.length > 0 && (
+                    <div className="bg-black/20 backdrop-blur-sm px-4 py-3 rounded-xl">
+                      <div className="text-white/80 text-sm font-medium flex items-center gap-2">
+                        <span>🎲</span>
+                        <span>Kartu otomatis diambil jika tidak bisa main</span>
+                        <span className="bg-black/20 px-2 py-1 rounded-full text-sm">
+                          {gameState.boneyard.length} tersisa
+                        </span>
                       </div>
-                      <div className="text-xs text-blue-300">
-                        Round {Math.floor((55 - gameState.boneyard.length) / 10) + 1}
-                      </div>
-                      {gameState.boneyard.length < 10 && (
-                        <div className="text-xs text-red-300 font-bold mt-1">
-                          🔥 FINAL PHASE! 🔥
-                        </div>
-                      )}
                     </div>
-                  </div>
+                  )}
                   
                   {/* Drag instruction */}
                   {!isDragging && (
