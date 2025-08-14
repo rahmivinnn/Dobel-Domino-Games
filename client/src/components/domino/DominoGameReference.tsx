@@ -1200,9 +1200,16 @@ const DominoGameReference: React.FC<DominoGameReferenceProps> = ({ playerData, o
                 <div className="relative">
                   <div className="w-14 h-14 rounded-full bg-gradient-to-br from-green-400 to-green-600 p-0.5 shadow-lg">
                     <div className="w-full h-full rounded-full bg-gradient-to-br from-gray-100 to-gray-200 flex items-center justify-center overflow-hidden">
-                      <div className="w-12 h-12 rounded-full bg-gradient-to-br from-blue-400 to-blue-600 flex items-center justify-center text-white font-bold text-lg border-2 border-white">
-                        {playerData.username.charAt(0).toUpperCase()}
-                      </div>
+                      <img 
+                        src="/assets/characters/player-avatar.png" 
+                        alt={playerData.username}
+                        className="w-12 h-12 object-cover rounded-full"
+                        onError={(e) => {
+                          console.log('Player avatar image failed to load, using fallback');
+                          e.currentTarget.style.display = 'none';
+                          e.currentTarget.parentElement!.innerHTML = `<div class="w-12 h-12 rounded-full bg-gradient-to-br from-blue-400 to-blue-600 flex items-center justify-center text-white font-bold text-lg border-2 border-white">${playerData.username.charAt(0).toUpperCase()}</div>`;
+                        }}
+                      />
                     </div>
                   </div>
                   <div className="absolute -bottom-1 -right-1 bg-amber-600 text-white text-sm font-bold rounded-full w-7 h-7 flex items-center justify-center border-2 border-white shadow-lg">
