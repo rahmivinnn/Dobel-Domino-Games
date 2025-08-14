@@ -280,46 +280,136 @@ export default function CleanMainMenu() {
         />
       )}
 
-      {/* HGI Style Bottom Navigation - Left Bottom */}
-      <div className="absolute bottom-4 left-4 z-40 flex items-center gap-2">
+      {/* HGI Style Bottom Navigation - Lower Position */}
+      <div className="absolute bottom-2 left-4 z-40 flex items-center gap-2">
         {/* Profile Button */}
         <button
           onClick={() => setShowProfile(true)}
-          className="w-12 h-12 bg-gradient-to-br from-amber-700 to-amber-800 rounded-lg flex items-center justify-center shadow-lg hover:scale-105 transition-all duration-200 border-2 border-amber-600"
+          className="w-12 h-12 rounded-lg flex items-center justify-center shadow-lg hover:scale-105 transition-all duration-200 border-2 border-amber-600 relative overflow-hidden"
+          style={{
+            background: `
+              linear-gradient(135deg, #92400e, #78350f),
+              radial-gradient(circle at 30% 30%, rgba(252, 211, 77, 0.3) 0%, transparent 50%),
+              repeating-linear-gradient(45deg, 
+                rgba(120, 53, 15, 0.1) 0px, 
+                rgba(120, 53, 15, 0.1) 2px, 
+                transparent 2px, 
+                transparent 8px
+              ),
+              repeating-linear-gradient(-45deg, 
+                rgba(146, 64, 14, 0.1) 0px, 
+                rgba(146, 64, 14, 0.1) 1px, 
+                transparent 1px, 
+                transparent 6px
+              )
+            `
+          }}
         >
-          <Users className="w-6 h-6 text-white" />
+          <Users className="w-6 h-6 text-white drop-shadow-lg relative z-10" />
         </button>
 
         {/* Daily Rewards Button */}
         <button
           onClick={() => setShowDailyRewards(true)}
-          className="w-12 h-12 bg-gradient-to-br from-amber-700 to-amber-800 rounded-lg flex items-center justify-center shadow-lg hover:scale-105 transition-all duration-200 border-2 border-amber-600"
+          className="w-12 h-12 rounded-lg flex items-center justify-center shadow-lg hover:scale-105 transition-all duration-200 border-2 border-amber-600 relative overflow-hidden"
+          style={{
+            background: `
+              linear-gradient(135deg, #92400e, #78350f),
+              radial-gradient(circle at 30% 30%, rgba(252, 211, 77, 0.3) 0%, transparent 50%),
+              repeating-linear-gradient(45deg, 
+                rgba(120, 53, 15, 0.1) 0px, 
+                rgba(120, 53, 15, 0.1) 2px, 
+                transparent 2px, 
+                transparent 8px
+              ),
+              repeating-linear-gradient(-45deg, 
+                rgba(146, 64, 14, 0.1) 0px, 
+                rgba(146, 64, 14, 0.1) 1px, 
+                transparent 1px, 
+                transparent 6px
+              )
+            `
+          }}
         >
-          <Gift className="w-6 h-6 text-white" />
+          <Gift className="w-6 h-6 text-white drop-shadow-lg relative z-10" />
         </button>
 
         {/* Store Button */}
         <button
           onClick={() => setShowGameStore(true)}
-          className="w-12 h-12 bg-gradient-to-br from-amber-700 to-amber-800 rounded-lg flex items-center justify-center shadow-lg hover:scale-105 transition-all duration-200 border-2 border-amber-600"
+          className="w-12 h-12 rounded-lg flex items-center justify-center shadow-lg hover:scale-105 transition-all duration-200 border-2 border-amber-600 relative overflow-hidden"
+          style={{
+            background: `
+              linear-gradient(135deg, #92400e, #78350f),
+              radial-gradient(circle at 30% 30%, rgba(252, 211, 77, 0.3) 0%, transparent 50%),
+              repeating-linear-gradient(45deg, 
+                rgba(120, 53, 15, 0.1) 0px, 
+                rgba(120, 53, 15, 0.1) 2px, 
+                transparent 2px, 
+                transparent 8px
+              ),
+              repeating-linear-gradient(-45deg, 
+                rgba(146, 64, 14, 0.1) 0px, 
+                rgba(146, 64, 14, 0.1) 1px, 
+                transparent 1px, 
+                transparent 6px
+              )
+            `
+          }}
         >
-          <ShoppingBag className="w-6 h-6 text-white" />
+          <ShoppingBag className="w-6 h-6 text-white drop-shadow-lg relative z-10" />
         </button>
 
         {/* Leaderboard Button */}
         <button
           onClick={() => setShowLeaderboard(true)}
-          className="w-12 h-12 bg-gradient-to-br from-amber-700 to-amber-800 rounded-lg flex items-center justify-center shadow-lg hover:scale-105 transition-all duration-200 border-2 border-amber-600"
+          className="w-12 h-12 rounded-lg flex items-center justify-center shadow-lg hover:scale-105 transition-all duration-200 border-2 border-amber-600 relative overflow-hidden"
+          style={{
+            background: `
+              linear-gradient(135deg, #92400e, #78350f),
+              radial-gradient(circle at 30% 30%, rgba(252, 211, 77, 0.3) 0%, transparent 50%),
+              repeating-linear-gradient(45deg, 
+                rgba(120, 53, 15, 0.1) 0px, 
+                rgba(120, 53, 15, 0.1) 2px, 
+                transparent 2px, 
+                transparent 8px
+              ),
+              repeating-linear-gradient(-45deg, 
+                rgba(146, 64, 14, 0.1) 0px, 
+                rgba(146, 64, 14, 0.1) 1px, 
+                transparent 1px, 
+                transparent 6px
+              )
+            `
+          }}
         >
-          <Trophy className="w-6 h-6 text-white" />
+          <Trophy className="w-6 h-6 text-white drop-shadow-lg relative z-10" />
         </button>
 
         {/* Settings Button */}
         <button
           onClick={() => setShowSettings(true)}
-          className="w-12 h-12 bg-gradient-to-br from-amber-700 to-amber-800 rounded-lg flex items-center justify-center shadow-lg hover:scale-105 transition-all duration-200 border-2 border-amber-600"
+          className="w-12 h-12 rounded-lg flex items-center justify-center shadow-lg hover:scale-105 transition-all duration-200 border-2 border-amber-600 relative overflow-hidden"
+          style={{
+            background: `
+              linear-gradient(135deg, #92400e, #78350f),
+              radial-gradient(circle at 30% 30%, rgba(252, 211, 77, 0.3) 0%, transparent 50%),
+              repeating-linear-gradient(45deg, 
+                rgba(120, 53, 15, 0.1) 0px, 
+                rgba(120, 53, 15, 0.1) 2px, 
+                transparent 2px, 
+                transparent 8px
+              ),
+              repeating-linear-gradient(-45deg, 
+                rgba(146, 64, 14, 0.1) 0px, 
+                rgba(146, 64, 14, 0.1) 1px, 
+                transparent 1px, 
+                transparent 6px
+              )
+            `
+          }}
         >
-          <Settings className="w-6 h-6 text-white" />
+          <Settings className="w-6 h-6 text-white drop-shadow-lg relative z-10" />
         </button>
       </div>
     </div>
