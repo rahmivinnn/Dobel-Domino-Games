@@ -10,6 +10,7 @@ import {
   SimpleScreenShake,
   SimpleComboAnimation
 } from '../animations/SimpleHiggsAnimations';
+import AvatarReaction from '../animations/AvatarReactions';
 
 // Types for the reference-based domino game
 interface DominoTile {
@@ -962,6 +963,11 @@ const DominoGameReference: React.FC<DominoGameReferenceProps> = ({ playerData, o
                     <div className="absolute -bottom-1 -right-1 bg-red-500 text-white text-sm font-bold rounded-full w-7 h-7 flex items-center justify-center border-2 border-white shadow-lg">
                       {gameState.players.find(p => p.position === 'top')?.cardCount}
                     </div>
+                    <AvatarReaction 
+                      playerId="bot-top" 
+                      position="top" 
+                      trigger={gameState.players.find(p => p.position === 'top')?.isCurrentTurn ? 'turn' : ''} 
+                    />
                   </div>
                   <div className="text-white font-bold text-sm drop-shadow-lg">Bot Pintar</div>
                 </div>
@@ -1003,6 +1009,11 @@ const DominoGameReference: React.FC<DominoGameReferenceProps> = ({ playerData, o
                     <div className="absolute -bottom-1 -right-1 bg-red-500 text-white text-xs font-bold rounded-full w-6 h-6 flex items-center justify-center border-2 border-white shadow-lg">
                       {gameState.players.find(p => p.position === 'left')?.cardCount}
                     </div>
+                    <AvatarReaction 
+                      playerId="bot-left" 
+                      position="left" 
+                      trigger={gameState.players.find(p => p.position === 'left')?.isCurrentTurn ? 'turn' : ''} 
+                    />
                   </div>
                   <div className="text-white font-bold text-xs drop-shadow-lg">Master</div>
                 </div>
@@ -1044,6 +1055,11 @@ const DominoGameReference: React.FC<DominoGameReferenceProps> = ({ playerData, o
                     <div className="absolute -bottom-1 -right-1 bg-red-500 text-white text-xs font-bold rounded-full w-6 h-6 flex items-center justify-center border-2 border-white shadow-lg">
                       {gameState.players.find(p => p.position === 'right')?.cardCount}
                     </div>
+                    <AvatarReaction 
+                      playerId="bot-right" 
+                      position="right" 
+                      trigger={gameState.players.find(p => p.position === 'right')?.isCurrentTurn ? 'turn' : ''} 
+                    />
                   </div>
                   <div className="text-white font-bold text-xs drop-shadow-lg">Pro Bot</div>
                 </div>
@@ -1182,6 +1198,11 @@ const DominoGameReference: React.FC<DominoGameReferenceProps> = ({ playerData, o
                   <div className="absolute -bottom-1 -right-1 bg-red-500 text-white text-sm font-bold rounded-full w-7 h-7 flex items-center justify-center border-2 border-white shadow-lg">
                     {humanPlayer?.cardCount || 0}
                   </div>
+                  <AvatarReaction 
+                    playerId="player-bottom" 
+                    position="bottom" 
+                    trigger={isMyTurn ? 'turn' : ''} 
+                  />
                 </div>
                 <div className="text-white font-black text-lg drop-shadow-lg">ANDA</div>
               </div>
