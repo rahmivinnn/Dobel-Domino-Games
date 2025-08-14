@@ -48,9 +48,10 @@ interface DominoGameReferenceProps {
   playerData: any;
   onGameEnd: (result: 'win' | 'lose' | 'draw', xp: number) => void;
   onBack: () => void;
+  mode?: 'casual' | 'ranked' | 'tournament' | 'training';
 }
 
-const DominoGameReference: React.FC<DominoGameReferenceProps> = ({ playerData, onGameEnd, onBack }) => {
+const DominoGameReference: React.FC<DominoGameReferenceProps> = ({ playerData, onGameEnd, onBack, mode = 'casual' }) => {
   // Prevent body scrolling when component mounts
   useEffect(() => {
     document.body.classList.add('domino-game');
@@ -913,6 +914,8 @@ const DominoGameReference: React.FC<DominoGameReferenceProps> = ({ playerData, o
               <div className="w-2 h-2 bg-green-400 rounded-full"></div>
               <span className="font-medium">Online</span>
             </div>
+            <div className="text-white/60">|</div>
+            <div className="font-medium capitalize">{mode.toUpperCase()}</div>
             <div className="text-white/60">|</div>
             <div className="font-medium">Turn: {gameState.turnTimeLeft}s</div>
           </div>
