@@ -1286,31 +1286,15 @@ const DominoGameReference: React.FC<DominoGameReferenceProps> = ({ playerData, o
                 ))}
               </div>
 
-              {/* Auto Draw Message - No more manual buttons */}
-              {isMyTurn && !gameState.gameEnded && (
-                <div className="flex justify-center gap-4 mb-2">
-                  {/* Auto-draw notification */}
-                  {gameState.boneyard.length > 0 && (
-                    <div className="bg-black/20 backdrop-blur-sm px-4 py-3 rounded-xl">
-                      <div className="text-white/80 text-sm font-medium flex items-center gap-2">
-                        <span>🎲</span>
-                        <span>Kartu otomatis diambil jika tidak bisa main</span>
-                        <span className="bg-black/20 px-2 py-1 rounded-full text-sm">
-                          {gameState.boneyard.length} tersisa
-                        </span>
-                      </div>
+              {/* Drag instruction only */}
+              {isMyTurn && !gameState.gameEnded && !isDragging && (
+                <div className="flex justify-center mb-2">
+                  <div className="bg-black/20 backdrop-blur-sm px-4 py-3 rounded-xl">
+                    <div className="text-white/80 text-sm font-medium flex items-center gap-2">
+                      <span>👆</span>
+                      <span>Drag kartu ke area meja untuk bermain</span>
                     </div>
-                  )}
-                  
-                  {/* Drag instruction */}
-                  {!isDragging && (
-                    <div className="bg-black/20 backdrop-blur-sm px-4 py-3 rounded-xl">
-                      <div className="text-white/80 text-sm font-medium flex items-center gap-2">
-                        <span>👆</span>
-                        <span>Drag kartu ke area meja untuk bermain</span>
-                      </div>
-                    </div>
-                  )}
+                  </div>
                 </div>
               )}
             </div>

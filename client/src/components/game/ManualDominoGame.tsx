@@ -749,17 +749,7 @@ const ManualDominoGame: React.FC<ManualDominoGameProps> = ({ mode, playerData, o
                     </span>
                   </button>
                 )}
-                {gameState.boneyardCount > 0 && (
-                  <div className="bg-black/20 backdrop-blur-sm px-4 py-3 rounded-xl border border-white/20">
-                    <div className="text-white/80 text-sm font-medium flex items-center gap-2">
-                      <span>🎲</span>
-                      <span>Kartu otomatis diambil jika tidak bisa main</span>
-                      <span className="bg-black/20 px-2 py-1 rounded-full text-sm">
-                        {gameState.boneyardCount} tersisa
-                      </span>
-                    </div>
-                  </div>
-                )}
+
                 {gameState.boneyardCount === 0 && (
                   <button
                     onClick={passTurn}
