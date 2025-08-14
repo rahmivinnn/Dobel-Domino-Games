@@ -227,12 +227,12 @@ const DominoGameLive: React.FC<DominoGameLiveProps> = ({ mode, playerData, onBac
     };
     
     const gameMode = modeMap[mode] || 'casual';
-    const rewards = getRewardsForGameResult(result, gameMode);
+    const rewards = calculateExactRewards(gameMode, result as GameResult, false);
     
     // Apply rewards
     addCoins(rewards.coins);
     addXP(rewards.xp);
-    if (rewards.rankPoints !== 0) {
+    if (rewards.rankPoints && rewards.rankPoints !== 0) {
       updateRankPoints(rewards.rankPoints);
     }
     
@@ -248,7 +248,7 @@ const DominoGameLive: React.FC<DominoGameLiveProps> = ({ mode, playerData, onBac
                          'Permainan seri!';
     
     const rewardMessage = `+${rewards.coins} koin, +${rewards.xp} XP` + 
-                         (rewards.rankPoints !== 0 ? `, ${rewards.rankPoints > 0 ? '+' : ''}${rewards.rankPoints} RP` : '');
+                         (rewards.rankPoints && rewards.rankPoints !== 0 ? `, ${rewards.rankPoints > 0 ? '+' : ''}${rewards.rankPoints} RP` : '');
     
     toast.success(`${resultMessage}\nReward: ${rewardMessage}`);
   };

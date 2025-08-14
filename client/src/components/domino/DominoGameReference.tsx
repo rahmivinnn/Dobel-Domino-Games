@@ -910,7 +910,7 @@ const DominoGameReference: React.FC<DominoGameReferenceProps> = ({ playerData, o
           className="bg-gradient-to-r from-amber-600 to-orange-700 hover:from-amber-500 hover:to-orange-600 p-3 rounded-full transition-all duration-200 border border-amber-300/30 shadow-lg group"
         >
           <div className="w-5 h-5 text-amber-100 group-hover:scale-110 transition-transform flex items-center justify-center">
-            <div className="w-4 h-4 border-2 border-amber-100 rounded-full border-t-transparent animate-spin"></div>
+            <div className="w-4 h-4 border-2 border-amber-100 rounded-full"></div>
           </div>
         </button>
         <button 
