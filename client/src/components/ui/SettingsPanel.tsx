@@ -16,7 +16,25 @@ const SettingsPanel: React.FC<SettingsPanelProps> = ({ isOpen, onClose }) => {
 
   return (
     <div className="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 flex items-center justify-center p-4">
-      <div className="bg-white rounded-3xl shadow-2xl border-4 border-orange-300 max-w-md w-full">
+      <div className="rounded-3xl shadow-2xl border-4 border-amber-600 max-w-md w-full relative overflow-hidden"
+           style={{
+             background: `
+               linear-gradient(135deg, #92400e, #78350f),
+               radial-gradient(circle at 30% 30%, rgba(252, 211, 77, 0.2) 0%, transparent 50%),
+               repeating-linear-gradient(45deg, 
+                 rgba(120, 53, 15, 0.1) 0px, 
+                 rgba(120, 53, 15, 0.1) 2px, 
+                 transparent 2px, 
+                 transparent 8px
+               ),
+               repeating-linear-gradient(-45deg, 
+                 rgba(146, 64, 14, 0.1) 0px, 
+                 rgba(146, 64, 14, 0.1) 1px, 
+                 transparent 1px, 
+                 transparent 6px
+               )
+             `
+           }}>
         {/* HGI Style Header */}
         <div className="bg-gradient-to-r from-orange-500 via-red-500 to-pink-500 p-6 rounded-t-3xl border-b-4 border-white/20">
           <div className="flex justify-between items-center">
@@ -34,7 +52,7 @@ const SettingsPanel: React.FC<SettingsPanelProps> = ({ isOpen, onClose }) => {
         </div>
 
         {/* Settings Content */}
-        <div className="p-6 space-y-6">
+        <div className="p-6 space-y-6 bg-white/95 backdrop-blur-sm">
           {/* Audio Settings */}
           <div className="space-y-4">
             <h3 className="text-lg font-bold text-gray-800 flex items-center gap-2">
@@ -135,7 +153,7 @@ const SettingsPanel: React.FC<SettingsPanelProps> = ({ isOpen, onClose }) => {
         </div>
 
         {/* Action Buttons */}
-        <div className="p-6 pt-0">
+        <div className="p-6 pt-0 bg-white/95 backdrop-blur-sm">
           <button
             onClick={onClose}
             className="w-full bg-gradient-to-r from-green-500 to-emerald-600 text-white font-bold py-3 rounded-xl hover:scale-105 transition-all duration-200 shadow-lg"

@@ -127,7 +127,25 @@ const DailyRewardSystem: React.FC<DailyRewardSystemProps> = ({ isOpen, onClose }
 
   return (
     <div className="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 flex items-center justify-center p-4">
-      <div className="bg-gradient-to-br from-amber-900 via-yellow-900 to-orange-900 rounded-3xl shadow-2xl border border-amber-500/30 max-w-2xl w-full max-h-[90vh] overflow-y-auto">
+      <div className="rounded-3xl shadow-2xl border-4 border-amber-600 max-w-2xl w-full max-h-[90vh] overflow-y-auto relative overflow-hidden"
+           style={{
+             background: `
+               linear-gradient(135deg, #92400e, #78350f),
+               radial-gradient(circle at 30% 30%, rgba(252, 211, 77, 0.2) 0%, transparent 50%),
+               repeating-linear-gradient(45deg, 
+                 rgba(120, 53, 15, 0.1) 0px, 
+                 rgba(120, 53, 15, 0.1) 2px, 
+                 transparent 2px, 
+                 transparent 8px
+               ),
+               repeating-linear-gradient(-45deg, 
+                 rgba(146, 64, 14, 0.1) 0px, 
+                 rgba(146, 64, 14, 0.1) 1px, 
+                 transparent 1px, 
+                 transparent 6px
+               )
+             `
+           }}>
         {/* Header */}
         <div className="bg-gradient-to-r from-amber-700 via-yellow-700 to-orange-700 p-6 rounded-t-3xl">
           <div className="flex justify-between items-center">
@@ -153,23 +171,23 @@ const DailyRewardSystem: React.FC<DailyRewardSystemProps> = ({ isOpen, onClose }
         </div>
 
         {/* Streak Progress */}
-        <div className="p-6 bg-gradient-to-r from-amber-900/50 to-yellow-900/50">
+        <div className="p-6 bg-white/95 backdrop-blur-sm">
           <div className="text-center mb-4">
-            <h3 className="text-white font-bold mb-2">Streak Mingguan</h3>
+            <h3 className="text-gray-800 font-bold mb-2">Streak Mingguan</h3>
             <div className="bg-black/30 rounded-full h-3 overflow-hidden">
               <div 
                 className="bg-gradient-to-r from-yellow-400 to-orange-500 h-full transition-all duration-500"
                 style={{ width: `${(getCurrentStreak() / 7) * 100}%` }}
               ></div>
             </div>
-            <p className="text-amber-200 text-sm mt-2">
+            <p className="text-gray-600 text-sm mt-2">
               {getCurrentStreak()}/7 hari - Reset setiap minggu
             </p>
           </div>
         </div>
 
         {/* Rewards Grid */}
-        <div className="p-6">
+        <div className="p-6 bg-white/95 backdrop-blur-sm">
           <div className="grid grid-cols-7 gap-2 mb-6">
             {rewards.map((reward) => (
               <div
@@ -250,9 +268,9 @@ const DailyRewardSystem: React.FC<DailyRewardSystemProps> = ({ isOpen, onClose }
           </div>
 
           {/* Tips */}
-          <div className="mt-6 bg-black/30 rounded-xl p-4">
-            <h4 className="text-white font-bold mb-2 text-center">💡 Tips Streak</h4>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-sm text-gray-300">
+          <div className="mt-6 bg-gray-100 rounded-xl p-4">
+            <h4 className="text-gray-800 font-bold mb-2 text-center">💡 Tips Streak</h4>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-sm text-gray-600">
               <div className="text-center">
                 <Flame className="w-4 h-4 text-orange-400 mx-auto mb-1" />
                 <p>Login setiap hari untuk mempertahankan streak</p>
