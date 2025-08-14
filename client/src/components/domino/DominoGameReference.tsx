@@ -1200,15 +1200,8 @@ const DominoGameReference: React.FC<DominoGameReferenceProps> = ({ playerData, o
                 <div className="relative">
                   <div className="w-14 h-14 rounded-full bg-gradient-to-br from-green-400 to-green-600 p-0.5 shadow-lg">
                     <div className="w-full h-full rounded-full bg-gradient-to-br from-gray-100 to-gray-200 flex items-center justify-center overflow-hidden">
-                      <div className="w-12 h-12 flex items-center justify-center">
-                        <svg viewBox="0 0 100 100" className="w-10 h-10">
-                          <circle cx="50" cy="35" r="15" fill="#10B981"/>
-                          <rect x="35" y="45" width="30" height="35" rx="15" fill="#10B981"/>
-                          <circle cx="42" cy="30" r="2" fill="white"/>
-                          <circle cx="58" cy="30" r="2" fill="white"/>
-                          <path d="M40 38 Q50 42 60 38" stroke="white" strokeWidth="2" fill="none"/>
-                          <circle cx="50" cy="22" r="8" fill="#FFD700" opacity="0.8"/>
-                        </svg>
+                      <div className="w-12 h-12 rounded-full bg-gradient-to-br from-blue-400 to-blue-600 flex items-center justify-center text-white font-bold text-lg border-2 border-white">
+                        {playerData.username.charAt(0).toUpperCase()}
                       </div>
                     </div>
                   </div>
