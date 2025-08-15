@@ -215,7 +215,7 @@ export default function LoadingScreen({ onComplete }: LoadingScreenProps) {
                   }}
                   transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
                 >
-                  DOBEL DOMINO
+                  <img src="/images/new-logo.png" alt="eSDI Logo" className="h-12 w-auto mx-auto" />
                 </motion.h1>
                 
                 <motion.p 

@@ -103,7 +103,7 @@ export default function MainMenu() {
           
           <div className="mt-4 text-center">
             <h1 className="text-3xl font-semibold text-gray-200">
-              DOBEL DOMINO
+              <img src="/images/new-logo.png" alt="eSDI Logo" className="h-8 w-auto mx-auto" />
             </h1>
           </div>
         </div>
