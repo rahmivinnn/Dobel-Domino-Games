@@ -1014,7 +1014,8 @@ const DominoGameReference: React.FC<DominoGameReferenceProps> = ({ playerData, o
                 width: '85%',
                 height: '70%',
                 maxWidth: '900px',
-                maxHeight: '600px'
+                maxHeight: '600px',
+                marginLeft: '10%'
               }}
             >
               {/* Table Surface - Oval Shape */}
