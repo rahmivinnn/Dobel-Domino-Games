@@ -54,10 +54,10 @@ const TopHeaderMenu: React.FC<TopHeaderMenuProps> = ({ onMenuClick }) => {
 
   return (
     <div className="absolute top-4 right-4 z-40">
-      <div className="rounded-2xl px-4 py-3 border-2 shadow-2xl backdrop-blur-sm" style={{
-        background: 'linear-gradient(145deg, #8b4513, #a0522d)',
-        borderColor: '#cd853f',
-        boxShadow: '0 8px 24px rgba(139, 69, 19, 0.4), inset 0 1px 3px rgba(255, 255, 255, 0.1)'
+      <div className="rounded-3xl px-6 py-4 border-3 shadow-xl backdrop-blur-sm" style={{
+        background: 'linear-gradient(135deg, #ff9a9e, #fecfef)',
+        borderColor: '#ffffff',
+        boxShadow: '0 6px 20px rgba(255, 154, 158, 0.4)'
       }}>
         <div className="flex items-center gap-2">
           {menuItems.map((item) => {
@@ -68,20 +68,20 @@ const TopHeaderMenu: React.FC<TopHeaderMenuProps> = ({ onMenuClick }) => {
                 {/* Icon Button - Circular like bottom menu */}
                 <button
                   onClick={() => handleClick(item.id)}
-                  className="relative w-10 h-10 rounded-xl border-2 shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-110 active:scale-95 flex items-center justify-center group"
+                  className="relative w-12 h-12 rounded-2xl border-3 shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-110 active:scale-95 flex items-center justify-center group"
                   style={{
-                    background: 'linear-gradient(145deg, #daa520, #b8860b)',
-                    borderColor: '#ffd700',
-                    boxShadow: '0 4px 12px rgba(218, 165, 32, 0.3), inset 0 1px 2px rgba(255, 255, 255, 0.3)'
+                    background: 'linear-gradient(135deg, #4facfe, #00f2fe)',
+                    borderColor: '#ffffff',
+                    boxShadow: '0 4px 15px rgba(79, 172, 254, 0.4)'
                   }}
                   onMouseEnter={(e) => {
-                    e.currentTarget.style.background = 'linear-gradient(145deg, #ffd700, #daa520)';
+                    e.currentTarget.style.background = 'linear-gradient(135deg, #00f2fe, #4facfe)';
                   }}
                   onMouseLeave={(e) => {
-                    e.currentTarget.style.background = 'linear-gradient(145deg, #daa520, #b8860b)';
+                    e.currentTarget.style.background = 'linear-gradient(135deg, #4facfe, #00f2fe)';
                   }}
                 >
-                  <IconComponent className="w-5 h-5 text-amber-900 group-hover:text-amber-800 transition-colors duration-300" style={{
+                  <IconComponent className="w-5 h-5 text-white group-hover:text-yellow-200 transition-colors duration-300" style={{
                     filter: 'drop-shadow(0 1px 2px rgba(0,0,0,0.3))'
                   }} />
                   
@@ -89,10 +89,10 @@ const TopHeaderMenu: React.FC<TopHeaderMenuProps> = ({ onMenuClick }) => {
                 </button>
                 
                 {/* Label */}
-                <span className="text-yellow-200 text-xs font-bold mt-1 text-center leading-tight" style={{
-                  fontSize: '9px',
+                <span className="text-white text-xs font-bold mt-1 text-center leading-tight" style={{
+                  fontSize: '10px',
                   fontFamily: 'system-ui, sans-serif',
-                  textShadow: '0 1px 2px rgba(0,0,0,0.8)'
+                  textShadow: '0 1px 2px rgba(0,0,0,0.5)'
                 }}>
                   {item.label}
                 </span>

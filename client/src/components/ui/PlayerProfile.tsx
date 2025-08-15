@@ -24,18 +24,18 @@ const PlayerProfile: React.FC<PlayerProfileProps> = ({
 
   return (
     <div className="absolute top-6 left-6 z-30">
-      <div className="rounded-2xl border-2 shadow-2xl backdrop-blur-sm" style={{
-        background: 'linear-gradient(145deg, #654321, #8b4513)',
-        borderColor: '#cd853f',
-        boxShadow: '0 8px 24px rgba(101, 67, 33, 0.4), inset 0 1px 3px rgba(255, 255, 255, 0.1)'
+      <div className="rounded-3xl border-3 shadow-xl backdrop-blur-sm" style={{
+        background: 'linear-gradient(135deg, #667eea, #764ba2)',
+        borderColor: '#ffffff',
+        boxShadow: '0 6px 20px rgba(102, 126, 234, 0.4)'
       }}>
         <div className="flex items-center gap-2 p-2">
           {/* Character Avatar - Half Body */}
           <div className="relative">
-            <div className="w-12 h-16 rounded-lg overflow-hidden border-2" style={{
-              background: 'linear-gradient(145deg, #daa520, #b8860b)',
-              borderColor: '#ffd700',
-              boxShadow: 'inset 0 2px 4px rgba(0,0,0,0.2)'
+            <div className="w-12 h-16 rounded-2xl overflow-hidden border-2" style={{
+              background: 'linear-gradient(135deg, #ff9a9e, #fecfef)',
+              borderColor: '#ffffff',
+              boxShadow: '0 2px 8px rgba(255, 154, 158, 0.3)'
             }}>
               <img 
                 src={avatar}
@@ -51,11 +51,11 @@ const PlayerProfile: React.FC<PlayerProfileProps> = ({
             
             {/* Level Badge */}
             <div className="absolute -top-1 -right-1 w-6 h-6 rounded-full border-2 flex items-center justify-center" style={{
-              background: 'linear-gradient(145deg, #dc2626, #991b1b)',
-              borderColor: '#fcd34d',
-              boxShadow: '0 2px 8px rgba(220, 38, 38, 0.4)'
+              background: 'linear-gradient(135deg, #ff6b6b, #ee5a24)',
+              borderColor: '#ffffff',
+              boxShadow: '0 2px 8px rgba(255, 107, 107, 0.4)'
             }}>
-              <span className="text-yellow-100 text-xs font-bold" style={{ textShadow: '0 1px 2px rgba(0,0,0,0.8)' }}>{level}</span>
+              <span className="text-white text-xs font-bold" style={{ textShadow: '0 1px 2px rgba(0,0,0,0.5)' }}>{level}</span>
             </div>
           </div>
           
@@ -63,26 +63,26 @@ const PlayerProfile: React.FC<PlayerProfileProps> = ({
           <div className="flex-1 min-w-0">
             {/* Player Name */}
             <div className="flex items-center gap-1 mb-1">
-              <h3 className="text-yellow-100 font-bold text-xs truncate" style={{ textShadow: '0 1px 2px rgba(0,0,0,0.8)' }}>{playerName}</h3>
-              <Star className="w-3 h-3 text-yellow-400 fill-current" style={{ filter: 'drop-shadow(0 1px 2px rgba(0,0,0,0.5))' }} />
+              <h3 className="text-white font-bold text-xs truncate" style={{ textShadow: '0 1px 2px rgba(0,0,0,0.5)' }}>{playerName}</h3>
+              <Star className="w-3 h-3 text-yellow-300 fill-current" style={{ filter: 'drop-shadow(0 1px 2px rgba(0,0,0,0.3))' }} />
             </div>
             
             {/* XP Progress Bar */}
             <div className="mb-1">
               <div className="flex items-center justify-between mb-1">
-                <span className="text-yellow-200 text-xs font-semibold" style={{ textShadow: '0 1px 2px rgba(0,0,0,0.8)' }}>Lv {level}</span>
-                <span className="text-yellow-200 text-xs font-semibold" style={{ textShadow: '0 1px 2px rgba(0,0,0,0.8)' }}>{xp}/{maxXp}</span>
+                <span className="text-white text-xs font-bold" style={{ textShadow: '0 1px 2px rgba(0,0,0,0.5)' }}>Lv {level}</span>
+                <span className="text-white text-xs font-bold" style={{ textShadow: '0 1px 2px rgba(0,0,0,0.5)' }}>{xp}/{maxXp}</span>
               </div>
-              <div className="rounded-full h-2 overflow-hidden border border-yellow-600" style={{
-                background: 'linear-gradient(90deg, #422006, #654321)',
-                boxShadow: 'inset 0 1px 2px rgba(0,0,0,0.4)'
+              <div className="rounded-full h-2 overflow-hidden border border-white/30" style={{
+                background: 'rgba(255, 255, 255, 0.2)',
+                boxShadow: 'inset 0 1px 2px rgba(0,0,0,0.2)'
               }}>
                 <div 
                   className="h-full transition-all duration-500 rounded-full"
                   style={{ 
                     width: `${xpPercentage}%`,
-                    background: 'linear-gradient(90deg, #ffd700, #daa520)',
-                    boxShadow: '0 0 4px rgba(255, 215, 0, 0.6)'
+                    background: 'linear-gradient(90deg, #00f2fe, #4facfe)',
+                    boxShadow: '0 0 6px rgba(79, 172, 254, 0.6)'
                   }}
                 />
               </div>
@@ -90,24 +90,24 @@ const PlayerProfile: React.FC<PlayerProfileProps> = ({
             
             {/* Currency Display */}
             <div className="flex items-center gap-2">
-              <div className="flex items-center gap-1 px-2 py-1 rounded-lg border" style={{
-                background: 'linear-gradient(145deg, #b8860b, #9a7209)',
-                borderColor: '#ffd700',
-                boxShadow: 'inset 0 1px 2px rgba(0,0,0,0.2)'
+              <div className="flex items-center gap-1 px-3 py-1 rounded-full border-2" style={{
+                background: 'linear-gradient(135deg, #feca57, #ff9ff3)',
+                borderColor: '#ffffff',
+                boxShadow: '0 2px 8px rgba(254, 202, 87, 0.3)'
               }}>
-                <Coins className="w-3 h-3 text-yellow-300" style={{ filter: 'drop-shadow(0 1px 1px rgba(0,0,0,0.5))' }} />
-                <span className="text-yellow-100 text-xs font-bold" style={{ textShadow: '0 1px 2px rgba(0,0,0,0.8)' }}>
+                <Coins className="w-3 h-3 text-white" style={{ filter: 'drop-shadow(0 1px 2px rgba(0,0,0,0.3))' }} />
+                <span className="text-white text-xs font-bold" style={{ textShadow: '0 1px 2px rgba(0,0,0,0.5)' }}>
                   {(coins / 1000).toFixed(0)}k
                 </span>
               </div>
               
-              <div className="flex items-center gap-1 px-2 py-1 rounded-lg border" style={{
-                background: 'linear-gradient(145deg, #7c3aed, #6d28d9)',
-                borderColor: '#a855f7',
-                boxShadow: 'inset 0 1px 2px rgba(0,0,0,0.2)'
+              <div className="flex items-center gap-1 px-3 py-1 rounded-full border-2" style={{
+                background: 'linear-gradient(135deg, #a8edea, #fed6e3)',
+                borderColor: '#ffffff',
+                boxShadow: '0 2px 8px rgba(168, 237, 234, 0.3)'
               }}>
-                <Gem className="w-3 h-3 text-purple-300" style={{ filter: 'drop-shadow(0 1px 1px rgba(0,0,0,0.5))' }} />
-                <span className="text-purple-100 text-xs font-bold" style={{ textShadow: '0 1px 2px rgba(0,0,0,0.8)' }}>
+                <Gem className="w-3 h-3 text-white" style={{ filter: 'drop-shadow(0 1px 2px rgba(0,0,0,0.3))' }} />
+                <span className="text-white text-xs font-bold" style={{ textShadow: '0 1px 2px rgba(0,0,0,0.5)' }}>
                   {gems.toLocaleString()}
                 </span>
               </div>

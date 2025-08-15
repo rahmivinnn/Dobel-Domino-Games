@@ -17,38 +17,38 @@ const UnityButton: React.FC<UnityButtonProps> = ({
     switch (variant) {
       case 'success':
         return {
-          background: 'linear-gradient(145deg, #10b981, #047857)',
-          borderColor: '#065f46',
+          background: 'linear-gradient(135deg, #48CAE4, #023E8A)',
+          borderColor: '#ffffff',
           color: '#ffffff',
-          boxShadow: '0 4px 12px rgba(5, 150, 105, 0.4), inset 0 1px 2px rgba(255,255,255,0.2)'
+          boxShadow: '0 6px 20px rgba(72, 202, 228, 0.4)'
         };
       case 'warning':
         return {
-          background: 'linear-gradient(145deg, #f59e0b, #d97706)',
-          borderColor: '#92400e',
+          background: 'linear-gradient(135deg, #FFB347, #FF8C42)',
+          borderColor: '#ffffff',
           color: '#ffffff',
-          boxShadow: '0 4px 12px rgba(245, 158, 11, 0.4), inset 0 1px 2px rgba(255,255,255,0.2)'
+          boxShadow: '0 6px 20px rgba(255, 179, 71, 0.4)'
         };
       case 'danger':
         return {
-          background: 'linear-gradient(145deg, #ef4444, #dc2626)',
-          borderColor: '#991b1b',
+          background: 'linear-gradient(135deg, #FF6B6B, #EE5A24)',
+          borderColor: '#ffffff',
           color: '#ffffff',
-          boxShadow: '0 4px 12px rgba(239, 68, 68, 0.4), inset 0 1px 2px rgba(255,255,255,0.2)'
+          boxShadow: '0 6px 20px rgba(255, 107, 107, 0.4)'
         };
       case 'secondary':
         return {
-          background: 'linear-gradient(145deg, #8b5cf6, #7c3aed)',
-          borderColor: '#5b21b6',
+          background: 'linear-gradient(135deg, #A8E6CF, #88D8A3)',
+          borderColor: '#ffffff',
           color: '#ffffff',
-          boxShadow: '0 4px 12px rgba(139, 92, 246, 0.4), inset 0 1px 2px rgba(255,255,255,0.2)'
+          boxShadow: '0 6px 20px rgba(168, 230, 207, 0.4)'
         };
       default: // primary
         return {
-          background: 'linear-gradient(145deg, #3b82f6, #2563eb)',
-          borderColor: '#1d4ed8',
+          background: 'linear-gradient(135deg, #667EEA, #764BA2)',
+          borderColor: '#ffffff',
           color: '#ffffff',
-          boxShadow: '0 4px 12px rgba(59, 130, 246, 0.4), inset 0 1px 2px rgba(255,255,255,0.2)'
+          boxShadow: '0 6px 20px rgba(102, 126, 234, 0.4)'
         };
     }
   };
@@ -57,30 +57,30 @@ const UnityButton: React.FC<UnityButtonProps> = ({
     switch (size) {
       case 'sm':
         return {
-          padding: '10px 20px',
+          padding: '12px 24px',
           fontSize: '14px',
-          borderRadius: '8px'
+          borderRadius: '20px'
         };
       case 'lg':
         return {
-          padding: '18px 36px',
+          padding: '20px 40px',
           fontSize: '20px',
-          borderRadius: '12px'
+          borderRadius: '25px'
         };
       default: // md
         return {
-          padding: '14px 28px',
+          padding: '16px 32px',
           fontSize: '16px',
-          borderRadius: '10px'
+          borderRadius: '22px'
         };
     }
   };
 
   const baseStyle = {
-    border: '2px solid',
-    fontWeight: '700',
+    border: '3px solid',
+    fontWeight: '800',
     fontFamily: 'system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif',
-    textShadow: '0 1px 2px rgba(0,0,0,0.8)',
+    textShadow: '0 2px 4px rgba(0,0,0,0.3)',
     letterSpacing: '0.5px',
     transition: 'all 0.3s cubic-bezier(0.4, 0, 0.2, 1)',
     cursor: 'pointer',

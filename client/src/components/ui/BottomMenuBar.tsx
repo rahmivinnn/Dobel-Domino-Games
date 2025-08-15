@@ -20,10 +20,10 @@ export default function BottomMenuBar({ onMenuClick }: BottomMenuBarProps) {
   };
 
   return (
-    <div className="flex justify-center items-center gap-3 px-4 py-3 rounded-2xl border-2 shadow-2xl" style={{
-      background: 'linear-gradient(145deg, #8b4513, #a0522d)',
-      borderColor: '#cd853f',
-      boxShadow: '0 8px 24px rgba(139, 69, 19, 0.4), inset 0 1px 3px rgba(255, 255, 255, 0.2)'
+    <div className="flex justify-center items-center gap-4 px-6 py-4 rounded-3xl border-3 shadow-xl" style={{
+      background: 'linear-gradient(135deg, #ff6b35, #f7931e)',
+      borderColor: '#ffed4e',
+      boxShadow: '0 6px 20px rgba(255, 107, 53, 0.4)'
     }}>
       {menuItems.map((item) => {
         const Icon = item.icon;
@@ -31,22 +31,22 @@ export default function BottomMenuBar({ onMenuClick }: BottomMenuBarProps) {
           <button
             key={item.id}
             onClick={() => handleClick(item.id)}
-            className="w-12 h-12 rounded-xl flex items-center justify-center border-2 shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-110 active:scale-95 group"
+            className="w-14 h-14 rounded-2xl flex items-center justify-center border-3 shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-110 active:scale-95 group"
             style={{
-              background: 'linear-gradient(145deg, #daa520, #b8860b)',
-              borderColor: '#ffd700',
-              boxShadow: '0 4px 12px rgba(218, 165, 32, 0.3), inset 0 1px 2px rgba(255, 255, 255, 0.3)'
+              background: 'linear-gradient(135deg, #4facfe, #00f2fe)',
+              borderColor: '#ffffff',
+              boxShadow: '0 4px 15px rgba(79, 172, 254, 0.4)'
             }}
             onMouseEnter={(e) => {
-              e.currentTarget.style.background = 'linear-gradient(145deg, #ffd700, #daa520)';
+              e.currentTarget.style.background = 'linear-gradient(135deg, #00f2fe, #4facfe)';
             }}
             onMouseLeave={(e) => {
-              e.currentTarget.style.background = 'linear-gradient(145deg, #daa520, #b8860b)';
+              e.currentTarget.style.background = 'linear-gradient(135deg, #4facfe, #00f2fe)';
             }}
             title={item.label}
           >
-            <Icon className="w-5 h-5 text-amber-900 group-hover:text-amber-800 transition-colors duration-300" style={{
-              filter: 'drop-shadow(0 1px 2px rgba(0,0,0,0.3))'
+            <Icon className="w-6 h-6 text-white group-hover:text-yellow-200 transition-colors duration-300" style={{
+              filter: 'drop-shadow(0 2px 4px rgba(0,0,0,0.3))'
             }} />
           </button>
         );
