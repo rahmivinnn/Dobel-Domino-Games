@@ -172,7 +172,7 @@ export default function LoadingScreen({ onComplete }: LoadingScreenProps) {
                   }}
                   transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
                 >
-                  <img src="/images/new-logo.png" alt="eSDI Logo" className="h-20 lg:h-24 w-auto mx-auto" />
+                  <img src="/images/new-logo.png" alt="eSDI Logo" className="h-32 lg:h-40 w-auto mx-auto" />
                 </motion.h1>
                 
                 <motion.p 
