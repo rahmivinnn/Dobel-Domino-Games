@@ -96,7 +96,7 @@ export default function FriendsMenu({ isOpen, onClose }: FriendsMenuProps) {
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-sm p-4">
-      <div className="relative w-full max-w-sm mx-auto bg-gradient-to-br from-amber-900 to-orange-900 rounded-2xl border-4 border-yellow-600 shadow-2xl overflow-hidden h-[26rem]">
+      <div className="relative w-full max-w-xs mx-auto bg-gradient-to-br from-amber-900 to-orange-900 rounded-2xl border-4 border-yellow-600 shadow-2xl overflow-hidden h-80">
         
         {/* Header */}
         <div className="relative p-4 border-b-2 border-yellow-600/50">
@@ -149,7 +149,7 @@ export default function FriendsMenu({ isOpen, onClose }: FriendsMenuProps) {
         </div>
 
         {/* Content */}
-        <div className="p-3 h-60 overflow-hidden">
+        <div className="p-2 h-48 overflow-hidden">
           
           {/* Friends List */}
           {activeTab === 'friends' && (
@@ -235,10 +235,10 @@ export default function FriendsMenu({ isOpen, onClose }: FriendsMenuProps) {
 
           {/* Find Friends */}
           {activeTab === 'find' && (
-            <div className="space-y-3">
-              <div className="bg-black/20 rounded-lg p-3 border border-yellow-600/30">
-                <h4 className="text-yellow-300 font-bold mb-2 flex items-center gap-2 text-sm">
-                  <UserPlus className="w-4 h-4" />
+            <div className="space-y-2">
+              <div className="bg-black/20 rounded-lg p-2 border border-yellow-600/30">
+                <h4 className="text-yellow-300 font-bold mb-1 flex items-center gap-1 text-xs">
+                  <UserPlus className="w-3 h-3" />
                   Cari Teman Baru
                 </h4>
                 
@@ -246,30 +246,30 @@ export default function FriendsMenu({ isOpen, onClose }: FriendsMenuProps) {
                   type="text" 
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  placeholder="Masukkan nama pengguna..."
-                  className="w-full p-2 bg-black/40 border border-yellow-600/50 rounded-lg text-white placeholder-yellow-300/60 focus:border-yellow-400 focus:outline-none text-sm"
+                  placeholder="Nama pengguna..."
+                  className="w-full p-1.5 bg-black/40 border border-yellow-600/50 rounded text-white placeholder-yellow-300/60 focus:border-yellow-400 focus:outline-none text-xs"
                   onKeyPress={(e) => e.key === 'Enter' && handleSearchPlayers()}
                 />
                 
                 <button 
                   onClick={handleSearchPlayers}
-                  className="w-full mt-2 py-2 bg-amber-700 hover:bg-amber-600 text-white font-bold rounded-lg transition-colors border border-yellow-600 text-sm"
+                  className="w-full mt-1 py-1.5 bg-amber-700 hover:bg-amber-600 text-white font-bold rounded transition-colors border border-yellow-600 text-xs"
                 >
                   Cari Pemain
                 </button>
               </div>
 
-              <div className="bg-black/20 rounded-lg p-3 border border-yellow-600/30">
-                <h4 className="text-yellow-300 font-bold mb-2 flex items-center gap-2 text-sm">
-                  <Trophy className="w-4 h-4" />
+              <div className="bg-black/20 rounded-lg p-2 border border-yellow-600/30">
+                <h4 className="text-yellow-300 font-bold mb-1 flex items-center gap-1 text-xs">
+                  <Trophy className="w-3 h-3" />
                   Pemain Terdekat
                 </h4>
-                <p className="text-yellow-300/80 text-xs mb-2">Temukan pemain yang sedang online di sekitar Anda</p>
+                <p className="text-yellow-300/80 text-xs mb-1">Pemain online di sekitar Anda</p>
                 <button 
                   onClick={handleScanNearbyPlayers}
-                  className="w-full py-2 bg-orange-700 hover:bg-orange-600 text-white font-bold rounded-lg transition-colors border border-yellow-600 text-sm"
+                  className="w-full py-1.5 bg-orange-700 hover:bg-orange-600 text-white font-bold rounded transition-colors border border-yellow-600 text-xs"
                 >
-                  Scan Pemain Terdekat
+                  Scan Terdekat
                 </button>
               </div>
             </div>

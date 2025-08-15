@@ -58,7 +58,7 @@ export default function SpinWheelModal({ isOpen, onClose, onComplete }: SpinWhee
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-sm p-4">      
-      <div className="relative w-96 max-w-[90vw] mx-auto z-10 bg-gradient-to-br from-amber-900 to-orange-900 rounded-2xl p-6 border-4 border-yellow-600 shadow-2xl">
+      <div className="relative w-72 max-w-[90vw] mx-auto z-10 bg-gradient-to-br from-amber-900 to-orange-900 rounded-2xl p-4 border-4 border-yellow-600 shadow-2xl">
         
         {/* Simple Close Button */}
         <button

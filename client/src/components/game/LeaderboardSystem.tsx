@@ -115,7 +115,7 @@ export default function LeaderboardSystem({ isOpen, onClose }: LeaderboardSystem
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-sm p-4">
-      <div className="relative w-full max-w-sm mx-auto bg-gradient-to-br from-amber-900 to-orange-900 rounded-2xl border-4 border-yellow-600 shadow-2xl overflow-hidden h-[28rem] flex flex-col">
+      <div className="relative w-full max-w-xs mx-auto bg-gradient-to-br from-amber-900 to-orange-900 rounded-2xl border-4 border-yellow-600 shadow-2xl overflow-hidden h-80 flex flex-col">
         {/* Header */}
         <div className="relative p-4 border-b-2 border-yellow-600/50">
           <button
@@ -133,7 +133,7 @@ export default function LeaderboardSystem({ isOpen, onClose }: LeaderboardSystem
         </div>
 
         {/* Content */}
-        <div className="p-3 flex-1 overflow-hidden">
+        <div className="p-2 flex-1 overflow-hidden">
           <div className="space-y-2">
             {leaderboardData.slice(0, 5).map((entry) => {
               const RankIcon = getRankIcon(entry.tier);
