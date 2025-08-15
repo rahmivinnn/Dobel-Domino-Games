@@ -35,7 +35,7 @@ function App() {
     <QueryClientProvider client={queryClient}>
       <div className="w-full h-screen bg-gradient-to-br from-green-800 via-green-700 to-green-900 overflow-hidden">
         {showLoading ? (
-          <LoadingScreen onComplete={handleLoadingComplete} />
+          <LoadingScreen onLoadingComplete={handleLoadingComplete} />
         ) : (
           <MainMenu />
         )}
