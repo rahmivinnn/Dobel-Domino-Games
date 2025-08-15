@@ -8,6 +8,66 @@
   100% { background-position: 0% 50%; }
 }
 
+/* Enhanced Casino-Style Animations */
+@keyframes cardDrop {
+  0% {
+    opacity: 0;
+    transform: translateY(-100px) rotate(0deg) scale(0.8);
+  }
+  50% {
+    opacity: 0.8;
+    transform: translateY(10px) rotate(5deg) scale(1.05);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) rotate(0deg) scale(1);
+  }
+}
+
+@keyframes glowPulse {
+  0%, 100% {
+    box-shadow: 0 0 20px rgba(255, 215, 0, 0.3);
+  }
+  50% {
+    box-shadow: 0 0 40px rgba(255, 215, 0, 0.8), 0 0 60px rgba(255, 215, 0, 0.4);
+  }
+}
+
+@keyframes turnBanner {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.05);
+    opacity: 0.9;
+  }
+}
+
+@keyframes chipGlow {
+  0%, 100% {
+    text-shadow: 0 0 5px rgba(255, 215, 0, 0.5);
+  }
+  50% {
+    text-shadow: 0 0 15px rgba(255, 215, 0, 0.8), 0 0 25px rgba(255, 215, 0, 0.3);
+  }
+}
+
+/* Mobile performance optimizations */
+.card-3d {
+  will-change: transform;
+  backface-visibility: hidden;
+  transform-style: preserve-3d;
+}
+
+.hover-lift {
+  transition: transform 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.hover-lift:hover {
+  transform: translateY(-8px) scale(1.05);
+}
+
 /* Prevent scrolling on the domino game */
 body.domino-game,
 html.domino-game {

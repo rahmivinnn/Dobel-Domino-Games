@@ -937,138 +937,210 @@ const DominoGameReference: React.FC<DominoGameReferenceProps> = ({ playerData, o
 
 
 
-      {/* Clean Game Table - Full Screen Design */}
+      {/* Enhanced Casino-Style Game Table */}
       <div className="absolute inset-0 overflow-hidden">
-        <div className="w-full h-full bg-gradient-to-br from-green-700 via-green-600 to-emerald-700 relative overflow-hidden">
-          {/* Subtle felt texture */}
-          <div className="absolute inset-0 opacity-5">
+        {/* Background with elegant gradient and spotlight effect */}
+        <div className="w-full h-full bg-gradient-to-br from-green-800 via-emerald-700 to-teal-800 relative overflow-hidden">
+          {/* Spotlight effect on table area */}
+          <div className="absolute inset-0">
             <div 
-              className="w-full h-full"
+              className="w-full h-full opacity-30"
               style={{
-                backgroundImage: `radial-gradient(circle at 30% 40%, rgba(0,0,0,0.1) 0%, transparent 70%)`
+                background: `
+                  radial-gradient(ellipse 800px 600px at center, rgba(255,255,255,0.15) 0%, transparent 60%),
+                  radial-gradient(circle at 30% 40%, rgba(0,0,0,0.2) 0%, transparent 50%)
+                `
               }}
             />
           </div>
+
+          {/* Oval Casino Table */}
+          <div className="absolute inset-0 flex items-center justify-center">
+            <div 
+              className="relative"
+              style={{
+                width: '85%',
+                height: '70%',
+                maxWidth: '900px',
+                maxHeight: '600px'
+              }}
+            >
+              {/* Table Surface - Oval Shape */}
+              <div 
+                className="absolute inset-0 bg-gradient-to-br from-green-600 to-green-800 shadow-2xl"
+                style={{
+                  borderRadius: '50%',
+                  boxShadow: `
+                    inset 0 0 50px rgba(0,0,0,0.3),
+                    0 20px 40px rgba(0,0,0,0.4),
+                    0 0 100px rgba(0,0,0,0.2)
+                  `
+                }}
+              >
+                {/* Felt texture pattern */}
+                <div 
+                  className="absolute inset-0 opacity-20"
+                  style={{
+                    borderRadius: '50%',
+                    backgroundImage: `
+                      repeating-linear-gradient(45deg, 
+                        transparent, 
+                        transparent 2px, 
+                        rgba(0,0,0,0.1) 2px, 
+                        rgba(0,0,0,0.1) 4px
+                      )
+                    `
+                  }}
+                />
+                
+                {/* Inner border highlight */}
+                <div 
+                  className="absolute inset-4 border-2 border-green-400/30 opacity-50"
+                  style={{ borderRadius: '50%' }}
+                />
+              </div>
+            </div>
+          </div>
           
-          {/* Top Player - Bot Pintar */}
-          <div className="absolute top-6 left-1/2 transform -translate-x-1/2 z-20">
+          {/* Top Player - Bot Pintar (Casino Style) */}
+          <div className="absolute top-8 left-1/2 transform -translate-x-1/2 z-30">
             {gameState.players.find(p => p.position === 'top') && (
               <div className="flex flex-col items-center">
+                {/* Enhanced Turn Banner */}
                 {gameState.players.find(p => p.position === 'top')?.isCurrentTurn && (
-                  <div className="bg-yellow-400 text-black text-xs font-bold px-3 py-1 rounded-full mb-2">
-                    GILIRAN
+                  <div className="bg-gradient-to-r from-amber-400 via-yellow-400 to-amber-400 text-black text-sm font-bold px-4 py-2 rounded-full mb-3 shadow-lg animate-pulse border-2 border-yellow-300">
+                    🎯 GILIRAN
                   </div>
                 )}
-                <div className="flex items-center gap-3">
-                  <div className="relative">
-                    <div className="w-14 h-14 rounded-full bg-gradient-to-br from-blue-400 to-blue-600 p-0.5 shadow-lg">
-                      <div className="w-full h-full rounded-full bg-gradient-to-br from-gray-100 to-gray-200 flex items-center justify-center overflow-hidden">
-                        <img 
-                          src="/assets/characters/bot-pintar.png" 
-                          alt="Bot Pintar"
-                          className="w-12 h-12 object-cover rounded-full"
-                          onError={(e) => {
-                            console.log('Bot Pintar image failed to load');
-                            e.currentTarget.style.display = 'none';
-                          }}
-                        />
-                      </div>
-                    </div>
-                    <div className="absolute -bottom-1 -right-1 bg-amber-600 text-white text-sm font-bold rounded-full w-7 h-7 flex items-center justify-center border-2 border-white shadow-lg">
-                      {gameState.players.find(p => p.position === 'top')?.cardCount}
-                    </div>
-                    <AvatarReaction 
-                      playerId="bot-top" 
-                      position="top" 
-                      trigger={gameState.players.find(p => p.position === 'top')?.isCurrentTurn ? 'turn' : ''} 
-                    />
-                  </div>
-                  <div className="text-white font-bold text-sm drop-shadow-lg">Bot Pintar</div>
-                </div>
                 
-                {/* Simple card count indicator */}
-                <div className="mt-3">
-                  <div className="bg-black/20 backdrop-blur-sm px-3 py-1 rounded-full text-xs text-white/80 font-medium">
-                    {gameState.players.find(p => p.position === 'top')?.cardCount} kartu
+                {/* Enhanced Avatar with Glow Effect */}
+                <div className="relative group">
+                  <div className={`w-16 h-16 rounded-full p-1 shadow-xl transition-all duration-300 ${
+                    gameState.players.find(p => p.position === 'top')?.isCurrentTurn 
+                      ? 'bg-gradient-to-br from-yellow-300 via-amber-400 to-orange-500 animate-pulse shadow-yellow-400/50 shadow-2xl' 
+                      : 'bg-gradient-to-br from-blue-400 to-blue-600'
+                  }`}>
+                    <div className="w-full h-full rounded-full bg-gradient-to-br from-white via-gray-100 to-gray-200 flex items-center justify-center overflow-hidden">
+                      <img 
+                        src="/assets/characters/bot-pintar.png" 
+                        alt="Bot Pintar"
+                        className="w-12 h-12 object-cover rounded-full"
+                        onError={(e) => {
+                          console.log('Bot Pintar image failed to load');
+                          e.currentTarget.style.display = 'none';
+                        }}
+                      />
+                    </div>
+                  </div>
+                  
+                  {/* Card Count Badge */}
+                  <div className="absolute -bottom-1 -right-1 bg-gradient-to-br from-amber-500 to-orange-600 text-white text-sm font-bold rounded-full w-8 h-8 flex items-center justify-center border-3 border-white shadow-lg">
+                    {gameState.players.find(p => p.position === 'top')?.cardCount}
+                  </div>
+                  
+                  {/* Player Name with Chip Count */}
+                  <div className="absolute top-full mt-2 left-1/2 transform -translate-x-1/2 text-center">
+                    <div className="text-white font-bold text-sm drop-shadow-lg">Bot Pintar</div>
+                    <div className="bg-black/40 backdrop-blur-sm px-2 py-1 rounded text-xs text-yellow-300 font-semibold mt-1">
+                      💎 {(Math.random() * 10000 + 5000).toFixed(0)}
+                    </div>
                   </div>
                 </div>
               </div>
             )}
           </div>
 
-          {/* Left Player - Master AI */}
-          <div className="absolute left-6 top-1/2 transform -translate-y-1/2 z-20">
+          {/* Left Player - Master AI (Casino Style) */}
+          <div className="absolute left-8 top-1/2 transform -translate-y-1/2 z-30">
             {gameState.players.find(p => p.position === 'left') && (
               <div className="flex flex-col items-center">
+                {/* Enhanced Turn Banner */}
                 {gameState.players.find(p => p.position === 'left')?.isCurrentTurn && (
-                  <div className="bg-yellow-400 text-black text-xs font-bold px-2 py-1 rounded-full mb-2">
-                    TURN
+                  <div className="bg-gradient-to-r from-amber-400 via-yellow-400 to-amber-400 text-black text-sm font-bold px-4 py-2 rounded-full mb-3 shadow-lg animate-pulse border-2 border-yellow-300 rotate-90 origin-center">
+                    🎯 GILIRAN
                   </div>
                 )}
-                <div className="flex flex-col items-center gap-3">
-                  <div className="relative">
-                    <div className="w-14 h-14 rounded-full bg-gradient-to-br from-purple-400 to-purple-600 p-0.5 shadow-lg">
-                      <div className="w-full h-full rounded-full bg-gradient-to-br from-gray-100 to-gray-200 flex items-center justify-center overflow-hidden">
-                        <img 
-                          src="/assets/characters/master-bot.png" 
-                          alt="Master Bot"
-                          className="w-12 h-12 object-cover rounded-full"
-                          onError={(e) => {
-                            console.log('Master Bot image failed to load');
-                            e.currentTarget.style.display = 'none';
-                          }}
-                        />
-                      </div>
+                
+                {/* Enhanced Avatar */}
+                <div className="relative group">
+                  <div className={`w-16 h-16 rounded-full p-1 shadow-xl transition-all duration-300 ${
+                    gameState.players.find(p => p.position === 'left')?.isCurrentTurn 
+                      ? 'bg-gradient-to-br from-yellow-300 via-amber-400 to-orange-500 animate-pulse shadow-yellow-400/50 shadow-2xl' 
+                      : 'bg-gradient-to-br from-purple-400 to-purple-600'
+                  }`}>
+                    <div className="w-full h-full rounded-full bg-gradient-to-br from-white via-gray-100 to-gray-200 flex items-center justify-center overflow-hidden">
+                      <img 
+                        src="/assets/characters/master-bot.png" 
+                        alt="Master Bot"
+                        className="w-12 h-12 object-cover rounded-full"
+                        onError={(e) => {
+                          console.log('Master Bot image failed to load');
+                          e.currentTarget.style.display = 'none';
+                        }}
+                      />
                     </div>
-                    <div className="absolute -bottom-1 -right-1 bg-amber-600 text-white text-sm font-bold rounded-full w-7 h-7 flex items-center justify-center border-2 border-white shadow-lg">
-                      {gameState.players.find(p => p.position === 'left')?.cardCount}
-                    </div>
-                    <AvatarReaction 
-                      playerId="bot-left" 
-                      position="left" 
-                      trigger={gameState.players.find(p => p.position === 'left')?.isCurrentTurn ? 'turn' : ''} 
-                    />
                   </div>
-                  <div className="text-white font-bold text-sm drop-shadow-lg">Master Bot</div>
+                  
+                  {/* Card Count Badge */}
+                  <div className="absolute -bottom-1 -right-1 bg-gradient-to-br from-amber-500 to-orange-600 text-white text-sm font-bold rounded-full w-8 h-8 flex items-center justify-center border-3 border-white shadow-lg">
+                    {gameState.players.find(p => p.position === 'left')?.cardCount}
+                  </div>
+                  
+                  {/* Player Name with Chip Count */}
+                  <div className="absolute left-full ml-2 top-1/2 transform -translate-y-1/2 text-left">
+                    <div className="text-white font-bold text-sm drop-shadow-lg">Master Bot</div>
+                    <div className="bg-black/40 backdrop-blur-sm px-2 py-1 rounded text-xs text-yellow-300 font-semibold mt-1">
+                      💎 {(Math.random() * 15000 + 8000).toFixed(0)}
+                    </div>
+                  </div>
                 </div>
               </div>
             )}
           </div>
 
-          {/* Right Player - Pro Bot */}
-          <div className="absolute right-6 top-1/2 transform -translate-y-1/2 z-20">
+          {/* Right Player - Pro Bot (Casino Style) */}
+          <div className="absolute right-8 top-1/2 transform -translate-y-1/2 z-30">
             {gameState.players.find(p => p.position === 'right') && (
               <div className="flex flex-col items-center">
+                {/* Enhanced Turn Banner */}
                 {gameState.players.find(p => p.position === 'right')?.isCurrentTurn && (
-                  <div className="bg-yellow-400 text-black text-xs font-bold px-2 py-1 rounded-full mb-2">
-                    TURN
+                  <div className="bg-gradient-to-r from-amber-400 via-yellow-400 to-amber-400 text-black text-sm font-bold px-4 py-2 rounded-full mb-3 shadow-lg animate-pulse border-2 border-yellow-300 -rotate-90 origin-center">
+                    🎯 GILIRAN
                   </div>
                 )}
-                <div className="flex flex-col items-center gap-3">
-                  <div className="relative">
-                    <div className="w-14 h-14 rounded-full bg-gradient-to-br from-orange-400 to-orange-600 p-0.5 shadow-lg">
-                      <div className="w-full h-full rounded-full bg-gradient-to-br from-gray-100 to-gray-200 flex items-center justify-center overflow-hidden">
-                        <img 
-                          src="/assets/characters/pro-bot.png" 
-                          alt="Pro Bot"
-                          className="w-12 h-12 object-cover rounded-full"
-                          onError={(e) => {
-                            console.log('Pro Bot image failed to load');
-                            e.currentTarget.style.display = 'none';
-                          }}
-                        />
-                      </div>
+                
+                {/* Enhanced Avatar */}
+                <div className="relative group">
+                  <div className={`w-16 h-16 rounded-full p-1 shadow-xl transition-all duration-300 ${
+                    gameState.players.find(p => p.position === 'right')?.isCurrentTurn 
+                      ? 'bg-gradient-to-br from-yellow-300 via-amber-400 to-orange-500 animate-pulse shadow-yellow-400/50 shadow-2xl' 
+                      : 'bg-gradient-to-br from-orange-400 to-orange-600'
+                  }`}>
+                    <div className="w-full h-full rounded-full bg-gradient-to-br from-white via-gray-100 to-gray-200 flex items-center justify-center overflow-hidden">
+                      <img 
+                        src="/assets/characters/pro-bot.png" 
+                        alt="Pro Bot"
+                        className="w-12 h-12 object-cover rounded-full"
+                        onError={(e) => {
+                          console.log('Pro Bot image failed to load');
+                          e.currentTarget.style.display = 'none';
+                        }}
+                      />
                     </div>
-                    <div className="absolute -bottom-1 -right-1 bg-amber-600 text-white text-sm font-bold rounded-full w-7 h-7 flex items-center justify-center border-2 border-white shadow-lg">
-                      {gameState.players.find(p => p.position === 'right')?.cardCount}
-                    </div>
-                    <AvatarReaction 
-                      playerId="bot-right" 
-                      position="right" 
-                      trigger={gameState.players.find(p => p.position === 'right')?.isCurrentTurn ? 'turn' : ''} 
-                    />
                   </div>
-                  <div className="text-white font-bold text-sm drop-shadow-lg">Pro Bot</div>
+                  
+                  {/* Card Count Badge */}
+                  <div className="absolute -bottom-1 -right-1 bg-gradient-to-br from-amber-500 to-orange-600 text-white text-sm font-bold rounded-full w-8 h-8 flex items-center justify-center border-3 border-white shadow-lg">
+                    {gameState.players.find(p => p.position === 'right')?.cardCount}
+                  </div>
+                  
+                  {/* Player Name with Chip Count */}
+                  <div className="absolute right-full mr-2 top-1/2 transform -translate-y-1/2 text-right">
+                    <div className="text-white font-bold text-sm drop-shadow-lg">Pro Bot</div>
+                    <div className="bg-black/40 backdrop-blur-sm px-2 py-1 rounded text-xs text-yellow-300 font-semibold mt-1">
+                      💎 {(Math.random() * 12000 + 6000).toFixed(0)}
+                    </div>
+                  </div>
                 </div>
               </div>
             )}
@@ -1112,13 +1184,19 @@ const DominoGameReference: React.FC<DominoGameReferenceProps> = ({ playerData, o
                     return (
                       <div 
                         key={tile.id} 
-                        className={`bg-gradient-to-br from-white via-gray-50 to-gray-100 rounded-lg border-2 border-gray-800 shadow-lg flex items-center justify-center relative flex-shrink-0 transition-all duration-300 ${
+                        className={`bg-gradient-to-br from-white via-gray-50 to-gray-100 rounded-lg border-2 border-gray-800 shadow-xl flex items-center justify-center relative flex-shrink-0 transition-all duration-500 hover:scale-105 ${
                           isRotated 
                             ? 'w-16 h-32 flex-col' // Portrait orientation
                             : 'w-32 h-16 flex-row'  // Landscape orientation
                         }`}
                         style={{
-                          transform: isRotated ? 'rotate(90deg)' : 'rotate(0deg)'
+                          transform: isRotated ? 'rotate(90deg)' : 'rotate(0deg)',
+                          boxShadow: `
+                            0 10px 25px rgba(0,0,0,0.3),
+                            inset 0 1px 0 rgba(255,255,255,0.8),
+                            inset 0 -1px 0 rgba(0,0,0,0.2)
+                          `,
+                          animation: `cardDrop 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94) ${index * 0.1}s both`
                         }}
                       >
                         {/* First half dots */}
@@ -1162,105 +1240,152 @@ const DominoGameReference: React.FC<DominoGameReferenceProps> = ({ playerData, o
             </div>
           </div>
 
-          {/* Player Info - Bottom Left */}
-          <div className="absolute bottom-6 left-6 z-30">
-            {/* Turn indicator for human */}
+          {/* Enhanced Human Player Position (Bottom Center) */}
+          <div className="absolute bottom-4 left-1/2 transform -translate-x-1/2 z-30">
+            {/* Central Turn Banner */}
             {isMyTurn && (
-              <div className="mb-3">
-                <div className="bg-gradient-to-r from-yellow-400 via-yellow-500 to-yellow-400 text-black font-black px-4 py-2 rounded-full shadow-xl border-2 border-yellow-300">
-                  <span className="text-sm">⏰ GILIRAN ANDA! ({gameState.turnTimeLeft}s)</span>
+              <div className="mb-4 flex justify-center">
+                <div className="bg-gradient-to-r from-amber-400 via-yellow-400 to-amber-400 text-black text-lg font-bold px-6 py-3 rounded-full shadow-xl border-3 border-yellow-300 animate-pulse">
+                  🎯 GILIRAN ANDA! ({gameState.turnTimeLeft}s)
                 </div>
               </div>
             )}
 
-            {/* Clean Human player info */}
+            {/* Enhanced Human player info */}
             <div className="flex flex-col items-center">
-              {isMyTurn && (
-                <div className="bg-yellow-400 text-black text-xs font-bold px-3 py-1 rounded-full mb-2">
-                  AKTIF
-                </div>
-              )}
-              <div className="flex items-center gap-3">
-                <div className="relative">
-                  <div className="w-14 h-14 rounded-full bg-gradient-to-br from-green-400 to-green-600 p-0.5 shadow-lg">
-                    <div className="w-full h-full rounded-full bg-gradient-to-br from-gray-100 to-gray-200 flex items-center justify-center overflow-hidden">
-                      <img 
-                        src="/assets/characters/player-avatar.png" 
-                        alt={playerData.username}
-                        className="w-12 h-12 object-cover rounded-full"
-                        onError={(e) => {
-                          console.log('Player avatar image failed to load, using fallback');
-                          e.currentTarget.style.display = 'none';
-                          e.currentTarget.parentElement!.innerHTML = `<div class="w-12 h-12 rounded-full bg-gradient-to-br from-blue-400 to-blue-600 flex items-center justify-center text-white font-bold text-lg border-2 border-white">${playerData.username.charAt(0).toUpperCase()}</div>`;
-                        }}
-                      />
-                    </div>
+              {/* Enhanced Avatar */}
+              <div className="relative group mb-3">
+                <div className={`w-20 h-20 rounded-full p-1 shadow-xl transition-all duration-300 ${
+                  isMyTurn 
+                    ? 'bg-gradient-to-br from-yellow-300 via-amber-400 to-orange-500 animate-pulse shadow-yellow-400/50 shadow-2xl' 
+                    : 'bg-gradient-to-br from-green-400 to-green-600'
+                }`}>
+                  <div className="w-full h-full rounded-full bg-gradient-to-br from-white via-gray-100 to-gray-200 flex items-center justify-center overflow-hidden">
+                    <img 
+                      src="/assets/characters/player-avatar.png" 
+                      alt={playerData.username}
+                      className="w-16 h-16 object-cover rounded-full"
+                      onError={(e) => {
+                        console.log('Player avatar image failed to load, using fallback');
+                        e.currentTarget.style.display = 'none';
+                        e.currentTarget.parentElement!.innerHTML = `<div class="w-16 h-16 rounded-full bg-gradient-to-br from-blue-400 to-blue-600 flex items-center justify-center text-white font-bold text-xl border-2 border-white">${playerData.username.charAt(0).toUpperCase()}</div>`;
+                      }}
+                    />
                   </div>
-                  <div className="absolute -bottom-1 -right-1 bg-amber-600 text-white text-sm font-bold rounded-full w-7 h-7 flex items-center justify-center border-2 border-white shadow-lg">
-                    {humanPlayer?.cardCount || 0}
-                  </div>
-                  <AvatarReaction 
-                    playerId="player-bottom" 
-                    position="bottom" 
-                    trigger={isMyTurn ? 'turn' : ''} 
-                  />
                 </div>
-                <div className="text-white font-bold text-sm drop-shadow-lg">{playerData.username}</div>
+                
+                {/* Card Count Badge */}
+                <div className="absolute -bottom-1 -right-1 bg-gradient-to-br from-amber-500 to-orange-600 text-white text-lg font-bold rounded-full w-10 h-10 flex items-center justify-center border-3 border-white shadow-lg">
+                  {humanPlayer?.cardCount || 0}
+                </div>
+                
+                {/* Player Name with Chip Count */}
+                <div className="absolute top-full mt-2 left-1/2 transform -translate-x-1/2 text-center">
+                  <div className="text-white font-bold text-lg drop-shadow-lg">{playerData.username}</div>
+                  <div className="bg-black/40 backdrop-blur-sm px-3 py-1 rounded-full text-sm text-yellow-300 font-semibold mt-1">
+                    💎 {(Math.random() * 25000 + 15000).toFixed(0)}
+                  </div>
+                </div>
               </div>
             </div>
           </div>
 
-          {/* Clean Player Cards - Bottom Center */}
-          <div className="absolute bottom-2 left-1/2 transform -translate-x-1/2 z-30 w-full max-w-6xl">
+          {/* Enhanced Player Cards - Curved Layout Following Table */}
+          <div className="absolute bottom-24 left-1/2 transform -translate-x-1/2 z-20 w-full max-w-6xl">
             <div className="flex flex-col items-center">
-              {/* Clean Human player cards - No background interference */}
-              <div className="flex gap-2 mb-2 max-w-full overflow-x-auto px-4 py-4">
-                {humanPlayer?.cards.map((tile, index) => (
-                  <SimpleCardBounce key={tile.id} delay={index * 0.1}>
-                    <div
-                      draggable={isMyTurn}
-                      onDragStart={(e) => handleDragStart(e, tile.id)}
-                      onDragEnd={handleDragEnd}
-                      className={`
-                        w-14 h-28 bg-gradient-to-br from-white via-gray-50 to-gray-100 rounded-lg border-2 border-gray-800 shadow-lg cursor-pointer transition-all duration-200 flex-shrink-0 flex flex-col items-center justify-center relative
-                        ${draggedTile === tile.id ? 'scale-75 opacity-50' : 'hover:scale-101 hover:shadow-md hover:z-10'}
-                        ${!isMyTurn ? 'cursor-not-allowed opacity-60' : 'cursor-grab active:cursor-grabbing'}
-                      `}
-                    >
-                    {/* Drag indicator */}
-                    {isMyTurn && (
-                      <div className="absolute -top-2 -right-2 w-4 h-4 bg-blue-500 rounded-full flex items-center justify-center">
-                        <div className="w-2 h-2 bg-white rounded-full"></div>
-                      </div>
-                    )}
-                    
-                    {/* Top half dots */}
-                    <div className="flex-1 flex items-center justify-center z-10">
-                      <div className="grid grid-cols-3 gap-1 p-2">
-                        {Array.from({ length: tile.top }, (_, i) => (
-                          <div key={i} className="w-2.5 h-2.5 bg-black rounded-full"></div>
-                        ))}
-                      </div>
-                    </div>
-                    
-                    {/* Center divider */}
-                    <div className="w-full h-0.5 bg-black z-10"></div>
-                    
-                    {/* Bottom half dots */}
-                    <div className="flex-1 flex items-center justify-center z-10">
-                      <div className="grid grid-cols-3 gap-1 p-2">
-                        {Array.from({ length: tile.bottom }, (_, i) => (
-                          <div key={i} className="w-2.5 h-2.5 bg-black rounded-full"></div>
-                        ))}
-                      </div>
-                    </div>
-                    </div>
-                  </SimpleCardBounce>
-                ))}
+              {/* Enhanced Human player cards with curved positioning */}
+              <div className="relative">
+                <div 
+                  className="flex gap-2 mb-2 max-w-full overflow-x-auto px-4 py-6"
+                  style={{
+                    transform: 'perspective(1000px) rotateX(15deg)',
+                    transformOrigin: 'center bottom'
+                  }}
+                >
+                  {humanPlayer?.cards.map((tile, index) => {
+                    const cardAngle = (index - (humanPlayer.cards.length - 1) / 2) * 3; // Curve cards slightly
+                    return (
+                      <SimpleCardBounce key={tile.id} delay={index * 0.1}>
+                        <div
+                          draggable={isMyTurn}
+                          onDragStart={(e) => handleDragStart(e, tile.id)}
+                          onDragEnd={handleDragEnd}
+                          className={`
+                            w-16 h-32 bg-gradient-to-br from-white via-gray-50 to-gray-100 rounded-lg border-2 border-gray-800 shadow-xl cursor-pointer transition-all duration-300 flex-shrink-0 flex flex-col items-center justify-center relative
+                            ${draggedTile === tile.id ? 'scale-75 opacity-50' : 'hover:scale-110 hover:shadow-2xl hover:z-10 hover:-translate-y-2'}
+                            ${!isMyTurn ? 'cursor-not-allowed opacity-60' : 'cursor-grab active:cursor-grabbing'}
+                          `}
+                          style={{
+                            transform: `rotate(${cardAngle}deg) translateY(${Math.abs(cardAngle) * 2}px)`,
+                            boxShadow: `
+                              0 15px 35px rgba(0,0,0,0.4),
+                              inset 0 2px 0 rgba(255,255,255,0.9),
+                              inset 0 -2px 0 rgba(0,0,0,0.3)
+                            `
+                          }}
+                        >
+                          {/* Enhanced Drag indicator */}
+                          {isMyTurn && (
+                            <div className="absolute -top-3 -right-3 w-6 h-6 bg-gradient-to-br from-blue-400 to-blue-600 rounded-full flex items-center justify-center shadow-lg animate-bounce">
+                              <div className="w-3 h-3 bg-white rounded-full"></div>
+                            </div>
+                          )}
+                          
+                          {/* Top half dots with shadow */}
+                          <div className="flex-1 flex items-center justify-center z-10">
+                            <div className="grid grid-cols-3 gap-1 p-3">
+                              {Array.from({ length: tile.top }, (_, i) => (
+                                <div key={i} className="w-3 h-3 bg-black rounded-full shadow-sm"></div>
+                              ))}
+                            </div>
+                          </div>
+                          
+                          {/* Center divider with gradient */}
+                          <div className="w-full h-1 bg-gradient-to-r from-black/50 via-black to-black/50 z-10"></div>
+                          
+                          {/* Bottom half dots with shadow */}
+                          <div className="flex-1 flex items-center justify-center z-10">
+                            <div className="grid grid-cols-3 gap-1 p-3">
+                              {Array.from({ length: tile.bottom }, (_, i) => (
+                                <div key={i} className="w-3 h-3 bg-black rounded-full shadow-sm"></div>
+                              ))}
+                            </div>
+                          </div>
+                        </div>
+                      </SimpleCardBounce>
+                    )
+                  })}
+                </div>
               </div>
-
-
             </div>
+          </div>
+
+          {/* Mobile-Style Action Buttons - Bottom Right */}
+          <div className="absolute bottom-6 right-6 z-40 flex flex-col gap-3">
+            {isMyTurn && (
+              <>
+                <button 
+                  className="bg-gradient-to-r from-orange-500 to-red-600 hover:from-orange-400 hover:to-red-500 text-white font-bold px-6 py-3 rounded-full shadow-xl transition-all duration-300 transform hover:scale-105 border-2 border-orange-300"
+                  onClick={() => {
+                    console.log('Skip turn clicked');
+                    setShowCombo(true);
+                    setTimeout(() => setShowCombo(false), 2000);
+                  }}
+                >
+                  ⏭️ SKIP
+                </button>
+                <button 
+                  className="bg-gradient-to-r from-blue-500 to-indigo-600 hover:from-blue-400 hover:to-indigo-500 text-white font-bold px-6 py-3 rounded-full shadow-xl transition-all duration-300 transform hover:scale-105 border-2 border-blue-300"
+                  onClick={() => {
+                    console.log('Draw card clicked');
+                    setScreenShake(true);
+                    setTimeout(() => setScreenShake(false), 500);
+                  }}
+                >
+                  🃏 DRAW
+                </button>
+              </>
+            )}
           </div>
 
           {/* Game status info - Bottom Right */}
@@ -1274,37 +1399,62 @@ const DominoGameReference: React.FC<DominoGameReferenceProps> = ({ playerData, o
         </div>
       </div>
 
-      {/* Game End Modal */}
+      {/* Enhanced Casino-Style Game End Modal */}
       {gameState.gameEnded && (
-        <div className="fixed inset-0 bg-black/70 backdrop-blur-sm flex items-center justify-center z-50 p-4">
-          <div className="bg-gradient-to-br from-white via-gray-50 to-gray-100 rounded-2xl p-8 border-4 border-black shadow-2xl text-center max-w-md">
-            <div className="text-6xl mb-4">
+        <div className="fixed inset-0 bg-black/80 backdrop-blur-lg flex items-center justify-center z-50 p-4">
+          {/* Confetti Animation for Win */}
+          {gameState.winner === playerData.id && (
+            <div className="absolute inset-0 pointer-events-none overflow-hidden">
+              {Array.from({ length: 50 }, (_, i) => (
+                <div
+                  key={i}
+                  className="absolute animate-pulse"
+                  style={{
+                    left: `${Math.random() * 100}%`,
+                    animationDelay: `${Math.random() * 3}s`,
+                    fontSize: `${Math.random() * 20 + 10}px`
+                  }}
+                >
+                  🎉
+                </div>
+              ))}
+            </div>
+          )}
+          
+          <div className={`rounded-3xl p-10 border-4 shadow-2xl text-center max-w-lg transform transition-all duration-500 ${
+            gameState.winner === playerData.id 
+              ? 'bg-gradient-to-br from-yellow-200 via-amber-100 to-orange-200 border-yellow-400 animate-pulse' 
+              : 'bg-gradient-to-br from-gray-200 via-gray-100 to-gray-300 border-gray-500'
+          }`}>
+            <div className="text-8xl mb-6 animate-bounce">
               {gameState.winner === playerData.id ? '🏆' : '😔'}
             </div>
-            <div className="text-2xl font-bold text-black mb-2">
-              {gameState.winner === playerData.id ? 'SELAMAT!' : 'GAME OVER'}
+            <div className={`text-4xl font-bold mb-4 ${
+              gameState.winner === playerData.id ? 'text-yellow-800' : 'text-gray-800'
+            }`}>
+              {gameState.winner === playerData.id ? '🎊 MENANG! 🎊' : '😞 KALAH 😞'}
             </div>
-            <div className="text-gray-700 mb-6">
+            <div className="text-lg text-gray-700 mb-8">
               {gameState.winner === playerData.id 
-                ? 'Anda mengalahkan semua bot!'
-                : `${gameState.players.find(p => p.id === gameState.winner)?.name} menang!`
+                ? 'Hebat! Anda mengalahkan semua bot!'
+                : `${gameState.players.find(p => p.id === gameState.winner)?.name} memenangkan permainan!`
               }
             </div>
             <div className="flex gap-4 justify-center">
               <button
                 onClick={onBack}
-                className="bg-gradient-to-r from-gray-500 to-gray-600 hover:from-gray-400 hover:to-gray-500 text-white font-bold px-6 py-3 rounded-2xl shadow-xl transition-all duration-300"
+                className="bg-gradient-to-r from-gray-600 to-gray-700 hover:from-gray-500 hover:to-gray-600 text-white font-bold px-8 py-4 rounded-2xl shadow-xl transition-all duration-300 transform hover:scale-105"
               >
-                Kembali
+                🏠 Kembali
               </button>
               <button
                 onClick={() => {
                   setGameState(prev => ({ ...prev, gameStarted: false, gameEnded: false }));
                   initializeGame();
                 }}
-                className="bg-gradient-to-r from-green-500 to-green-600 hover:from-green-400 hover:to-green-500 text-white font-bold px-6 py-3 rounded-2xl shadow-xl transition-all duration-300"
+                className="bg-gradient-to-r from-green-600 to-emerald-700 hover:from-green-500 hover:to-emerald-600 text-white font-bold px-8 py-4 rounded-2xl shadow-xl transition-all duration-300 transform hover:scale-105"
               >
-                Main Lagi
+                🎮 Main Lagi
               </button>
             </div>
           </div>
