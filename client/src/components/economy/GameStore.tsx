@@ -297,7 +297,18 @@ const GameStore: React.FC<GameStoreProps> = ({ isOpen, onClose }) => {
         </div>
 
         {/* Content - Ultra Compact */}
-        <div className="p-2" style={{ height: 'calc(100% - 120px)', overflow: 'hidden' }}>
+        <div className="p-2 overflow-hidden" style={{ 
+          height: 'calc(100% - 100px)',
+          background: `
+            linear-gradient(135deg, rgba(180, 83, 15, 0.9), rgba(120, 53, 15, 0.9)),
+            repeating-linear-gradient(45deg, 
+              rgba(120, 53, 15, 0.3) 0px, 
+              rgba(120, 53, 15, 0.3) 2px, 
+              transparent 2px, 
+              transparent 8px
+            )
+          `
+        }}>
           {activeTab === 'items' && (
             <div className="grid grid-cols-2 gap-1">
               {storeItems.slice(0, 4).map((item) => {
@@ -345,33 +356,37 @@ const GameStore: React.FC<GameStoreProps> = ({ isOpen, onClose }) => {
           )}
 
           {activeTab === 'boosters' && (
-            <div className="space-y-2">
-              <h3 className="text-white text-sm font-bold mb-2 flex items-center gap-1">
-                <Zap className="w-4 h-4 text-yellow-400" />
+            <div className="space-y-1">
+              <h3 className="text-white text-xs font-bold mb-1 flex items-center gap-1">
+                <Zap className="w-3 h-3 text-yellow-400" />
                 Boosters & Premium
               </h3>
-              <div className="grid grid-cols-2 gap-1">
+              <div className="space-y-1">
                 {[
-                  { label: 'XP 1H', price: 5 },
-                  { label: 'XP 1D', price: 20 },
-                  { label: 'VIP', price: 100 },
-                  { label: 'Avatar', price: 50 }
+                  { label: 'XP Boost 1H', price: 5, icon: Zap },
+                  { label: 'XP Boost 1D', price: 20, icon: Zap },
+                  { label: 'VIP Member', price: 100, icon: Crown },
+                  { label: 'Premium Avatar', price: 50, icon: Star },
+                  { label: 'Double Coins', price: 30, icon: Coins },
+                  { label: 'Lucky Charm', price: 75, icon: Trophy }
                 ].map((item, index) => (
-                  <div key={index} className="bg-white/10 rounded-lg p-2 border border-purple-500/30">
-                    <div className="text-center">
-                      <div className="p-1 bg-yellow-600/50 rounded mx-auto w-6 h-6 flex items-center justify-center mb-1">
-                        <Zap className="w-3 h-3 text-yellow-400" />
+                  <div key={index} className="bg-white/10 rounded p-1 border border-purple-500/30">
+                    <div className="flex items-center justify-between">
+                      <div className="flex items-center gap-1">
+                        <div className="p-1 bg-yellow-600/50 rounded w-4 h-4 flex items-center justify-center">
+                          <item.icon className="w-2 h-2 text-yellow-400" />
+                        </div>
+                        <span className="text-white font-bold text-xs">{item.label}</span>
                       </div>
-                      <h4 className="text-white font-bold text-xs mb-1">{item.label}</h4>
-                      <div className="flex items-center justify-center gap-1 mb-1">
-                        <Gem className="w-3 h-3 text-purple-400" />
-                        <span className="text-white font-bold text-xs">{item.price}</span>
+                      <div className="flex items-center gap-1">
+                        <div className="flex items-center gap-0.5">
+                          <Gem className="w-2 h-2 text-purple-400" />
+                          <span className="text-white font-bold text-xs">{item.price}</span>
+                        </div>
+                        <button className="px-1 py-0.5 bg-yellow-600 hover:bg-yellow-700 text-white font-semibold text-xs rounded">
+                          Buy
+                        </button>
                       </div>
-                      <button
-                        className="px-2 py-1 bg-yellow-600 hover:bg-yellow-700 text-white font-semibold text-xs rounded"
-                      >
-                        Buy
-                      </button>
                     </div>
                   </div>
                 ))}

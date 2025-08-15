@@ -122,23 +122,44 @@ const DailyRewardSystem: React.FC<DailyRewardSystemProps> = ({ isOpen, onClose }
         </div>
 
         {/* Streak Progress - Compact */}
-        <div className="p-2 bg-white/95 backdrop-blur-sm">
+        <div className="p-2" style={{
+          background: `
+            linear-gradient(135deg, rgba(180, 83, 15, 0.9), rgba(120, 53, 15, 0.9)),
+            repeating-linear-gradient(45deg, 
+              rgba(120, 53, 15, 0.3) 0px, 
+              rgba(120, 53, 15, 0.3) 2px, 
+              transparent 2px, 
+              transparent 8px
+            )
+          `
+        }}>
           <div className="text-center mb-1">
-            <h3 className="text-gray-800 font-bold text-sm mb-1">Streak Mingguan</h3>
-            <div className="bg-gray-300 rounded-full h-1 overflow-hidden">
+            <h3 className="text-white font-bold text-sm mb-1">Streak Mingguan</h3>
+            <div className="bg-black/30 rounded-full h-1 overflow-hidden">
               <div 
                 className="bg-gradient-to-r from-yellow-400 to-orange-500 h-full transition-all duration-500"
                 style={{ width: `${(dailyLoginStreak / 7) * 100}%` }}
               ></div>
             </div>
-            <p className="text-gray-600 text-xs mt-1">
+            <p className="text-white/80 text-xs mt-1">
               {dailyLoginStreak}/7 hari - Reset setiap minggu
             </p>
           </div>
         </div>
 
         {/* Rewards Grid - Ultra Compact */}
-        <div className="p-2 bg-white/95 backdrop-blur-sm overflow-hidden" style={{ height: 'calc(100% - 100px)' }}>
+        <div className="p-2 overflow-hidden" style={{
+          height: 'calc(100% - 100px)',
+          background: `
+            linear-gradient(135deg, rgba(180, 83, 15, 0.9), rgba(120, 53, 15, 0.9)),
+            repeating-linear-gradient(45deg, 
+              rgba(120, 53, 15, 0.3) 0px, 
+              rgba(120, 53, 15, 0.3) 2px, 
+              transparent 2px, 
+              transparent 8px
+            )
+          `
+        }}>
           <div className="grid grid-cols-7 gap-1">
             {weeklyRewards.map((reward, index) => {
               const isCompleted = reward.claimed;
@@ -158,7 +179,7 @@ const DailyRewardSystem: React.FC<DailyRewardSystemProps> = ({ isOpen, onClose }
                 >
                   {/* Day Number */}
                   <div className="text-xs font-bold text-white mb-1">
-                    Ha{reward.day}
+                    Hari{reward.day}
                   </div>
 
                   {/* Reward Content */}
