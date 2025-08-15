@@ -92,18 +92,24 @@ export default function SpinWheelModal({ isOpen, onClose, onComplete }: SpinWhee
               Spin Wheel
             </h2>
 
-          {/* Unity Style Wheel Container with Scale Animation */}
+          {/* Domino Game Style Wheel Container with Dramatic Pop Animation */}
           <div 
-            className={`relative mx-auto mb-4 cursor-pointer transition-all duration-300 ${
+            className={`relative mx-auto mb-4 cursor-pointer w-32 h-32 ${
               isSpinning 
-                ? 'w-40 h-40 animate-spin scale-125' 
-                : 'w-32 h-32 hover:scale-110'
+                ? 'domino-spin-animation' 
+                : 'hover:scale-105 transition-transform duration-300'
             }`}
             onClick={!hasSpun && !isSpinning ? handleSpin : undefined}
           >
             
-            {/* Simple Wheel Base */}
-            <div className="absolute inset-0 rounded-full border-4 border-yellow-400 bg-gray-800 shadow-lg"></div>
+            {/* Domino Style Wheel Base with Glow */}
+            <div className={`absolute inset-0 rounded-full border-4 border-yellow-400 bg-gray-800 shadow-lg ${
+              isSpinning ? 'shadow-yellow-400/50 shadow-2xl' : ''
+            }`} style={{
+              boxShadow: isSpinning 
+                ? '0 0 30px rgba(250, 204, 21, 0.7), 0 0 60px rgba(250, 204, 21, 0.4)' 
+                : '0 10px 25px rgba(0, 0, 0, 0.3)'
+            }}></div>
             
             {/* Wheel Segments */}
             <div 
