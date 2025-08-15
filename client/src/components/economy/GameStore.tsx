@@ -280,14 +280,14 @@ const GameStore: React.FC<GameStoreProps> = ({ isOpen, onClose }) => {
 
         {/* Content */}
         <div className="p-2 flex-1 overflow-hidden">
-          <div className="flex items-center justify-between mb-4">
-            <div className="flex items-center gap-3">
-              <div className="flex items-center gap-1 bg-black/20 px-3 py-1 rounded-lg">
-                <Coins className="w-4 h-4 text-yellow-400" />
+          <div className="flex items-center justify-between mb-3">
+            <div className="flex items-center gap-2">
+              <div className="flex items-center gap-1 bg-black/20 px-2 py-1 rounded text-xs">
+                <Coins className="w-3 h-3 text-yellow-400" />
                 <span className="text-yellow-300 font-bold">{coins.toLocaleString()}</span>
               </div>
-              <div className="flex items-center gap-1 bg-black/20 px-3 py-1 rounded-lg">
-                <Gem className="w-4 h-4 text-purple-400" />
+              <div className="flex items-center gap-1 bg-black/20 px-2 py-1 rounded text-xs">
+                <Gem className="w-3 h-3 text-purple-400" />
                 <span className="text-purple-300 font-bold">{gems.toLocaleString()}</span>
               </div>
             </div>

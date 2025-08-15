@@ -140,27 +140,27 @@ export default function LeaderboardSystem({ isOpen, onClose }: LeaderboardSystem
               return (
                 <div
                   key={entry.rank}
-                  className={`bg-black/20 rounded-lg p-3 border border-yellow-600/30 ${
+                  className={`bg-black/20 rounded-lg p-2 border border-yellow-600/30 ${
                     entry.isCurrentUser ? 'ring-2 ring-yellow-400' : ''
                   }`}
                 >
                   <div className="flex items-center justify-between">
-                    <div className="flex items-center gap-3">
-                      <div className="w-8 h-8 bg-yellow-600 rounded-full flex items-center justify-center">
-                        <span className="text-white font-bold text-sm">#{entry.rank}</span>
+                    <div className="flex items-center gap-2">
+                      <div className="w-6 h-6 bg-yellow-600 rounded-full flex items-center justify-center">
+                        <span className="text-white font-bold text-xs">#{entry.rank}</span>
                       </div>
                       <div>
-                        <h4 className="text-white font-bold">{entry.username}</h4>
-                        <div className="flex items-center gap-2">
-                          <RankIcon className="w-4 h-4" style={{ color: getRankColor(entry.tier) }} />
-                          <span className="text-yellow-300 text-sm">{entry.tier}</span>
+                        <h4 className="text-white font-bold text-sm">{entry.username}</h4>
+                        <div className="flex items-center gap-1">
+                          <RankIcon className="w-3 h-3" style={{ color: getRankColor(entry.tier) }} />
+                          <span className="text-yellow-300 text-xs">{entry.tier}</span>
                         </div>
                       </div>
                     </div>
                     
                     <div className="text-right">
-                      <div className="text-white font-bold">{entry.rankPoints}</div>
-                      <div className="text-yellow-300 text-sm">Lv.{entry.level}</div>
+                      <div className="text-white font-bold text-sm">{entry.rankPoints}</div>
+                      <div className="text-yellow-300 text-xs">Lv.{entry.level}</div>
                     </div>
                   </div>
                 </div>

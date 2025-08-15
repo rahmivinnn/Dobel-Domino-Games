@@ -124,13 +124,13 @@ const DailyRewardSystem: React.FC<DailyRewardSystemProps> = ({ isOpen, onClose }
                   } ${isCompleted ? 'bg-green-600/20' : ''}`}
                 >
                   <div className="flex items-center justify-between">
-                    <div className="flex items-center gap-3">
-                      <div className="w-8 h-8 bg-yellow-600 rounded-full flex items-center justify-center">
-                        <span className="text-white font-bold text-sm">{reward.day}</span>
+                    <div className="flex items-center gap-2">
+                      <div className="w-6 h-6 bg-yellow-600 rounded-full flex items-center justify-center">
+                        <span className="text-white font-bold text-xs">{reward.day}</span>
                       </div>
                       <div>
-                        <h4 className="text-white font-bold">Hari {reward.day}</h4>
-                        <p className="text-yellow-300 text-sm">
+                        <h4 className="text-white font-bold text-sm">Hari {reward.day}</h4>
+                        <p className="text-yellow-300 text-xs">
                           {reward.type === 'basic' ? reward.reward : 
                            reward.coins ? `${reward.coins} Koin` : 'Hadiah Spesial'}
                         </p>
@@ -139,14 +139,14 @@ const DailyRewardSystem: React.FC<DailyRewardSystemProps> = ({ isOpen, onClose }
                     
                     <div className="flex items-center gap-2">
                       {isCompleted && (
-                        <div className="w-6 h-6 bg-green-500 rounded-full flex items-center justify-center">
+                        <div className="w-5 h-5 bg-green-500 rounded-full flex items-center justify-center">
                           <span className="text-white text-xs">✓</span>
                         </div>
                       )}
                       {isToday && canClaim && (
                         <button 
                           onClick={handleClaim}
-                          className="px-3 py-1 bg-amber-700 hover:bg-amber-600 text-white text-sm rounded-lg transition-colors border border-yellow-600"
+                          className="px-2 py-1 bg-amber-700 hover:bg-amber-600 text-white text-xs rounded transition-colors border border-yellow-600"
                         >
                           Klaim
                         </button>
@@ -158,12 +158,12 @@ const DailyRewardSystem: React.FC<DailyRewardSystemProps> = ({ isOpen, onClose }
             })}
 
             {/* Progress bar */}
-            <div className="bg-black/20 rounded-lg p-3 border border-yellow-600/30">
-              <div className="flex items-center justify-between mb-2">
-                <span className="text-yellow-300 text-sm">Progress Mingguan</span>
-                <span className="text-white text-sm">{dailyLoginStreak}/7</span>
+            <div className="bg-black/20 rounded-lg p-2 border border-yellow-600/30">
+              <div className="flex items-center justify-between mb-1">
+                <span className="text-yellow-300 text-xs">Progress Mingguan</span>
+                <span className="text-white text-xs">{dailyLoginStreak}/7</span>
               </div>
-              <div className="bg-black/40 rounded-full h-2 overflow-hidden">
+              <div className="bg-black/40 rounded-full h-1.5 overflow-hidden">
                 <div 
                   className="bg-gradient-to-r from-yellow-400 to-orange-500 h-full transition-all duration-500"
                   style={{ width: `${(dailyLoginStreak / 7) * 100}%` }}

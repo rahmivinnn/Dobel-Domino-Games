@@ -155,23 +155,23 @@ export default function FriendsMenu({ isOpen, onClose }: FriendsMenuProps) {
           {activeTab === 'friends' && (
             <div className="space-y-2">
               {friendsList.map((friend) => (
-                <div key={friend.id} className="bg-black/20 rounded-lg p-3 border border-yellow-600/30">
+                <div key={friend.id} className="bg-black/20 rounded-lg p-2 border border-yellow-600/30">
                   <div className="flex items-center gap-3">
                     <div className="relative">
                       <img 
                         src={friend.avatar} 
                         alt={friend.name}
-                        className="w-10 h-10 rounded-full object-cover border-2 border-yellow-500"
+                        className="w-8 h-8 rounded-full object-cover border-2 border-yellow-500"
                       />
                       <div className={`absolute -bottom-1 -right-1 w-4 h-4 ${getStatusColor(friend.status)} rounded-full border-2 border-white`}></div>
                     </div>
                     
                     <div className="flex-1">
                       <div className="flex items-center gap-2">
-                        <h4 className="text-white font-bold">{friend.name}</h4>
-                        <span className="text-yellow-400 text-sm">Lv.{friend.level}</span>
+                        <h4 className="text-white font-bold text-sm">{friend.name}</h4>
+                        <span className="text-yellow-400 text-xs">Lv.{friend.level}</span>
                       </div>
-                      <p className="text-yellow-300 text-sm">
+                      <p className="text-yellow-300 text-xs">
                         {getStatusText(friend.status)} • {friend.lastSeen}
                       </p>
                     </div>
@@ -200,12 +200,12 @@ export default function FriendsMenu({ isOpen, onClose }: FriendsMenuProps) {
           {activeTab === 'requests' && (
             <div className="space-y-2">
               {requestsList.map((request) => (
-                <div key={request.id} className="bg-black/20 rounded-lg p-3 border border-yellow-600/30">
+                <div key={request.id} className="bg-black/20 rounded-lg p-2 border border-yellow-600/30">
                   <div className="flex items-center gap-3">
                     <img 
                       src={request.avatar} 
                       alt={request.name}
-                      className="w-10 h-10 rounded-full object-cover border-2 border-yellow-500"
+                      className="w-8 h-8 rounded-full object-cover border-2 border-yellow-500"
                     />
                     
                     <div className="flex-1">

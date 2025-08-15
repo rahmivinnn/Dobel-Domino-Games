@@ -85,37 +85,37 @@ const SettingsPanel: React.FC<SettingsPanelProps> = ({ isOpen, onClose }) => {
 
         {/* Content */}
         <div className="p-2 flex-1 overflow-hidden">
-          <div className="space-y-3">
+          <div className="space-y-2">
             {/* Audio Settings */}
-            <div className="bg-black/20 rounded-lg p-3 border border-yellow-600/30">
-              <h3 className="text-white font-bold mb-3 flex items-center gap-2">
-                <Volume2 className="w-4 h-4" />
+            <div className="bg-black/20 rounded-lg p-2 border border-yellow-600/30">
+              <h3 className="text-white font-bold mb-2 flex items-center gap-1 text-sm">
+                <Volume2 className="w-3 h-3" />
                 Audio
               </h3>
-              <div className="space-y-3">
+              <div className="space-y-2">
                 <div className="flex items-center justify-between">
-                  <span className="text-yellow-300">Suara Efek</span>
+                  <span className="text-yellow-300 text-sm">Suara Efek</span>
                   <button
                     onClick={handleSoundToggle}
-                    className={`w-12 h-6 rounded-full transition-colors ${
+                    className={`w-10 h-5 rounded-full transition-colors ${
                       soundEnabled ? 'bg-green-600' : 'bg-gray-600'
                     } relative`}
                   >
-                    <div className={`w-5 h-5 bg-white rounded-full absolute top-0.5 transition-transform ${
-                      soundEnabled ? 'translate-x-6' : 'translate-x-0.5'
+                    <div className={`w-4 h-4 bg-white rounded-full absolute top-0.5 transition-transform ${
+                      soundEnabled ? 'translate-x-5' : 'translate-x-0.5'
                     }`} />
                   </button>
                 </div>
                 <div className="flex items-center justify-between">
-                  <span className="text-yellow-300">Musik Latar</span>
+                  <span className="text-yellow-300 text-sm">Musik Latar</span>
                   <button
                     onClick={handleMusicToggle}
-                    className={`w-12 h-6 rounded-full transition-colors ${
+                    className={`w-10 h-5 rounded-full transition-colors ${
                       musicEnabled ? 'bg-green-600' : 'bg-gray-600'
                     } relative`}
                   >
-                    <div className={`w-5 h-5 bg-white rounded-full absolute top-0.5 transition-transform ${
-                      musicEnabled ? 'translate-x-6' : 'translate-x-0.5'
+                    <div className={`w-4 h-4 bg-white rounded-full absolute top-0.5 transition-transform ${
+                      musicEnabled ? 'translate-x-5' : 'translate-x-0.5'
                     }`} />
                   </button>
                 </div>
@@ -123,35 +123,35 @@ const SettingsPanel: React.FC<SettingsPanelProps> = ({ isOpen, onClose }) => {
             </div>
 
             {/* Display Settings */}
-            <div className="bg-black/20 rounded-lg p-3 border border-yellow-600/30">
-              <h3 className="text-white font-bold mb-3 flex items-center gap-2">
-                <Monitor className="w-4 h-4" />
+            <div className="bg-black/20 rounded-lg p-2 border border-yellow-600/30">
+              <h3 className="text-white font-bold mb-2 flex items-center gap-1 text-sm">
+                <Monitor className="w-3 h-3" />
                 Tampilan
               </h3>
-              <div className="space-y-3">
+              <div className="space-y-2">
                 <div className="flex items-center justify-between">
-                  <span className="text-yellow-300">Mode Landscape</span>
+                  <span className="text-yellow-300 text-sm">Mode Landscape</span>
                   <button
                     onClick={handleLandscapeToggle}
-                    className={`w-12 h-6 rounded-full transition-colors ${
+                    className={`w-10 h-5 rounded-full transition-colors ${
                       landscapeMode ? 'bg-green-600' : 'bg-gray-600'
                     } relative`}
                   >
-                    <div className={`w-5 h-5 bg-white rounded-full absolute top-0.5 transition-transform ${
-                      landscapeMode ? 'translate-x-6' : 'translate-x-0.5'
+                    <div className={`w-4 h-4 bg-white rounded-full absolute top-0.5 transition-transform ${
+                      landscapeMode ? 'translate-x-5' : 'translate-x-0.5'
                     }`} />
                   </button>
                 </div>
                 <div className="flex items-center justify-between">
-                  <span className="text-yellow-300">Getaran</span>
+                  <span className="text-yellow-300 text-sm">Getaran</span>
                   <button
                     onClick={handleVibrationToggle}
-                    className={`w-12 h-6 rounded-full transition-colors ${
+                    className={`w-10 h-5 rounded-full transition-colors ${
                       vibrationEnabled ? 'bg-green-600' : 'bg-gray-600'
                     } relative`}
                   >
-                    <div className={`w-5 h-5 bg-white rounded-full absolute top-0.5 transition-transform ${
-                      vibrationEnabled ? 'translate-x-6' : 'translate-x-0.5'
+                    <div className={`w-4 h-4 bg-white rounded-full absolute top-0.5 transition-transform ${
+                      vibrationEnabled ? 'translate-x-5' : 'translate-x-0.5'
                     }`} />
                   </button>
                 </div>
