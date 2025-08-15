@@ -147,8 +147,8 @@ const DailyRewardSystem: React.FC<DailyRewardSystemProps> = ({ isOpen, onClose }
           </div>
         </div>
 
-        {/* Rewards Grid - Game Style */}
-        <div className="p-2 overflow-hidden" style={{
+        {/* Rewards Grid - Clean & Professional */}
+        <div className="p-3" style={{
           height: 'calc(100% - 100px)',
           background: `
             linear-gradient(135deg, rgba(180, 83, 15, 0.9), rgba(120, 53, 15, 0.9)),
@@ -160,7 +160,7 @@ const DailyRewardSystem: React.FC<DailyRewardSystemProps> = ({ isOpen, onClose }
             )
           `
         }}>
-          <div className="grid grid-cols-7 gap-1">
+          <div className="grid grid-cols-7 gap-2 mb-3">
             {[
               { day: 1, type: 'basic' },
               { day: 2, type: 'basic' },
@@ -172,68 +172,71 @@ const DailyRewardSystem: React.FC<DailyRewardSystemProps> = ({ isOpen, onClose }
             ].map((reward, index) => {
               const isCompleted = index < dailyLoginStreak;
               const isToday = index === dailyLoginStreak && canClaim;
-              const isUpcoming = index >= dailyLoginStreak;
 
               return (
                 <div
                   key={reward.day}
                   className={`
-                    relative rounded text-center transition-all duration-300 cursor-pointer border h-16 flex flex-col
+                    relative rounded-lg text-center transition-all duration-300 cursor-pointer border-2 h-20 flex flex-col overflow-hidden
                     ${isCompleted 
-                      ? 'bg-green-600 border-green-400 shadow-md' 
+                      ? 'bg-green-600 border-green-400 shadow-lg' 
                       : isToday 
-                      ? 'bg-white/20 border-white/60 animate-pulse shadow-md' 
+                      ? 'bg-yellow-600/80 border-yellow-400 animate-pulse shadow-lg' 
                       : reward.day <= 3
-                      ? 'bg-green-600/50 border-green-500/50'
+                      ? 'bg-green-600/60 border-green-500/60'
                       : reward.day === 4
-                      ? 'bg-yellow-700/70 border-yellow-600/70'
+                      ? 'bg-orange-700/80 border-orange-600/80'
                       : reward.day === 5
-                      ? 'bg-blue-700/70 border-blue-600/70'
+                      ? 'bg-blue-700/80 border-blue-600/80'
                       : reward.day === 6
-                      ? 'bg-blue-700/70 border-blue-600/70'
-                      : 'bg-purple-800/70 border-purple-700/70'
+                      ? 'bg-blue-700/80 border-blue-600/80'
+                      : 'bg-purple-800/80 border-purple-700/80'
                     }
                   `}
                   onClick={isToday ? handleClaim : undefined}
                 >
-                  {/* Day Label */}
-                  <div className="text-xs font-bold text-white p-1">
-                    Ha{reward.day}
+                  {/* Day Header with gradient */}
+                  <div className="bg-gradient-to-b from-black/40 to-black/20 py-1 px-1">
+                    <div className="text-xs font-bold text-white">
+                      Ha{reward.day}
+                    </div>
                   </div>
 
-                  {/* Reward Content */}
-                  <div className="flex-1 flex flex-col justify-center px-1 text-center">
+                  {/* Reward Content - Centered */}
+                  <div className="flex-1 flex flex-col justify-center items-center px-1 py-1">
                     {reward.type === 'basic' ? (
-                      <div className="text-xs text-white/90">-</div>
+                      <div className="text-sm text-white font-semibold">-</div>
                     ) : reward.day === 4 || reward.day === 5 ? (
-                      <>
+                      <div className="space-y-0">
                         <div className="text-xs font-bold text-yellow-200">{reward.coins}</div>
-                        <div className="text-xs text-blue-200">{reward.gems}</div>
-                      </>
+                        <div className="text-xs font-semibold text-purple-200">{reward.gems}</div>
+                      </div>
                     ) : reward.day === 6 ? (
                       <div className="text-xs font-bold text-yellow-200">{reward.coins}</div>
                     ) : (
-                      <>
+                      <div className="space-y-0">
                         <div className="text-xs font-bold text-yellow-200">{reward.coins}</div>
-                        <div className="text-xs text-blue-200">{reward.gems}</div>
+                        <div className="text-xs text-purple-200">{reward.gems}</div>
                         <div className="text-xs text-orange-200">{reward.special}</div>
-                      </>
+                      </div>
                     )}
                   </div>
 
-                  {/* Completion Check */}
+                  {/* Completion Check - Better positioned */}
                   {isCompleted && (
-                    <div className="absolute top-0 right-0">
-                      <div className="w-3 h-3 bg-green-400 rounded-full flex items-center justify-center">
-                        <span className="text-white text-xs">✓</span>
+                    <div className="absolute top-1 right-1">
+                      <div className="w-4 h-4 bg-green-500 rounded-full flex items-center justify-center border border-white shadow-sm">
+                        <svg className="w-2 h-2 text-white" fill="currentColor" viewBox="0 0 20 20">
+                          <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
+                        </svg>
                       </div>
                     </div>
                   )}
 
                   {/* Special Badge untuk hari 7 */}
                   {reward.day === 7 && (
-                    <div className="absolute -top-1 -right-1 w-3 h-3 bg-orange-500 rounded-full flex items-center justify-center">
-                      <span className="text-white text-xs">★</span>
+                    <div className="absolute -top-1 -right-1 w-4 h-4 bg-orange-500 rounded-full flex items-center justify-center border border-white shadow-md">
+                      <span className="text-white text-xs font-bold">★</span>
                     </div>
                   )}
                 </div>
@@ -241,20 +244,18 @@ const DailyRewardSystem: React.FC<DailyRewardSystemProps> = ({ isOpen, onClose }
             })}
           </div>
 
-          {/* Claim Button */}
-          <div className="mt-2">
-            <button
-              onClick={canClaim ? handleClaim : undefined}
-              disabled={!canClaim}
-              className={`w-full font-bold py-2 px-4 rounded-lg transition-all duration-300 text-sm ${
-                canClaim 
-                  ? 'bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 text-white' 
-                  : 'bg-gray-600 text-gray-300 cursor-not-allowed'
-              }`}
-            >
-              Kembali besok untuk
-            </button>
-          </div>
+          {/* Claim Button - Professional styling */}
+          <button
+            onClick={canClaim ? handleClaim : undefined}
+            disabled={!canClaim}
+            className={`w-full font-bold py-2.5 px-4 rounded-lg transition-all duration-300 text-sm shadow-lg ${
+              canClaim 
+                ? 'bg-gradient-to-r from-blue-600 to-indigo-700 hover:from-blue-700 hover:to-indigo-800 text-white border border-blue-400/50' 
+                : 'bg-gray-700 text-gray-400 cursor-not-allowed border border-gray-600'
+            }`}
+          >
+            Kembali besok untuk
+          </button>
         </div>
       </div>
     </div>
