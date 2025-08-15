@@ -1334,7 +1334,7 @@ const DominoGameReference: React.FC<DominoGameReferenceProps> = ({ playerData, o
 
           {/* Domino Card Counter - Bottom Center */}
           <div className="absolute bottom-6 left-1/2 transform -translate-x-1/2 z-30">
-            <div className="flex items-center gap-4 bg-black/50 backdrop-blur-sm px-6 py-3 rounded-2xl border border-white/20">
+            <div className="flex items-center gap-4 px-6 py-3 rounded-2xl">
               {gameState.players.map((player, index) => (
                 <div key={player.id} className="flex items-center gap-2">
                   <div className="text-amber-600 font-bold text-lg">{player.cardCount}</div>
