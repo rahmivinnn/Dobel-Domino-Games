@@ -224,7 +224,7 @@ const GameStore: React.FC<GameStoreProps> = ({ isOpen, onClose }) => {
 
   return (
     <div className="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 flex items-center justify-center p-2">
-      <div className="rounded-3xl shadow-2xl border-4 border-amber-600 max-w-2xl w-full max-h-[95vh] overflow-hidden relative"
+      <div className="rounded-3xl shadow-2xl border-4 border-amber-600 max-w-2xl w-full h-fit relative"
            style={{
              background: `
                linear-gradient(135deg, #92400e, #78350f),
@@ -291,9 +291,9 @@ const GameStore: React.FC<GameStoreProps> = ({ isOpen, onClose }) => {
         </div>
 
         {/* Content */}
-        <div className="p-6 overflow-y-auto max-h-[60vh]">
+        <div className="p-4">
           {activeTab === 'items' && (
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+            <div className="grid grid-cols-2 gap-3">
               {storeItems.map((item) => {
                 const isOwned = 
                   (item.category === 'avatar' && ownedAvatars.includes(item.id)) ||

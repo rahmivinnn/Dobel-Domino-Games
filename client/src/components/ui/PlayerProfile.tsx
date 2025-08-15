@@ -26,7 +26,7 @@ export default function PlayerProfile({ onClose }: PlayerProfileProps) {
 
   return (
     <div className="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 flex items-center justify-center p-2">
-      <div className="w-full max-w-md max-h-[95vh] overflow-y-auto rounded-3xl shadow-2xl border-4 border-amber-600 relative"
+      <div className="w-full max-w-md h-fit rounded-3xl shadow-2xl border-4 border-amber-600 relative"
            style={{
              background: `
                linear-gradient(135deg, #92400e, #78350f),

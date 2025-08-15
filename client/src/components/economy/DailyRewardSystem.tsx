@@ -133,7 +133,7 @@ const DailyRewardSystem: React.FC<DailyRewardSystemProps> = ({ isOpen, onClose }
 
   return (
     <div className="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 flex items-center justify-center p-2">
-      <div className="rounded-3xl shadow-2xl border-4 border-amber-600 max-w-lg w-full max-h-[95vh] overflow-y-auto relative overflow-hidden"
+      <div className="rounded-3xl shadow-2xl border-4 border-amber-600 max-w-lg w-full h-fit relative overflow-hidden"
            style={{
              background: `
                linear-gradient(135deg, #92400e, #78350f),
@@ -177,8 +177,8 @@ const DailyRewardSystem: React.FC<DailyRewardSystemProps> = ({ isOpen, onClose }
         </div>
 
         {/* Streak Progress */}
-        <div className="p-6 bg-white/95 backdrop-blur-sm">
-          <div className="text-center mb-4">
+        <div className="p-3 bg-white/95 backdrop-blur-sm">
+          <div className="text-center mb-2">
             <h3 className="text-gray-800 font-bold mb-2">Streak Mingguan</h3>
             <div className="bg-black/30 rounded-full h-3 overflow-hidden">
               <div 
@@ -193,13 +193,13 @@ const DailyRewardSystem: React.FC<DailyRewardSystemProps> = ({ isOpen, onClose }
         </div>
 
         {/* Rewards Grid */}
-        <div className="p-6 bg-white/95 backdrop-blur-sm">
-          <div className="grid grid-cols-7 gap-2 mb-6">
+        <div className="p-3 bg-white/95 backdrop-blur-sm">
+          <div className="grid grid-cols-7 gap-1 mb-2">
             {rewards.map((reward) => (
               <div
                 key={reward.day}
                 className={`
-                  relative bg-gradient-to-br p-4 rounded-3xl border-2 text-center transition-all duration-300
+                  relative bg-gradient-to-br p-2 rounded-xl border-2 text-center transition-all duration-300
                   ${reward.claimed 
                     ? 'from-green-600 to-emerald-700 border-green-400/50 shadow-green-400/20' 
                     : reward.day === getCurrentStreak() + 1 && canClaim
