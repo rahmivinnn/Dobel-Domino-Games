@@ -1056,7 +1056,7 @@ const DominoGameReference: React.FC<DominoGameReferenceProps> = ({ playerData, o
           </div>
           
           {/* Top Player - Exact Higgs Domino Style - Centered */}
-          <div className="absolute top-12 left-1/2 transform -translate-x-1/2 z-30">
+          <div className="absolute top-28 left-1/2 transform -translate-x-1/2 z-30">
             {gameState.players.find(p => p.position === 'top') && (
               <div className="flex items-center gap-2">
                 {/* Avatar with orange-red border exactly like Higgs */}
@@ -1094,7 +1094,7 @@ const DominoGameReference: React.FC<DominoGameReferenceProps> = ({ playerData, o
           </div>
 
           {/* Left Player - Exact Higgs Domino Style - Centered */}
-          <div className="absolute left-12 top-1/2 transform -translate-y-1/2 z-30">
+          <div className="absolute left-28 top-1/2 transform -translate-y-1/2 z-30">
             {gameState.players.find(p => p.position === 'left') && (
               <div className="flex flex-col items-center gap-1">
                 {/* Avatar with orange-red border exactly like Higgs */}
@@ -1132,7 +1132,7 @@ const DominoGameReference: React.FC<DominoGameReferenceProps> = ({ playerData, o
           </div>
 
           {/* Right Player - Exact Higgs Domino Style - Centered */}
-          <div className="absolute right-12 top-1/2 transform -translate-y-1/2 z-30">
+          <div className="absolute right-28 top-1/2 transform -translate-y-1/2 z-30">
             {gameState.players.find(p => p.position === 'right') && (
               <div className="flex flex-col items-center gap-1">
                 {/* Avatar with orange-red border exactly like Higgs */}
@@ -1264,7 +1264,7 @@ const DominoGameReference: React.FC<DominoGameReferenceProps> = ({ playerData, o
           </div>
 
           {/* Bottom Player (Human) - Exact Higgs Domino Style - Centered */}
-          <div className="absolute bottom-16 left-1/2 transform -translate-x-1/2 z-30">
+          <div className="absolute bottom-28 left-1/2 transform -translate-x-1/2 z-30">
             <div className="flex items-center gap-2">
               {/* Avatar with orange-red border exactly like Higgs */}
               <div className="relative">
