@@ -68,29 +68,14 @@ export default function SpinWheelModal({ isOpen, onClose, onComplete }: SpinWhee
           ✕
         </button>
 
-        {/* Leaderboard Style Content */}
-        <div className="flex items-start gap-4">
-          
-          {/* Character on Left */}
-          <div className="flex-shrink-0">
-            <img 
-              src="/attached_assets/w4_1755232842974.png" 
-              alt="Character"
-              className="w-20 h-24 object-contain"
-              onError={(e) => {
-                e.currentTarget.style.display = 'none';
-              }}
-            />
-          </div>
-          
-          {/* Main Content */}
-          <div className="flex-1 text-center">
-            {/* Leaderboard Style Title */}
-            <h2 className="text-yellow-300 text-2xl font-bold mb-4 tracking-wide" style={{
-              textShadow: '2px 2px 4px rgba(0,0,0,0.5)'
-            }}>
-              Spin Wheel
-            </h2>
+        {/* Centered Content */}
+        <div className="text-center">
+          {/* Title */}
+          <h2 className="text-yellow-300 text-2xl font-bold mb-6 tracking-wide" style={{
+            textShadow: '2px 2px 4px rgba(0,0,0,0.5)'
+          }}>
+            Spin Wheel
+          </h2>
 
           {/* Domino Game Style Wheel Container with Fire Effect */}
           <div 
@@ -314,7 +299,6 @@ export default function SpinWheelModal({ isOpen, onClose, onComplete }: SpinWhee
               </p>
             </div>
           )}
-          </div>
         </div>
       </div>
     </div>
