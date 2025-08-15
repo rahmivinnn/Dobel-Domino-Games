@@ -1282,8 +1282,11 @@ const DominoGameReference: React.FC<DominoGameReferenceProps> = ({ playerData, o
                 {/* Player Name with Chip Count */}
                 <div className="absolute top-full mt-2 left-1/2 transform -translate-x-1/2 text-center">
                   <div className="text-white font-bold text-lg drop-shadow-lg">{playerData.username}</div>
-                  <div className="bg-black/40 backdrop-blur-sm px-3 py-1 rounded-full text-sm text-yellow-300 font-semibold mt-1">
-                    💎 {(Math.random() * 25000 + 15000).toFixed(0)}
+                  <div className="bg-black/40 backdrop-blur-sm px-3 py-1 rounded-full text-sm text-yellow-300 font-semibold mt-1 flex items-center gap-1">
+                    <svg className="w-3 h-3 fill-current text-cyan-400" viewBox="0 0 24 24">
+                      <path d="M6,2L18,2L22,8L12,22L2,8L6,2M12.5,7A0.5,0.5 0 0,0 12,7.5A0.5,0.5 0 0,0 12.5,8A0.5,0.5 0 0,0 13,7.5A0.5,0.5 0 0,0 12.5,7M9.5,9A0.5,0.5 0 0,0 9,9.5A0.5,0.5 0 0,0 9.5,10A0.5,0.5 0 0,0 10,9.5A0.5,0.5 0 0,0 9.5,9M14.5,9A0.5,0.5 0 0,0 14,9.5A0.5,0.5 0 0,0 14.5,10A0.5,0.5 0 0,0 15,9.5A0.5,0.5 0 0,0 14.5,9M12,10A1,1 0 0,0 11,11A1,1 0 0,0 12,12A1,1 0 0,0 13,11A1,1 0 0,0 12,10Z"/>
+                    </svg>
+                    {(Math.random() * 25000 + 15000).toFixed(0)}
                   </div>
                 </div>
               </div>
