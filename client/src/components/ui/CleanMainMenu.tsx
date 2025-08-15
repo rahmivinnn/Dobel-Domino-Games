@@ -39,13 +39,13 @@ export default function CleanMainMenu() {
     "/images/w8_1755234922908.png"
   ];
 
-  // Auto-rotate character every 3 seconds
+  // Auto-rotate character every 4 seconds with smooth fade
   useEffect(() => {
     const interval = setInterval(() => {
       setCurrentCharacterIndex((prevIndex) => 
         (prevIndex + 1) % characterImages.length
       );
-    }, 3000); // Change every 3 seconds
+    }, 4000); // Change every 4 seconds for more comfortable viewing
 
     return () => clearInterval(interval);
   }, [characterImages.length]);
@@ -319,12 +319,13 @@ export default function CleanMainMenu() {
         </div>
       </div>
 
-      {/* Rotating Character Image - Bottom Left (Raised Position) */}
-      <div className="absolute bottom-20 left-4 z-40">
+      {/* Rotating Character Image - Bottom Center-Left (Raised Position) */}
+      <div className="absolute bottom-20 left-16 z-40">
         <img 
+          key={currentCharacterIndex}
           src={characterImages[currentCharacterIndex]}
           alt="Lobby Character"
-          className="h-[60vh] w-auto drop-shadow-lg transition-opacity duration-500"
+          className="h-[60vh] w-auto drop-shadow-lg character-fade-transition"
           style={{ maxHeight: '60vh', width: 'auto' }}
           onLoad={() => console.log('Character image loaded:', characterImages[currentCharacterIndex])}
           onError={(e) => {
@@ -335,7 +336,7 @@ export default function CleanMainMenu() {
       </div>
 
       {/* Bottom Menu Bar - Below Character */}
-      <div className="absolute bottom-4 left-4 z-50">
+      <div className="absolute bottom-4 left-16 z-50">
         <BottomMenuBar onMenuClick={handleMenuClick} />
       </div>
 
