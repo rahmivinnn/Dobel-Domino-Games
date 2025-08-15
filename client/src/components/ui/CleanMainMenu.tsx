@@ -197,6 +197,18 @@ export default function CleanMainMenu() {
 
 
 
+      {/* Game Logo - Top Center */}
+      <div className="absolute top-16 left-1/2 transform -translate-x-1/2 z-30">
+        <div className="bg-gray-900/90 p-4 rounded-2xl border border-gray-600 shadow-2xl backdrop-blur-sm">
+          <img 
+            src="/images/new-logo.png" 
+            alt="eSDI Logo" 
+            className="h-16 w-auto mx-auto"
+            style={{ filter: 'drop-shadow(0 4px 8px rgba(0,0,0,0.3))' }}
+          />
+        </div>
+      </div>
+
       {/* Main Content Area - Full Screen */}
       <div className="absolute inset-0 flex items-center justify-center">
         <div className="w-full max-w-4xl px-4 ml-32">
