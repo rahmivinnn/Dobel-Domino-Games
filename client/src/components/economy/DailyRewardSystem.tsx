@@ -81,7 +81,7 @@ const DailyRewardSystem: React.FC<DailyRewardSystemProps> = ({ isOpen, onClose }
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-sm p-4">
       <div className="relative w-full max-w-xs mx-auto bg-gradient-to-br from-amber-900 to-orange-900 rounded-2xl border-4 border-yellow-600 shadow-2xl overflow-hidden h-80 flex flex-col">
         {/* Header */}
-        <div className="relative p-4 border-b-2 border-yellow-600/50">
+        <div className="relative p-3 border-b-2 border-yellow-600/50">
           <button
             onClick={onClose}
             className="absolute top-4 right-4 w-8 h-8 bg-red-600 hover:bg-red-700 rounded-full flex items-center justify-center text-white transition-colors"
@@ -102,7 +102,7 @@ const DailyRewardSystem: React.FC<DailyRewardSystemProps> = ({ isOpen, onClose }
         </div>
 
         {/* Content */}
-        <div className="p-2 flex-1 overflow-hidden">
+        <div className="p-2 flex-1 overflow-y-auto">
           <div className="space-y-2">
             {[
               { day: 1, type: 'basic', reward: '50 XP' },
