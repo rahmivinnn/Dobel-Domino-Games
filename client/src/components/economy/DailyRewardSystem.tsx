@@ -79,9 +79,9 @@ const DailyRewardSystem: React.FC<DailyRewardSystemProps> = ({ isOpen, onClose }
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-sm p-4">
-      <div className="relative w-full max-w-xs mx-auto bg-gradient-to-br from-amber-900 to-orange-900 rounded-2xl border-4 border-yellow-600 shadow-2xl overflow-hidden h-80 flex flex-col">
+      <div className="relative w-full max-w-4xl mx-auto bg-gradient-to-br from-amber-900 to-orange-900 rounded-2xl border-4 border-yellow-600 shadow-2xl overflow-hidden flex flex-col" style={{ height: '70vh' }}>
         {/* Header */}
-        <div className="relative p-3 border-b-2 border-yellow-600/50">
+        <div className="relative p-4 border-b-2 border-yellow-600/50">
           <button
             onClick={onClose}
             className="absolute top-4 right-4 w-8 h-8 bg-red-600 hover:bg-red-700 rounded-full flex items-center justify-center text-white transition-colors"
@@ -89,87 +89,99 @@ const DailyRewardSystem: React.FC<DailyRewardSystemProps> = ({ isOpen, onClose }
             <X className="w-5 h-5" />
           </button>
           
-          <h2 className="text-yellow-300 text-xl font-bold tracking-wide" style={{
+          <h2 className="text-yellow-300 text-2xl font-bold tracking-wide text-center" style={{
             textShadow: '2px 2px 4px rgba(0,0,0,0.5)'
           }}>
             Daily Login
           </h2>
           
-          <div className="flex items-center gap-2 mt-2">
-            <Flame className="w-4 h-4 text-orange-400" />
-            <span className="text-yellow-300 text-sm">Streak: {dailyLoginStreak}/7 hari</span>
+          <div className="flex items-center justify-center gap-2 mt-3">
+            <Flame className="w-5 h-5 text-orange-400" />
+            <span className="text-yellow-300 text-lg font-bold">Streak: {dailyLoginStreak}/7 hari</span>
           </div>
         </div>
 
-        {/* Content */}
-        <div className="p-2 flex-1 overflow-y-auto">
-          <div className="space-y-2">
+        {/* Content - Grid Layout */}
+        <div className="p-6 flex-1">
+          <div className="grid grid-cols-7 gap-4 h-full">
             {[
-              { day: 1, type: 'basic', reward: '50 XP' },
-              { day: 2, type: 'basic', reward: '100 XP' },
-              { day: 3, type: 'basic', reward: '150 XP' },
-              { day: 4, coins: 300, gems: 200 },
-              { day: 5, coins: 350, gems: 200 },
-              { day: 6, coins: 400 },
-              { day: 7, coins: 1000, gems: 25, special: true }
-            ].slice(0, 7).map((reward, index) => {
+              { day: 1, type: 'xp', reward: '50 XP', icon: Star },
+              { day: 2, type: 'xp', reward: '100 XP', icon: Star },
+              { day: 3, type: 'xp', reward: '150 XP', icon: Star },
+              { day: 4, coins: 300, icon: Coins },
+              { day: 5, coins: 350, icon: Coins },
+              { day: 6, coins: 400, icon: Coins },
+              { day: 7, coins: 1000, gems: 25, special: true, icon: Crown }
+            ].map((reward, index) => {
               const isCompleted = index < dailyLoginStreak;
               const isToday = index === dailyLoginStreak && canClaim;
 
               return (
                 <div
                   key={reward.day}
-                  className={`bg-black/20 rounded-lg p-2 border border-yellow-600/30 ${
-                    isToday ? 'ring-2 ring-yellow-400 animate-pulse' : ''
-                  } ${isCompleted ? 'bg-green-600/20' : ''}`}
+                  className={`bg-black/20 rounded-lg p-4 border-2 border-yellow-600/30 flex flex-col items-center justify-between ${
+                    isToday ? 'ring-2 ring-yellow-400 animate-pulse bg-yellow-600/20' : ''
+                  } ${isCompleted ? 'bg-green-600/20 border-green-500' : ''}`}
                 >
-                  <div className="flex items-center justify-between">
-                    <div className="flex items-center gap-2">
-                      <div className="w-6 h-6 bg-yellow-600 rounded-full flex items-center justify-center">
-                        <span className="text-white font-bold text-xs">{reward.day}</span>
-                      </div>
-                      <div>
-                        <h4 className="text-white font-bold text-sm">Hari {reward.day}</h4>
-                        <p className="text-yellow-300 text-xs">
-                          {reward.type === 'basic' ? reward.reward : 
-                           reward.coins ? `${reward.coins} Koin` : 'Hadiah Spesial'}
-                        </p>
-                      </div>
+                  {/* Day Number */}
+                  <div className="text-center mb-2">
+                    <div className="w-8 h-8 bg-yellow-600 rounded-full flex items-center justify-center mx-auto mb-2">
+                      <span className="text-white font-bold text-sm">{reward.day}</span>
+                    </div>
+                    <h4 className="text-white font-bold text-sm">Hari {reward.day}</h4>
+                  </div>
+                  
+                  {/* Reward Icon */}
+                  <div className="text-center mb-3">
+                    <div className="w-12 h-12 bg-amber-600/50 rounded-lg flex items-center justify-center mx-auto mb-2">
+                      <reward.icon className="w-6 h-6 text-yellow-400" />
                     </div>
                     
-                    <div className="flex items-center gap-2">
-                      {isCompleted && (
-                        <div className="w-5 h-5 bg-green-500 rounded-full flex items-center justify-center">
-                          <span className="text-white text-xs">✓</span>
+                    {/* Reward Text */}
+                    <div className="text-center">
+                      {reward.type === 'xp' ? (
+                        <p className="text-yellow-300 text-xs font-bold">{reward.reward}</p>
+                      ) : reward.coins ? (
+                        <div>
+                          <div className="flex items-center justify-center gap-1 mb-1">
+                            <Coins className="w-3 h-3 text-yellow-400" />
+                            <span className="text-white text-xs font-bold">{reward.coins}</span>
+                          </div>
+                          {reward.gems && (
+                            <div className="flex items-center justify-center gap-1">
+                              <Gem className="w-3 h-3 text-purple-400" />
+                              <span className="text-purple-300 text-xs font-bold">{reward.gems}</span>
+                            </div>
+                          )}
                         </div>
-                      )}
-                      {isToday && canClaim && (
-                        <button 
-                          onClick={handleClaim}
-                          className="px-2 py-1 bg-amber-700 hover:bg-amber-600 text-white text-xs rounded transition-colors border border-yellow-600"
-                        >
-                          Klaim
-                        </button>
+                      ) : (
+                        <p className="text-yellow-300 text-xs">Special</p>
                       )}
                     </div>
+                  </div>
+                  
+                  {/* Status */}
+                  <div className="text-center mt-auto">
+                    {isCompleted && (
+                      <div className="w-6 h-6 bg-green-500 rounded-full flex items-center justify-center mx-auto">
+                        <span className="text-white text-xs">✓</span>
+                      </div>
+                    )}
+                    {isToday && canClaim && (
+                      <button 
+                        onClick={handleClaim}
+                        className="px-3 py-1 bg-amber-700 hover:bg-amber-600 text-white text-xs rounded transition-colors"
+                      >
+                        Klaim
+                      </button>
+                    )}
+                    {!isCompleted && !isToday && (
+                      <div className="w-6 h-6 bg-gray-500/50 rounded-full mx-auto"></div>
+                    )}
                   </div>
                 </div>
               );
             })}
-
-            {/* Progress bar */}
-            <div className="bg-black/20 rounded-lg p-2 border border-yellow-600/30">
-              <div className="flex items-center justify-between mb-1">
-                <span className="text-yellow-300 text-xs">Progress Mingguan</span>
-                <span className="text-white text-xs">{dailyLoginStreak}/7</span>
-              </div>
-              <div className="bg-black/40 rounded-full h-1.5 overflow-hidden">
-                <div 
-                  className="bg-gradient-to-r from-yellow-400 to-orange-500 h-full transition-all duration-500"
-                  style={{ width: `${(dailyLoginStreak / 7) * 100}%` }}
-                ></div>
-              </div>
-            </div>
           </div>
         </div>
       </div>

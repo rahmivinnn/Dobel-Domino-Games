@@ -174,7 +174,7 @@ const GameStore: React.FC<GameStoreProps> = ({ isOpen, onClose }) => {
     const booster = getXPBoosterCost();
     
     if (spendGems(booster.gems)) {
-      activateXPBoost(duration);
+      activateXPBoost(duration === 'hour' ? 1 : duration === 'day' ? 24 : 168);
       const durationText = duration === 'hour' ? '1 jam' : duration === 'day' ? '1 hari' : '1 minggu';
       toast.success(`XP Booster ${durationText} aktif! +2x XP`);
     } else {
@@ -201,7 +201,7 @@ const GameStore: React.FC<GameStoreProps> = ({ isOpen, onClose }) => {
   const handleBoosterBuy = (label: string, price: number) => {
     if (spendGems(price)) {
       if (label.includes('XP Boost')) {
-        activateXPBoost('hour');
+        activateXPBoost(1);
       } else if (label.includes('VIP Member')) {
         useEconomy.setState({ hasPremiumMembership: true });
       }
@@ -237,9 +237,9 @@ const GameStore: React.FC<GameStoreProps> = ({ isOpen, onClose }) => {
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-sm p-4">
-      <div className="relative w-full max-w-4xl mx-auto bg-gradient-to-br from-amber-900 to-orange-900 rounded-2xl border-4 border-yellow-600 shadow-2xl overflow-hidden flex flex-col" style={{ height: '80vh' }}>
+      <div className="relative w-full max-w-6xl mx-auto bg-gradient-to-br from-amber-900 to-orange-900 rounded-2xl border-4 border-yellow-600 shadow-2xl overflow-hidden flex flex-col" style={{ height: '90vh' }}>
         {/* Header */}
-        <div className="relative p-3 border-b-2 border-yellow-600/50">
+        <div className="relative p-4 border-b-2 border-yellow-600/50">
           <button
             onClick={onClose}
             className="absolute top-4 right-4 w-8 h-8 bg-red-600 hover:bg-red-700 rounded-full flex items-center justify-center text-white transition-colors"
@@ -247,234 +247,189 @@ const GameStore: React.FC<GameStoreProps> = ({ isOpen, onClose }) => {
             <X className="w-5 h-5" />
           </button>
           
-          <h2 className="text-yellow-300 text-xl font-bold tracking-wide" style={{
+          <h2 className="text-yellow-300 text-2xl font-bold tracking-wide text-center" style={{
             textShadow: '2px 2px 4px rgba(0,0,0,0.5)'
           }}>
             Game Store
           </h2>
           
-          {/* Tab Navigation */}
-          <div className="flex mt-4 bg-black/20 rounded-lg p-1">
-            <button
-              onClick={() => setActiveTab('items')}
-              className={`flex-1 py-2 px-4 rounded-md text-sm font-bold transition-all duration-300 ${
-                activeTab === 'items' 
-                  ? 'bg-yellow-600 text-white shadow-lg' 
-                  : 'text-yellow-300 hover:bg-yellow-600/20'
-              }`}
-            >
-              Items
-            </button>
-            <button
-              onClick={() => setActiveTab('boosters')}
-              className={`flex-1 py-2 px-4 rounded-md text-sm font-bold transition-all duration-300 ${
-                activeTab === 'boosters' 
-                  ? 'bg-yellow-600 text-white shadow-lg' 
-                  : 'text-yellow-300 hover:bg-yellow-600/20'
-              }`}
-            >
-              Booster
-            </button>
-            <button
-              onClick={() => setActiveTab('currency')}
-              className={`flex-1 py-2 px-4 rounded-md text-sm font-bold transition-all duration-300 ${
-                activeTab === 'currency' 
-                  ? 'bg-yellow-600 text-white shadow-lg' 
-                  : 'text-yellow-300 hover:bg-yellow-600/20'
-              }`}
-            >
-              Exchange
-            </button>
+          {/* Currency Display */}
+          <div className="flex items-center justify-center mt-4 gap-6">
+            <div className="flex items-center gap-2 bg-black/20 px-4 py-2 rounded-lg">
+              <Coins className="w-5 h-5 text-yellow-400" />
+              <span className="text-yellow-300 font-bold text-lg">{coins.toLocaleString()}</span>
+            </div>
+            <div className="flex items-center gap-2 bg-black/20 px-4 py-2 rounded-lg">
+              <Gem className="w-5 h-5 text-purple-400" />
+              <span className="text-purple-300 font-bold text-lg">{gems.toLocaleString()}</span>
+            </div>
           </div>
         </div>
 
-        {/* Content */}
-        <div className="p-6 flex-1">
-          <div className="flex items-center justify-center mb-6">
-            <div className="flex items-center gap-4">
-              <div className="flex items-center gap-2 bg-black/20 px-4 py-2 rounded-lg">
-                <Coins className="w-5 h-5 text-yellow-400" />
-                <span className="text-yellow-300 font-bold text-lg">{coins.toLocaleString()}</span>
-              </div>
-              <div className="flex items-center gap-2 bg-black/20 px-4 py-2 rounded-lg">
-                <Gem className="w-5 h-5 text-purple-400" />
-                <span className="text-purple-300 font-bold text-lg">{gems.toLocaleString()}</span>
-              </div>
-            </div>
-          </div>
+        {/* Content - All Items in One View */}
+        <div className="p-6 flex-1 overflow-y-auto">
+          <div className="space-y-8">
+            {/* Store Items Section */}
+            <div>
+              <h3 className="text-white text-xl font-bold mb-4 flex items-center gap-2">
+                <ShoppingBag className="w-5 h-5 text-yellow-400" />
+                Store Items
+              </h3>
+              <div className="grid grid-cols-4 gap-4">
+                {storeItems.map((item) => {
+                  const isOwned = 
+                    (item.category === 'avatar' && ownedAvatars.includes(item.id)) ||
+                    (item.category === 'frame' && ownedFrames.includes(item.id)) ||
+                    (item.category === 'effect' && ownedEffects.includes(item.id)) ||
+                    (item.category === 'cards' && ownedCards.includes(item.id));
 
-          {activeTab === 'items' && (
-            <div className="grid grid-cols-3 gap-6">
-              {storeItems.map((item) => {
-                const isOwned = 
-                  (item.category === 'avatar' && ownedAvatars.includes(item.id)) ||
-                  (item.category === 'frame' && ownedFrames.includes(item.id)) ||
-                  (item.category === 'effect' && ownedEffects.includes(item.id)) ||
-                  (item.category === 'cards' && ownedCards.includes(item.id));
-
-                return (
-                  <div key={item.id} className="bg-white/10 rounded-lg p-4 border border-amber-500/30 flex flex-col items-center">
-                    <div className="text-center mb-4">
-                      <div className="p-3 bg-amber-600/50 rounded-lg mx-auto w-16 h-16 flex items-center justify-center mb-3">
-                        {React.cloneElement(item.icon as React.ReactElement, { className: 'w-8 h-8' })}
-                      </div>
-                      <h3 className="text-white font-bold text-lg mb-2">{item.name}</h3>
-                      <p className="text-yellow-300 text-sm mb-3">{item.description}</p>
-                    </div>
-                    
-                    <div className="text-center mt-auto">
-                      <div className="flex items-center justify-center gap-2 mb-4">
-                        {item.currency === 'coins' ? (
-                          <Coins className="w-5 h-5 text-yellow-400" />
-                        ) : (
-                          <Gem className="w-5 h-5 text-purple-400" />
-                        )}
-                        <span className="text-white font-bold text-lg">{item.price.toLocaleString()}</span>
+                  return (
+                    <div key={item.id} className="bg-white/10 rounded-lg p-3 border border-amber-500/30 flex flex-col items-center">
+                      <div className="text-center mb-3">
+                        <div className="p-2 bg-amber-600/50 rounded-lg mx-auto w-12 h-12 flex items-center justify-center mb-2">
+                          {React.cloneElement(item.icon as React.ReactElement, { className: 'w-6 h-6' })}
+                        </div>
+                        <h3 className="text-white font-bold text-sm mb-1">{item.name}</h3>
+                        <p className="text-yellow-300 text-xs">{item.description}</p>
                       </div>
                       
-                      <button
-                        onClick={() => handlePurchase(item)}
-                        disabled={isOwned}
-                        className={`px-6 py-3 rounded-lg text-base font-semibold transition-colors ${
-                          isOwned
-                            ? 'bg-green-600/50 text-green-200 cursor-not-allowed'
-                            : 'bg-amber-600 hover:bg-amber-700 text-white'
-                        }`}
-                      >
-                        {isOwned ? 'Owned' : 'Buy Now'}
-                      </button>
+                      <div className="text-center mt-auto">
+                        <div className="flex items-center justify-center gap-1 mb-2">
+                          {item.currency === 'coins' ? (
+                            <Coins className="w-4 h-4 text-yellow-400" />
+                          ) : (
+                            <Gem className="w-4 h-4 text-purple-400" />
+                          )}
+                          <span className="text-white font-bold text-sm">{item.price.toLocaleString()}</span>
+                        </div>
+                        
+                        <button
+                          onClick={() => handlePurchase(item)}
+                          disabled={isOwned}
+                          className={`px-3 py-1 rounded text-xs font-semibold transition-colors ${
+                            isOwned
+                              ? 'bg-green-600/50 text-green-200 cursor-not-allowed'
+                              : 'bg-amber-600 hover:bg-amber-700 text-white'
+                          }`}
+                        >
+                          {isOwned ? 'Owned' : 'Buy'}
+                        </button>
+                      </div>
                     </div>
-                  </div>
-                );
-              })}
+                  );
+                })}
+              </div>
             </div>
-          )}
 
-          {activeTab === 'boosters' && (
+            {/* Boosters Section */}
             <div>
-              <h3 className="text-white text-2xl font-bold mb-6 flex items-center justify-center gap-2">
-                <Zap className="w-6 h-6 text-yellow-400" />
+              <h3 className="text-white text-xl font-bold mb-4 flex items-center gap-2">
+                <Zap className="w-5 h-5 text-yellow-400" />
                 Boosters & Premium
               </h3>
-              <div className="grid grid-cols-3 gap-6">
+              <div className="grid grid-cols-3 gap-4">
                 {[
                   { label: 'XP Boost 1H', price: 5, icon: Zap, description: 'Double XP for 1 hour' },
                   { label: 'XP Boost 1D', price: 20, icon: Zap, description: 'Double XP for 1 day' },
-                  { label: 'VIP Member', price: 100, icon: Crown, description: 'Premium membership benefits' },
-                  { label: 'Premium Avatar', price: 50, icon: Star, description: 'Exclusive avatar with effects' },
-                  { label: 'Double Coins', price: 30, icon: Coins, description: 'Double coin rewards for games' },
+                  { label: 'VIP Member', price: 100, icon: Crown, description: 'Premium membership' },
+                  { label: 'Premium Avatar', price: 50, icon: Star, description: 'Exclusive avatar' },
+                  { label: 'Double Coins', price: 30, icon: Coins, description: 'Double coin rewards' },
                   { label: 'Lucky Charm', price: 75, icon: Trophy, description: 'Increase win chances' }
                 ].map((item, index) => (
-                  <div key={index} className="bg-white/10 rounded-lg p-4 border border-purple-500/30 flex flex-col items-center">
-                    <div className="text-center mb-4">
-                      <div className="p-3 bg-yellow-600/50 rounded-lg mx-auto w-16 h-16 flex items-center justify-center mb-3">
-                        <item.icon className="w-8 h-8 text-yellow-400" />
+                  <div key={index} className="bg-white/10 rounded-lg p-3 border border-purple-500/30 flex flex-col items-center">
+                    <div className="text-center mb-3">
+                      <div className="p-2 bg-yellow-600/50 rounded-lg mx-auto w-12 h-12 flex items-center justify-center mb-2">
+                        <item.icon className="w-6 h-6 text-yellow-400" />
                       </div>
-                      <h4 className="text-white font-bold text-lg mb-2">{item.label}</h4>
-                      <p className="text-yellow-300 text-sm mb-3">{item.description}</p>
+                      <h4 className="text-white font-bold text-sm mb-1">{item.label}</h4>
+                      <p className="text-yellow-300 text-xs">{item.description}</p>
                     </div>
                     
                     <div className="text-center mt-auto">
-                      <div className="flex items-center justify-center gap-2 mb-4">
-                        <Gem className="w-5 h-5 text-purple-400" />
-                        <span className="text-white font-bold text-lg">{item.price}</span>
+                      <div className="flex items-center justify-center gap-1 mb-2">
+                        <Gem className="w-4 h-4 text-purple-400" />
+                        <span className="text-white font-bold text-sm">{item.price}</span>
                       </div>
                       <button 
                         onClick={() => handleBoosterBuy(item.label, item.price)}
-                        className="px-6 py-3 bg-yellow-600 hover:bg-yellow-700 text-white font-semibold text-base rounded-lg transition-colors"
+                        className="px-3 py-1 bg-yellow-600 hover:bg-yellow-700 text-white font-semibold text-xs rounded transition-colors"
                       >
-                        Buy Now
+                        Buy
                       </button>
                     </div>
                   </div>
                 ))}
               </div>
             </div>
-          )}
 
-          {activeTab === 'currency' && (
+            {/* Currency Exchange Section */}
             <div>
-              <h3 className="text-white text-2xl font-bold mb-6 flex items-center justify-center gap-2">
-                <Gem className="w-6 h-6 text-purple-400" />
+              <h3 className="text-white text-xl font-bold mb-4 flex items-center gap-2">
+                <Gem className="w-5 h-5 text-purple-400" />
                 Currency Exchange
               </h3>
-              <div className="grid grid-cols-3 gap-6">
-                <div className="bg-white/10 rounded-lg p-6 border border-green-500/30 flex flex-col items-center">
-                  <div className="text-center mb-4">
-                    <div className="p-4 bg-green-600/50 rounded-lg mx-auto w-20 h-20 flex items-center justify-center mb-4">
+              <div className="grid grid-cols-3 gap-4">
+                <div className="bg-white/10 rounded-lg p-4 border border-green-500/30 flex flex-col items-center">
+                  <div className="text-center mb-3">
+                    <div className="p-3 bg-green-600/50 rounded-lg mx-auto w-14 h-14 flex items-center justify-center mb-2">
                       <div className="flex gap-1">
-                        <Gem className="w-6 h-6 text-purple-400" />
-                        <span className="text-white">→</span>
-                        <Coins className="w-6 h-6 text-yellow-400" />
+                        <Gem className="w-4 h-4 text-purple-400" />
+                        <span className="text-white text-xs">→</span>
+                        <Coins className="w-4 h-4 text-yellow-400" />
                       </div>
                     </div>
-                    <h4 className="text-white font-bold text-lg mb-2">Gems to Coins</h4>
-                    <p className="text-yellow-300 text-sm mb-3">Convert 1 Gem to 100 Coins</p>
+                    <h4 className="text-white font-bold text-sm mb-1">Gems to Coins</h4>
+                    <p className="text-yellow-300 text-xs">Convert 1 Gem → 100 Coins</p>
                   </div>
                   
-                  <div className="text-center mt-auto">
-                    <div className="mb-4">
-                      <span className="text-green-300 font-bold text-lg">Rate: 1:100</span>
-                    </div>
-                    <button 
-                      onClick={() => handleCurrencyConversion('toCoins')}
-                      className="px-6 py-3 bg-green-600 hover:bg-green-700 text-white font-semibold text-base rounded-lg transition-colors"
-                    >
-                      Convert Now
-                    </button>
-                  </div>
+                  <button 
+                    onClick={() => handleCurrencyConversion('toCoins')}
+                    className="px-4 py-2 bg-green-600 hover:bg-green-700 text-white font-semibold text-sm rounded transition-colors"
+                  >
+                    Convert
+                  </button>
                 </div>
 
-                <div className="bg-white/10 rounded-lg p-6 border border-blue-500/30 flex flex-col items-center">
-                  <div className="text-center mb-4">
-                    <div className="p-4 bg-blue-600/50 rounded-lg mx-auto w-20 h-20 flex items-center justify-center mb-4">
+                <div className="bg-white/10 rounded-lg p-4 border border-blue-500/30 flex flex-col items-center">
+                  <div className="text-center mb-3">
+                    <div className="p-3 bg-blue-600/50 rounded-lg mx-auto w-14 h-14 flex items-center justify-center mb-2">
                       <div className="flex gap-1">
-                        <Coins className="w-6 h-6 text-yellow-400" />
-                        <span className="text-white">→</span>
-                        <Gem className="w-6 h-6 text-purple-400" />
+                        <Coins className="w-4 h-4 text-yellow-400" />
+                        <span className="text-white text-xs">→</span>
+                        <Gem className="w-4 h-4 text-purple-400" />
                       </div>
                     </div>
-                    <h4 className="text-white font-bold text-lg mb-2">Coins to Gems</h4>
-                    <p className="text-yellow-300 text-sm mb-3">Convert 200 Coins to 1 Gem</p>
+                    <h4 className="text-white font-bold text-sm mb-1">Coins to Gems</h4>
+                    <p className="text-yellow-300 text-xs">Convert 200 Coins → 1 Gem</p>
                   </div>
                   
-                  <div className="text-center mt-auto">
-                    <div className="mb-4">
-                      <span className="text-blue-300 font-bold text-lg">Rate: 200:1</span>
-                    </div>
-                    <button 
-                      onClick={() => handleCurrencyConversion('toGems')}
-                      className="px-6 py-3 bg-blue-600 hover:bg-blue-700 text-white font-semibold text-base rounded-lg transition-colors"
-                    >
-                      Convert Now
-                    </button>
-                  </div>
+                  <button 
+                    onClick={() => handleCurrencyConversion('toGems')}
+                    className="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white font-semibold text-sm rounded transition-colors"
+                  >
+                    Convert
+                  </button>
                 </div>
 
-                <div className="bg-white/10 rounded-lg p-6 border border-yellow-500/30 flex flex-col items-center">
-                  <div className="text-center mb-4">
-                    <div className="p-4 bg-yellow-600/50 rounded-lg mx-auto w-20 h-20 flex items-center justify-center mb-4">
-                      <Crown className="w-8 h-8 text-yellow-400" />
+                <div className="bg-white/10 rounded-lg p-4 border border-yellow-500/30 flex flex-col items-center">
+                  <div className="text-center mb-3">
+                    <div className="p-3 bg-yellow-600/50 rounded-lg mx-auto w-14 h-14 flex items-center justify-center mb-2">
+                      <Crown className="w-6 h-6 text-yellow-400" />
                     </div>
-                    <h4 className="text-white font-bold text-lg mb-2">Top-Up Gems</h4>
-                    <p className="text-yellow-300 text-sm mb-3">Buy gems with real money</p>
+                    <h4 className="text-white font-bold text-sm mb-1">Top-Up Gems</h4>
+                    <p className="text-yellow-300 text-xs">Buy gems with real money</p>
                   </div>
                   
-                  <div className="text-center mt-auto">
-                    <div className="mb-4">
-                      <span className="text-yellow-300 font-bold text-lg">Coming Soon</span>
-                    </div>
-                    <button 
-                      disabled
-                      className="px-6 py-3 bg-gray-600 text-gray-300 font-semibold text-base rounded-lg cursor-not-allowed"
-                    >
-                      Not Available
-                    </button>
-                  </div>
+                  <button 
+                    disabled
+                    className="px-4 py-2 bg-gray-600 text-gray-300 font-semibold text-sm rounded cursor-not-allowed"
+                  >
+                    Soon
+                  </button>
                 </div>
               </div>
             </div>
-          )}
+          </div>
         </div>
       </div>
     </div>
