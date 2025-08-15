@@ -195,24 +195,9 @@ export default function CleanMainMenu() {
             <div className="grid grid-cols-2 gap-8 max-w-2xl">
               {/* Top Row - XP (Casual/Pairing) and Ranked */}
               {/* Pairing Mode */}
-              <div className="relative bg-gradient-to-br from-amber-900 via-amber-950 to-yellow-900 p-6 rounded-3xl shadow-2xl border-4 border-amber-800/50"
+              <div className="relative p-6 rounded-3xl shadow-2xl border-4 border-yellow-600"
                 style={{
-                  background: `
-                    linear-gradient(135deg, #78350f, #451a03),
-                    radial-gradient(circle at 30% 30%, rgba(180, 83, 15, 0.3) 0%, transparent 50%),
-                    repeating-linear-gradient(45deg, 
-                      rgba(120, 53, 15, 0.3) 0px, 
-                      rgba(120, 53, 15, 0.3) 2px, 
-                      transparent 2px, 
-                      transparent 8px
-                    ),
-                    repeating-linear-gradient(-45deg, 
-                      rgba(69, 26, 3, 0.3) 0px, 
-                      rgba(69, 26, 3, 0.3) 1px, 
-                      transparent 1px, 
-                      transparent 6px
-                    )
-                  `
+                  background: 'linear-gradient(to right, #78350f, #ea580c, #78350f)'
                 }}
               >
                 <button 
@@ -228,24 +213,9 @@ export default function CleanMainMenu() {
               </div>
 
               {/* Ranked Mode */}
-              <div className="relative bg-gradient-to-br from-amber-900 via-amber-950 to-yellow-900 p-6 rounded-3xl shadow-2xl border-4 border-amber-800/50"
+              <div className="relative p-6 rounded-3xl shadow-2xl border-4 border-yellow-600"
                 style={{
-                  background: `
-                    linear-gradient(135deg, #78350f, #451a03),
-                    radial-gradient(circle at 30% 30%, rgba(180, 83, 15, 0.3) 0%, transparent 50%),
-                    repeating-linear-gradient(45deg, 
-                      rgba(120, 53, 15, 0.3) 0px, 
-                      rgba(120, 53, 15, 0.3) 2px, 
-                      transparent 2px, 
-                      transparent 8px
-                    ),
-                    repeating-linear-gradient(-45deg, 
-                      rgba(69, 26, 3, 0.3) 0px, 
-                      rgba(69, 26, 3, 0.3) 1px, 
-                      transparent 1px, 
-                      transparent 6px
-                    )
-                  `
+                  background: 'linear-gradient(to right, #78350f, #ea580c, #78350f)'
                 }}
               >
                 <button 
@@ -262,24 +232,9 @@ export default function CleanMainMenu() {
 
               {/* Bottom Row - Tournament and Training */}
               {/* Tournament Mode */}
-              <div className="relative bg-gradient-to-br from-amber-900 via-amber-950 to-yellow-900 p-6 rounded-3xl shadow-2xl border-4 border-amber-800/50"
+              <div className="relative p-6 rounded-3xl shadow-2xl border-4 border-yellow-600"
                 style={{
-                  background: `
-                    linear-gradient(135deg, #78350f, #451a03),
-                    radial-gradient(circle at 30% 30%, rgba(180, 83, 15, 0.3) 0%, transparent 50%),
-                    repeating-linear-gradient(45deg, 
-                      rgba(120, 53, 15, 0.3) 0px, 
-                      rgba(120, 53, 15, 0.3) 2px, 
-                      transparent 2px, 
-                      transparent 8px
-                    ),
-                    repeating-linear-gradient(-45deg, 
-                      rgba(69, 26, 3, 0.3) 0px, 
-                      rgba(69, 26, 3, 0.3) 1px, 
-                      transparent 1px, 
-                      transparent 6px
-                    )
-                  `
+                  background: 'linear-gradient(to right, #78350f, #ea580c, #78350f)'
                 }}
               >
                 <button 
@@ -295,24 +250,9 @@ export default function CleanMainMenu() {
               </div>
 
               {/* Training Mode */}
-              <div className="relative bg-gradient-to-br from-amber-900 via-amber-950 to-yellow-900 p-6 rounded-3xl shadow-2xl border-4 border-amber-800/50"
+              <div className="relative p-6 rounded-3xl shadow-2xl border-4 border-yellow-600"
                 style={{
-                  background: `
-                    linear-gradient(135deg, #78350f, #451a03),
-                    radial-gradient(circle at 30% 30%, rgba(180, 83, 15, 0.3) 0%, transparent 50%),
-                    repeating-linear-gradient(45deg, 
-                      rgba(120, 53, 15, 0.3) 0px, 
-                      rgba(120, 53, 15, 0.3) 2px, 
-                      transparent 2px, 
-                      transparent 8px
-                    ),
-                    repeating-linear-gradient(-45deg, 
-                      rgba(69, 26, 3, 0.3) 0px, 
-                      rgba(69, 26, 3, 0.3) 1px, 
-                      transparent 1px, 
-                      transparent 6px
-                    )
-                  `
+                  background: 'linear-gradient(to right, #78350f, #ea580c, #78350f)'
                 }}
               >
                 <button 
