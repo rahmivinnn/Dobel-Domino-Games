@@ -13,6 +13,7 @@ import LeaderboardSystem from "../game/LeaderboardSystem";
 import EconomyDisplay from "../economy/EconomyDisplay";
 import SettingsPanel from "./SettingsPanel";
 import BottomMenuBar from "./BottomMenuBar";
+import FriendsMenu from "../social/FriendsMenu";
 
 export default function CleanMainMenu() {
   const { profile } = usePlayerData();
@@ -25,6 +26,7 @@ export default function CleanMainMenu() {
   const [showGameStore, setShowGameStore] = useState(false);
   const [showLeaderboard, setShowLeaderboard] = useState(false);
   const [showSettings, setShowSettings] = useState(false);
+  const [showFriends, setShowFriends] = useState(false);
   const [currentCharacterIndex, setCurrentCharacterIndex] = useState(0);
 
   // Array of character images - using the ones you provided
@@ -73,7 +75,7 @@ export default function CleanMainMenu() {
     switch (menu) {
       case 'friends':
         console.log('Opening friends menu');
-        // Handle friends menu - placeholder for now
+        setShowFriends(true);
         break;
       case 'gifts':
         console.log('Opening daily rewards');
@@ -379,6 +381,14 @@ export default function CleanMainMenu() {
         <SettingsPanel
           isOpen={showSettings}
           onClose={() => setShowSettings(false)}
+        />
+      )}
+
+      {/* Friends Menu */}
+      {showFriends && (
+        <FriendsMenu
+          isOpen={showFriends}
+          onClose={() => setShowFriends(false)}
         />
       )}
 
