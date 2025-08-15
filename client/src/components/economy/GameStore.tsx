@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { ShoppingBag, Crown, Sparkles, Gem, Coins, Star, Trophy, Shirt, Users, Zap } from 'lucide-react';
+import { ShoppingBag, Crown, Sparkles, Gem, Coins, Star, Trophy, Shirt, Users, Zap, X } from 'lucide-react';
 import { useEconomy } from '../../lib/stores/useEconomy';
 import { getXPBoosterCost, getEMemberCardCost, getCurrencyConversion } from '../../lib/gameRewards';
 import { toast } from 'sonner';
@@ -243,33 +243,34 @@ const GameStore: React.FC<GameStoreProps> = ({ isOpen, onClose }) => {
                )
              `
            }}>
-        {/* Header */}
-        <div className="bg-gradient-to-r from-amber-700 via-yellow-700 to-orange-700 p-3">
-          <div className="flex justify-between items-center">
+        {/* Header - Compact */}
+        <div className="bg-gradient-to-r from-amber-700 via-yellow-700 to-orange-700 p-2 relative">
+          <button
+            onClick={onClose}
+            className="absolute top-1 right-1 bg-white/20 hover:bg-white/30 p-1 rounded-full transition-colors"
+          >
+            <X className="w-4 h-4 text-white" />
+          </button>
+          
+          <div className="flex justify-between items-center pr-8">
             <div className="flex items-center gap-2">
-              <div className="p-2 bg-white/20 rounded-xl">
-                <ShoppingBag className="w-5 h-5 text-white" />
+              <div className="p-1 bg-white/20 rounded">
+                <ShoppingBag className="w-4 h-4 text-white" />
               </div>
               <div>
-                <h2 className="text-sm font-black text-white mb-1">Game Store</h2>
+                <h2 className="text-sm font-black text-white">Game Store</h2>
                 <p className="text-white/80 text-xs">Beli item & booster</p>
               </div>
             </div>
-            <div className="flex items-center gap-4">
-              <div className="flex items-center gap-2 bg-white/20 px-4 py-2 rounded-xl">
-                <Coins className="w-5 h-5 text-yellow-400" />
-                <span className="text-white font-bold">{coins.toLocaleString()}</span>
+            <div className="flex items-center gap-2">
+              <div className="flex items-center gap-1 bg-white/20 px-2 py-1 rounded">
+                <Coins className="w-3 h-3 text-yellow-400" />
+                <span className="text-white font-bold text-xs">{coins.toLocaleString()}</span>
               </div>
-              <div className="flex items-center gap-2 bg-white/20 px-4 py-2 rounded-xl">
-                <Gem className="w-5 h-5 text-purple-400" />
-                <span className="text-white font-bold">{gems.toLocaleString()}</span>
+              <div className="flex items-center gap-1 bg-white/20 px-2 py-1 rounded">
+                <Gem className="w-3 h-3 text-purple-400" />
+                <span className="text-white font-bold text-xs">{gems.toLocaleString()}</span>
               </div>
-              <button 
-                onClick={onClose}
-                className="text-white/80 hover:text-white text-2xl font-bold"
-              >
-                ×
-              </button>
             </div>
           </div>
         </div>
@@ -308,36 +309,33 @@ const GameStore: React.FC<GameStoreProps> = ({ isOpen, onClose }) => {
 
                 return (
                   <div key={item.id} className="bg-white/10 rounded-lg p-2 border border-amber-500/30">
-                    <div className="flex items-center gap-1 mb-1">
-                      <div className="p-1 bg-amber-600/50 rounded">
+                    <div className="text-center mb-1">
+                      <div className="p-1 bg-amber-600/50 rounded mx-auto w-6 h-6 flex items-center justify-center">
                         {React.cloneElement(item.icon, { className: 'w-3 h-3' })}
                       </div>
-                      <div>
-                        <h3 className="text-white font-bold text-xs">{item.name}</h3>
-                        <p className="text-white/70 text-xs">{item.category}</p>
-                      </div>
+                      <h3 className="text-white font-bold text-xs mt-1">{item.name}</h3>
                     </div>
                     
-                    <div className="flex justify-between items-center">
-                      <div className="flex items-center gap-2">
+                    <div className="text-center">
+                      <div className="flex items-center justify-center gap-1 mb-1">
                         {item.currency === 'coins' ? (
-                          <Coins className="w-5 h-5 text-yellow-400" />
+                          <Coins className="w-3 h-3 text-yellow-400" />
                         ) : (
-                          <Gem className="w-5 h-5 text-purple-400" />
+                          <Gem className="w-3 h-3 text-purple-400" />
                         )}
-                        <span className="text-white font-bold">{item.price.toLocaleString()}</span>
+                        <span className="text-white font-bold text-xs">{item.price.toLocaleString()}</span>
                       </div>
                       
                       <button
                         onClick={() => handlePurchase(item)}
                         disabled={isOwned}
-                        className={`px-4 py-2 rounded-lg font-semibold transition-colors ${
+                        className={`px-2 py-1 rounded text-xs font-semibold transition-colors ${
                           isOwned
                             ? 'bg-green-600/50 text-green-200 cursor-not-allowed'
                             : 'bg-amber-600 hover:bg-amber-700 text-white'
                         }`}
                       >
-                        {isOwned ? 'Dimiliki' : 'Beli'}
+                        {isOwned ? 'Owned' : 'Buy'}
                       </button>
                     </div>
                   </div>
@@ -347,83 +345,36 @@ const GameStore: React.FC<GameStoreProps> = ({ isOpen, onClose }) => {
           )}
 
           {activeTab === 'boosters' && (
-            <div className="space-y-6">
-              {/* XP Boosters */}
-              <div>
-                <h3 className="text-white text-xl font-bold mb-4 flex items-center gap-2">
-                  <Zap className="w-6 h-6 text-yellow-400" />
-                  XP Boosters
-                </h3>
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                  {[
-                    { duration: 'hour' as const, label: '1 Jam', price: 5 },
-                    { duration: 'day' as const, label: '1 Hari', price: 20 },
-                    { duration: 'week' as const, label: '1 Minggu', price: 100 }
-                  ].map((booster) => (
-                    <div key={booster.duration} className="bg-white/10 rounded-xl p-4 border border-purple-500/30">
-                      <div className="text-center">
-                        <div className="p-3 bg-yellow-600/50 rounded-xl mx-auto w-fit mb-3">
-                          <Zap className="w-8 h-8 text-yellow-400" />
-                        </div>
-                        <h4 className="text-white font-bold mb-2">XP Boost {booster.label}</h4>
-                        <p className="text-white/70 text-sm mb-4">2x XP untuk semua game</p>
-                        <div className="flex items-center justify-center gap-2 mb-4">
-                          <Gem className="w-5 h-5 text-purple-400" />
-                          <span className="text-white font-bold">{booster.price}</span>
-                        </div>
-                        <button
-                          onClick={() => handleBoosterPurchase(booster.duration)}
-                          className="w-full bg-yellow-600 hover:bg-yellow-700 text-white font-semibold py-2 rounded-lg"
-                        >
-                          Beli
-                        </button>
+            <div className="space-y-2">
+              <h3 className="text-white text-sm font-bold mb-2 flex items-center gap-1">
+                <Zap className="w-4 h-4 text-yellow-400" />
+                Boosters & Premium
+              </h3>
+              <div className="grid grid-cols-2 gap-1">
+                {[
+                  { label: 'XP 1H', price: 5 },
+                  { label: 'XP 1D', price: 20 },
+                  { label: 'VIP', price: 100 },
+                  { label: 'Avatar', price: 50 }
+                ].map((item, index) => (
+                  <div key={index} className="bg-white/10 rounded-lg p-2 border border-purple-500/30">
+                    <div className="text-center">
+                      <div className="p-1 bg-yellow-600/50 rounded mx-auto w-6 h-6 flex items-center justify-center mb-1">
+                        <Zap className="w-3 h-3 text-yellow-400" />
                       </div>
-                    </div>
-                  ))}
-                </div>
-              </div>
-
-              {/* E-Member Card */}
-              <div>
-                <h3 className="text-white text-xl font-bold mb-4 flex items-center gap-2">
-                  <Crown className="w-6 h-6 text-amber-400" />
-                  Premium Membership
-                </h3>
-                <div className="bg-gradient-to-r from-amber-600/30 to-yellow-600/30 rounded-xl p-6 border border-amber-500/50">
-                  <div className="flex items-start gap-4">
-                    <div className="p-4 bg-amber-600/50 rounded-xl">
-                      <Crown className="w-12 h-12 text-amber-400" />
-                    </div>
-                    <div className="flex-1">
-                      <h4 className="text-white text-xl font-bold mb-2">E-Member Card</h4>
-                      <p className="text-white/80 mb-4">Akses eksklusif ke turnamen elite dan event offline</p>
-                      <ul className="text-white/70 text-sm space-y-1 mb-6">
-                        <li>• Akses ke turnamen elite</li>
-                        <li>• Undangan pertandingan offline</li>
-                        <li>• Kualifikasi event eksklusif</li>
-                        <li>• Badge premium</li>
-                        <li>• Priority matchmaking</li>
-                      </ul>
-                      <div className="flex items-center justify-between">
-                        <div className="flex items-center gap-2">
-                          <Gem className="w-6 h-6 text-amber-400" />
-                          <span className="text-white text-xl font-bold">200</span>
-                        </div>
-                        <button
-                          onClick={handleEMemberPurchase}
-                          disabled={hasPremiumMembership}
-                          className={`px-6 py-3 rounded-lg font-semibold transition-colors ${
-                            hasPremiumMembership
-                              ? 'bg-green-600/50 text-green-200 cursor-not-allowed'
-                              : 'bg-amber-600 hover:bg-amber-700 text-white'
-                          }`}
-                        >
-                          {hasPremiumMembership ? 'Sudah Dimiliki' : 'Beli E-Member'}
-                        </button>
+                      <h4 className="text-white font-bold text-xs mb-1">{item.label}</h4>
+                      <div className="flex items-center justify-center gap-1 mb-1">
+                        <Gem className="w-3 h-3 text-purple-400" />
+                        <span className="text-white font-bold text-xs">{item.price}</span>
                       </div>
+                      <button
+                        className="px-2 py-1 bg-yellow-600 hover:bg-yellow-700 text-white font-semibold text-xs rounded"
+                      >
+                        Buy
+                      </button>
                     </div>
                   </div>
-                </div>
+                ))}
               </div>
             </div>
           )}
