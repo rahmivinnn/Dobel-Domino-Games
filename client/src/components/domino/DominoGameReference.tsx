@@ -1263,8 +1263,8 @@ const DominoGameReference: React.FC<DominoGameReferenceProps> = ({ playerData, o
             </div>
           </div>
 
-          {/* Bottom Player (Human) - Exact Higgs Domino Style */}
-          <div className="absolute bottom-6 left-1/2 transform -translate-x-1/2 z-30">
+          {/* Bottom Player (Human) - Exact Higgs Domino Style - Centered */}
+          <div className="absolute bottom-16 left-1/2 transform -translate-x-1/2 z-30">
             <div className="flex items-center gap-2">
               {/* Avatar with orange-red border exactly like Higgs */}
               <div className="relative">
