@@ -302,21 +302,11 @@ export default function CleanMainMenu() {
         </div>
       </div>
 
-      {/* Domino Image - Bottom Left */}
+      {/* New Character Image - Bottom Left */}
       <div className="absolute bottom-4 left-4 z-40">
         <img 
-          src="/assets/lobby/domino.png" 
-          alt="Domino Santai"
-          className="h-[50vh] w-auto drop-shadow-lg"
-          style={{ maxHeight: '50vh', width: 'auto' }}
-        />
-      </div>
-
-      {/* Character Image - Left Side of DOMINO SANTAI Box */}
-      <div className="absolute bottom-4 left-28 z-40">
-        <img 
-          src="/assets/lobby/character.png" 
-          alt="Character"
+          src="/assets/characters/lobby-character.png" 
+          alt="Lobby Character"
           className="h-[50vh] w-auto drop-shadow-lg"
           style={{ maxHeight: '50vh', width: 'auto' }}
         />
