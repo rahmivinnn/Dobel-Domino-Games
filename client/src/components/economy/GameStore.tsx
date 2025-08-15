@@ -237,7 +237,7 @@ const GameStore: React.FC<GameStoreProps> = ({ isOpen, onClose }) => {
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-sm p-4">
-      <div className="relative w-full max-w-6xl mx-auto bg-gradient-to-br from-amber-900 to-orange-900 rounded-2xl border-4 border-yellow-600 shadow-2xl overflow-hidden flex flex-col" style={{ height: '90vh' }}>
+      <div className="relative w-full max-w-7xl mx-auto bg-gradient-to-br from-amber-900 to-orange-900 rounded-2xl border-4 border-yellow-600 shadow-2xl overflow-hidden flex flex-col" style={{ height: '85vh' }}>
         {/* Header */}
         <div className="relative p-4 border-b-2 border-yellow-600/50">
           <button
@@ -267,15 +267,15 @@ const GameStore: React.FC<GameStoreProps> = ({ isOpen, onClose }) => {
         </div>
 
         {/* Content - All Items in One View */}
-        <div className="p-6 flex-1 overflow-y-auto">
-          <div className="space-y-8">
+        <div className="p-4 flex-1">
+          <div className="space-y-4">
             {/* Store Items Section */}
             <div>
               <h3 className="text-white text-xl font-bold mb-4 flex items-center gap-2">
                 <ShoppingBag className="w-5 h-5 text-yellow-400" />
                 Store Items
               </h3>
-              <div className="grid grid-cols-4 gap-4">
+              <div className="grid grid-cols-8 gap-2">
                 {storeItems.map((item) => {
                   const isOwned = 
                     (item.category === 'avatar' && ownedAvatars.includes(item.id)) ||
@@ -284,35 +284,34 @@ const GameStore: React.FC<GameStoreProps> = ({ isOpen, onClose }) => {
                     (item.category === 'cards' && ownedCards.includes(item.id));
 
                   return (
-                    <div key={item.id} className="bg-white/10 rounded-lg p-3 border border-amber-500/30 flex flex-col items-center">
-                      <div className="text-center mb-3">
-                        <div className="p-2 bg-amber-600/50 rounded-lg mx-auto w-12 h-12 flex items-center justify-center mb-2">
-                          {React.cloneElement(item.icon as React.ReactElement, { className: 'w-6 h-6' })}
+                    <div key={item.id} className="bg-white/10 rounded-lg p-2 border border-amber-500/30 flex flex-col items-center">
+                      <div className="text-center mb-2">
+                        <div className="p-1 bg-amber-600/50 rounded-lg mx-auto w-8 h-8 flex items-center justify-center mb-1">
+                          {React.cloneElement(item.icon as React.ReactElement, { className: 'w-4 h-4' })}
                         </div>
-                        <h3 className="text-white font-bold text-sm mb-1">{item.name}</h3>
-                        <p className="text-yellow-300 text-xs">{item.description}</p>
+                        <h3 className="text-white font-bold text-xs mb-1">{item.name}</h3>
                       </div>
                       
                       <div className="text-center mt-auto">
-                        <div className="flex items-center justify-center gap-1 mb-2">
+                        <div className="flex items-center justify-center gap-1 mb-1">
                           {item.currency === 'coins' ? (
-                            <Coins className="w-4 h-4 text-yellow-400" />
+                            <Coins className="w-3 h-3 text-yellow-400" />
                           ) : (
-                            <Gem className="w-4 h-4 text-purple-400" />
+                            <Gem className="w-3 h-3 text-purple-400" />
                           )}
-                          <span className="text-white font-bold text-sm">{item.price.toLocaleString()}</span>
+                          <span className="text-white font-bold text-xs">{item.price}</span>
                         </div>
                         
                         <button
                           onClick={() => handlePurchase(item)}
                           disabled={isOwned}
-                          className={`px-3 py-1 rounded text-xs font-semibold transition-colors ${
+                          className={`px-2 py-1 rounded text-xs font-semibold transition-colors ${
                             isOwned
                               ? 'bg-green-600/50 text-green-200 cursor-not-allowed'
                               : 'bg-amber-600 hover:bg-amber-700 text-white'
                           }`}
                         >
-                          {isOwned ? 'Owned' : 'Buy'}
+                          {isOwned ? '✓' : 'Buy'}
                         </button>
                       </div>
                     </div>
@@ -323,11 +322,11 @@ const GameStore: React.FC<GameStoreProps> = ({ isOpen, onClose }) => {
 
             {/* Boosters Section */}
             <div>
-              <h3 className="text-white text-xl font-bold mb-4 flex items-center gap-2">
-                <Zap className="w-5 h-5 text-yellow-400" />
-                Boosters & Premium
+              <h3 className="text-white text-lg font-bold mb-3 flex items-center gap-2">
+                <Zap className="w-4 h-4 text-yellow-400" />
+                Boosters
               </h3>
-              <div className="grid grid-cols-3 gap-4">
+              <div className="grid grid-cols-6 gap-2">
                 {[
                   { label: 'XP Boost 1H', price: 5, icon: Zap, description: 'Double XP for 1 hour' },
                   { label: 'XP Boost 1D', price: 20, icon: Zap, description: 'Double XP for 1 day' },
@@ -336,23 +335,22 @@ const GameStore: React.FC<GameStoreProps> = ({ isOpen, onClose }) => {
                   { label: 'Double Coins', price: 30, icon: Coins, description: 'Double coin rewards' },
                   { label: 'Lucky Charm', price: 75, icon: Trophy, description: 'Increase win chances' }
                 ].map((item, index) => (
-                  <div key={index} className="bg-white/10 rounded-lg p-3 border border-purple-500/30 flex flex-col items-center">
-                    <div className="text-center mb-3">
-                      <div className="p-2 bg-yellow-600/50 rounded-lg mx-auto w-12 h-12 flex items-center justify-center mb-2">
-                        <item.icon className="w-6 h-6 text-yellow-400" />
+                  <div key={index} className="bg-white/10 rounded-lg p-2 border border-purple-500/30 flex flex-col items-center">
+                    <div className="text-center mb-2">
+                      <div className="p-1 bg-yellow-600/50 rounded-lg mx-auto w-8 h-8 flex items-center justify-center mb-1">
+                        <item.icon className="w-4 h-4 text-yellow-400" />
                       </div>
-                      <h4 className="text-white font-bold text-sm mb-1">{item.label}</h4>
-                      <p className="text-yellow-300 text-xs">{item.description}</p>
+                      <h4 className="text-white font-bold text-xs mb-1">{item.label}</h4>
                     </div>
                     
                     <div className="text-center mt-auto">
-                      <div className="flex items-center justify-center gap-1 mb-2">
-                        <Gem className="w-4 h-4 text-purple-400" />
-                        <span className="text-white font-bold text-sm">{item.price}</span>
+                      <div className="flex items-center justify-center gap-1 mb-1">
+                        <Gem className="w-3 h-3 text-purple-400" />
+                        <span className="text-white font-bold text-xs">{item.price}</span>
                       </div>
                       <button 
                         onClick={() => handleBoosterBuy(item.label, item.price)}
-                        className="px-3 py-1 bg-yellow-600 hover:bg-yellow-700 text-white font-semibold text-xs rounded transition-colors"
+                        className="px-2 py-1 bg-yellow-600 hover:bg-yellow-700 text-white font-semibold text-xs rounded transition-colors"
                       >
                         Buy
                       </button>
@@ -364,11 +362,11 @@ const GameStore: React.FC<GameStoreProps> = ({ isOpen, onClose }) => {
 
             {/* Currency Exchange Section */}
             <div>
-              <h3 className="text-white text-xl font-bold mb-4 flex items-center gap-2">
-                <Gem className="w-5 h-5 text-purple-400" />
-                Currency Exchange
+              <h3 className="text-white text-lg font-bold mb-3 flex items-center gap-2">
+                <Gem className="w-4 h-4 text-purple-400" />
+                Exchange
               </h3>
-              <div className="grid grid-cols-3 gap-4">
+              <div className="grid grid-cols-3 gap-2">
                 <div className="bg-white/10 rounded-lg p-4 border border-green-500/30 flex flex-col items-center">
                   <div className="text-center mb-3">
                     <div className="p-3 bg-green-600/50 rounded-lg mx-auto w-14 h-14 flex items-center justify-center mb-2">

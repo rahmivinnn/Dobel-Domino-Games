@@ -79,7 +79,7 @@ const DailyRewardSystem: React.FC<DailyRewardSystemProps> = ({ isOpen, onClose }
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-sm p-4">
-      <div className="relative w-full max-w-4xl mx-auto bg-gradient-to-br from-amber-900 to-orange-900 rounded-2xl border-4 border-yellow-600 shadow-2xl overflow-hidden flex flex-col" style={{ height: '70vh' }}>
+      <div className="relative w-full max-w-5xl mx-auto bg-gradient-to-br from-amber-900 to-orange-900 rounded-2xl border-4 border-yellow-600 shadow-2xl overflow-hidden flex flex-col" style={{ height: '60vh' }}>
         {/* Header */}
         <div className="relative p-4 border-b-2 border-yellow-600/50">
           <button
@@ -102,8 +102,8 @@ const DailyRewardSystem: React.FC<DailyRewardSystemProps> = ({ isOpen, onClose }
         </div>
 
         {/* Content - Grid Layout */}
-        <div className="p-6 flex-1">
-          <div className="grid grid-cols-7 gap-4 h-full">
+        <div className="p-4 flex-1">
+          <div className="grid grid-cols-7 gap-3 h-full">
             {[
               { day: 1, type: 'xp', reward: '50 XP', icon: Star },
               { day: 2, type: 'xp', reward: '100 XP', icon: Star },
@@ -119,22 +119,22 @@ const DailyRewardSystem: React.FC<DailyRewardSystemProps> = ({ isOpen, onClose }
               return (
                 <div
                   key={reward.day}
-                  className={`bg-black/20 rounded-lg p-4 border-2 border-yellow-600/30 flex flex-col items-center justify-between ${
+                  className={`bg-black/20 rounded-lg p-2 border-2 border-yellow-600/30 flex flex-col items-center justify-between ${
                     isToday ? 'ring-2 ring-yellow-400 animate-pulse bg-yellow-600/20' : ''
                   } ${isCompleted ? 'bg-green-600/20 border-green-500' : ''}`}
                 >
                   {/* Day Number */}
-                  <div className="text-center mb-2">
-                    <div className="w-8 h-8 bg-yellow-600 rounded-full flex items-center justify-center mx-auto mb-2">
-                      <span className="text-white font-bold text-sm">{reward.day}</span>
+                  <div className="text-center mb-1">
+                    <div className="w-6 h-6 bg-yellow-600 rounded-full flex items-center justify-center mx-auto mb-1">
+                      <span className="text-white font-bold text-xs">{reward.day}</span>
                     </div>
-                    <h4 className="text-white font-bold text-sm">Hari {reward.day}</h4>
+                    <h4 className="text-white font-bold text-xs">Day {reward.day}</h4>
                   </div>
                   
                   {/* Reward Icon */}
-                  <div className="text-center mb-3">
-                    <div className="w-12 h-12 bg-amber-600/50 rounded-lg flex items-center justify-center mx-auto mb-2">
-                      <reward.icon className="w-6 h-6 text-yellow-400" />
+                  <div className="text-center mb-2">
+                    <div className="w-8 h-8 bg-amber-600/50 rounded-lg flex items-center justify-center mx-auto mb-1">
+                      <reward.icon className="w-4 h-4 text-yellow-400" />
                     </div>
                     
                     {/* Reward Text */}
@@ -143,14 +143,14 @@ const DailyRewardSystem: React.FC<DailyRewardSystemProps> = ({ isOpen, onClose }
                         <p className="text-yellow-300 text-xs font-bold">{reward.reward}</p>
                       ) : reward.coins ? (
                         <div>
-                          <div className="flex items-center justify-center gap-1 mb-1">
+                          <div className="flex items-center justify-center gap-1">
                             <Coins className="w-3 h-3 text-yellow-400" />
                             <span className="text-white text-xs font-bold">{reward.coins}</span>
                           </div>
                           {reward.gems && (
                             <div className="flex items-center justify-center gap-1">
                               <Gem className="w-3 h-3 text-purple-400" />
-                              <span className="text-purple-300 text-xs font-bold">{reward.gems}</span>
+                              <span className="text-purple-300 text-xs">{reward.gems}</span>
                             </div>
                           )}
                         </div>
@@ -163,20 +163,20 @@ const DailyRewardSystem: React.FC<DailyRewardSystemProps> = ({ isOpen, onClose }
                   {/* Status */}
                   <div className="text-center mt-auto">
                     {isCompleted && (
-                      <div className="w-6 h-6 bg-green-500 rounded-full flex items-center justify-center mx-auto">
+                      <div className="w-5 h-5 bg-green-500 rounded-full flex items-center justify-center mx-auto">
                         <span className="text-white text-xs">✓</span>
                       </div>
                     )}
                     {isToday && canClaim && (
                       <button 
                         onClick={handleClaim}
-                        className="px-3 py-1 bg-amber-700 hover:bg-amber-600 text-white text-xs rounded transition-colors"
+                        className="px-2 py-1 bg-amber-700 hover:bg-amber-600 text-white text-xs rounded transition-colors"
                       >
-                        Klaim
+                        Claim
                       </button>
                     )}
                     {!isCompleted && !isToday && (
-                      <div className="w-6 h-6 bg-gray-500/50 rounded-full mx-auto"></div>
+                      <div className="w-5 h-5 bg-gray-500/50 rounded-full mx-auto"></div>
                     )}
                   </div>
                 </div>
