@@ -935,21 +935,7 @@ const DominoGameReference: React.FC<DominoGameReferenceProps> = ({ playerData, o
         </button>
       </div>
 
-      {/* Game Status - Top Center */}
-      <div className="absolute top-4 left-1/2 transform -translate-x-1/2 z-50">
-        <div className="bg-black/40 backdrop-blur-sm text-white px-4 py-2 rounded-full border border-white/20 shadow-lg">
-          <div className="flex items-center gap-4 text-sm">
-            <div className="flex items-center gap-2">
-              <div className="w-2 h-2 bg-green-400 rounded-full"></div>
-              <span className="font-medium">Online</span>
-            </div>
-            <div className="text-white/60">|</div>
-            <div className="font-medium capitalize">{mode.toUpperCase()}</div>
-            <div className="text-white/60">|</div>
-            <div className="font-medium">Turn: {gameState.turnTimeLeft}s</div>
-          </div>
-        </div>
-      </div>
+
 
       {/* Clean Game Table - Full Screen Design */}
       <div className="absolute inset-0 overflow-hidden">
