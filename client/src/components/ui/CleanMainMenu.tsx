@@ -307,8 +307,8 @@ export default function CleanMainMenu() {
         <img 
           src="/assets/characters/lobby-character.png" 
           alt="Lobby Character"
-          className="h-[50vh] w-auto drop-shadow-lg"
-          style={{ maxHeight: '50vh', width: 'auto' }}
+          className="h-[70vh] w-auto drop-shadow-lg"
+          style={{ maxHeight: '70vh', width: 'auto' }}
         />
       </div>
 
