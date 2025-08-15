@@ -4,6 +4,7 @@ import { Play, Trophy, Gift, Settings, Star, Coins, Gem, Users, Clock, Zap, X, C
 import { usePlayerData } from "../../lib/stores/usePlayerData";
 import { useEconomy } from "../../lib/stores/useEconomy";
 import PlayerProfile from "./PlayerProfile";
+import TopHeaderMenu from "./TopHeaderMenu";
 import DominoGameLive from "../domino/DominoGameLive";
 import SimpleDominoGame from "../game/SimpleDominoGame";
 import GameModeSelector from "../economy/GameModeSelector";
@@ -187,6 +188,9 @@ export default function CleanMainMenu() {
         xp={750}
         maxXp={1000}
       />
+
+      {/* Top Header Menu - Top Right */}
+      <TopHeaderMenu onMenuClick={handleMenuClick} />
 
       {/* Profile Modal */}
       {showProfile && (
