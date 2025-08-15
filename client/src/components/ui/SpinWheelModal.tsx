@@ -58,7 +58,7 @@ export default function SpinWheelModal({ isOpen, onClose, onComplete }: SpinWhee
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-sm p-4">      
-      <div className="relative w-80 max-w-[85vw] mx-auto z-10 bg-gradient-to-br from-amber-800 to-orange-900 rounded-xl p-6 border-2 border-yellow-500 shadow-xl">
+      <div className="relative w-96 max-w-[90vw] mx-auto z-10 bg-gradient-to-br from-amber-600 to-orange-700 rounded-2xl p-6 border-4 border-yellow-400 shadow-2xl">
         
         {/* Simple Close Button */}
         <button
@@ -68,17 +68,37 @@ export default function SpinWheelModal({ isOpen, onClose, onComplete }: SpinWhee
           ✕
         </button>
 
-        {/* Simple Content */}
-        <div className="text-center">
+        {/* Leaderboard Style Content */}
+        <div className="flex items-start gap-4">
           
-          {/* Simple Title */}
-          <h2 className="text-yellow-300 text-xl font-bold mb-4">
-            Spin Wheel
-          </h2>
+          {/* Character on Left */}
+          <div className="flex-shrink-0">
+            <img 
+              src="/attached_assets/w4_1755232842974.png" 
+              alt="Character"
+              className="w-20 h-24 object-contain"
+              onError={(e) => {
+                e.currentTarget.style.display = 'none';
+              }}
+            />
+          </div>
+          
+          {/* Main Content */}
+          <div className="flex-1 text-center">
+            {/* Leaderboard Style Title */}
+            <h2 className="text-yellow-300 text-2xl font-bold mb-4 tracking-wide" style={{
+              textShadow: '2px 2px 4px rgba(0,0,0,0.5)'
+            }}>
+              Spin Wheel
+            </h2>
 
-          {/* Simple Wheel Container */}
+          {/* Unity Style Wheel Container with Scale Animation */}
           <div 
-            className={`relative w-32 h-32 mx-auto mb-4 cursor-pointer ${isSpinning ? 'animate-spin' : ''}`}
+            className={`relative mx-auto mb-4 cursor-pointer transition-all duration-300 ${
+              isSpinning 
+                ? 'w-40 h-40 animate-spin scale-125' 
+                : 'w-32 h-32 hover:scale-110'
+            }`}
             onClick={!hasSpun && !isSpinning ? handleSpin : undefined}
           >
             
@@ -201,24 +221,31 @@ export default function SpinWheelModal({ isOpen, onClose, onComplete }: SpinWhee
             )}
           </div>
 
-          {/* Simple Result Display */}
+          {/* Leaderboard Style Result Display */}
           {wonReward && (
-            <div className="text-center mb-4 p-4 bg-green-700 rounded-lg border-2 border-green-500">
-              <div className="text-white font-bold text-lg mb-2">
+            <div className="text-center mb-4 p-4 bg-gradient-to-br from-amber-700 to-orange-800 rounded-lg border-2 border-yellow-400 shadow-lg">
+              <div className="text-white font-bold text-lg mb-2" style={{
+                textShadow: '2px 2px 4px rgba(0,0,0,0.5)'
+              }}>
                 Selamat!
               </div>
-              <div className="text-yellow-300 font-bold text-lg">
+              <div className="text-yellow-300 font-bold text-xl" style={{
+                textShadow: '2px 2px 4px rgba(0,0,0,0.5)'
+              }}>
                 {wonReward.label}
               </div>
             </div>
           )}
 
-          {/* Simple Claim Button */}
+          {/* Leaderboard Style Claim Button */}
           <div className="text-center">
             {hasSpun && (
               <button
                 onClick={handleClaim}
-                className="bg-green-600 hover:bg-green-700 text-white font-bold py-3 px-6 rounded-lg transition-colors"
+                className="bg-gradient-to-br from-amber-700 to-orange-800 hover:from-amber-600 hover:to-orange-700 text-white font-bold py-3 px-6 rounded-lg border-2 border-yellow-400 shadow-lg transition-all duration-300 hover:scale-105"
+                style={{
+                  textShadow: '2px 2px 4px rgba(0,0,0,0.5)'
+                }}
               >
                 Terima Hadiah
               </button>
@@ -233,6 +260,7 @@ export default function SpinWheelModal({ isOpen, onClose, onComplete }: SpinWhee
               </p>
             </div>
           )}
+          </div>
         </div>
       </div>
     </div>
