@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import UnityButton from "../ui/UnityButton";
 import { Play, Trophy, Gift, Settings, Star, Coins, Gem, Users, Clock, Zap, X, Crown, ShoppingBag } from "lucide-react";
 import { usePlayerData } from "../../lib/stores/usePlayerData";
@@ -25,6 +25,30 @@ export default function CleanMainMenu() {
   const [showGameStore, setShowGameStore] = useState(false);
   const [showLeaderboard, setShowLeaderboard] = useState(false);
   const [showSettings, setShowSettings] = useState(false);
+  const [currentCharacterIndex, setCurrentCharacterIndex] = useState(0);
+
+  // Array of character images - using the ones you provided
+  const characterImages = [
+    "/attached_assets/w1_1755234922892.png",
+    "/attached_assets/w2_1755234922906.png", 
+    "/attached_assets/w3_1755234922907.png",
+    "/attached_assets/w4_1755234922907.png",
+    "/attached_assets/w5_1755234922907.png",
+    "/attached_assets/w6_1755234922908.png",
+    "/attached_assets/w7_1755234922908.png",
+    "/attached_assets/w8_1755234922908.png"
+  ];
+
+  // Auto-rotate character every 3 seconds
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setCurrentCharacterIndex((prevIndex) => 
+        (prevIndex + 1) % characterImages.length
+      );
+    }, 3000); // Change every 3 seconds
+
+    return () => clearInterval(interval);
+  }, [characterImages.length]);
 
 
   const handleGameMode = (mode: 'casual' | 'ranked' | 'tournament' | 'training') => {
@@ -295,12 +319,12 @@ export default function CleanMainMenu() {
         </div>
       </div>
 
-      {/* New Character Image - Bottom Left (Raised Position) */}
+      {/* Rotating Character Image - Bottom Left (Raised Position) */}
       <div className="absolute bottom-20 left-4 z-40">
         <img 
-          src="/assets/characters/lobby-character.png" 
+          src={characterImages[currentCharacterIndex]}
           alt="Lobby Character"
-          className="h-[60vh] w-auto drop-shadow-lg"
+          className="h-[60vh] w-auto drop-shadow-lg transition-opacity duration-500"
           style={{ maxHeight: '60vh', width: 'auto' }}
         />
       </div>
