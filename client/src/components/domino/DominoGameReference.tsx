@@ -434,7 +434,7 @@ const DominoGameReference: React.FC<DominoGameReferenceProps> = ({ playerData, o
             board: newBoard,
             gameEnded: true,
             winner: bot.id,
-            lastMove: `${bot.name} menang!`
+            lastMove: null
           };
           
           onGameEnd('lose', 15);
@@ -444,22 +444,7 @@ const DominoGameReference: React.FC<DominoGameReferenceProps> = ({ playerData, o
 
         newState.players = updatedPlayers;
         newState.board = newBoard;
-        // Enhanced move descriptions with strategy detection
-        const isDouble = move.tile.top === move.tile.bottom;
-        const tileValue = move.tile.top + move.tile.bottom;
-        
-        let moveDescription = `${bot.name} memainkan [${move.tile.top}|${move.tile.bottom}]`;
-        
-        // Add strategic annotations
-        if (isDouble) {
-          moveDescription += " (DOUBLE!)";
-        }
-        if (tileValue >= 12) {
-          moveDescription += " (HIGH VALUE!)";
-        }
-        if (newBoard.length > 5 && Math.random() > 0.7) {
-          moveDescription += " (STRATEGIC!)";
-        }
+        // No move descriptions - silent bot play
         
         newState.lastMove = null;
         
@@ -485,15 +470,7 @@ const DominoGameReference: React.FC<DominoGameReferenceProps> = ({ playerData, o
           
           newState.players = updatedPlayers;
           newState.boneyard = newBoneyard;
-          // Enhanced draw descriptions with strategic context
-          const remainingTiles = newBoneyard.length;
-          let drawDescription = `${bot.name} mengambil kartu`;
-          
-          if (remainingTiles < 5) {
-            drawDescription += " (BONEYARD HAMPIR HABIS!)";
-          } else if (remainingTiles < 10) {
-            drawDescription += " (STRATEGIC DRAW)";
-          }
+          // No draw descriptions - silent bot draw
           
           newState.lastMove = null;
           
