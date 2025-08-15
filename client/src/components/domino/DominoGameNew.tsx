@@ -701,7 +701,7 @@ const DominoGameNew: React.FC<DominoGameNewProps> = ({ mode, playerData, onGameE
 
           {/* Center - Turn info */}
           <div className="flex items-center gap-4">
-            <div className="bg-black/30 backdrop-blur-sm rounded-xl px-4 py-2 border border-white/20">
+            <div className="bg-amber-900/40 backdrop-blur-sm rounded-xl px-4 py-2 border border-yellow-400/30">
               <div className="text-white text-center">
                 <div className="text-xs opacity-80">GILIRAN</div>
                 <div className="text-sm font-bold">
@@ -710,7 +710,7 @@ const DominoGameNew: React.FC<DominoGameNewProps> = ({ mode, playerData, onGameE
               </div>
             </div>
             
-            <div className="bg-black/30 backdrop-blur-sm rounded-xl px-4 py-2 border border-white/20">
+            <div className="bg-amber-900/40 backdrop-blur-sm rounded-xl px-4 py-2 border border-yellow-400/30">
               <div className="text-white text-center">
                 <div className="text-xs opacity-80">WAKTU</div>
                 <div className={`text-lg font-bold ${gameState.turnTimeLeft <= 10 ? 'text-red-300 animate-pulse' : 'text-white'}`}>
@@ -719,7 +719,7 @@ const DominoGameNew: React.FC<DominoGameNewProps> = ({ mode, playerData, onGameE
               </div>
             </div>
 
-            <div className="bg-black/30 backdrop-blur-sm rounded-xl px-4 py-2 border border-white/20">
+            <div className="bg-amber-900/40 backdrop-blur-sm rounded-xl px-4 py-2 border border-yellow-400/30">
               <div className="text-white text-center">
                 <div className="text-xs opacity-80">SISA</div>
                 <div className="text-lg font-bold">{gameState.boneyard.length}</div>
