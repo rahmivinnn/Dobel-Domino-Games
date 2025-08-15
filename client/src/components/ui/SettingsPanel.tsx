@@ -66,7 +66,7 @@ const SettingsPanel: React.FC<SettingsPanelProps> = ({ isOpen, onClose }) => {
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-sm p-4">
-      <div className="relative w-full max-w-sm mx-auto bg-gradient-to-br from-amber-900 to-orange-900 rounded-2xl border-4 border-yellow-600 shadow-2xl overflow-hidden">
+      <div className="relative w-full max-w-sm mx-auto bg-gradient-to-br from-amber-900 to-orange-900 rounded-2xl border-4 border-yellow-600 shadow-2xl overflow-hidden h-96 flex flex-col">
         {/* Header */}
         <div className="relative p-4 border-b-2 border-yellow-600/50">
           <button
@@ -84,7 +84,7 @@ const SettingsPanel: React.FC<SettingsPanelProps> = ({ isOpen, onClose }) => {
         </div>
 
         {/* Content */}
-        <div className="p-3 h-72 overflow-hidden">
+        <div className="p-3 flex-1 overflow-hidden">
           <div className="space-y-3">
             {/* Audio Settings */}
             <div className="bg-black/20 rounded-lg p-3 border border-yellow-600/30">
