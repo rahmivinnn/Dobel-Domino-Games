@@ -456,6 +456,39 @@ const ManualDominoGame: React.FC<ManualDominoGameProps> = ({ mode, playerData, o
                 <div className="flex items-start gap-2">
                   {/* Profile bulat */}
                   <div className="relative">
+                    {/* Timer berputar ketika giliran pemain */}
+                    {gameState.currentPlayer === gameState.players[1].id && (
+                      <div className="absolute inset-0 w-16 h-16 rounded-full">
+                        <svg className="w-full h-full transform -rotate-90 animate-spin" viewBox="0 0 64 64">
+                          <circle
+                            cx="32"
+                            cy="32"
+                            r="30"
+                            fill="none"
+                            stroke="url(#timerGradientTopManual)"
+                            strokeWidth="4"
+                            strokeLinecap="round"
+                            strokeDasharray="188"
+                            strokeDashoffset="47"
+                            className="opacity-90"
+                          />
+                          <defs>
+                            <linearGradient id="timerGradientTopManual" x1="0%" y1="0%" x2="100%" y2="100%">
+                              <stop offset="0%" stopColor="#f59e0b" />
+                              <stop offset="50%" stopColor="#fbbf24" />
+                              <stop offset="100%" stopColor="#f97316" />
+                            </linearGradient>
+                          </defs>
+                        </svg>
+                        {/* Timer angka di tengah */}
+                        <div className="absolute inset-0 flex items-center justify-center">
+                          <span className="text-yellow-300 font-black text-lg drop-shadow-lg">
+                            {gameState.turnTimeLeft || 10}
+                          </span>
+                        </div>
+                      </div>
+                    )}
+                    
                     <div className="w-16 h-16 rounded-full bg-gradient-to-br from-orange-400 to-red-600 p-1 shadow-xl">
                       <img
                         src={gameState.players[1].avatar}
@@ -509,6 +542,39 @@ const ManualDominoGame: React.FC<ManualDominoGameProps> = ({ mode, playerData, o
                 <div className="flex items-start gap-2">
                   {/* Profile bulat */}
                   <div className="relative">
+                    {/* Timer berputar ketika giliran pemain */}
+                    {gameState.currentPlayer === gameState.players[2].id && (
+                      <div className="absolute inset-0 w-14 h-14 rounded-full">
+                        <svg className="w-full h-full transform -rotate-90 animate-spin" viewBox="0 0 56 56">
+                          <circle
+                            cx="28"
+                            cy="28"
+                            r="26"
+                            fill="none"
+                            stroke="url(#timerGradientLeftManual)"
+                            strokeWidth="3"
+                            strokeLinecap="round"
+                            strokeDasharray="163"
+                            strokeDashoffset="41"
+                            className="opacity-90"
+                          />
+                          <defs>
+                            <linearGradient id="timerGradientLeftManual" x1="0%" y1="0%" x2="100%" y2="100%">
+                              <stop offset="0%" stopColor="#f59e0b" />
+                              <stop offset="50%" stopColor="#fbbf24" />
+                              <stop offset="100%" stopColor="#f97316" />
+                            </linearGradient>
+                          </defs>
+                        </svg>
+                        {/* Timer angka di tengah */}
+                        <div className="absolute inset-0 flex items-center justify-center">
+                          <span className="text-yellow-300 font-black text-sm drop-shadow-lg">
+                            {gameState.turnTimeLeft || 10}
+                          </span>
+                        </div>
+                      </div>
+                    )}
+                    
                     <div className="w-14 h-14 rounded-full bg-gradient-to-br from-orange-400 to-red-600 p-1 shadow-xl">
                       <img
                         src={gameState.players[2].avatar}
@@ -574,6 +640,39 @@ const ManualDominoGame: React.FC<ManualDominoGameProps> = ({ mode, playerData, o
                 <div className="flex items-start gap-2">
                   {/* Profile bulat */}
                   <div className="relative">
+                    {/* Timer berputar ketika giliran pemain */}
+                    {gameState.currentPlayer === gameState.players[3].id && (
+                      <div className="absolute inset-0 w-14 h-14 rounded-full">
+                        <svg className="w-full h-full transform -rotate-90 animate-spin" viewBox="0 0 56 56">
+                          <circle
+                            cx="28"
+                            cy="28"
+                            r="26"
+                            fill="none"
+                            stroke="url(#timerGradientRightManual)"
+                            strokeWidth="3"
+                            strokeLinecap="round"
+                            strokeDasharray="163"
+                            strokeDashoffset="41"
+                            className="opacity-90"
+                          />
+                          <defs>
+                            <linearGradient id="timerGradientRightManual" x1="0%" y1="0%" x2="100%" y2="100%">
+                              <stop offset="0%" stopColor="#f59e0b" />
+                              <stop offset="50%" stopColor="#fbbf24" />
+                              <stop offset="100%" stopColor="#f97316" />
+                            </linearGradient>
+                          </defs>
+                        </svg>
+                        {/* Timer angka di tengah */}
+                        <div className="absolute inset-0 flex items-center justify-center">
+                          <span className="text-yellow-300 font-black text-sm drop-shadow-lg">
+                            {gameState.turnTimeLeft || 10}
+                          </span>
+                        </div>
+                      </div>
+                    )}
+                    
                     <div className="w-14 h-14 rounded-full bg-gradient-to-br from-orange-400 to-red-600 p-1 shadow-xl">
                       <img
                         src={gameState.players[3].avatar}
@@ -719,6 +818,39 @@ const ManualDominoGame: React.FC<ManualDominoGameProps> = ({ mode, playerData, o
               <div className="flex items-start gap-2">
                 {/* Profile bulat */}
                 <div className="relative">
+                  {/* Timer berputar ketika giliran ANDA */}
+                  {gameState.isMyTurn && !gameState.waitingForPlayer && (
+                    <div className="absolute inset-0 w-16 h-16 rounded-full">
+                      <svg className="w-full h-full transform -rotate-90 animate-spin" viewBox="0 0 64 64">
+                        <circle
+                          cx="32"
+                          cy="32"
+                          r="30"
+                          fill="none"
+                          stroke="url(#timerGradientYouManual)"
+                          strokeWidth="4"
+                          strokeLinecap="round"
+                          strokeDasharray="188"
+                          strokeDashoffset="47"
+                          className="opacity-90"
+                        />
+                        <defs>
+                          <linearGradient id="timerGradientYouManual" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stopColor="#f59e0b" />
+                            <stop offset="50%" stopColor="#fbbf24" />
+                            <stop offset="100%" stopColor="#f97316" />
+                          </linearGradient>
+                        </defs>
+                      </svg>
+                      {/* Timer angka di tengah */}
+                      <div className="absolute inset-0 flex items-center justify-center">
+                        <span className="text-yellow-300 font-black text-lg drop-shadow-lg">
+                          {gameState.turnTimeLeft || 10}
+                        </span>
+                      </div>
+                    </div>
+                  )}
+                  
                   <div className="w-16 h-16 rounded-full bg-gradient-to-br from-orange-400 to-red-600 p-1 shadow-xl">
                     <img
                       src="/images/w2_new.png"
