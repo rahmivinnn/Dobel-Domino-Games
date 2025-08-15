@@ -54,8 +54,8 @@ const TopHeaderMenu: React.FC<TopHeaderMenuProps> = ({ onMenuClick }) => {
 
   return (
     <div className="absolute top-4 right-4 z-40">
-      <div className="bg-gradient-to-r from-amber-900/95 to-orange-900/95 rounded-full px-4 py-2 border-2 border-yellow-600 shadow-xl backdrop-blur-sm">
-        <div className="flex items-center gap-3">
+      <div className="bg-gradient-to-r from-amber-900/95 to-orange-900/95 rounded-full px-3 py-2 border-2 border-yellow-600 shadow-xl backdrop-blur-sm">
+        <div className="flex items-center gap-2">
           {menuItems.map((item) => {
             const IconComponent = item.icon;
             
@@ -64,12 +64,12 @@ const TopHeaderMenu: React.FC<TopHeaderMenuProps> = ({ onMenuClick }) => {
                 {/* Icon Button - Circular like bottom menu */}
                 <button
                   onClick={() => handleClick(item.id)}
-                  className="relative w-10 h-10 rounded-full bg-gradient-to-br from-amber-600/30 to-orange-600/30 hover:from-amber-500/50 hover:to-orange-500/50 border-2 border-yellow-400/50 shadow-lg hover:scale-110 transition-all duration-200 flex items-center justify-center group backdrop-blur-sm"
+                  className="relative w-8 h-8 rounded-full bg-gradient-to-br from-amber-600/30 to-orange-600/30 hover:from-amber-500/50 hover:to-orange-500/50 border-2 border-yellow-400/50 shadow-lg hover:scale-110 transition-all duration-200 flex items-center justify-center group backdrop-blur-sm"
                   style={{
                     boxShadow: '0 2px 6px rgba(0,0,0,0.3)'
                   }}
                 >
-                  <IconComponent className="w-5 h-5 text-yellow-300 drop-shadow-sm" />
+                  <IconComponent className="w-4 h-4 text-yellow-300 drop-shadow-sm" />
                   
                   {/* Hover glow */}
                   <div className="absolute inset-0 rounded-full bg-yellow-400/30 opacity-0 group-hover:opacity-100 transition-opacity duration-200"></div>
@@ -78,7 +78,7 @@ const TopHeaderMenu: React.FC<TopHeaderMenuProps> = ({ onMenuClick }) => {
                 {/* Label */}
                 <span className="text-yellow-300 text-xs font-bold mt-1 text-center leading-tight" style={{
                   textShadow: '1px 1px 2px rgba(0,0,0,0.8)',
-                  fontSize: '9px'
+                  fontSize: '8px'
                 }}>
                   {item.label}
                 </span>
