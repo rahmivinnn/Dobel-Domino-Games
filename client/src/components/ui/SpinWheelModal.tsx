@@ -81,41 +81,20 @@ export default function SpinWheelModal({ isOpen, onClose, onComplete }: SpinWhee
         />
       </div>
       
-      {/* GREEN-themed landscape-optimized container */}
-      <div className="relative w-full max-w-6xl mx-auto z-20 rounded-2xl p-4 lg:p-6 shadow-2xl flex items-center justify-center" style={{
-        background: 'rgba(5, 150, 105, 0.95)',
-        border: '2px solid rgba(34, 197, 94, 0.8)',
-        backdropFilter: 'blur(10px)',
-        boxShadow: '0 10px 30px rgba(0, 0, 0, 0.5)'
-      }}>
+      {/* Simple container - just the wheel */}
+      <div className="relative z-20 flex items-center justify-center">
         
-        {/* Close Button */}
+        {/* Simple Close Button */}
         <button
           onClick={onClose}
-          className="absolute top-2 right-2 lg:top-4 lg:right-4 w-10 h-10 lg:w-12 lg:h-12 rounded-full flex items-center justify-center text-white transition-all duration-300 hover:scale-110 border-2 hover:bg-red-600"
-          style={{
-            background: 'rgba(239, 68, 68, 0.9)',
-            borderColor: 'rgba(34, 197, 94, 0.8)',
-            boxShadow: '0 4px 12px rgba(239, 68, 68, 0.3)'
-          }}
+          className="absolute -top-4 -right-4 w-8 h-8 rounded-full flex items-center justify-center text-white bg-black/50 hover:bg-black/70 transition-all duration-300"
         >
-          <span className="text-lg lg:text-xl font-bold">×</span>
+          <span className="text-lg font-bold">×</span>
         </button>
 
-        {/* Landscape Layout */}
-        <div className="w-full flex flex-col lg:flex-row items-center justify-center gap-4 lg:gap-8">
-          
-          {/* Left side - Wheel */}
-          <div className="flex-1 flex flex-col items-center">
-            {/* Title */}
-            <h2 className="text-2xl lg:text-3xl font-bold mb-4 lg:mb-6 tracking-wide text-white" style={{
-              textShadow: '0 2px 4px rgba(0,0,0,0.8)',
-              fontFamily: 'Arial, sans-serif'
-            }}>
-              PUTAR BERHADIAH
-            </h2>
-
-            {/* NEW Spin Wheel Image */}
+        {/* Just the wheel - centered */}
+        <div className="flex flex-col items-center">
+          {/* NEW Spin Wheel Image */}
             <div 
               className={`relative mx-auto mb-4 lg:mb-6 cursor-pointer w-48 h-48 lg:w-64 lg:h-64 ${
                 isSpinning 
@@ -181,61 +160,20 @@ export default function SpinWheelModal({ isOpen, onClose, onComplete }: SpinWhee
                 }}></div>
               </div>
             </div>
-          </div>
           
-          {/* Right side - Results */}
-          <div className="flex-1 flex flex-col items-center justify-center min-w-0">
-            {/* Result Display */}
-            {wonReward && (
-              <div className="text-center mb-4 lg:mb-6 p-4 lg:p-6 rounded-xl border-2 shadow-lg" style={{
-                background: 'rgba(34, 197, 94, 0.9)',
-                borderColor: 'rgba(34, 197, 94, 0.8)'
-              }}>
-                <div className="text-white font-bold text-xl lg:text-2xl mb-2" style={{
-                  textShadow: '1px 1px 3px rgba(0,0,0,0.8)',
-                  fontFamily: 'Arial, sans-serif'
-                }}>
-                  🎉 SELAMAT! 🎉
-                </div>
-                <div className="text-yellow-100 font-bold text-lg lg:text-xl" style={{
-                  textShadow: '1px 1px 3px rgba(0,0,0,0.8)',
-                  fontFamily: 'Arial, sans-serif'
-                }}>
-                  {wonReward.label}
-                </div>
-              </div>
-            )}
-
-            {/* Claim Button */}
-            <div className="text-center">
-              {hasSpun && (
-                <button
-                  onClick={handleClaim}
-                  className="text-white font-bold py-3 px-6 lg:py-4 lg:px-8 rounded-xl border-2 shadow-lg transition-all duration-300 hover:scale-105"
-                  style={{
-                    background: 'rgba(34, 197, 94, 0.9)',
-                    borderColor: 'rgba(34, 197, 94, 0.8)',
-                    textShadow: '1px 1px 2px rgba(0,0,0,0.8)',
-                    fontFamily: 'Arial, sans-serif',
-                    fontSize: '16px'
-                  }}
-                >
-                  AMBIL HADIAH
-                </button>
-              )}
+          {/* Result Display - Simple overlay */}
+          {wonReward && (
+            <div className="absolute top-full mt-4 text-center bg-green-600 text-white px-6 py-3 rounded-lg shadow-lg">
+              <div className="font-bold text-lg mb-1">🎉 SELAMAT! 🎉</div>
+              <div className="text-yellow-200 font-semibold">{wonReward.label}</div>
+              <button
+                onClick={handleClaim}
+                className="mt-3 bg-green-800 hover:bg-green-700 text-white font-bold py-2 px-4 rounded transition-colors"
+              >
+                AMBIL HADIAH
+              </button>
             </div>
-
-            {/* Instruction */}
-            {!hasSpun && !isSpinning && (
-              <div className="text-center mt-4">
-                <p className="text-amber-300 text-sm lg:text-base font-medium" style={{
-                  fontFamily: 'Arial, sans-serif'
-                }}>
-                  Klik wheel untuk memulai!
-                </p>
-              </div>
-            )}
-          </div>
+          )}
         </div>
       </div>
     </div>
