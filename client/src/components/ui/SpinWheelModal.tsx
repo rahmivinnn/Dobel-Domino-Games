@@ -96,7 +96,7 @@ export default function SpinWheelModal({ isOpen, onClose, onComplete }: SpinWhee
               
               {/* Spin Wheel Image */}
               <img 
-                src="/images/spin-wheel.png" 
+                src="/images/spin-wheel-new.png" 
                 alt="Spin Wheel"
                 className="w-full h-full object-contain drop-shadow-2xl relative z-10"
                 style={{ 
