@@ -538,7 +538,7 @@ const DominoGameLive: React.FC<DominoGameLiveProps> = ({ mode, playerData, onBac
                     <div className="relative">
                       <div className="w-12 h-12 rounded-full bg-gradient-to-br from-blue-400 to-indigo-600 p-0.5 shadow-xl">
                         <img
-                          src="/images/karakterr1.png"
+                          src="/images/w6_new.png"
                           alt={gameState.players[1].name}
                           className="w-full h-full rounded-full border-2 border-white object-cover"
                         />
@@ -584,7 +584,7 @@ const DominoGameLive: React.FC<DominoGameLiveProps> = ({ mode, playerData, onBac
                   }`}>
                     <div className="relative">
                       <img
-                        src="/images/karakterr4.png"
+                        src="/images/w2_new.png"
                         alt={gameState.players[2].name}
                         className="w-8 h-8 rounded-full border-2 border-white shadow-lg"
                       />
@@ -648,7 +648,7 @@ const DominoGameLive: React.FC<DominoGameLiveProps> = ({ mode, playerData, onBac
                   }`}>
                     <div className="relative">
                       <img
-                        src="/images/karakterr5.png"
+                        src="/images/w6_new.png"
                         alt={gameState.players[3].name}
                         className="w-8 h-8 rounded-full border-2 border-white shadow-lg"
                       />
@@ -793,7 +793,7 @@ const DominoGameLive: React.FC<DominoGameLiveProps> = ({ mode, playerData, onBac
                   }`}>
                     <div className="relative">
                       <img
-                        src="/images/karakterr.png"
+                        src="/images/w2_new.png"
                         alt="ANDA"
                         className="w-10 h-10 rounded-full border-3 border-white shadow-lg"
                       />
@@ -934,7 +934,7 @@ const DominoGameLive: React.FC<DominoGameLiveProps> = ({ mode, playerData, onBac
 
               <div className="flex justify-center mb-4">
                 <img 
-                  src="/images/karakterr1.png"
+                  src="/images/w6_new.png"
                   alt={aiActionPopup.player.name}
                   className="w-16 h-20 object-contain drop-shadow-lg"
                 />

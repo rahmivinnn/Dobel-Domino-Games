@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import UnityButton from './UnityButton';
 import SpinWheelModal from './SpinWheelModal';
-import BatikDominoWithDots from '../domino/BatikDominoWithDots';
+// import BatikDominoWithDots from '../domino/BatikDominoWithDots';
 import { usePlayerData } from '../../lib/stores/usePlayerData';
 
 interface LoadingScreenProps {
@@ -139,7 +139,7 @@ export default function LoadingScreen({ onComplete }: LoadingScreenProps) {
           <div className="relative">
             {/* Karakter utama dengan animasi breathing */}
             <motion.img
-              src="/images/female-character.png"
+              src="/images/w2_new.png"
               alt="Domino Player"
               className="w-36 h-44 lg:w-48 lg:h-60 object-contain drop-shadow-2xl relative z-10"
               animate={{ 

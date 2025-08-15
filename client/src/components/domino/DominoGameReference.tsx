@@ -160,7 +160,7 @@ const DominoGameReference: React.FC<DominoGameReferenceProps> = ({ playerData, o
     const humanPlayer: Player = {
       id: playerData.id,
       name: 'ANDA',
-      avatar: '/images/karakterr.png',
+      avatar: '/images/w2_new.png',
       cards: [],
       cardCount: 6, // According to reference image
       position: 'bottom',
@@ -173,7 +173,7 @@ const DominoGameReference: React.FC<DominoGameReferenceProps> = ({ playerData, o
       {
         id: 'bot-pintar',
         name: 'Bot Pintar',
-        avatar: '/images/karakterr1.png',
+        avatar: '/images/w6_new.png',
         cards: [],
         cardCount: 10, // Extended for longer gameplay
         position: 'top',
@@ -184,7 +184,7 @@ const DominoGameReference: React.FC<DominoGameReferenceProps> = ({ playerData, o
       {
         id: 'master-ai',
         name: 'Master AI',
-        avatar: '/images/karakterr3.png',
+        avatar: '/images/w2_new.png',
         cards: [],
         cardCount: 10, // Extended for longer gameplay
         position: 'left',
@@ -195,7 +195,7 @@ const DominoGameReference: React.FC<DominoGameReferenceProps> = ({ playerData, o
       {
         id: 'pro-bot',
         name: 'Pro Bot',
-        avatar: '/images/karakterr5.png',
+        avatar: '/images/w6_new.png',
         cards: [],
         cardCount: 10, // Extended for longer gameplay
         position: 'right',

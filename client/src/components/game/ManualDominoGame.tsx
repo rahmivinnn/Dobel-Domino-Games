@@ -696,7 +696,7 @@ const ManualDominoGame: React.FC<ManualDominoGameProps> = ({ mode, playerData, o
               <div className="relative">
                 <div className="w-12 h-12 rounded-full bg-gradient-to-br from-emerald-400 to-green-600 p-0.5 shadow-xl">
                   <img
-                    src="/images/karakterr.png"
+                    src="/images/w2_new.png"
                     alt="ANDA"
                     className="w-full h-full rounded-full border-2 border-white object-cover"
                   />

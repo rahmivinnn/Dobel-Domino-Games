@@ -97,7 +97,7 @@ export default function CleanMainMenu() {
     const modeData = {
       casual: {
         title: "XP Mode",
-        character: "/images/karakterr.png",
+        character: "/images/w2_new.png",
         description: "Mode santai untuk farming XP tanpa risiko rank!",
         details: [
           "Entry: Gratis",
@@ -110,7 +110,7 @@ export default function CleanMainMenu() {
       },
       tournament: {
         title: "Tournament Mode",
-        character: "/images/karakterr1.png", 
+        character: "/images/w6_new.png", 
         description: "Kompetisi bracket dengan hadiah eksklusif!",
         details: [
           "Entry: Koin/Permata",
@@ -123,7 +123,7 @@ export default function CleanMainMenu() {
       },
       ranked: {
         title: "Kompetitif",
-        character: "/images/karakterr4.png",
+        character: "/images/w2_new.png",
         description: "Pertandingan serius dengan MMR dan season ranking!",
         details: [
           "Entry: Koin",
@@ -136,7 +136,7 @@ export default function CleanMainMenu() {
       },
       training: {
         title: "Training/Practice",
-        character: "/images/karakterr5.png",
+        character: "/images/w6_new.png",
         description: "Latihan melawan AI atau private room!",
         details: [
           "Entry: Gratis",

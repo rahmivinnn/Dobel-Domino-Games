@@ -91,7 +91,7 @@ const DominoGameNew: React.FC<DominoGameNewProps> = ({ mode, playerData, onGameE
     const humanPlayer: Player = {
       id: playerData.id,
       name: playerData.username || 'Player',
-      avatar: '/images/karakterr.png',
+      avatar: '/images/w2_new.png',
       cards: [],
       cardCount: 7,
       position: 'bottom',
@@ -105,7 +105,7 @@ const DominoGameNew: React.FC<DominoGameNewProps> = ({ mode, playerData, onGameE
       {
         id: 'bot-left',
         name: 'Chanis-Bot',
-        avatar: '/images/karakterr1.png',
+        avatar: '/images/w6_new.png',
         cards: [],
         cardCount: 7,
         position: 'left',
@@ -117,7 +117,7 @@ const DominoGameNew: React.FC<DominoGameNewProps> = ({ mode, playerData, onGameE
       {
         id: 'bot-top',
         name: 'Riamin-Bot',
-        avatar: '/images/karakterr3.png',
+        avatar: '/images/w2_new.png',
         cards: [],
         cardCount: 7,
         position: 'top',
@@ -129,7 +129,7 @@ const DominoGameNew: React.FC<DominoGameNewProps> = ({ mode, playerData, onGameE
       {
         id: 'bot-right',
         name: 'Bayu-Bot',
-        avatar: '/images/karakterr5.png',
+        avatar: '/images/w6_new.png',
         cards: [],
         cardCount: 7,
         position: 'right',
@@ -947,7 +947,7 @@ const DominoGameNew: React.FC<DominoGameNewProps> = ({ mode, playerData, onGameE
                 <div className="relative">
                   <div className="w-14 h-14 rounded-full bg-gradient-to-br from-emerald-400 to-green-600 p-0.5 shadow-xl">
                     <img
-                      src="/images/karakterr.png"
+                      src="/images/w2_new.png"
                       alt="You"
                       className="w-full h-full rounded-full border-2 border-white object-cover"
                     />

@@ -1355,7 +1355,7 @@ export default function DominoGameLive({ mode, onBack }: DominoGameLiveProps) {
               {/* Higgs Domino Style Player Positions */}
               {gameState.players.map((player, index) => {
                 const isCurrentPlayer = player.id === playerData?.id;
-                const avatarImages = ['/images/karakterr.png', '/images/karakterr1.png', '/images/karakterr4.png', '/images/karakterr5.png'];
+                const avatarImages = ['/images/w2_new.png', '/images/w6_new.png', '/images/w2_new.png', '/images/w6_new.png'];
                 
                 // Higgs Domino exact positioning - clean corners
                 const positions = [
@@ -1379,7 +1379,7 @@ export default function DominoGameLive({ mode, onBack }: DominoGameLiveProps) {
                         {/* Avatar */}
                         <div className="relative">
                           <img 
-                            src={isCurrentPlayer ? '/images/karakterr.png' : avatarImages[index % avatarImages.length]}
+                            src={isCurrentPlayer ? '/images/w2_new.png' : avatarImages[index % avatarImages.length]}
                             alt={player.name}
                             className="w-12 h-12 rounded-lg object-cover border-2 border-white shadow-md"
                           />
@@ -1607,7 +1607,7 @@ export default function DominoGameLive({ mode, onBack }: DominoGameLiveProps) {
               {/* Character Display - Compact */}
               <div className="flex justify-center mb-4">
                 <img 
-                  src="/images/karakterr1.png"
+                  src="/images/w6_new.png"
                   alt={aiActionPopup.player.name}
                   className="w-16 h-20 object-contain drop-shadow-lg"
                 />

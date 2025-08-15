@@ -244,7 +244,7 @@ const NewDominoGame: React.FC<NewDominoGameProps> = ({ onBack }) => {
                 <div className="inline-flex items-center gap-4 bg-white/10 backdrop-blur-md rounded-2xl p-6 border border-white/20 shadow-2xl">
                   <div className="relative">
                     <img
-                      src="/images/karakterr.png"
+                      src="/images/w2_new.png"
                       alt={playerData.username}
                       className="w-16 h-16 rounded-full border-4 border-white shadow-xl"
                     />
