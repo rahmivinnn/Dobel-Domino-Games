@@ -23,7 +23,7 @@ const PlayerProfile: React.FC<PlayerProfileProps> = ({
   const xpPercentage = (xp / maxXp) * 100;
 
   return (
-    <div className="absolute top-6 left-2 z-30">
+    <div className="absolute top-6 left-6 z-30">
       <div className="bg-gradient-to-r from-amber-900/95 to-orange-900/95 rounded-xl border-2 border-yellow-600 shadow-xl backdrop-blur-sm">
         <div className="flex items-center gap-2 p-2">
           {/* Character Avatar - Half Body */}

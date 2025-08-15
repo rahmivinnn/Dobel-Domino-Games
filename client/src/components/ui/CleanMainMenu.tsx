@@ -322,7 +322,7 @@ export default function CleanMainMenu() {
       </div>
 
       {/* Bottom Menu Bar - Below Character */}
-      <div className="absolute bottom-4 left-16 z-50">
+      <div className="absolute bottom-4 left-4 z-50">
         <BottomMenuBar onMenuClick={handleMenuClick} />
       </div>
 
