@@ -197,7 +197,7 @@ export default function CleanMainMenu() {
               {/* Pairing Mode */}
               <div className="relative p-6 rounded-3xl shadow-2xl border-4 border-yellow-600"
                 style={{
-                  background: 'linear-gradient(to right, #78350f, #ea580c, #78350f)'
+                  background: 'linear-gradient(to right, #a16207, #f59e0b, #a16207)'
                 }}
               >
                 <button 
@@ -215,7 +215,7 @@ export default function CleanMainMenu() {
               {/* Ranked Mode */}
               <div className="relative p-6 rounded-3xl shadow-2xl border-4 border-yellow-600"
                 style={{
-                  background: 'linear-gradient(to right, #78350f, #ea580c, #78350f)'
+                  background: 'linear-gradient(to right, #a16207, #f59e0b, #a16207)'
                 }}
               >
                 <button 
@@ -234,7 +234,7 @@ export default function CleanMainMenu() {
               {/* Tournament Mode */}
               <div className="relative p-6 rounded-3xl shadow-2xl border-4 border-yellow-600"
                 style={{
-                  background: 'linear-gradient(to right, #78350f, #ea580c, #78350f)'
+                  background: 'linear-gradient(to right, #a16207, #f59e0b, #a16207)'
                 }}
               >
                 <button 
@@ -252,7 +252,7 @@ export default function CleanMainMenu() {
               {/* Training Mode */}
               <div className="relative p-6 rounded-3xl shadow-2xl border-4 border-yellow-600"
                 style={{
-                  background: 'linear-gradient(to right, #78350f, #ea580c, #78350f)'
+                  background: 'linear-gradient(to right, #a16207, #f59e0b, #a16207)'
                 }}
               >
                 <button 
