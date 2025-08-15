@@ -79,7 +79,7 @@ const DailyRewardSystem: React.FC<DailyRewardSystemProps> = ({ isOpen, onClose }
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-sm p-4">
-      <div className="relative w-full max-w-sm mx-auto bg-gradient-to-br from-amber-900 to-orange-900 rounded-2xl border-4 border-yellow-600 shadow-2xl overflow-hidden h-96 flex flex-col">
+      <div className="relative w-full max-w-sm mx-auto bg-gradient-to-br from-amber-900 to-orange-900 rounded-2xl border-4 border-yellow-600 shadow-2xl overflow-hidden h-[28rem] flex flex-col">
         {/* Header */}
         <div className="relative p-4 border-b-2 border-yellow-600/50">
           <button
@@ -112,14 +112,14 @@ const DailyRewardSystem: React.FC<DailyRewardSystemProps> = ({ isOpen, onClose }
               { day: 5, coins: 350, gems: 200 },
               { day: 6, coins: 400 },
               { day: 7, coins: 1000, gems: 25, special: true }
-            ].slice(0, 5).map((reward, index) => {
+            ].slice(0, 7).map((reward, index) => {
               const isCompleted = index < dailyLoginStreak;
               const isToday = index === dailyLoginStreak && canClaim;
 
               return (
                 <div
                   key={reward.day}
-                  className={`bg-black/20 rounded-lg p-3 border border-yellow-600/30 ${
+                  className={`bg-black/20 rounded-lg p-2 border border-yellow-600/30 ${
                     isToday ? 'ring-2 ring-yellow-400 animate-pulse' : ''
                   } ${isCompleted ? 'bg-green-600/20' : ''}`}
                 >

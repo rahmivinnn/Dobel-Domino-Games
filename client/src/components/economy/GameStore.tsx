@@ -171,10 +171,10 @@ const GameStore: React.FC<GameStoreProps> = ({ isOpen, onClose }) => {
   };
 
   const handleBoosterPurchase = (duration: 'hour' | 'day' | 'week') => {
-    const booster = getXPBoosterCost(duration);
+    const booster = getXPBoosterCost();
     
     if (spendGems(booster.gems)) {
-      activateXPBoost();
+      activateXPBoost(duration);
       const durationText = duration === 'hour' ? '1 jam' : duration === 'day' ? '1 hari' : '1 minggu';
       toast.success(`XP Booster ${durationText} aktif! +2x XP`);
     } else {
@@ -201,7 +201,7 @@ const GameStore: React.FC<GameStoreProps> = ({ isOpen, onClose }) => {
   const handleBoosterBuy = (label: string, price: number) => {
     if (spendGems(price)) {
       if (label.includes('XP Boost')) {
-        activateXPBoost();
+        activateXPBoost('hour');
       } else if (label.includes('VIP Member')) {
         useEconomy.setState({ hasPremiumMembership: true });
       }
@@ -237,7 +237,7 @@ const GameStore: React.FC<GameStoreProps> = ({ isOpen, onClose }) => {
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-sm p-4">
-      <div className="relative w-full max-w-sm mx-auto bg-gradient-to-br from-amber-900 to-orange-900 rounded-2xl border-4 border-yellow-600 shadow-2xl overflow-hidden h-96 flex flex-col">
+      <div className="relative w-full max-w-sm mx-auto bg-gradient-to-br from-amber-900 to-orange-900 rounded-2xl border-4 border-yellow-600 shadow-2xl overflow-hidden h-[28rem] flex flex-col">
         {/* Header */}
         <div className="relative p-4 border-b-2 border-yellow-600/50">
           <button
@@ -306,7 +306,7 @@ const GameStore: React.FC<GameStoreProps> = ({ isOpen, onClose }) => {
                   <div key={item.id} className="bg-white/10 rounded-lg p-2 border border-amber-500/30">
                     <div className="text-center mb-1">
                       <div className="p-1 bg-amber-600/50 rounded mx-auto w-6 h-6 flex items-center justify-center">
-                        {React.cloneElement(item.icon, { className: 'w-3 h-3' })}
+                        {React.cloneElement(item.icon as React.ReactElement, { className: 'w-3 h-3' })}
                       </div>
                       <h3 className="text-white font-bold text-xs mt-1">{item.name}</h3>
                     </div>
