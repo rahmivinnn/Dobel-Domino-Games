@@ -183,7 +183,7 @@ export default function CleanMainMenu() {
         level={15}
         coins={470228}
         gems={2335}
-        avatar="/attached_assets/karakterr1_1755238279624.png"
+        avatar="/images/karakterr1.png"
         xp={750}
         maxXp={1000}
       />
@@ -197,32 +197,7 @@ export default function CleanMainMenu() {
 
 
 
-      {/* Floating Currency Display - Top Right */}
-      <div className="absolute top-4 right-4 z-40 flex items-center gap-2">
-        {/* Coins */}
-        <div className="bg-gradient-to-br from-yellow-400/20 to-amber-500/20 backdrop-blur-xl rounded-2xl px-3 py-2 border border-yellow-400/30 shadow-xl">
-          <div className="flex items-center text-white">
-            <div className="w-5 h-5 rounded-full bg-gradient-to-br from-yellow-400 to-amber-500 flex items-center justify-center mr-2 shadow-lg">
-              <Coins className="w-3 h-3 text-white" />
-            </div>
-            <span className="font-black text-sm bg-gradient-to-r from-yellow-300 to-amber-200 bg-clip-text text-transparent">
-              {coins.toLocaleString()}
-            </span>
-          </div>
-        </div>
 
-        {/* Gems */}
-        <div className="bg-gradient-to-br from-purple-400/20 to-pink-500/20 backdrop-blur-xl rounded-2xl px-3 py-2 border border-purple-400/30 shadow-xl">
-          <div className="flex items-center text-white">
-            <div className="w-5 h-5 rounded-full bg-gradient-to-br from-purple-500 to-pink-500 flex items-center justify-center mr-2 shadow-lg">
-              <Gem className="w-3 h-3 text-white" />
-            </div>
-            <span className="font-black text-sm bg-gradient-to-r from-purple-300 to-pink-200 bg-clip-text text-transparent">
-              {gems.toLocaleString()}
-            </span>
-          </div>
-        </div>
-      </div>
 
       {/* Main Content Area - Full Screen */}
       <div className="absolute inset-0 flex items-center justify-center">
