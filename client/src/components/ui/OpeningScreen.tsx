@@ -43,7 +43,7 @@ export default function OpeningScreen({ onComplete }: OpeningScreenProps) {
     <div 
       className="min-h-screen w-full relative overflow-hidden"
       style={{
-        backgroundImage: 'url(/images/tropical-landscape.jpg)',
+        backgroundImage: 'url(/images/village-background-bright.png)',
         backgroundSize: 'cover',
         backgroundPosition: 'center',
         backgroundRepeat: 'no-repeat'
