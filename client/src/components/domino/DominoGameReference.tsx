@@ -954,10 +954,10 @@ const DominoGameReference: React.FC<DominoGameReferenceProps> = ({ playerData, o
         </button>
       </div>
 
-      {/* Game Mode Notification Bar - Brown Lobby Style */}
-      <div className="absolute top-4 left-1/2 transform -translate-x-1/2 z-50">
+      {/* Game Mode Notification Bar - Brown Lobby Style - Top Left */}
+      <div className="absolute top-20 left-4 z-50">
         <div 
-          className="px-6 py-3 rounded-2xl shadow-xl border-2 border-amber-600 min-w-[300px]"
+          className="px-4 py-2 rounded-xl shadow-lg border border-amber-600 max-w-[250px]"
           style={{
             background: `
               linear-gradient(135deg, #92400e, #78350f),
@@ -965,19 +965,17 @@ const DominoGameReference: React.FC<DominoGameReferenceProps> = ({ playerData, o
             `
           }}
         >
-          <div className="flex items-center justify-between">
-            <div className="flex flex-col">
-              <div className="text-white text-sm font-medium">Ronde game ini selesai</div>
-              <div className="flex items-center gap-2">
-                <span className="text-white text-sm">Hadiah:</span>
-                <span className="text-yellow-300 font-bold">200</span>
-                <div className="w-4 h-4 bg-yellow-400 rounded-sm flex items-center justify-center text-xs">💎</div>
+          <div className="flex flex-col gap-1">
+            <div className="text-white text-xs font-medium">Ronde game ini selesai</div>
+            <div className="flex items-center justify-between">
+              <div className="flex items-center gap-1">
+                <span className="text-white text-xs">Hadiah:</span>
+                <span className="text-yellow-300 font-bold text-xs">200</span>
+                <div className="w-3 h-3 bg-yellow-400 rounded-sm flex items-center justify-center text-xs">💎</div>
               </div>
+              <div className="text-white text-xs opacity-80">07:00-08:00</div>
             </div>
-            <div className="text-white text-xs opacity-80">07:00-08:00</div>
-          </div>
-          <div className="mt-2">
-            <div className="bg-amber-700 text-white text-center py-1 px-4 rounded-lg text-sm font-bold">
+            <div className="bg-amber-700 text-white text-center py-1 px-2 rounded text-xs font-bold">
               Double Bonus
             </div>
           </div>
