@@ -45,10 +45,10 @@ export default function FriendsMenu({ isOpen, onClose }: FriendsMenuProps) {
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-sm p-4">
-      <div className="relative w-full max-w-lg mx-auto bg-gradient-to-br from-amber-900 to-orange-900 rounded-2xl border-4 border-yellow-600 shadow-2xl overflow-hidden">
+      <div className="relative w-full max-w-md mx-auto bg-gradient-to-br from-amber-900 to-orange-900 rounded-2xl border-4 border-yellow-600 shadow-2xl overflow-hidden">
         
         {/* Header */}
-        <div className="relative p-6 border-b-2 border-yellow-600/50">
+        <div className="relative p-4 border-b-2 border-yellow-600/50">
           <button
             onClick={onClose}
             className="absolute top-4 right-4 w-8 h-8 bg-red-600 hover:bg-red-700 rounded-full flex items-center justify-center text-white transition-colors"
@@ -56,7 +56,7 @@ export default function FriendsMenu({ isOpen, onClose }: FriendsMenuProps) {
             <X className="w-5 h-5" />
           </button>
           
-          <h2 className="text-yellow-300 text-2xl font-bold tracking-wide" style={{
+          <h2 className="text-yellow-300 text-xl font-bold tracking-wide" style={{
             textShadow: '2px 2px 4px rgba(0,0,0,0.5)'
           }}>
             Teman & Sosial
@@ -98,19 +98,19 @@ export default function FriendsMenu({ isOpen, onClose }: FriendsMenuProps) {
         </div>
 
         {/* Content */}
-        <div className="p-4 max-h-96 overflow-y-auto">
+        <div className="p-3 max-h-72 overflow-y-auto">
           
           {/* Friends List */}
           {activeTab === 'friends' && (
-            <div className="space-y-3">
+            <div className="space-y-2">
               {friends.map((friend) => (
-                <div key={friend.id} className="bg-black/20 rounded-lg p-4 border border-yellow-600/30">
+                <div key={friend.id} className="bg-black/20 rounded-lg p-3 border border-yellow-600/30">
                   <div className="flex items-center gap-3">
                     <div className="relative">
                       <img 
                         src={friend.avatar} 
                         alt={friend.name}
-                        className="w-12 h-12 rounded-full object-cover border-2 border-yellow-500"
+                        className="w-10 h-10 rounded-full object-cover border-2 border-yellow-500"
                       />
                       <div className={`absolute -bottom-1 -right-1 w-4 h-4 ${getStatusColor(friend.status)} rounded-full border-2 border-white`}></div>
                     </div>
@@ -141,14 +141,14 @@ export default function FriendsMenu({ isOpen, onClose }: FriendsMenuProps) {
 
           {/* Friend Requests */}
           {activeTab === 'requests' && (
-            <div className="space-y-3">
+            <div className="space-y-2">
               {friendRequests.map((request) => (
-                <div key={request.id} className="bg-black/20 rounded-lg p-4 border border-yellow-600/30">
+                <div key={request.id} className="bg-black/20 rounded-lg p-3 border border-yellow-600/30">
                   <div className="flex items-center gap-3">
                     <img 
                       src={request.avatar} 
                       alt={request.name}
-                      className="w-12 h-12 rounded-full object-cover border-2 border-yellow-500"
+                      className="w-10 h-10 rounded-full object-cover border-2 border-yellow-500"
                     />
                     
                     <div className="flex-1">
