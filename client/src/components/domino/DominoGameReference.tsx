@@ -903,24 +903,34 @@ const DominoGameReference: React.FC<DominoGameReferenceProps> = ({ playerData, o
           show={showCombo} 
           multiplier={comboMultiplier}
         />
-      {/* Floating Control Buttons - Top Right */}
-      <div className="absolute top-4 right-4 z-50 flex items-center gap-3">
-        <button 
-          onClick={() => setShowSpinPopup(true)}
-          className="bg-gradient-to-r from-amber-600 to-orange-700 hover:from-amber-500 hover:to-orange-600 p-3 rounded-full transition-all duration-200 border border-amber-300/30 shadow-lg group"
-        >
-          <div className="w-5 h-5 text-amber-100 group-hover:scale-110 transition-transform flex items-center justify-center">
-            <div className="w-4 h-4 border-2 border-amber-100 rounded-full"></div>
-          </div>
-        </button>
+      {/* Floating Control Buttons - Top Right - Higgs Style */}
+      <div className="absolute top-4 right-4 z-50 flex flex-col gap-3">
+        {/* Hamburger Menu Button - Brown */}
         <button 
           onClick={() => setShowMenuPopup(!showMenuPopup)}
-          className="bg-black/40 hover:bg-black/60 p-3 rounded-full transition-all duration-200 border border-white/20 shadow-lg group relative"
+          className="bg-gradient-to-br from-amber-800 to-amber-900 hover:from-amber-700 hover:to-amber-800 p-3 rounded-full transition-all duration-200 border-2 border-amber-600 shadow-xl group relative"
         >
-          <div className="w-5 h-5 text-white group-hover:scale-110 transition-transform flex flex-col justify-center items-center gap-0.5">
-            <div className="w-1 h-1 bg-white rounded-full"></div>
-            <div className="w-1 h-1 bg-white rounded-full"></div>
-            <div className="w-1 h-1 bg-white rounded-full"></div>
+          <div className="w-5 h-5 text-amber-100 group-hover:scale-110 transition-transform flex flex-col justify-center items-center gap-1">
+            <div className="w-4 h-0.5 bg-amber-100 rounded-full"></div>
+            <div className="w-4 h-0.5 bg-amber-100 rounded-full"></div>
+            <div className="w-4 h-0.5 bg-amber-100 rounded-full"></div>
+          </div>
+        </button>
+        
+        {/* 2x Double Bonus Button - Brown */}
+        <button 
+          onClick={() => {
+            setShowSpinPopup(true);
+            console.log('Double bonus clicked');
+          }}
+          className="bg-gradient-to-br from-amber-800 to-amber-900 hover:from-amber-700 hover:to-amber-800 p-3 rounded-full transition-all duration-200 border-2 border-amber-600 shadow-xl group relative"
+        >
+          <div className="w-5 h-5 text-amber-100 group-hover:scale-110 transition-transform flex items-center justify-center font-bold text-xs">
+            2x
+          </div>
+          {/* Sparkle effect */}
+          <div className="absolute -top-1 -right-1 w-3 h-3 bg-yellow-400 rounded-full flex items-center justify-center text-xs animate-pulse">
+            ✨
           </div>
         </button>
       </div>
@@ -1216,54 +1226,39 @@ const DominoGameReference: React.FC<DominoGameReferenceProps> = ({ playerData, o
             </div>
           </div>
 
-          {/* Enhanced Human Player Position (Bottom Center) */}
-          <div className="absolute bottom-4 left-1/2 transform -translate-x-1/2 z-30">
-            {/* Turn Icon Indicator */}
-            {isMyTurn && (
-              <div className="absolute -top-6 left-1/2 transform -translate-x-1/2">
-                <div className="w-8 h-8 bg-yellow-400 rounded-full flex items-center justify-center animate-pulse shadow-lg border-2 border-white">
-                  ⏰
+          {/* Bottom Player (Human) - Higgs Domino Style */}
+          <div className="absolute bottom-6 left-1/2 transform -translate-x-1/2 z-30">
+            <div className="flex items-center gap-3 bg-black/40 backdrop-blur-sm px-4 py-2 rounded-2xl border-2 border-orange-500/80 shadow-xl">
+              {/* Avatar with orange border like Higgs */}
+              <div className="relative">
+                <div className="w-12 h-12 rounded-full border-3 border-orange-500 overflow-hidden">
+                  <img 
+                    src="/images/w2.png" 
+                    alt={playerData.username}
+                    className="w-full h-full object-cover"
+                  />
                 </div>
+                {/* Turn indicator */}
+                {isMyTurn && (
+                  <div className="absolute -top-1 -right-1 w-4 h-4 bg-yellow-400 rounded-full animate-pulse border-2 border-white"></div>
+                )}
               </div>
-            )}
-
-            {/* Enhanced Human player info */}
-            <div className="flex flex-col items-center">
-              {/* Enhanced Avatar */}
-              <div className="relative group mb-3">
-                <div className={`w-20 h-20 rounded-full p-1 shadow-xl transition-all duration-300 ${
-                  isMyTurn 
-                    ? 'bg-gradient-to-br from-yellow-300 via-amber-400 to-orange-500 animate-pulse shadow-yellow-400/50 shadow-2xl' 
-                    : 'bg-gradient-to-br from-amber-700 to-orange-800 border-2 border-white'
-                }`}>
-                  <div className="w-full h-full rounded-full bg-gradient-to-br from-white via-gray-100 to-gray-200 flex items-center justify-center overflow-hidden">
-                    <img 
-                      src="/assets/characters/player-avatar.png" 
-                      alt={playerData.username}
-                      className="w-16 h-16 object-cover rounded-full"
-                      onError={(e) => {
-                        console.log('Player avatar image failed to load, using fallback');
-                        e.currentTarget.style.display = 'none';
-                        e.currentTarget.parentElement!.innerHTML = `<div class="w-16 h-16 rounded-full bg-gradient-to-br from-blue-400 to-blue-600 flex items-center justify-center text-white font-bold text-xl border-2 border-white">${playerData.username.charAt(0).toUpperCase()}</div>`;
-                      }}
-                    />
-                  </div>
-                </div>
-                
-                {/* Card Count Badge */}
-                <div className="absolute -bottom-1 -right-1 bg-gradient-to-br from-amber-500 to-orange-600 text-white text-lg font-bold rounded-full w-10 h-10 flex items-center justify-center border-3 border-white shadow-lg">
-                  {humanPlayer?.cardCount || 0}
-                </div>
-                
-                {/* Player Name with Chip Count */}
-                <div className="absolute top-full mt-2 left-1/2 transform -translate-x-1/2 text-center">
-                  <div className="text-white font-bold text-lg drop-shadow-lg">{playerData.username}</div>
-                  <div className="bg-black/40 backdrop-blur-sm px-3 py-1 rounded-full text-sm text-yellow-300 font-semibold mt-1 flex items-center gap-1">
-                    <svg className="w-3 h-3 fill-current text-cyan-400" viewBox="0 0 24 24">
-                      <path d="M6,2L18,2L22,8L12,22L2,8L6,2M12.5,7A0.5,0.5 0 0,0 12,7.5A0.5,0.5 0 0,0 12.5,8A0.5,0.5 0 0,0 13,7.5A0.5,0.5 0 0,0 12.5,7M9.5,9A0.5,0.5 0 0,0 9,9.5A0.5,0.5 0 0,0 9.5,10A0.5,0.5 0 0,0 10,9.5A0.5,0.5 0 0,0 9.5,9M14.5,9A0.5,0.5 0 0,0 14,9.5A0.5,0.5 0 0,0 14.5,10A0.5,0.5 0 0,0 15,9.5A0.5,0.5 0 0,0 14.5,9M12,10A1,1 0 0,0 11,11A1,1 0 0,0 12,12A1,1 0 0,0 13,11A1,1 0 0,0 12,10Z"/>
-                    </svg>
-                    {(Math.random() * 25000 + 15000).toFixed(0)}
-                  </div>
+              
+              {/* Card count in brown box - Higgs style */}
+              <div className="bg-amber-800 text-white px-3 py-1 rounded-lg font-bold text-sm border border-amber-600">
+                {humanPlayer?.cardCount || 0}
+              </div>
+              
+              {/* Diamond gem icon in circle - Higgs style */}
+              <div className="w-8 h-8 bg-cyan-400 rounded-full flex items-center justify-center">
+                <div className="w-4 h-4 bg-white rounded-sm transform rotate-45"></div>
+              </div>
+              
+              {/* Player info - vertical layout like Higgs */}
+              <div className="text-center">
+                <div className="text-white text-sm font-bold drop-shadow-md">{playerData.username}</div>
+                <div className="text-yellow-300 text-xs font-semibold">
+                  {(Math.random() * 25000 + 15000).toFixed(0)}
                 </div>
               </div>
             </div>
