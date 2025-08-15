@@ -26,7 +26,7 @@ export default function PlayerProfile({ onClose }: PlayerProfileProps) {
 
   return (
     <div className="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 flex items-center justify-center p-4">
-      <div className="w-full max-w-sm h-fit rounded-3xl shadow-2xl border-4 border-amber-800/50 relative"
+      <div className="w-full max-w-xs h-fit rounded-2xl shadow-2xl border-2 border-amber-800/50 relative"
            style={{
              background: `
                linear-gradient(135deg, #78350f, #451a03),
@@ -46,33 +46,33 @@ export default function PlayerProfile({ onClose }: PlayerProfileProps) {
              `
            }}>
     <Card className="bg-transparent border-0 text-white">
-      <CardHeader className="relative">
+      <CardHeader className="relative p-4">
         <Button
           variant="ghost"
           size="sm"
           onClick={onClose}
-          className="absolute top-2 right-2 text-white hover:bg-white hover:bg-opacity-20"
+          className="absolute top-1 right-1 text-white hover:bg-white hover:bg-opacity-20 h-6 w-6 p-0"
         >
-          <X className="w-4 h-4" />
+          <X className="w-3 h-3" />
         </Button>
         
-        <div className="text-center space-y-4">
-          <div className="w-20 h-20 bg-gradient-to-br from-amber-400 to-orange-600 rounded-full mx-auto flex items-center justify-center">
-            <span className="text-2xl font-bold text-black">
+        <div className="text-center space-y-2">
+          <div className="w-12 h-12 bg-gradient-to-br from-amber-400 to-orange-600 rounded-full mx-auto flex items-center justify-center">
+            <span className="text-lg font-bold text-black">
               {(profile.username || 'Player').charAt(0).toUpperCase()}
             </span>
           </div>
           
           <div>
-            <CardTitle className="text-xl font-black">{profile.username || 'Player'}</CardTitle>
-            <Badge variant="secondary" className="mt-2 bg-yellow-600 text-white font-bold">
+            <CardTitle className="text-lg font-black">{profile.username || 'Player'}</CardTitle>
+            <Badge variant="secondary" className="mt-1 bg-yellow-600 text-white font-bold text-xs">
               {profile.rank} - Level {currentLevel}
             </Badge>
           </div>
         </div>
       </CardHeader>
 
-      <CardContent className="space-y-6">
+      <CardContent className="space-y-3 p-4 pt-0">
         {/* XP Progress */}
         <div className="space-y-2">
           <div className="flex justify-between items-center">

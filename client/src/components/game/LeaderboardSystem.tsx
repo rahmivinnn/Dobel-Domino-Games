@@ -136,7 +136,7 @@ const LeaderboardSystem: React.FC<LeaderboardSystemProps> = ({ isOpen, onClose }
 
   return (
     <div className="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 flex items-center justify-center p-4">
-      <div className="rounded-3xl shadow-2xl border-4 border-amber-800/50 max-w-sm w-full h-fit relative"
+      <div className="rounded-2xl shadow-2xl border-2 border-amber-800/50 max-w-xs w-full h-fit relative"
            style={{
              background: `
                linear-gradient(135deg, #78350f, #451a03),
@@ -156,15 +156,15 @@ const LeaderboardSystem: React.FC<LeaderboardSystemProps> = ({ isOpen, onClose }
              `
            }}>
         {/* Header */}
-        <div className="bg-gradient-to-r from-amber-700 via-yellow-700 to-orange-700 p-6">
+        <div className="bg-gradient-to-r from-amber-700 via-yellow-700 to-orange-700 p-3">
           <div className="flex justify-between items-center">
-            <div className="flex items-center gap-3">
-              <div className="p-3 bg-white/20 rounded-xl">
-                <Trophy className="w-8 h-8 text-white" />
+            <div className="flex items-center gap-2">
+              <div className="p-2 bg-white/20 rounded-xl">
+                <Trophy className="w-5 h-5 text-white" />
               </div>
               <div>
-                <h2 className="text-xl font-black text-white mb-1">Leaderboard & Rankings</h2>
-                <p className="text-white/80">Kompetisi global dan season rewards</p>
+                <h2 className="text-sm font-black text-white mb-1">Leaderboard</h2>
+                <p className="text-white/80 text-xs">Kompetisi global</p>
               </div>
             </div>
             <div className="flex items-center gap-4">

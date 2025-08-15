@@ -16,7 +16,7 @@ const SettingsPanel: React.FC<SettingsPanelProps> = ({ isOpen, onClose }) => {
 
   return (
     <div className="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 flex items-center justify-center p-4">
-      <div className="rounded-3xl shadow-2xl border-4 border-amber-800/50 max-w-sm w-full h-fit relative overflow-hidden"
+      <div className="rounded-2xl shadow-2xl border-2 border-amber-800/50 max-w-xs w-full h-fit relative overflow-hidden"
            style={{
              background: `
                linear-gradient(135deg, #78350f, #451a03),
@@ -36,23 +36,23 @@ const SettingsPanel: React.FC<SettingsPanelProps> = ({ isOpen, onClose }) => {
              `
            }}>
         {/* HGI Style Header */}
-        <div className="bg-gradient-to-r from-orange-500 via-red-500 to-pink-500 p-6 rounded-t-3xl border-b-4 border-white/20">
+        <div className="bg-gradient-to-r from-orange-500 via-red-500 to-pink-500 p-3 rounded-t-2xl border-b-2 border-white/20">
           <div className="flex justify-between items-center">
             <div>
-              <h2 className="text-xl font-black text-white drop-shadow-lg">Pengaturan</h2>
-              <p className="text-white/90 font-medium">Atur preferensi game</p>
+              <h2 className="text-sm font-black text-white drop-shadow-lg">Pengaturan</h2>
+              <p className="text-white/90 font-medium text-xs">Atur preferensi game</p>
             </div>
             <button
               onClick={onClose}
-              className="bg-white/20 hover:bg-white/30 p-2 rounded-xl transition-colors border border-white/30"
+              className="bg-white/20 hover:bg-white/30 p-1 rounded-xl transition-colors border border-white/30"
             >
-              <X className="w-6 h-6 text-white" />
+              <X className="w-4 h-4 text-white" />
             </button>
           </div>
         </div>
 
         {/* Settings Content */}
-        <div className="p-6 space-y-6 bg-white/95 backdrop-blur-sm">
+        <div className="p-3 space-y-3 bg-white/95 backdrop-blur-sm">
           {/* Audio Settings */}
           <div className="space-y-4">
             <h3 className="text-lg font-bold text-gray-800 flex items-center gap-2">
