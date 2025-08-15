@@ -30,7 +30,7 @@ export default function CleanMainMenu() {
   // Array of character images - using the ones you provided
   const characterImages = [
     "/attached_assets/w1_1755234922892.png",
-    "/attached_assets/w2_1755234922906.png", 
+    "/attached_assets/w2_1755234922906.png",
     "/attached_assets/w3_1755234922907.png",
     "/attached_assets/w4_1755234922907.png",
     "/attached_assets/w5_1755234922907.png",
