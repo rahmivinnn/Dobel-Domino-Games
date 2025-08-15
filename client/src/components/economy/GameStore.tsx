@@ -355,20 +355,21 @@ const GameStore: React.FC<GameStoreProps> = ({ isOpen, onClose }) => {
                           </div>
                           
                           <button
-                          onClick={() => handlePurchase(item)}
-                          disabled={isOwned}
-                          className={`px-2 py-1 rounded text-xs font-semibold transition-colors ${
-                            isOwned
-                              ? 'bg-green-600/50 text-green-200 cursor-not-allowed'
-                              : 'bg-amber-600 hover:bg-amber-700 text-white'
-                          }`}
-                        >
-                          {isOwned ? '✓' : 'Buy'}
-                        </button>
+                            onClick={() => handlePurchase(item)}
+                            disabled={isOwned}
+                            className={`px-2 py-1 rounded text-xs font-semibold transition-colors ${
+                              isOwned
+                                ? 'bg-green-600/50 text-green-200 cursor-not-allowed'
+                                : 'bg-amber-600 hover:bg-amber-700 text-white'
+                            }`}
+                          >
+                            {isOwned ? '✓' : 'Buy'}
+                          </button>
+                        </div>
                       </div>
-                    </div>
-                  );
-                })}
+                    );
+                  })}
+                </div>
               </div>
 
               {/* Boosters & Premium Section */}
