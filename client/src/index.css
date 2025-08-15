@@ -260,43 +260,73 @@ canvas {
   }
 }
 
-/* Smooth Domino Style Spin Animation */
-@keyframes dominoSmoothSpin {
+/* Ultra Smooth Domino Spin Animation */
+@keyframes ultraSmoothSpin {
   0% {
     transform: scale(1) rotate(0deg);
   }
-  10% {
-    transform: scale(1.3) rotate(36deg);
-  }
-  20% {
-    transform: scale(1.15) rotate(72deg);
-  }
-  30% {
-    transform: scale(1.4) rotate(108deg);
-  }
-  40% {
-    transform: scale(1.1) rotate(144deg);
+  25% {
+    transform: scale(1.2) rotate(90deg);
   }
   50% {
-    transform: scale(1.35) rotate(180deg);
+    transform: scale(1.3) rotate(180deg);
   }
-  60% {
-    transform: scale(1.05) rotate(216deg);
-  }
-  70% {
-    transform: scale(1.3) rotate(252deg);
-  }
-  80% {
-    transform: scale(1.1) rotate(288deg);
-  }
-  90% {
-    transform: scale(1.25) rotate(324deg);
+  75% {
+    transform: scale(1.25) rotate(270deg);
   }
   100% {
-    transform: scale(1.2) rotate(360deg);
+    transform: scale(1.3) rotate(360deg);
+  }
+}
+
+/* Fire Ring Animation */
+@keyframes fireRing {
+  0% {
+    opacity: 0;
+    transform: scale(0.8) rotate(0deg);
+  }
+  25% {
+    opacity: 1;
+    transform: scale(1.1) rotate(90deg);
+  }
+  50% {
+    opacity: 0.8;
+    transform: scale(1.3) rotate(180deg);
+  }
+  75% {
+    opacity: 1;
+    transform: scale(1.2) rotate(270deg);
+  }
+  100% {
+    opacity: 0.6;
+    transform: scale(1.4) rotate(360deg);
+  }
+}
+
+/* Fire Particles */
+@keyframes fireParticles {
+  0% {
+    opacity: 0;
+    transform: scale(0.5);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.2);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(0.8);
   }
 }
 
 .domino-spin-animation {
-  animation: dominoSmoothSpin 3s cubic-bezier(0.4, 0.0, 0.2, 1) forwards;
+  animation: ultraSmoothSpin 3s cubic-bezier(0.25, 0.1, 0.25, 1) forwards;
+}
+
+.fire-ring {
+  animation: fireRing 3s ease-in-out forwards;
+}
+
+.fire-particles {
+  animation: fireParticles 3s ease-in-out infinite;
 }
