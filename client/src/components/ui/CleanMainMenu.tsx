@@ -353,13 +353,16 @@ export default function CleanMainMenu() {
         </div>
       </div>
 
-      {/* Rotating Character Image - Bottom Center-Left (Raised Position) */}
+      {/* Rotating Character Image with Shadow - Bottom Center-Left (Raised Position) */}
       <div className="absolute bottom-20 left-16 z-40">
+        {/* Buletan pijakan kaki agar tidak melayang */}
+        <div className="absolute bottom-0 left-1/2 transform -translate-x-1/2 w-24 h-8 bg-black/30 rounded-full blur-sm" />
+        
         <img 
           key={currentCharacterIndex}
           src={characterImages[currentCharacterIndex]}
           alt="Lobby Character"
-          className="h-[60vh] w-auto drop-shadow-lg character-fade-transition"
+          className="h-[60vh] w-auto drop-shadow-lg character-fade-transition relative z-10"
           style={{ maxHeight: '60vh', width: 'auto' }}
           onLoad={() => console.log('Character image loaded:', characterImages[currentCharacterIndex])}
           onError={(e) => {

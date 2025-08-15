@@ -124,6 +124,16 @@ export default function LoadingScreen({ onComplete }: LoadingScreenProps) {
           transition={{ duration: 1.2, delay: 0.5, type: "spring", stiffness: 100 }}
         >
           <div className="relative">
+            {/* Buletan pijakan kaki agar tidak melayang */}
+            <motion.div 
+              className="absolute bottom-0 left-1/2 transform -translate-x-1/2 w-20 h-6 lg:w-24 lg:h-8 bg-black/20 rounded-full blur-sm"
+              animate={{ 
+                scaleX: [1, 1.1, 1],
+                opacity: [0.3, 0.5, 0.3]
+              }}
+              transition={{ duration: 2.5, repeat: Infinity, ease: "easeInOut" }}
+            />
+            
             {/* Karakter utama dengan animasi breathing - DIPERBESAR */}
             <motion.img
               src="/images/w2_new.png"
