@@ -12,7 +12,7 @@ export default function SpinWheelModal({ isOpen, onClose, onComplete }: SpinWhee
   const [hasSpun, setHasSpun] = useState(false);
   const [wonReward, setWonReward] = useState<any>(null);
 
-  // Wheel segments with casino colors
+  // Wheel segments with clean colors
   const segments = [
     { id: 1, label: "500 XP", color: "#dc2626", reward: { type: "xp", amount: 500 } },
     { id: 2, label: "100 Koin", color: "#d97706", reward: { type: "coins", amount: 100 } },
@@ -57,233 +57,241 @@ export default function SpinWheelModal({ isOpen, onClose, onComplete }: SpinWhee
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-sm p-4">
-      {/* Character positioned like in reference */}
-      <div className="absolute left-8 bottom-8 z-10">
+    <div 
+      className="fixed inset-0 z-50 flex items-center justify-center p-4"
+      style={{
+        backgroundImage: 'url(/images/new-bg.png)',
+        backgroundSize: 'cover',
+        backgroundPosition: 'center',
+        backgroundRepeat: 'no-repeat'
+      }}
+    >
+      {/* Overlay */}
+      <div className="absolute inset-0 bg-black/40"></div>
+      
+      {/* Character positioned for landscape */}
+      <div className="absolute left-4 bottom-4 z-10 lg:left-8 lg:bottom-8">
         <img 
           src="/images/w8.png" 
           alt="Spin Character"
-          className="h-48 w-auto drop-shadow-2xl"
+          className="h-32 lg:h-48 w-auto drop-shadow-2xl"
           onError={(e) => {
             e.currentTarget.src = "/images/w2.png";
           }}
         />
       </div>
       
-      <div className="relative w-96 max-w-[90vw] mx-auto z-20 rounded-3xl p-8 shadow-2xl" style={{
-        background: 'linear-gradient(135deg, #1e293b, #334155)',
-        border: '3px solid #f59e0b',
-        boxShadow: '0 20px 40px rgba(0, 0, 0, 0.8), inset 0 1px 2px rgba(255, 255, 255, 0.1)'
+      {/* Landscape-optimized container */}
+      <div className="relative w-full max-w-6xl mx-auto z-20 rounded-2xl p-4 lg:p-6 shadow-2xl flex items-center justify-center" style={{
+        background: 'rgba(30, 41, 59, 0.95)',
+        border: '2px solid rgba(245, 158, 11, 0.8)',
+        backdropFilter: 'blur(10px)',
+        boxShadow: '0 10px 30px rgba(0, 0, 0, 0.5)'
       }}>
         
-        {/* Modern Close Button */}
+        {/* Clean Close Button */}
         <button
           onClick={onClose}
-          className="absolute top-4 right-4 w-12 h-12 rounded-full flex items-center justify-center text-white transition-all duration-300 hover:scale-110 border-2 hover:bg-red-600"
+          className="absolute top-2 right-2 lg:top-4 lg:right-4 w-10 h-10 lg:w-12 lg:h-12 rounded-full flex items-center justify-center text-white transition-all duration-300 hover:scale-110 border-2 hover:bg-red-600"
           style={{
-            background: 'linear-gradient(135deg, #ef4444, #dc2626)',
-            borderColor: '#f59e0b',
-            boxShadow: '0 4px 12px rgba(239, 68, 68, 0.5)'
+            background: 'rgba(239, 68, 68, 0.9)',
+            borderColor: 'rgba(245, 158, 11, 0.8)',
+            boxShadow: '0 4px 12px rgba(239, 68, 68, 0.3)'
           }}
         >
-          <span className="text-xl font-bold">×</span>
+          <span className="text-lg lg:text-xl font-bold">×</span>
         </button>
 
-        {/* Centered Content */}
-        <div className="text-center">
-          {/* Professional Title */}
-          <h2 className="text-4xl font-bold mb-8 tracking-wide text-white" style={{
-            textShadow: '0 4px 8px rgba(0,0,0,0.8)',
-            fontFamily: 'Arial Black, sans-serif'
-          }}>
-            PUTAR BERHADIAH
-          </h2>
+        {/* Landscape Layout */}
+        <div className="w-full flex flex-col lg:flex-row items-center justify-center gap-4 lg:gap-8">
           
-          {/* Subtitle */}
-          <p className="text-amber-300 text-lg mb-6 font-medium">
-            Dapatkan hadiah menarik!
-          </p>
+          {/* Left side - Wheel */}
+          <div className="flex-1 flex flex-col items-center">
+            {/* Clean Title */}
+            <h2 className="text-2xl lg:text-3xl font-bold mb-4 lg:mb-6 tracking-wide text-white" style={{
+              textShadow: '0 2px 4px rgba(0,0,0,0.8)',
+              fontFamily: 'Arial, sans-serif'
+            }}>
+              PUTAR BERHADIAH
+            </h2>
 
-          {/* Professional Spin Wheel */}
-          <div 
-            className={`relative mx-auto mb-8 cursor-pointer w-48 h-48 ${
-              isSpinning 
-                ? 'animate-spin' 
-                : 'hover:scale-105 transition-transform duration-300'
-            }`}
-            style={{
-              animationDuration: isSpinning ? '3s' : '0s',
-              animationTimingFunction: 'cubic-bezier(0.25, 0.1, 0.25, 1)'
-            }}
-            onClick={!hasSpun && !isSpinning ? handleSpin : undefined}
-          >
-            {/* Premium glow effect */}
-            {isSpinning && (
-              <div className="absolute -inset-4 rounded-full" style={{
-                background: 'conic-gradient(from 0deg, #f59e0b, #fbbf24, #eab308, #f59e0b)',
-                filter: 'blur(4px)',
-                opacity: 0.7
-              }}></div>
-            )}
-            
-            {/* Modern Wheel Base */}
-            <div className="absolute inset-0 rounded-full border-4 bg-gradient-to-br from-slate-700 to-slate-900 shadow-2xl" style={{
-              borderColor: '#f59e0b',
-              boxShadow: '0 10px 30px rgba(0, 0, 0, 0.8), inset 0 2px 4px rgba(245, 158, 11, 0.3)'
-            }}></div>
-            
-            {/* Professional Wheel Segments */}
+            {/* Clean Spin Wheel */}
             <div 
-              className="absolute inset-3 rounded-full overflow-hidden"
-              style={{ 
-                transform: `rotate(${spinAngle}deg)`,
-                transition: isSpinning ? 'transform 3s cubic-bezier(0.25, 0.1, 0.25, 1)' : 'none'
+              className={`relative mx-auto mb-4 lg:mb-6 cursor-pointer w-40 h-40 lg:w-56 lg:h-56 ${
+                isSpinning 
+                  ? 'animate-spin' 
+                  : 'hover:scale-105 transition-transform duration-300'
+              }`}
+              style={{
+                animationDuration: isSpinning ? '3s' : '0s',
+                animationTimingFunction: 'cubic-bezier(0.25, 0.1, 0.25, 1)'
               }}
+              onClick={!hasSpun && !isSpinning ? handleSpin : undefined}
             >
-              <svg viewBox="0 0 200 200" className="w-full h-full">
-                {segments.map((segment, index) => {
-                  const startAngle = (index * segmentAngle) - 90;
-                  const endAngle = startAngle + segmentAngle;
-                  
-                  const startX = 100 + 85 * Math.cos((startAngle * Math.PI) / 180);
-                  const startY = 100 + 85 * Math.sin((startAngle * Math.PI) / 180);
-                  const endX = 100 + 85 * Math.cos((endAngle * Math.PI) / 180);
-                  const endY = 100 + 85 * Math.sin((endAngle * Math.PI) / 180);
-                  
-                  const largeArcFlag = segmentAngle > 180 ? 1 : 0;
-                  
-                  const pathData = [
-                    `M 100 100`,
-                    `L ${startX} ${startY}`,
-                    `A 85 85 0 ${largeArcFlag} 1 ${endX} ${endY}`,
-                    'Z'
-                  ].join(' ');
-
-                  const textAngle = startAngle + segmentAngle / 2;
-                  const textX = 100 + 55 * Math.cos((textAngle * Math.PI) / 180);
-                  const textY = 100 + 55 * Math.sin((textAngle * Math.PI) / 180);
-
-                  return (
-                    <g key={segment.id}>
-                      <defs>
-                        <linearGradient id={`gradient-${segment.id}`} x1="0%" y1="0%" x2="100%" y2="100%">
-                          <stop offset="0%" stopColor={segment.color} />
-                          <stop offset="100%" stopColor={segment.color} stopOpacity="0.8" />
-                        </linearGradient>
-                      </defs>
-                      <path
-                        d={pathData}
-                        fill={`url(#gradient-${segment.id})`}
-                        stroke="#f59e0b"
-                        strokeWidth="1.5"
-                      />
-                      <text
-                        x={textX}
-                        y={textY}
-                        fill="white"
-                        fontSize="10"
-                        fontWeight="bold"
-                        textAnchor="middle"
-                        dominantBaseline="middle"
-                        transform={`rotate(${textAngle} ${textX} ${textY})`}
-                        style={{
-                          fontFamily: 'Arial, sans-serif',
-                          textShadow: '1px 1px 2px rgba(0,0,0,0.8)'
-                        }}
-                      >
-                        {segment.label}
-                      </text>
-                    </g>
-                  );
-                })}
-              </svg>
-            </div>
-
-            {/* Modern Center Button */}
-            <div className="absolute inset-0 flex items-center justify-center">
+              {/* Clean glow effect */}
+              {isSpinning && (
+                <div className="absolute -inset-2 rounded-full" style={{
+                  background: 'conic-gradient(from 0deg, #f59e0b, #fbbf24, #eab308, #f59e0b)',
+                  filter: 'blur(2px)',
+                  opacity: 0.5
+                }}></div>
+              )}
+              
+              {/* Clean Wheel Base */}
+              <div className="absolute inset-0 rounded-full border-3 shadow-xl" style={{
+                background: 'rgba(51, 65, 85, 0.95)',
+                borderColor: 'rgba(245, 158, 11, 0.8)',
+                boxShadow: '0 8px 24px rgba(0, 0, 0, 0.6)'
+              }}></div>
+              
+              {/* Clean Wheel Segments */}
               <div 
-                className={`w-16 h-16 rounded-full shadow-2xl border-4 border-amber-400 flex items-center justify-center relative
-                  ${!hasSpun && !isSpinning ? 'cursor-pointer hover:scale-110' : ''}
-                  transition-transform duration-200
-                `}
-                style={{
-                  background: 'linear-gradient(135deg, #f59e0b, #eab308)',
-                  boxShadow: '0 6px 20px rgba(245, 158, 11, 0.6), inset 0 2px 4px rgba(255,255,255,0.3)'
+                className="absolute inset-2 rounded-full overflow-hidden"
+                style={{ 
+                  transform: `rotate(${spinAngle}deg)`,
+                  transition: isSpinning ? 'transform 3s cubic-bezier(0.25, 0.1, 0.25, 1)' : 'none'
                 }}
               >
+                <svg viewBox="0 0 200 200" className="w-full h-full">
+                  {segments.map((segment, index) => {
+                    const startAngle = (index * segmentAngle) - 90;
+                    const endAngle = startAngle + segmentAngle;
+                    
+                    const startX = 100 + 85 * Math.cos((startAngle * Math.PI) / 180);
+                    const startY = 100 + 85 * Math.sin((startAngle * Math.PI) / 180);
+                    const endX = 100 + 85 * Math.cos((endAngle * Math.PI) / 180);
+                    const endY = 100 + 85 * Math.sin((endAngle * Math.PI) / 180);
+                    
+                    const largeArcFlag = segmentAngle > 180 ? 1 : 0;
+                    
+                    const pathData = [
+                      `M 100 100`,
+                      `L ${startX} ${startY}`,
+                      `A 85 85 0 ${largeArcFlag} 1 ${endX} ${endY}`,
+                      'Z'
+                    ].join(' ');
+
+                    const textAngle = startAngle + segmentAngle / 2;
+                    const textX = 100 + 55 * Math.cos((textAngle * Math.PI) / 180);
+                    const textY = 100 + 55 * Math.sin((textAngle * Math.PI) / 180);
+
+                    return (
+                      <g key={segment.id}>
+                        <path
+                          d={pathData}
+                          fill={segment.color}
+                          stroke="rgba(255, 255, 255, 0.3)"
+                          strokeWidth="1"
+                        />
+                        <text
+                          x={textX}
+                          y={textY}
+                          fill="white"
+                          fontSize="9"
+                          fontWeight="bold"
+                          textAnchor="middle"
+                          dominantBaseline="middle"
+                          transform={`rotate(${textAngle} ${textX} ${textY})`}
+                          style={{
+                            fontFamily: 'Arial, sans-serif',
+                            textShadow: '1px 1px 2px rgba(0,0,0,0.8)'
+                          }}
+                        >
+                          {segment.label}
+                        </text>
+                      </g>
+                    );
+                  })}
+                </svg>
+              </div>
+
+              {/* Clean Center Button */}
+              <div className="absolute inset-0 flex items-center justify-center">
                 <div 
-                  className="text-white font-bold text-sm tracking-wider"
+                  className={`w-12 h-12 lg:w-16 lg:h-16 rounded-full shadow-lg border-2 flex items-center justify-center relative
+                    ${!hasSpun && !isSpinning ? 'cursor-pointer hover:scale-110' : ''}
+                    transition-transform duration-200
+                  `}
                   style={{
-                    fontFamily: 'Arial Black, sans-serif',
-                    textShadow: '1px 1px 3px rgba(0,0,0,0.8)'
+                    background: 'rgba(245, 158, 11, 0.9)',
+                    borderColor: 'rgba(255, 255, 255, 0.5)',
+                    boxShadow: '0 4px 12px rgba(245, 158, 11, 0.4)'
                   }}
                 >
-                  {isSpinning ? 'SPIN!' : 'PUTAR'}
+                  <div 
+                    className="text-white font-bold text-xs lg:text-sm tracking-wider"
+                    style={{
+                      fontFamily: 'Arial, sans-serif',
+                      textShadow: '1px 1px 2px rgba(0,0,0,0.8)'
+                    }}
+                  >
+                    {isSpinning ? 'SPIN!' : 'PUTAR'}
+                  </div>
                 </div>
               </div>
-            </div>
-            
 
-            {/* Premium Pointer */}
-            <div className="absolute -top-2 left-1/2 transform -translate-x-1/2 z-30">
-              <div className="relative">
-                <div className="w-0 h-0 border-l-8 border-r-8 border-b-16 border-transparent border-b-amber-400 filter drop-shadow-lg"></div>
-                <div className="absolute top-2 left-1/2 w-0 h-0 border-l-4 border-r-4 border-b-8 border-transparent border-b-amber-200 transform -translate-x-1/2"></div>
+              {/* Clean Pointer */}
+              <div className="absolute -top-1 left-1/2 transform -translate-x-1/2 z-30">
+                <div className="w-0 h-0 border-l-6 border-r-6 border-b-12 border-transparent" style={{
+                  borderBottomColor: 'rgba(245, 158, 11, 0.9)'
+                }}></div>
               </div>
             </div>
-
           </div>
-
-          {/* Modern Result Display */}
-          {wonReward && (
-            <div className="text-center mb-8 p-6 rounded-2xl border-2 shadow-2xl" style={{
-              background: 'linear-gradient(135deg, #059669, #10b981)',
-              borderColor: '#f59e0b'
-            }}>
-              <div className="text-white font-bold text-2xl mb-3" style={{
-                textShadow: '2px 2px 4px rgba(0,0,0,0.8)',
-                fontFamily: 'Arial Black, sans-serif'
+          
+          {/* Right side - Results */}
+          <div className="flex-1 flex flex-col items-center justify-center min-w-0">
+            {/* Clean Result Display */}
+            {wonReward && (
+              <div className="text-center mb-4 lg:mb-6 p-4 lg:p-6 rounded-xl border-2 shadow-lg" style={{
+                background: 'rgba(5, 150, 105, 0.9)',
+                borderColor: 'rgba(245, 158, 11, 0.8)'
               }}>
-                🎉 SELAMAT! 🎉
-              </div>
-              <div className="text-yellow-100 font-bold text-2xl" style={{
-                textShadow: '2px 2px 4px rgba(0,0,0,0.8)',
-                fontFamily: 'Arial, sans-serif'
-              }}>
-                {wonReward.label}
-              </div>
-            </div>
-          )}
-
-          {/* Modern Claim Button */}
-          <div className="text-center">
-            {hasSpun && (
-              <button
-                onClick={handleClaim}
-                className="text-white font-bold py-4 px-8 rounded-2xl border-3 shadow-2xl transition-all duration-300 hover:scale-105 hover:shadow-3xl"
-                style={{
-                  background: 'linear-gradient(135deg, #f59e0b, #eab308)',
-                  borderColor: '#fbbf24',
+                <div className="text-white font-bold text-xl lg:text-2xl mb-2" style={{
                   textShadow: '1px 1px 3px rgba(0,0,0,0.8)',
-                  fontFamily: 'Arial Black, sans-serif',
-                  fontSize: '18px'
-                }}
-              >
-                AMBIL HADIAH
-              </button>
+                  fontFamily: 'Arial, sans-serif'
+                }}>
+                  🎉 SELAMAT! 🎉
+                </div>
+                <div className="text-yellow-100 font-bold text-lg lg:text-xl" style={{
+                  textShadow: '1px 1px 3px rgba(0,0,0,0.8)',
+                  fontFamily: 'Arial, sans-serif'
+                }}>
+                  {wonReward.label}
+                </div>
+              </div>
+            )}
+
+            {/* Clean Claim Button */}
+            <div className="text-center">
+              {hasSpun && (
+                <button
+                  onClick={handleClaim}
+                  className="text-white font-bold py-3 px-6 lg:py-4 lg:px-8 rounded-xl border-2 shadow-lg transition-all duration-300 hover:scale-105"
+                  style={{
+                    background: 'rgba(245, 158, 11, 0.9)',
+                    borderColor: 'rgba(251, 191, 36, 0.8)',
+                    textShadow: '1px 1px 2px rgba(0,0,0,0.8)',
+                    fontFamily: 'Arial, sans-serif',
+                    fontSize: '16px'
+                  }}
+                >
+                  AMBIL HADIAH
+                </button>
+              )}
+            </div>
+
+            {/* Clean instruction */}
+            {!hasSpun && !isSpinning && (
+              <div className="text-center mt-4">
+                <p className="text-amber-300 text-sm lg:text-base font-medium" style={{
+                  fontFamily: 'Arial, sans-serif'
+                }}>
+                  Klik PUTAR untuk memulai!
+                </p>
+              </div>
             )}
           </div>
-
-          {/* Modern instruction */}
-          {!hasSpun && !isSpinning && (
-            <div className="text-center mt-6">
-              <p className="text-amber-300 text-lg font-medium" style={{
-                fontFamily: 'Arial, sans-serif'
-              }}>
-                Klik PUTAR untuk memulai!
-              </p>
-            </div>
-          )}
         </div>
       </div>
     </div>
