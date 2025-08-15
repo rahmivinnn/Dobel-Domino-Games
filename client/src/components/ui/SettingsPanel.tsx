@@ -16,7 +16,7 @@ const SettingsPanel: React.FC<SettingsPanelProps> = ({ isOpen, onClose }) => {
 
   return (
     <div className="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 flex items-center justify-center p-4">
-      <div className="rounded-2xl shadow-2xl border-2 border-amber-800/50 max-w-xs w-full h-fit relative overflow-hidden"
+      <div className="rounded-xl shadow-2xl border border-amber-800/50 w-72 h-80 relative overflow-hidden"
            style={{
              background: `
                linear-gradient(135deg, #78350f, #451a03),

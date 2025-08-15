@@ -26,7 +26,7 @@ export default function PlayerProfile({ onClose }: PlayerProfileProps) {
 
   return (
     <div className="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 flex items-center justify-center p-4">
-      <div className="w-full max-w-xs h-fit rounded-2xl shadow-2xl border-2 border-amber-800/50 relative"
+      <div className="w-72 h-80 rounded-xl shadow-2xl border border-amber-800/50 relative overflow-hidden"
            style={{
              background: `
                linear-gradient(135deg, #78350f, #451a03),
@@ -46,154 +46,83 @@ export default function PlayerProfile({ onClose }: PlayerProfileProps) {
              `
            }}>
     <Card className="bg-transparent border-0 text-white">
-      <CardHeader className="relative p-4">
+      <CardHeader className="relative p-2">
         <Button
           variant="ghost"
           size="sm"
           onClick={onClose}
-          className="absolute top-1 right-1 text-white hover:bg-white hover:bg-opacity-20 h-6 w-6 p-0"
+          className="absolute top-0 right-0 text-white hover:bg-white hover:bg-opacity-20 h-4 w-4 p-0"
         >
-          <X className="w-3 h-3" />
+          <X className="w-2 h-2" />
         </Button>
         
-        <div className="text-center space-y-2">
-          <div className="w-12 h-12 bg-gradient-to-br from-amber-400 to-orange-600 rounded-full mx-auto flex items-center justify-center">
-            <span className="text-lg font-bold text-black">
+        <div className="text-center space-y-1">
+          <div className="w-8 h-8 bg-gradient-to-br from-amber-400 to-orange-600 rounded-full mx-auto flex items-center justify-center">
+            <span className="text-sm font-bold text-black">
               {(profile.username || 'Player').charAt(0).toUpperCase()}
             </span>
           </div>
           
           <div>
-            <CardTitle className="text-lg font-black">{profile.username || 'Player'}</CardTitle>
-            <Badge variant="secondary" className="mt-1 bg-yellow-600 text-white font-bold text-xs">
-              {profile.rank} - Level {currentLevel}
+            <CardTitle className="text-sm font-black">{profile.username || 'Player'}</CardTitle>
+            <Badge variant="secondary" className="bg-yellow-600 text-white font-bold text-xs px-1 py-0">
+              Level {currentLevel}
             </Badge>
           </div>
         </div>
       </CardHeader>
 
-      <CardContent className="space-y-3 p-4 pt-0">
-        {/* XP Progress */}
-        <div className="space-y-2">
-          <div className="flex justify-between items-center">
-            <span className="text-sm font-medium">Experience Points</span>
-            <span className="text-sm">{profile.xp} / {xpForNext} XP</span>
+      <CardContent className="space-y-2 p-2 pt-0 overflow-y-auto" style={{ maxHeight: '240px' }}>
+        {/* XP Progress - Mini */}
+        <div className="space-y-1">
+          <div className="flex justify-between text-xs">
+            <span>XP: {profile.xp}/{xpForNext}</span>
+            <span>Lvl {currentLevel}</span>
           </div>
-          <Progress value={xpProgress} className="h-3" />
-          <div className="text-center text-sm text-gray-300">
-            {xpForNext - profile.xp} XP to Level {currentLevel + 1}
-          </div>
+          <Progress value={xpProgress} className="h-1" />
         </div>
 
-        {/* Currencies */}
-        <div className="grid grid-cols-2 gap-4">
-          <Card className="bg-yellow-600 text-white">
-            <CardContent className="flex items-center p-4">
-              <Coins className="w-8 h-8 mr-3" />
-              <div>
-                <div className="text-2xl font-bold">{profile.coins.toLocaleString()}</div>
-                <div className="text-sm opacity-80">Coins</div>
-              </div>
-            </CardContent>
-          </Card>
+        {/* Currencies - Compact */}
+        <div className="grid grid-cols-2 gap-1">
+          <div className="bg-yellow-600 text-white p-1 rounded text-center">
+            <div className="text-xs font-bold">{profile.coins.toLocaleString()}</div>
+            <div className="text-xs opacity-80">Coins</div>
+          </div>
           
-          <Card className="bg-purple-600 text-white">
-            <CardContent className="flex items-center p-4">
-              <Gem className="w-8 h-8 mr-3" />
-              <div>
-                <div className="text-2xl font-bold">{profile.gems.toLocaleString()}</div>
-                <div className="text-sm opacity-80">Gems</div>
-              </div>
-            </CardContent>
-          </Card>
-        </div>
-
-        {/* Ranking Info */}
-        <Card className="bg-gradient-to-r from-orange-500 to-red-500 text-white">
-          <CardContent className="p-4">
-            <div className="flex items-center justify-between">
-              <div className="flex items-center">
-                <Trophy className="w-8 h-8 mr-3" />
-                <div>
-                  <div className="text-xl font-bold">{profile.rankPoints} RP</div>
-                  <div className="text-sm opacity-80">{profile.rank} Rank</div>
-                </div>
-              </div>
-              <div className="text-right">
-                <div className="text-sm opacity-80">Seasonal Rank</div>
-                <div className="font-semibold">{profile.seasonalRank}</div>
-              </div>
-            </div>
-          </CardContent>
-        </Card>
-
-        {/* Game Statistics */}
-        <div>
-          <h3 className="text-lg font-semibold mb-3 flex items-center">
-            <Target className="w-5 h-5 mr-2" />
-            Game Statistics
-          </h3>
-          
-          <div className="grid grid-cols-2 gap-4">
-            <div className="bg-white bg-opacity-10 rounded-lg p-3 text-center">
-              <div className="text-2xl font-bold text-green-400">{profile.totalWins}</div>
-              <div className="text-sm">Wins</div>
-            </div>
-            <div className="bg-white bg-opacity-10 rounded-lg p-3 text-center">
-              <div className="text-2xl font-bold text-red-400">{profile.totalLosses}</div>
-              <div className="text-sm">Losses</div>
-            </div>
-            <div className="bg-white bg-opacity-10 rounded-lg p-3 text-center">
-              <div className="text-2xl font-bold">{profile.totalGamesPlayed}</div>
-              <div className="text-sm">Total Games</div>
-            </div>
-            <div className="bg-white bg-opacity-10 rounded-lg p-3 text-center">
-              <div className="text-2xl font-bold text-yellow-400">{winRate}%</div>
-              <div className="text-sm">Win Rate</div>
-            </div>
+          <div className="bg-purple-600 text-white p-1 rounded text-center">
+            <div className="text-xs font-bold">{profile.gems.toLocaleString()}</div>
+            <div className="text-xs opacity-80">Gems</div>
           </div>
         </div>
 
-        {/* Daily Login Streak */}
-        <div>
-          <h3 className="text-lg font-semibold mb-3 flex items-center">
-            <Calendar className="w-5 h-5 mr-2" />
-            Login Streak
-          </h3>
-          
-          <Card className="bg-gradient-to-r from-green-500 to-blue-500 text-white">
-            <CardContent className="p-4 text-center">
-              <div className="text-3xl font-bold">{profile.dailyLoginStreak}</div>
-              <div className="text-sm opacity-80">Days in a row</div>
-              <div className="text-xs mt-1">
-                Last login: {profile.lastLoginDate ? new Date(profile.lastLoginDate).toLocaleDateString() : 'Never'}
-              </div>
-            </CardContent>
-          </Card>
-        </div>
-
-        {/* Achievements */}
-        {profile.achievements && profile.achievements.length > 0 && (
-          <div>
-            <h3 className="text-lg font-semibold mb-3 flex items-center">
-              <Star className="w-5 h-5 mr-2" />
-              Achievements
-            </h3>
-            
-            <div className="grid grid-cols-2 gap-2">
-              {profile.achievements.slice(0, 6).map((achievement, index) => (
-                <Badge key={index} variant="outline" className="text-yellow-400 border-yellow-400">
-                  {achievement}
-                </Badge>
-              ))}
-              {profile.achievements.length > 6 && (
-                <Badge variant="outline" className="text-gray-400 border-gray-400">
-                  +{profile.achievements.length - 6} more
-                </Badge>
-              )}
-            </div>
+        {/* Stats Grid - Ultra Compact */}
+        <div className="grid grid-cols-4 gap-1">
+          <div className="bg-orange-600 text-white p-1 rounded text-center">
+            <div className="text-xs font-bold">{profile.rankPoints}</div>
+            <div className="text-xs opacity-80">RP</div>
           </div>
-        )}
+          
+          <div className="bg-green-600 text-white p-1 rounded text-center">
+            <div className="text-xs font-bold">{profile.totalWins}</div>
+            <div className="text-xs opacity-80">Win</div>
+          </div>
+          
+          <div className="bg-red-600 text-white p-1 rounded text-center">
+            <div className="text-xs font-bold">{profile.totalLosses}</div>
+            <div className="text-xs opacity-80">Loss</div>
+          </div>
+          
+          <div className="bg-blue-600 text-white p-1 rounded text-center">
+            <div className="text-xs font-bold">{winRate}%</div>
+            <div className="text-xs opacity-80">Rate</div>
+          </div>
+        </div>
+        
+        {/* Login Streak - Mini */}
+        <div className="bg-green-600 text-white p-1 rounded text-center">
+          <div className="text-xs font-bold">{profile.dailyLoginStreak} hari berturut</div>
+          <div className="text-xs opacity-80">Login Streak</div>
+        </div>
 
         {/* Premium Status */}
         {profile.isPremiumMember && (
