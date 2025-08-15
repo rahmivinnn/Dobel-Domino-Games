@@ -115,6 +115,11 @@ const DominoGameReference: React.FC<DominoGameReferenceProps> = ({ playerData, o
     strategicPlay: false
   });
 
+  // Animation states for special effects
+  const [showDoublePopup, setShowDoublePopup] = useState(false);
+  const [dealingCards, setDealingCards] = useState(false);
+  const [doubleReward, setDoubleReward] = useState(0);
+
   // Generate extended domino set (0-9 double nine dominoes for longer gameplay)
   const generateDominoSet = useCallback((): DominoTile[] => {
     const tiles: DominoTile[] = [];
@@ -1063,6 +1068,10 @@ const DominoGameReference: React.FC<DominoGameReferenceProps> = ({ playerData, o
                       style={{ objectPosition: 'center top' }}
                     />
                   </div>
+                  {/* Yellow Card Counter Badge */}
+                  <div className="absolute -top-1 -right-1 w-6 h-6 bg-gradient-to-b from-yellow-300 to-yellow-500 rounded-full flex items-center justify-center border-2 border-white shadow-lg">
+                    <div className="text-black font-bold text-xs">{gameState.players.find(p => p.id === 'bot1')?.cardCount || 7}</div>
+                  </div>
                   {/* Turn indicator */}
                   {gameState.players.find(p => p.position === 'top')?.isCurrentTurn && (
                     <div className="absolute -top-1 -right-1 w-3 h-3 bg-yellow-400 rounded-full animate-pulse border border-white"></div>
@@ -1100,9 +1109,13 @@ const DominoGameReference: React.FC<DominoGameReferenceProps> = ({ playerData, o
                       style={{ objectPosition: 'center top' }}
                     />
                   </div>
+                  {/* Yellow Card Counter Badge */}
+                  <div className="absolute -top-1 -right-1 w-6 h-6 bg-gradient-to-b from-yellow-300 to-yellow-500 rounded-full flex items-center justify-center border-2 border-white shadow-lg">
+                    <div className="text-black font-bold text-xs">{gameState.players.find(p => p.id === 'bot2')?.cardCount || 7}</div>
+                  </div>
                   {/* Turn indicator */}
                   {gameState.players.find(p => p.position === 'left')?.isCurrentTurn && (
-                    <div className="absolute -top-1 -right-1 w-3 h-3 bg-yellow-400 rounded-full animate-pulse border border-white"></div>
+                    <div className="absolute -bottom-1 -left-1 w-3 h-3 bg-yellow-400 rounded-full animate-pulse border border-white"></div>
                   )}
                 </div>
                 
@@ -1137,9 +1150,13 @@ const DominoGameReference: React.FC<DominoGameReferenceProps> = ({ playerData, o
                       style={{ objectPosition: 'center top' }}
                     />
                   </div>
+                  {/* Yellow Card Counter Badge */}
+                  <div className="absolute -top-1 -right-1 w-6 h-6 bg-gradient-to-b from-yellow-300 to-yellow-500 rounded-full flex items-center justify-center border-2 border-white shadow-lg">
+                    <div className="text-black font-bold text-xs">{gameState.players.find(p => p.id === 'bot3')?.cardCount || 7}</div>
+                  </div>
                   {/* Turn indicator */}
                   {gameState.players.find(p => p.position === 'right')?.isCurrentTurn && (
-                    <div className="absolute -top-1 -right-1 w-3 h-3 bg-yellow-400 rounded-full animate-pulse border border-white"></div>
+                    <div className="absolute -bottom-1 -left-1 w-3 h-3 bg-yellow-400 rounded-full animate-pulse border border-white"></div>
                   )}
                 </div>
                 
@@ -1267,9 +1284,13 @@ const DominoGameReference: React.FC<DominoGameReferenceProps> = ({ playerData, o
                     style={{ objectPosition: 'center top' }}
                   />
                 </div>
+                {/* Yellow Card Counter Badge */}
+                <div className="absolute -top-1 -right-1 w-6 h-6 bg-gradient-to-b from-yellow-300 to-yellow-500 rounded-full flex items-center justify-center border-2 border-white shadow-lg">
+                  <div className="text-black font-bold text-xs">{humanPlayer?.cardCount || 7}</div>
+                </div>
                 {/* Turn indicator */}
                 {isMyTurn && (
-                  <div className="absolute -top-1 -right-1 w-3 h-3 bg-yellow-400 rounded-full animate-pulse border border-white"></div>
+                  <div className="absolute -bottom-1 -left-1 w-3 h-3 bg-yellow-400 rounded-full animate-pulse border border-white"></div>
                 )}
               </div>
               
@@ -1405,7 +1426,12 @@ const DominoGameReference: React.FC<DominoGameReferenceProps> = ({ playerData, o
               style={{
                 background: 'linear-gradient(135deg, #92400e, #78350f)'
               }}
-              onClick={() => console.log('Gift/Rose clicked')}
+              onClick={() => {
+                console.log('Gift/Rose clicked');
+                setDoubleReward(500);
+                setShowDoublePopup(true);
+                setTimeout(() => setShowDoublePopup(false), 3000);
+              }}
             >
               <div className="text-red-400 text-xl group-hover:scale-110 transition-transform">🌹</div>
               <div className="absolute -top-1 -right-1 w-5 h-5 bg-red-600 rounded-full flex items-center justify-center text-white text-xs font-bold">
@@ -1418,12 +1444,82 @@ const DominoGameReference: React.FC<DominoGameReferenceProps> = ({ playerData, o
               style={{
                 background: 'linear-gradient(135deg, #92400e, #78350f)'
               }}
-              onClick={() => console.log('Emoticon clicked')}
+              onClick={() => {
+                console.log('Emoticon clicked');
+                setDealingCards(true);
+                setTimeout(() => setDealingCards(false), 3000);
+              }}
             >
               <div className="text-yellow-400 text-xl group-hover:scale-110 transition-transform">😊</div>
               <div className="absolute bottom-0 right-0 text-white text-xs">↓</div>
             </button>
           </div>
+
+          {/* DOUBLE Popup Animation */}
+          {showDoublePopup && (
+            <motion.div
+              className="absolute inset-0 z-50 flex items-center justify-center pointer-events-none"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+            >
+              <motion.div
+                className="bg-gradient-to-br from-yellow-400 to-orange-500 text-black font-bold text-6xl px-8 py-4 rounded-2xl shadow-2xl border-4 border-white"
+                initial={{ scale: 0, rotate: -180 }}
+                animate={{ scale: [0, 1.3, 1], rotate: [0, 360, 0] }}
+                transition={{ duration: 1.5, ease: "elastic" }}
+              >
+                DOUBLE!
+              </motion.div>
+              
+              {/* Coin reward animation */}
+              <motion.div
+                className="absolute top-20 flex items-center gap-2 text-white font-bold text-2xl"
+                initial={{ y: 50, opacity: 0 }}
+                animate={{ y: 0, opacity: 1 }}
+                transition={{ delay: 0.8, duration: 0.5 }}
+              >
+                <div className="w-8 h-8 bg-yellow-400 rounded-full"></div>
+                <span>+{doubleReward}</span>
+              </motion.div>
+            </motion.div>
+          )}
+
+          {/* Card Dealing Animation */}
+          {dealingCards && (
+            <div className="absolute inset-0 z-40 pointer-events-none">
+              {Array.from({ length: 28 }, (_, i) => (
+                <motion.div
+                  key={i}
+                  className="absolute w-8 h-12 rounded border-2 border-white shadow-lg"
+                  style={{
+                    background: 'linear-gradient(145deg, #8B4513, #A0522D)',
+                    left: '50%',
+                    top: '50%'
+                  }}
+                  initial={{ 
+                    x: 0, 
+                    y: 0, 
+                    scale: 1, 
+                    rotate: 0,
+                    opacity: 0
+                  }}
+                  animate={{ 
+                    x: (i % 4) * 200 - 300,
+                    y: Math.floor(i / 4) * 150 - 200,
+                    scale: 0.8,
+                    rotate: Math.random() * 360,
+                    opacity: [0, 1, 0]
+                  }}
+                  transition={{ 
+                    duration: 2,
+                    delay: i * 0.1,
+                    ease: "easeOut"
+                  }}
+                />
+              ))}
+            </div>
+          )}
 
           {/* Game status info - Bottom Right (moved up) */}
           {gameState.lastMove && (
