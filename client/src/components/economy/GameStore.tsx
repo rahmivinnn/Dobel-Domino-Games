@@ -322,34 +322,34 @@ const GameStore: React.FC<GameStoreProps> = ({ isOpen, onClose }) => {
 
             {/* Boosters Section */}
             <div>
-              <h3 className="text-white text-lg font-bold mb-3 flex items-center gap-2">
-                <Zap className="w-4 h-4 text-yellow-400" />
-                Boosters
+              <h3 className="text-white text-xl font-bold mb-4 flex items-center gap-2">
+                <Zap className="w-6 h-6 text-yellow-400" />
+                Boosters & Premium
               </h3>
-              <div className="grid grid-cols-3 gap-3">
+              <div className="grid grid-cols-3 gap-6">
                 {[
                   { label: 'XP Boost 1H', price: 5, icon: Zap },
                   { label: 'XP Boost 1D', price: 20, icon: Zap },
                   { label: 'VIP Member', price: 100, icon: Crown }
                 ].map((item, index) => (
-                  <div key={index} className="bg-white/10 rounded-lg p-2 border border-purple-500/30 flex flex-col items-center h-24">
-                    <div className="text-center mb-1">
-                      <div className="p-1 bg-yellow-600/50 rounded-lg mx-auto w-8 h-8 flex items-center justify-center mb-1">
-                        <item.icon className="w-4 h-4 text-yellow-400" />
+                  <div key={index} className="bg-white/10 rounded-lg p-4 border border-purple-500/30 flex flex-col items-center min-h-[140px]">
+                    <div className="text-center mb-3">
+                      <div className="p-3 bg-yellow-600/50 rounded-lg mx-auto w-16 h-16 flex items-center justify-center mb-3">
+                        <item.icon className="w-8 h-8 text-yellow-400" />
                       </div>
-                      <h4 className="text-white font-bold text-xs">{item.label}</h4>
+                      <h4 className="text-white font-bold text-lg mb-2">{item.label}</h4>
                     </div>
                     
                     <div className="text-center mt-auto">
-                      <div className="flex items-center justify-center gap-1 mb-1">
-                        <Gem className="w-3 h-3 text-purple-400" />
-                        <span className="text-white font-bold text-xs">{item.price}</span>
+                      <div className="flex items-center justify-center gap-2 mb-3">
+                        <Gem className="w-5 h-5 text-purple-400" />
+                        <span className="text-white font-bold text-lg">{item.price}</span>
                       </div>
                       <button 
                         onClick={() => handleBoosterBuy(item.label, item.price)}
-                        className="px-2 py-1 bg-yellow-600 hover:bg-yellow-700 text-white font-semibold text-xs rounded transition-colors"
+                        className="px-6 py-3 bg-yellow-600 hover:bg-yellow-700 text-white font-semibold text-base rounded-lg transition-colors"
                       >
-                        Buy
+                        Buy Now
                       </button>
                     </div>
                   </div>
@@ -359,64 +359,67 @@ const GameStore: React.FC<GameStoreProps> = ({ isOpen, onClose }) => {
 
             {/* Currency Exchange Section */}
             <div>
-              <h3 className="text-white text-lg font-bold mb-3 flex items-center gap-2">
-                <Gem className="w-4 h-4 text-purple-400" />
-                Exchange
+              <h3 className="text-white text-xl font-bold mb-4 flex items-center gap-2">
+                <Gem className="w-6 h-6 text-purple-400" />
+                Currency Exchange
               </h3>
-              <div className="grid grid-cols-3 gap-2">
-                <div className="bg-white/10 rounded-lg p-2 border border-green-500/30 flex flex-col items-center h-24">
-                  <div className="text-center mb-1">
-                    <div className="p-1 bg-green-600/50 rounded-lg mx-auto w-8 h-8 flex items-center justify-center mb-1">
-                      <div className="flex gap-1 items-center">
-                        <Gem className="w-3 h-3 text-purple-400" />
-                        <span className="text-white text-xs">→</span>
-                        <Coins className="w-3 h-3 text-yellow-400" />
+              <div className="grid grid-cols-3 gap-6">
+                <div className="bg-white/10 rounded-lg p-4 border border-green-500/30 flex flex-col items-center min-h-[140px]">
+                  <div className="text-center mb-3">
+                    <div className="p-3 bg-green-600/50 rounded-lg mx-auto w-16 h-16 flex items-center justify-center mb-3">
+                      <div className="flex gap-2 items-center">
+                        <Gem className="w-6 h-6 text-purple-400" />
+                        <span className="text-white text-lg">→</span>
+                        <Coins className="w-6 h-6 text-yellow-400" />
                       </div>
                     </div>
-                    <h4 className="text-white font-bold text-xs">Gems → Coins</h4>
+                    <h4 className="text-white font-bold text-lg mb-1">Gems → Coins</h4>
+                    <p className="text-yellow-300 text-sm">1 Gem = 100 Coins</p>
                   </div>
                   
                   <button 
                     onClick={() => handleCurrencyConversion('toCoins')}
-                    className="px-2 py-1 bg-green-600 hover:bg-green-700 text-white font-semibold text-xs rounded transition-colors mt-auto"
+                    className="px-6 py-3 bg-green-600 hover:bg-green-700 text-white font-semibold text-base rounded-lg transition-colors mt-auto"
                   >
                     Convert
                   </button>
                 </div>
 
-                <div className="bg-white/10 rounded-lg p-2 border border-blue-500/30 flex flex-col items-center h-24">
-                  <div className="text-center mb-1">
-                    <div className="p-1 bg-blue-600/50 rounded-lg mx-auto w-8 h-8 flex items-center justify-center mb-1">
-                      <div className="flex gap-1 items-center">
-                        <Coins className="w-3 h-3 text-yellow-400" />
-                        <span className="text-white text-xs">→</span>
-                        <Gem className="w-3 h-3 text-purple-400" />
+                <div className="bg-white/10 rounded-lg p-4 border border-blue-500/30 flex flex-col items-center min-h-[140px]">
+                  <div className="text-center mb-3">
+                    <div className="p-3 bg-blue-600/50 rounded-lg mx-auto w-16 h-16 flex items-center justify-center mb-3">
+                      <div className="flex gap-2 items-center">
+                        <Coins className="w-6 h-6 text-yellow-400" />
+                        <span className="text-white text-lg">→</span>
+                        <Gem className="w-6 h-6 text-purple-400" />
                       </div>
                     </div>
-                    <h4 className="text-white font-bold text-xs">Coins → Gems</h4>
+                    <h4 className="text-white font-bold text-lg mb-1">Coins → Gems</h4>
+                    <p className="text-yellow-300 text-sm">200 Coins = 1 Gem</p>
                   </div>
                   
                   <button 
                     onClick={() => handleCurrencyConversion('toGems')}
-                    className="px-2 py-1 bg-blue-600 hover:bg-blue-700 text-white font-semibold text-xs rounded transition-colors mt-auto"
+                    className="px-6 py-3 bg-blue-600 hover:bg-blue-700 text-white font-semibold text-base rounded-lg transition-colors mt-auto"
                   >
                     Convert
                   </button>
                 </div>
 
-                <div className="bg-white/10 rounded-lg p-2 border border-yellow-500/30 flex flex-col items-center h-24">
-                  <div className="text-center mb-1">
-                    <div className="p-1 bg-yellow-600/50 rounded-lg mx-auto w-8 h-8 flex items-center justify-center mb-1">
-                      <Crown className="w-4 h-4 text-yellow-400" />
+                <div className="bg-white/10 rounded-lg p-4 border border-yellow-500/30 flex flex-col items-center min-h-[140px]">
+                  <div className="text-center mb-3">
+                    <div className="p-3 bg-yellow-600/50 rounded-lg mx-auto w-16 h-16 flex items-center justify-center mb-3">
+                      <Crown className="w-8 h-8 text-yellow-400" />
                     </div>
-                    <h4 className="text-white font-bold text-xs">Top-Up</h4>
+                    <h4 className="text-white font-bold text-lg mb-1">Top-Up Gems</h4>
+                    <p className="text-yellow-300 text-sm">Buy with real money</p>
                   </div>
                   
                   <button 
                     disabled
-                    className="px-2 py-1 bg-gray-600 text-gray-300 font-semibold text-xs rounded cursor-not-allowed mt-auto"
+                    className="px-6 py-3 bg-gray-600 text-gray-300 font-semibold text-base rounded-lg cursor-not-allowed mt-auto"
                   >
-                    Soon
+                    Coming Soon
                   </button>
                 </div>
               </div>
