@@ -10,7 +10,7 @@ export default function FriendsMenu({ isOpen, onClose }: FriendsMenuProps) {
   const [activeTab, setActiveTab] = useState<'friends' | 'requests' | 'find'>('friends');
   const [friendsList, setFriendsList] = useState([
     { id: 1, name: "Ahmad Rizki", level: 25, status: "online", lastSeen: "Sekarang", avatar: "/images/w1_1755234922892.png" },
-    { id: 2, name: "Siti Aisyah", level: 32, status: "playing", lastSeen: "Bermain Domino", avatar: "/images/w2_1755234922906.png" },
+    { id: 2, name: "Siti Aisyah", level: 32, status: "playing", lastSeen: "Bermain Domino", avatar: "/images/w6.png" },
     { id: 3, name: "Budi Santoso", level: 18, status: "offline", lastSeen: "2 jam lalu", avatar: "/images/w3_1755234922907.png" }
   ]);
   const [requestsList, setRequestsList] = useState([

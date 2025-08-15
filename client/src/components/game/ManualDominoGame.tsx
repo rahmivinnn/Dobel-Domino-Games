@@ -89,7 +89,7 @@ const ManualDominoGame: React.FC<ManualDominoGameProps> = ({ mode, playerData, o
     // Create human-like players (no AI behavior)
     const humanPlayers: Player[] = [];
     const playerNames = ['Rudi', 'Sari', 'Budi'];
-    const avatars = ['/images/karakterr1.png', '/images/karakterr3.png', '/images/karakterr5.png'];
+    const avatars = ['/images/w2.png', '/images/w6.png', '/images/w1_1755234922892.png'];
     
     for (let i = 0; i < 3; i++) {
       humanPlayers.push({
@@ -107,7 +107,7 @@ const ManualDominoGame: React.FC<ManualDominoGameProps> = ({ mode, playerData, o
         id: playerData.id,
         name: playerData.username,
         cards: 7,
-        avatar: '/images/karakterr.png',
+        avatar: '/images/w2.png',
         rank: mode === 'ranked' || mode === 'competitive' ? playerData.rank : undefined,
         isHuman: true
       },

@@ -32,8 +32,8 @@ export default function CleanMainMenu() {
 
   // Array of character poses - 2 different poses
   const characterImages = [
-    "/images/character-pose1.png", // Pose 1: thinking pose
-    "/images/character-pose2.png"  // Pose 2: welcoming pose with hands up
+    "/images/w2.png", // Pose 1: thinking pose
+    "/images/w6.png"  // Pose 2: welcoming pose with hands up
   ];
 
   // Auto-rotate between 2 poses every 3 seconds
@@ -178,7 +178,7 @@ export default function CleanMainMenu() {
         level={15}
         coins={470228}
         gems={2335}
-        avatar="/images/karakterr1.png"
+        avatar="/images/w2.png"
         xp={750}
         maxXp={1000}
       />

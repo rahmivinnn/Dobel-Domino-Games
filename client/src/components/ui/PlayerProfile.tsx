@@ -16,7 +16,7 @@ const PlayerProfile: React.FC<PlayerProfileProps> = ({
   level = 15,
   coins = 470228,
   gems = 2335,
-  avatar = "/images/karakterr1.png",
+  avatar = "/images/w2.png",
   xp = 750,
   maxXp = 1000
 }) => {
@@ -35,7 +35,7 @@ const PlayerProfile: React.FC<PlayerProfileProps> = ({
                 className="w-full h-full object-cover object-top scale-105"
                 onError={(e) => {
                   console.log('Character image failed to load:', avatar);
-                  e.currentTarget.src = "/images/w1_1755234922892.png"; // fallback
+                  e.currentTarget.src = "/images/w2.png"; // fallback
                 }}
                 onLoad={() => console.log('Character image loaded:', avatar)}
               />
