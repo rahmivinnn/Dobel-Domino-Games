@@ -119,66 +119,153 @@ const DailyRewardSystem: React.FC<DailyRewardSystemProps> = ({ isOpen, onClose }
               return (
                 <div
                   key={reward.day}
-                  className={`bg-black/20 rounded-lg p-2 border-2 border-yellow-600/30 flex flex-col items-center justify-between ${
-                    isToday ? 'ring-2 ring-yellow-400 animate-pulse bg-yellow-600/20' : ''
-                  } ${isCompleted ? 'bg-green-600/20 border-green-500' : ''}`}
+                  className={`bg-gradient-to-br from-amber-800/60 to-orange-900/60 rounded-lg p-2 border-2 border-yellow-600/50 flex flex-col items-center justify-between relative overflow-hidden ${
+                    isToday ? 'ring-4 ring-yellow-400 animate-pulse bg-gradient-to-br from-yellow-600/40 to-orange-600/40 shadow-lg shadow-yellow-400/50' : ''
+                  } ${isCompleted ? 'bg-gradient-to-br from-green-600/40 to-emerald-700/40 border-green-400' : ''}`}
                 >
-                  {/* Day Number */}
-                  <div className="text-center mb-1">
-                    <div className="w-6 h-6 bg-yellow-600 rounded-full flex items-center justify-center mx-auto mb-1">
-                      <span className="text-white font-bold text-xs">{reward.day}</span>
-                    </div>
-                    <h4 className="text-white font-bold text-xs">Day {reward.day}</h4>
-                  </div>
+                  {/* Shiny 3D Background Effect */}
+                  <div className="absolute inset-0 bg-gradient-to-br from-white/10 via-transparent to-transparent"></div>
+                  <div className="absolute top-0 left-0 w-full h-1/2 bg-gradient-to-b from-white/5 to-transparent"></div>
                   
-                  {/* Reward Icon */}
-                  <div className="text-center mb-2">
-                    <div className="w-8 h-8 bg-amber-600/50 rounded-lg flex items-center justify-center mx-auto mb-1">
-                      <reward.icon className="w-4 h-4 text-yellow-400" />
+                  {/* Ultra 3D Day Number */}
+                  <div className="relative z-10 mb-2">
+                    <div className="relative w-8 h-8 flex items-center justify-center">
+                      {/* Multi-layer shadow for 3D depth */}
+                      <div className="absolute inset-0 rounded-full bg-gradient-to-br from-yellow-300 to-orange-600 transform translate-x-0.5 translate-y-0.5 blur-sm opacity-60"></div>
+                      <div className="absolute inset-0 rounded-full bg-gradient-to-br from-yellow-400 to-orange-700 transform translate-x-0.5 translate-y-0.5 opacity-80"></div>
+                      
+                      {/* Main 3D circle */}
+                      <div className="relative w-full h-full rounded-full bg-gradient-to-br from-yellow-200 via-yellow-400 to-orange-600 border-2 border-yellow-100/50 shadow-lg flex items-center justify-center overflow-hidden">
+                        {/* Inner highlight */}
+                        <div className="absolute top-1 left-1 w-3 h-3 bg-gradient-to-br from-white/80 to-white/20 rounded-full blur-sm"></div>
+                        
+                        {/* Shiny top edge */}
+                        <div className="absolute top-0 left-0 right-0 h-1/2 bg-gradient-to-b from-white/30 to-transparent rounded-t-full"></div>
+                        
+                        {/* Number text */}
+                        <span className="relative z-10 text-amber-900 font-black text-sm drop-shadow-sm" style={{
+                          textShadow: '0px 1px 2px rgba(255,255,255,0.5), 0px -1px 1px rgba(0,0,0,0.3)'
+                        }}>
+                          {reward.day}
+                        </span>
+                      </div>
                     </div>
                     
-                    {/* Reward Text */}
-                    <div className="text-center">
-                      {reward.type === 'xp' ? (
-                        <p className="text-yellow-300 text-xs font-bold">{reward.reward}</p>
-                      ) : reward.coins ? (
-                        <div>
-                          <div className="flex items-center justify-center gap-1">
-                            <Coins className="w-3 h-3 text-yellow-400" />
-                            <span className="text-white text-xs font-bold">{reward.coins}</span>
-                          </div>
-                          {reward.gems && (
-                            <div className="flex items-center justify-center gap-1">
-                              <Gem className="w-3 h-3 text-purple-400" />
-                              <span className="text-purple-300 text-xs">{reward.gems}</span>
-                            </div>
-                          )}
-                        </div>
-                      ) : (
-                        <p className="text-yellow-300 text-xs">Special</p>
-                      )}
+                    {/* Day label */}
+                    <div className="text-center mt-1">
+                      <span className="text-yellow-200 text-xs font-bold drop-shadow-md">
+                        Day {reward.day}
+                      </span>
                     </div>
                   </div>
-                  
-                  {/* Status */}
-                  <div className="text-center mt-auto">
-                    {isCompleted && (
-                      <div className="w-5 h-5 bg-green-500 rounded-full flex items-center justify-center mx-auto">
-                        <span className="text-white text-xs">✓</span>
+
+                  {/* Ultra 3D Star Icon */}
+                  <div className="relative z-10 mb-2">
+                    {reward.type === 'xp' ? (
+                      <div className="relative">
+                        {/* Multi-layer shadow for star */}
+                        <div className="absolute inset-0 transform translate-x-1 translate-y-1 opacity-40">
+                          <Star className="w-8 h-8 text-orange-800" fill="currentColor" />
+                        </div>
+                        <div className="absolute inset-0 transform translate-x-0.5 translate-y-0.5 opacity-60">
+                          <Star className="w-8 h-8 text-yellow-600" fill="currentColor" />
+                        </div>
+                        
+                        {/* Main 3D star */}
+                        <div className="relative">
+                          <Star className="w-8 h-8 text-yellow-300 filter drop-shadow-lg" fill="url(#starGradient)" />
+                          
+                          {/* Sparkle effect */}
+                          <div className="absolute top-0 left-2 w-1 h-1 bg-white rounded-full animate-ping opacity-60"></div>
+                          <div className="absolute top-2 right-0 w-0.5 h-0.5 bg-yellow-100 rounded-full animate-pulse"></div>
+                        </div>
+                        
+                        {/* SVG Gradients for star */}
+                        <svg width="0" height="0">
+                          <defs>
+                            <linearGradient id="starGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                              <stop offset="0%" stopColor="#fef3c7" />
+                              <stop offset="30%" stopColor="#fbbf24" />
+                              <stop offset="70%" stopColor="#f59e0b" />
+                              <stop offset="100%" stopColor="#d97706" />
+                            </linearGradient>
+                          </defs>
+                        </svg>
+                      </div>
+                    ) : reward.day === 7 ? (
+                      <div className="relative">
+                        {/* Special crown for day 7 */}
+                        <div className="absolute inset-0 transform translate-x-1 translate-y-1 opacity-40">
+                          <Crown className="w-8 h-8 text-purple-800" fill="currentColor" />
+                        </div>
+                        <div className="absolute inset-0 transform translate-x-0.5 translate-y-0.5 opacity-60">
+                          <Crown className="w-8 h-8 text-purple-600" fill="currentColor" />
+                        </div>
+                        <Crown className="w-8 h-8 text-purple-300 relative filter drop-shadow-lg" fill="url(#crownGradient)" />
+                        
+                        <svg width="0" height="0">
+                          <defs>
+                            <linearGradient id="crownGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                              <stop offset="0%" stopColor="#e879f9" />
+                              <stop offset="50%" stopColor="#a855f7" />
+                              <stop offset="100%" stopColor="#7c3aed" />
+                            </linearGradient>
+                          </defs>
+                        </svg>
+                      </div>
+                    ) : (
+                      <div className="relative">
+                        {/* Coins shadow effect */}
+                        <div className="absolute inset-0 transform translate-x-1 translate-y-1 opacity-40">
+                          <Coins className="w-8 h-8 text-yellow-800" />
+                        </div>
+                        <div className="absolute inset-0 transform translate-x-0.5 translate-y-0.5 opacity-60">
+                          <Coins className="w-8 h-8 text-yellow-600" />
+                        </div>
+                        <Coins className="w-8 h-8 text-yellow-300 relative filter drop-shadow-lg" />
                       </div>
                     )}
-                    {isToday && canClaim && (
-                      <button 
-                        onClick={handleClaim}
-                        className="px-2 py-1 bg-amber-700 hover:bg-amber-600 text-white text-xs rounded transition-colors"
-                      >
-                        Claim
-                      </button>
-                    )}
-                    {!isCompleted && !isToday && (
-                      <div className="w-5 h-5 bg-gray-500/50 rounded-full mx-auto"></div>
+                  </div>
+
+                  {/* Reward text */}
+                  <div className="text-center">
+                    {reward.type === 'xp' ? (
+                      <span className="text-yellow-300 text-xs font-bold drop-shadow-md">
+                        {reward.reward}
+                      </span>
+                    ) : (
+                      <div className="space-y-1">
+                        {reward.coins && (
+                          <div className="flex items-center justify-center gap-1">
+                            <Coins className="w-3 h-3 text-yellow-400" />
+                            <span className="text-yellow-300 text-xs font-bold">
+                              {reward.coins}
+                            </span>
+                          </div>
+                        )}
+                        {reward.gems && (
+                          <div className="flex items-center justify-center gap-1">
+                            <Gem className="w-3 h-3 text-purple-400" />
+                            <span className="text-purple-300 text-xs font-bold">
+                              {reward.gems}
+                            </span>
+                          </div>
+                        )}
+                      </div>
                     )}
                   </div>
+
+                  {/* Completion checkmark */}
+                  {isCompleted && (
+                    <div className="absolute top-1 right-1 w-5 h-5 bg-green-500 rounded-full flex items-center justify-center border-2 border-white shadow-lg">
+                      <span className="text-white text-xs">✓</span>
+                    </div>
+                  )}
+                
+                  {/* Glow effect for today */}
+                  {isToday && (
+                    <div className="absolute inset-0 rounded-lg bg-gradient-to-br from-yellow-400/20 to-orange-500/20 animate-pulse"></div>
+                  )}
                 </div>
               );
             })}
