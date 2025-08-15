@@ -15,21 +15,21 @@ const SettingsPanel: React.FC<SettingsPanelProps> = ({ isOpen, onClose }) => {
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 flex items-center justify-center p-2">
-      <div className="rounded-3xl shadow-2xl border-4 border-amber-600 max-w-sm w-full h-fit relative overflow-hidden"
+    <div className="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+      <div className="rounded-3xl shadow-2xl border-4 border-amber-800/50 max-w-sm w-full h-fit relative overflow-hidden"
            style={{
              background: `
-               linear-gradient(135deg, #92400e, #78350f),
-               radial-gradient(circle at 30% 30%, rgba(252, 211, 77, 0.2) 0%, transparent 50%),
+               linear-gradient(135deg, #78350f, #451a03),
+               radial-gradient(circle at 30% 30%, rgba(180, 83, 15, 0.3) 0%, transparent 50%),
                repeating-linear-gradient(45deg, 
-                 rgba(120, 53, 15, 0.1) 0px, 
-                 rgba(120, 53, 15, 0.1) 2px, 
+                 rgba(120, 53, 15, 0.3) 0px, 
+                 rgba(120, 53, 15, 0.3) 2px, 
                  transparent 2px, 
                  transparent 8px
                ),
                repeating-linear-gradient(-45deg, 
-                 rgba(146, 64, 14, 0.1) 0px, 
-                 rgba(146, 64, 14, 0.1) 1px, 
+                 rgba(69, 26, 3, 0.3) 0px, 
+                 rgba(69, 26, 3, 0.3) 1px, 
                  transparent 1px, 
                  transparent 6px
                )
@@ -39,7 +39,7 @@ const SettingsPanel: React.FC<SettingsPanelProps> = ({ isOpen, onClose }) => {
         <div className="bg-gradient-to-r from-orange-500 via-red-500 to-pink-500 p-6 rounded-t-3xl border-b-4 border-white/20">
           <div className="flex justify-between items-center">
             <div>
-              <h2 className="text-2xl font-black text-white drop-shadow-lg">Pengaturan</h2>
+              <h2 className="text-xl font-black text-white drop-shadow-lg">Pengaturan</h2>
               <p className="text-white/90 font-medium">Atur preferensi game</p>
             </div>
             <button

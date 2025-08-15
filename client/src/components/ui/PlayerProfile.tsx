@@ -25,17 +25,23 @@ export default function PlayerProfile({ onClose }: PlayerProfileProps) {
     : 0;
 
   return (
-    <div className="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 flex items-center justify-center p-2">
-      <div className="w-full max-w-md h-fit rounded-3xl shadow-2xl border-4 border-amber-600 relative"
+    <div className="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+      <div className="w-full max-w-sm h-fit rounded-3xl shadow-2xl border-4 border-amber-800/50 relative"
            style={{
              background: `
-               linear-gradient(135deg, #92400e, #78350f),
-               radial-gradient(circle at 30% 30%, rgba(252, 211, 77, 0.2) 0%, transparent 50%),
+               linear-gradient(135deg, #78350f, #451a03),
+               radial-gradient(circle at 30% 30%, rgba(180, 83, 15, 0.3) 0%, transparent 50%),
                repeating-linear-gradient(45deg, 
-                 rgba(120, 53, 15, 0.1) 0px, 
-                 rgba(120, 53, 15, 0.1) 2px, 
+                 rgba(120, 53, 15, 0.3) 0px, 
+                 rgba(120, 53, 15, 0.3) 2px, 
                  transparent 2px, 
                  transparent 8px
+               ),
+               repeating-linear-gradient(-45deg, 
+                 rgba(69, 26, 3, 0.3) 0px, 
+                 rgba(69, 26, 3, 0.3) 1px, 
+                 transparent 1px, 
+                 transparent 6px
                )
              `
            }}>
@@ -58,8 +64,8 @@ export default function PlayerProfile({ onClose }: PlayerProfileProps) {
           </div>
           
           <div>
-            <CardTitle className="text-2xl">{profile.username || 'Player'}</CardTitle>
-            <Badge variant="secondary" className="mt-2 bg-yellow-600 text-white">
+            <CardTitle className="text-xl font-black">{profile.username || 'Player'}</CardTitle>
+            <Badge variant="secondary" className="mt-2 bg-yellow-600 text-white font-bold">
               {profile.rank} - Level {currentLevel}
             </Badge>
           </div>

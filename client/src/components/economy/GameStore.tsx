@@ -223,17 +223,23 @@ const GameStore: React.FC<GameStoreProps> = ({ isOpen, onClose }) => {
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 flex items-center justify-center p-2">
-      <div className="rounded-3xl shadow-2xl border-4 border-amber-600 max-w-2xl w-full h-fit relative"
+    <div className="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+      <div className="rounded-3xl shadow-2xl border-4 border-amber-800/50 max-w-sm w-full h-fit relative"
            style={{
              background: `
-               linear-gradient(135deg, #92400e, #78350f),
-               radial-gradient(circle at 30% 30%, rgba(252, 211, 77, 0.2) 0%, transparent 50%),
+               linear-gradient(135deg, #78350f, #451a03),
+               radial-gradient(circle at 30% 30%, rgba(180, 83, 15, 0.3) 0%, transparent 50%),
                repeating-linear-gradient(45deg, 
-                 rgba(120, 53, 15, 0.1) 0px, 
-                 rgba(120, 53, 15, 0.1) 2px, 
+                 rgba(120, 53, 15, 0.3) 0px, 
+                 rgba(120, 53, 15, 0.3) 2px, 
                  transparent 2px, 
                  transparent 8px
+               ),
+               repeating-linear-gradient(-45deg, 
+                 rgba(69, 26, 3, 0.3) 0px, 
+                 rgba(69, 26, 3, 0.3) 1px, 
+                 transparent 1px, 
+                 transparent 6px
                )
              `
            }}>
@@ -245,7 +251,7 @@ const GameStore: React.FC<GameStoreProps> = ({ isOpen, onClose }) => {
                 <ShoppingBag className="w-8 h-8 text-white" />
               </div>
               <div>
-                <h2 className="text-2xl font-bold text-white mb-1">Game Store</h2>
+                <h2 className="text-xl font-black text-white mb-1">Game Store</h2>
                 <p className="text-white/80">Beli item, booster, dan membership</p>
               </div>
             </div>
