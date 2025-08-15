@@ -236,73 +236,125 @@ const GameStore: React.FC<GameStoreProps> = ({ isOpen, onClose }) => {
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-end justify-center bg-black/70 backdrop-blur-sm p-4">
-      <div className="relative w-full max-w-7xl mx-auto bg-gradient-to-br from-amber-900 to-orange-900 rounded-t-2xl border-4 border-yellow-600 shadow-2xl overflow-hidden flex flex-col mb-16" style={{ height: '60vh' }}>
-        {/* Header */}
-        <div className="relative p-4 border-b-2 border-yellow-600/50">
-          <button
-            onClick={onClose}
-            className="absolute top-4 right-4 w-8 h-8 bg-red-600 hover:bg-red-700 rounded-full flex items-center justify-center text-white transition-colors"
-          >
-            <X className="w-5 h-5" />
-          </button>
+    <div className="fixed inset-0 z-50 bg-gradient-to-br from-purple-600 via-pink-600 to-orange-500 overflow-hidden">
+      {/* Colorful animated background elements */}
+      <div className="absolute inset-0 opacity-30">
+        <div className="absolute top-10 left-10 w-32 h-32 bg-yellow-400 rounded-full animate-pulse blur-lg"></div>
+        <div className="absolute top-20 right-20 w-24 h-24 bg-pink-400 rounded-full animate-bounce blur-md"></div>
+        <div className="absolute bottom-20 left-20 w-28 h-28 bg-blue-400 rounded-full animate-spin blur-lg"></div>
+        <div className="absolute bottom-32 right-32 w-20 h-20 bg-green-400 rounded-full animate-ping blur-md"></div>
+        <div className="absolute top-1/2 left-1/3 w-36 h-36 bg-purple-400 rounded-full animate-pulse opacity-60 blur-lg"></div>
+        <div className="absolute top-1/4 right-1/4 w-40 h-40 bg-cyan-400 rounded-full animate-bounce opacity-50 blur-xl"></div>
+      </div>
+
+      {/* Full Screen Store Container */}
+      <div className="relative w-full h-full flex overflow-hidden">
+        
+        {/* Left Side - Character & Welcome */}
+        <div className="w-1/3 bg-gradient-to-br from-amber-800/80 to-orange-800/80 backdrop-blur-sm border-r-4 border-yellow-400 flex flex-col items-center justify-center relative overflow-hidden">
+          {/* Decorative elements */}
+          <div className="absolute top-0 left-0 w-full h-full bg-gradient-to-br from-yellow-300/20 via-transparent to-transparent"></div>
+          <div className="absolute bottom-0 right-0 w-full h-1/2 bg-gradient-to-t from-orange-400/20 to-transparent"></div>
           
-          <h2 className="text-yellow-300 text-2xl font-bold tracking-wide text-center" style={{
-            textShadow: '2px 2px 4px rgba(0,0,0,0.5)'
-          }}>
-            Game Store
-          </h2>
+          {/* Character Image */}
+          <div className="relative z-10 mb-8">
+            <div className="relative w-80 h-80 bg-gradient-to-br from-white/20 to-transparent rounded-3xl p-4 backdrop-blur-sm border-4 border-yellow-400/50 shadow-2xl">
+              <img 
+                src="/images/w6_new_dealer.png" 
+                alt="Store Character" 
+                className="w-full h-full object-contain drop-shadow-2xl"
+              />
+              {/* Character glow effect */}
+              <div className="absolute inset-0 bg-gradient-to-br from-yellow-300/30 via-transparent to-purple-400/30 rounded-3xl animate-pulse"></div>
+            </div>
+          </div>
           
-          {/* Currency Display */}
-          <div className="flex items-center justify-center mt-4 gap-6">
-            <div className="flex items-center gap-2 bg-black/20 px-4 py-2 rounded-lg">
-              <Coins className="w-5 h-5 text-yellow-400" />
-              <span className="text-yellow-300 font-bold text-lg">{coins.toLocaleString()}</span>
-            </div>
-            <div className="flex items-center gap-2 bg-black/20 px-4 py-2 rounded-lg">
-              <Gem className="w-5 h-5 text-purple-400" />
-              <span className="text-purple-300 font-bold text-lg">{gems.toLocaleString()}</span>
-            </div>
+          {/* Welcome Text */}
+          <div className="text-center z-10">
+            <h1 className="text-5xl font-black text-white mb-4 drop-shadow-lg">
+              SELAMAT DATANG
+            </h1>
+            <h2 className="text-3xl font-bold text-yellow-300 mb-4 drop-shadow-md">
+              DI TOKO SUPER!
+            </h2>
+            <p className="text-xl text-white/90 px-8 leading-relaxed">
+              Temukan item-item keren untuk permainan Anda!
+            </p>
           </div>
         </div>
 
-        {/* Content - All Items in One View */}
-        <div className="p-4 flex-1">
-          <div className="space-y-4">
-            {/* Store Items Section */}
-            <div>
-              <h3 className="text-white text-xl font-bold mb-4 flex items-center gap-2">
-                <ShoppingBag className="w-5 h-5 text-yellow-400" />
-                Store Items
-              </h3>
-              <div className="grid grid-cols-8 gap-2">
-                {storeItems.map((item) => {
-                  const isOwned = 
-                    (item.category === 'avatar' && ownedAvatars.includes(item.id)) ||
-                    (item.category === 'frame' && ownedFrames.includes(item.id)) ||
-                    (item.category === 'effect' && ownedEffects.includes(item.id)) ||
-                    (item.category === 'cards' && ownedCards.includes(item.id));
+        {/* Right Side - Store Content */}
+        <div className="flex-1 bg-gradient-to-br from-indigo-800/80 to-purple-800/80 backdrop-blur-sm relative overflow-hidden">
+          
+          {/* Header with close button */}
+          <div className="relative p-6 border-b-4 border-yellow-400/50 bg-gradient-to-r from-purple-600/50 to-pink-600/50">
+            <button
+              onClick={onClose}
+              className="absolute top-6 right-6 w-12 h-12 bg-gradient-to-br from-red-500 to-red-700 hover:from-red-600 hover:to-red-800 rounded-full flex items-center justify-center text-white text-2xl font-bold transition-all duration-300 shadow-2xl border-2 border-white/30"
+            >
+              ×
+            </button>
+            
+            <div className="text-center">
+              <h2 className="text-6xl font-black text-transparent bg-clip-text bg-gradient-to-r from-yellow-300 via-pink-300 to-cyan-300 mb-4 drop-shadow-lg">
+                SUPER STORE
+              </h2>
+              
+              {/* Currency Display - Bigger and More Colorful */}
+              <div className="flex items-center justify-center gap-8 mt-6">
+                <div className="flex items-center gap-3 bg-gradient-to-r from-yellow-500/30 to-orange-500/30 px-8 py-4 rounded-2xl border-2 border-yellow-400 shadow-xl backdrop-blur-sm">
+                  <Coins className="w-8 h-8 text-yellow-300 drop-shadow-lg" />
+                  <span className="text-white font-black text-3xl drop-shadow-md">{coins.toLocaleString()}</span>
+                </div>
+                <div className="flex items-center gap-3 bg-gradient-to-r from-purple-500/30 to-pink-500/30 px-8 py-4 rounded-2xl border-2 border-purple-400 shadow-xl backdrop-blur-sm">
+                  <Gem className="w-8 h-8 text-purple-300 drop-shadow-lg" />
+                  <span className="text-white font-black text-3xl drop-shadow-md">{gems.toLocaleString()}</span>
+                </div>
+              </div>
+            </div>
+          </div>
 
-                  return (
-                    <div key={item.id} className="bg-white/10 rounded-lg p-2 border border-amber-500/30 flex flex-col items-center">
-                      <div className="text-center mb-2">
-                        <div className="p-1 bg-amber-600/50 rounded-lg mx-auto w-8 h-8 flex items-center justify-center mb-1">
-                          {React.cloneElement(item.icon as React.ReactElement, { className: 'w-4 h-4' })}
-                        </div>
-                        <h3 className="text-white font-bold text-xs mb-1">{item.name}</h3>
-                      </div>
-                      
-                      <div className="text-center mt-auto">
-                        <div className="flex items-center justify-center gap-1 mb-1">
-                          {item.currency === 'coins' ? (
-                            <Coins className="w-3 h-3 text-yellow-400" />
-                          ) : (
-                            <Gem className="w-3 h-3 text-purple-400" />
-                          )}
-                          <span className="text-white font-bold text-xs">{item.price}</span>
+          {/* Store Content - Scrollable */}
+          <div className="flex-1 overflow-y-auto p-6">
+            <div className="space-y-8">
+              {/* Avatars & Cosmetics Section */}
+              <div className="bg-gradient-to-br from-cyan-600/30 to-blue-600/30 rounded-3xl p-6 border-2 border-cyan-400/50 shadow-2xl backdrop-blur-sm">
+                <h3 className="text-white text-4xl font-black mb-6 flex items-center gap-4 text-center justify-center">
+                  <Users className="w-10 h-10 text-cyan-300 drop-shadow-lg" />
+                  <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-300 to-blue-300">AVATAR & COSMETICS</span>
+                </h3>
+                <div className="grid grid-cols-4 gap-6">
+                  {storeItems.filter(item => ['avatar', 'frame', 'effect', 'cards'].includes(item.category)).map((item) => {
+                    const isOwned = 
+                      (item.category === 'avatar' && ownedAvatars.includes(item.id)) ||
+                      (item.category === 'frame' && ownedFrames.includes(item.id)) ||
+                      (item.category === 'effect' && ownedEffects.includes(item.id)) ||
+                      (item.category === 'cards' && ownedCards.includes(item.id));
+
+                    return (
+                      <div key={item.id} className="bg-gradient-to-br from-white/20 to-white/10 rounded-2xl p-6 border-2 border-cyan-300/40 flex flex-col items-center relative overflow-hidden hover:scale-105 transition-all duration-300 shadow-xl">
+                        {/* Background glow */}
+                        <div className="absolute inset-0 bg-gradient-to-br from-cyan-400/20 via-transparent to-blue-400/20 rounded-2xl"></div>
+                        
+                        <div className="text-center mb-4 relative z-10">
+                          <div className="p-4 bg-gradient-to-br from-cyan-500/50 to-blue-600/50 rounded-2xl mx-auto w-20 h-20 flex items-center justify-center mb-4 shadow-lg border-2 border-cyan-300/50">
+                            {React.cloneElement(item.icon as React.ReactElement, { className: 'w-10 h-10 text-cyan-100 drop-shadow-lg' })}
+                          </div>
+                          <h3 className="text-white font-bold text-lg mb-2 drop-shadow-md">{item.name}</h3>
+                          <p className="text-cyan-200 text-sm opacity-90">{item.description}</p>
                         </div>
                         
-                        <button
+                        <div className="text-center mt-auto relative z-10">
+                          <div className="flex items-center justify-center gap-2 mb-4">
+                            {item.currency === 'coins' ? (
+                              <Coins className="w-6 h-6 text-yellow-400" />
+                            ) : (
+                              <Gem className="w-6 h-6 text-purple-400" />
+                            )}
+                            <span className="text-white font-bold text-xl">{item.price.toLocaleString()}</span>
+                          </div>
+                          
+                          <button
                           onClick={() => handlePurchase(item)}
                           disabled={isOwned}
                           className={`px-2 py-1 rounded text-xs font-semibold transition-colors ${
@@ -318,10 +370,87 @@ const GameStore: React.FC<GameStoreProps> = ({ isOpen, onClose }) => {
                   );
                 })}
               </div>
+
+              {/* Boosters & Premium Section */}
+              <div className="bg-gradient-to-br from-purple-600/30 to-pink-600/30 rounded-3xl p-6 border-2 border-purple-400/50 shadow-2xl backdrop-blur-sm">
+                <h3 className="text-white text-4xl font-black mb-6 flex items-center gap-4 text-center justify-center">
+                  <Zap className="w-10 h-10 text-purple-300 drop-shadow-lg" />
+                  <span className="text-transparent bg-clip-text bg-gradient-to-r from-purple-300 to-pink-300">BOOSTERS & PREMIUM</span>
+                </h3>
+                <div className="grid grid-cols-3 gap-6">
+                  {/* XP Boosters */}
+                  <div className="bg-gradient-to-br from-yellow-500/20 to-orange-600/20 rounded-2xl p-6 border-2 border-yellow-400/50">
+                    <div className="text-center">
+                      <Zap className="w-16 h-16 mx-auto text-yellow-300 mb-4" />
+                      <h4 className="text-white font-bold text-xl mb-2">XP Booster</h4>
+                      <p className="text-yellow-200 text-sm mb-4">Double XP untuk 1 jam</p>
+                      <button
+                        onClick={() => handleBoosterBuy('XP Boost 1 Hour', 50)}
+                        className="w-full bg-gradient-to-r from-yellow-500 to-orange-500 text-white font-bold py-3 rounded-xl hover:scale-105 transition-all"
+                      >
+                        <div className="flex items-center justify-center gap-2">
+                          <Gem className="w-5 h-5" />
+                          <span>50 Permata</span>
+                        </div>
+                      </button>
+                    </div>
+                  </div>
+
+                  {/* E-Member Card */}
+                  <div className="bg-gradient-to-br from-purple-500/20 to-pink-600/20 rounded-2xl p-6 border-2 border-purple-400/50">
+                    <div className="text-center">
+                      <Crown className="w-16 h-16 mx-auto text-purple-300 mb-4" />
+                      <h4 className="text-white font-bold text-xl mb-2">E-Member Card</h4>
+                      <p className="text-purple-200 text-sm mb-4">Akses turnamen elite</p>
+                      <button
+                        onClick={handleEMemberPurchase}
+                        disabled={hasPremiumMembership}
+                        className={`w-full font-bold py-3 rounded-xl transition-all ${
+                          hasPremiumMembership
+                            ? 'bg-green-600 text-white cursor-not-allowed'
+                            : 'bg-gradient-to-r from-purple-500 to-pink-500 text-white hover:scale-105'
+                        }`}
+                      >
+                        {hasPremiumMembership ? (
+                          'ACTIVE ✓'
+                        ) : (
+                          <div className="flex items-center justify-center gap-2">
+                            <Gem className="w-5 h-5" />
+                            <span>200 Permata</span>
+                          </div>
+                        )}
+                      </button>
+                    </div>
+                  </div>
+
+                  {/* Currency Exchange */}
+                  <div className="bg-gradient-to-br from-green-500/20 to-emerald-600/20 rounded-2xl p-6 border-2 border-green-400/50">
+                    <div className="text-center">
+                      <div className="flex justify-center mb-4">
+                        <Coins className="w-8 h-8 text-yellow-300" />
+                        <span className="mx-2 text-white">⇄</span>
+                        <Gem className="w-8 h-8 text-purple-300" />
+                      </div>
+                      <h4 className="text-white font-bold text-xl mb-4">Currency Exchange</h4>
+                      <div className="space-y-3">
+                        <button
+                          onClick={() => handleCurrencyConversion('toCoins')}
+                          className="w-full bg-gradient-to-r from-yellow-500 to-orange-500 text-white font-bold py-2 rounded-lg hover:scale-105 transition-all text-sm"
+                        >
+                          1 💎 → 100 🪙
+                        </button>
+                        <button
+                          onClick={() => handleCurrencyConversion('toGems')}
+                          className="w-full bg-gradient-to-r from-purple-500 to-pink-500 text-white font-bold py-2 rounded-lg hover:scale-105 transition-all text-sm"
+                        >
+                          200 🪙 → 1 💎
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
             </div>
-
-
-
           </div>
         </div>
       </div>
