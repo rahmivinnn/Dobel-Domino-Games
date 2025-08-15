@@ -58,7 +58,7 @@ export default function SpinWheelModal({ isOpen, onClose, onComplete }: SpinWhee
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-sm p-4">      
-      <div className="relative w-96 max-w-[90vw] mx-auto z-10 bg-gradient-to-br from-amber-600 to-orange-700 rounded-2xl p-6 border-4 border-yellow-400 shadow-2xl">
+      <div className="relative w-96 max-w-[90vw] mx-auto z-10 bg-gradient-to-br from-amber-900 to-orange-900 rounded-2xl p-6 border-4 border-yellow-600 shadow-2xl">
         
         {/* Simple Close Button */}
         <button
@@ -227,30 +227,30 @@ export default function SpinWheelModal({ isOpen, onClose, onComplete }: SpinWhee
             )}
           </div>
 
-          {/* Leaderboard Style Result Display */}
+          {/* Dark Brown Style Result Display */}
           {wonReward && (
-            <div className="text-center mb-4 p-4 bg-gradient-to-br from-amber-700 to-orange-800 rounded-lg border-2 border-yellow-400 shadow-lg">
+            <div className="text-center mb-4 p-4 bg-gradient-to-br from-amber-900 to-orange-900 rounded-lg border-2 border-yellow-600 shadow-lg">
               <div className="text-white font-bold text-lg mb-2" style={{
-                textShadow: '2px 2px 4px rgba(0,0,0,0.5)'
+                textShadow: '2px 2px 4px rgba(0,0,0,0.8)'
               }}>
                 Selamat!
               </div>
               <div className="text-yellow-300 font-bold text-xl" style={{
-                textShadow: '2px 2px 4px rgba(0,0,0,0.5)'
+                textShadow: '2px 2px 4px rgba(0,0,0,0.8)'
               }}>
                 {wonReward.label}
               </div>
             </div>
           )}
 
-          {/* Leaderboard Style Claim Button */}
+          {/* Dark Brown Style Claim Button */}
           <div className="text-center">
             {hasSpun && (
               <button
                 onClick={handleClaim}
-                className="bg-gradient-to-br from-amber-700 to-orange-800 hover:from-amber-600 hover:to-orange-700 text-white font-bold py-3 px-6 rounded-lg border-2 border-yellow-400 shadow-lg transition-all duration-300 hover:scale-105"
+                className="bg-gradient-to-br from-amber-900 to-orange-900 hover:from-amber-800 hover:to-orange-800 text-white font-bold py-3 px-6 rounded-lg border-2 border-yellow-600 shadow-lg transition-all duration-300 hover:scale-105"
                 style={{
-                  textShadow: '2px 2px 4px rgba(0,0,0,0.5)'
+                  textShadow: '2px 2px 4px rgba(0,0,0,0.8)'
                 }}
               >
                 Terima Hadiah
