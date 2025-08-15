@@ -1366,31 +1366,31 @@ const DominoGameReference: React.FC<DominoGameReferenceProps> = ({ playerData, o
             <div className="flex items-center gap-4 bg-black/50 backdrop-blur-sm px-6 py-3 rounded-2xl border border-white/20">
               {gameState.players.map((player, index) => (
                 <div key={player.id} className="flex items-center gap-2">
-                  <div className="text-green-400 font-bold text-lg">{player.cardCount}</div>
-                  <div className="w-6 h-8 bg-green-600 rounded border-2 border-white flex items-center justify-center">
+                  <div className="text-amber-600 font-bold text-lg">{player.cardCount}</div>
+                  <div className="w-6 h-8 bg-white rounded border-2 border-black flex items-center justify-center">
                     <div className="grid grid-cols-2 gap-0.5">
-                      <div className="w-1 h-1 bg-white rounded-full"></div>
-                      <div className="w-1 h-1 bg-white rounded-full"></div>
-                      <div className="w-1 h-1 bg-white rounded-full"></div>
-                      <div className="w-1 h-1 bg-white rounded-full"></div>
+                      <div className="w-1 h-1 bg-black rounded-full"></div>
+                      <div className="w-1 h-1 bg-black rounded-full"></div>
+                      <div className="w-1 h-1 bg-black rounded-full"></div>
+                      <div className="w-1 h-1 bg-black rounded-full"></div>
                     </div>
                   </div>
                   {player.cardCount === 2 && (
-                    <div className="w-6 h-8 bg-green-600 rounded border-2 border-white flex items-center justify-center">
+                    <div className="w-6 h-8 bg-white rounded border-2 border-black flex items-center justify-center">
                       <div className="grid grid-cols-2 gap-0.5">
-                        <div className="w-1 h-1 bg-white rounded-full"></div>
-                        <div className="w-1 h-1 bg-white rounded-full"></div>
+                        <div className="w-1 h-1 bg-black rounded-full"></div>
+                        <div className="w-1 h-1 bg-black rounded-full"></div>
                       </div>
                     </div>
                   )}
                   {player.cardCount === 1 && (
-                    <div className="w-6 h-8 bg-green-600 rounded border-2 border-white flex items-center justify-center">
-                      <div className="w-1 h-1 bg-white rounded-full"></div>
+                    <div className="w-6 h-8 bg-white rounded border-2 border-black flex items-center justify-center">
+                      <div className="w-1 h-1 bg-black rounded-full"></div>
                     </div>
                   )}
                   {player.cardCount === 0 && (
-                    <div className="w-6 h-8 bg-green-600 rounded border-2 border-white flex items-center justify-center">
-                      <div className="text-white text-xs font-bold">0</div>
+                    <div className="w-6 h-8 bg-white rounded border-2 border-black flex items-center justify-center">
+                      <div className="text-black text-xs font-bold">0</div>
                     </div>
                   )}
                 </div>
