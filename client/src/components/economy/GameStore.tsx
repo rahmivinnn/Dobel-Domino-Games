@@ -236,94 +236,65 @@ const GameStore: React.FC<GameStoreProps> = ({ isOpen, onClose }) => {
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 flex items-center justify-center p-4">
-      <div className="rounded-xl shadow-2xl border border-amber-800/50 w-72 h-80 relative overflow-hidden"
-           style={{
-             background: `
-               linear-gradient(135deg, #78350f, #451a03),
-               radial-gradient(circle at 30% 30%, rgba(180, 83, 15, 0.3) 0%, transparent 50%),
-               repeating-linear-gradient(45deg, 
-                 rgba(120, 53, 15, 0.3) 0px, 
-                 rgba(120, 53, 15, 0.3) 2px, 
-                 transparent 2px, 
-                 transparent 8px
-               ),
-               repeating-linear-gradient(-45deg, 
-                 rgba(69, 26, 3, 0.3) 0px, 
-                 rgba(69, 26, 3, 0.3) 1px, 
-                 transparent 1px, 
-                 transparent 6px
-               )
-             `
-           }}>
-        {/* Header - Compact */}
-        <div className="bg-gradient-to-r from-amber-700 via-yellow-700 to-orange-700 p-2 relative">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-sm p-4">
+      <div className="relative w-full max-w-sm mx-auto bg-gradient-to-br from-amber-900 to-orange-900 rounded-2xl border-4 border-yellow-600 shadow-2xl overflow-hidden">
+        {/* Header */}
+        <div className="relative p-4 border-b-2 border-yellow-600/50">
           <button
             onClick={onClose}
-            className="absolute top-1 right-1 bg-white/20 hover:bg-white/30 p-1 rounded-full transition-colors"
+            className="absolute top-4 right-4 w-8 h-8 bg-red-600 hover:bg-red-700 rounded-full flex items-center justify-center text-white transition-colors"
           >
-            <X className="w-4 h-4 text-white" />
+            <X className="w-5 h-5" />
           </button>
           
-          <div className="flex justify-between items-center pr-8">
-            <div className="flex items-center gap-2">
-              <div className="p-1 bg-white/20 rounded">
-                <ShoppingBag className="w-4 h-4 text-white" />
-              </div>
-              <div>
-                <h2 className="text-sm font-black text-white">Game Store</h2>
-                <p className="text-white/80 text-xs">Beli item & booster</p>
-              </div>
-            </div>
-            <div className="flex items-center gap-2">
-              <div className="flex items-center gap-1 bg-white/20 px-2 py-1 rounded">
-                <Coins className="w-3 h-3 text-yellow-400" />
-                <span className="text-white font-bold text-xs">{coins.toLocaleString()}</span>
-              </div>
-              <div className="flex items-center gap-1 bg-white/20 px-2 py-1 rounded">
-                <Gem className="w-3 h-3 text-purple-400" />
-                <span className="text-white font-bold text-xs">{gems.toLocaleString()}</span>
-              </div>
-            </div>
+          <h2 className="text-yellow-300 text-xl font-bold tracking-wide" style={{
+            textShadow: '2px 2px 4px rgba(0,0,0,0.5)'
+          }}>
+            Game Store
+          </h2>
+          
+          {/* Tab Navigation */}
+          <div className="flex mt-4 bg-black/20 rounded-lg p-1">
+            <button
+              onClick={() => setActiveTab('items')}
+              className={`flex-1 py-2 px-4 rounded-md text-sm font-bold transition-all duration-300 ${
+                activeTab === 'items' 
+                  ? 'bg-yellow-600 text-white shadow-lg' 
+                  : 'text-yellow-300 hover:bg-yellow-600/20'
+              }`}
+            >
+              Items
+            </button>
+            <button
+              onClick={() => setActiveTab('boosters')}
+              className={`flex-1 py-2 px-4 rounded-md text-sm font-bold transition-all duration-300 ${
+                activeTab === 'boosters' 
+                  ? 'bg-yellow-600 text-white shadow-lg' 
+                  : 'text-yellow-300 hover:bg-yellow-600/20'
+              }`}
+            >
+              Booster
+            </button>
           </div>
         </div>
 
-        {/* Tabs - Compact */}
-        <div className="flex border-b border-amber-500/30">
-          {[
-            { id: 'items', label: 'Items & Cosmetics', icon: Shirt },
-            { id: 'boosters', label: 'Boosters & Premium', icon: Zap }
-          ].map((tab) => (
-            <button
-              key={tab.id}
-              onClick={() => setActiveTab(tab.id as any)}
-              className={`flex-1 flex items-center justify-center gap-1 py-2 px-3 transition-colors ${
-                activeTab === tab.id
-                  ? 'bg-amber-600/50 text-white border-b-2 border-amber-400'
-                  : 'text-white/70 hover:text-white hover:bg-white/10'
-              }`}
-            >
-              <tab.icon className="w-4 h-4" />
-              <span className="font-semibold text-xs">{tab.label}</span>
-            </button>
-          ))}
-        </div>
+        {/* Content */}
+        <div className="p-3 h-72 overflow-hidden">
+          <div className="flex items-center justify-between mb-4">
+            <div className="flex items-center gap-3">
+              <div className="flex items-center gap-1 bg-black/20 px-3 py-1 rounded-lg">
+                <Coins className="w-4 h-4 text-yellow-400" />
+                <span className="text-yellow-300 font-bold">{coins.toLocaleString()}</span>
+              </div>
+              <div className="flex items-center gap-1 bg-black/20 px-3 py-1 rounded-lg">
+                <Gem className="w-4 h-4 text-purple-400" />
+                <span className="text-purple-300 font-bold">{gems.toLocaleString()}</span>
+              </div>
+            </div>
+          </div>
 
-        {/* Content - Ultra Compact */}
-        <div className="p-2 overflow-hidden" style={{ 
-          height: 'calc(100% - 100px)',
-          background: `
-            linear-gradient(135deg, rgba(180, 83, 15, 0.9), rgba(120, 53, 15, 0.9)),
-            repeating-linear-gradient(45deg, 
-              rgba(120, 53, 15, 0.3) 0px, 
-              rgba(120, 53, 15, 0.3) 2px, 
-              transparent 2px, 
-              transparent 8px
-            )
-          `
-        }}>
           {activeTab === 'items' && (
-            <div className="grid grid-cols-2 gap-1">
+            <div className="space-y-2">
               {storeItems.slice(0, 4).map((item) => {
                 const isOwned = 
                   (item.category === 'avatar' && ownedAvatars.includes(item.id)) ||
@@ -406,74 +377,6 @@ const GameStore: React.FC<GameStoreProps> = ({ isOpen, onClose }) => {
                     </div>
                   </div>
                 ))}
-              </div>
-            </div>
-          )}
-
-          {activeTab === 'currency' && (
-            <div className="space-y-6">
-              <h3 className="text-white text-xl font-bold mb-4 flex items-center gap-2">
-                <Gem className="w-6 h-6 text-amber-400" />
-                Currency Exchange
-              </h3>
-              
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                {/* Gems to Coins */}
-                <div className="bg-white/10 rounded-xl p-6 border border-amber-500/30">
-                  <div className="text-center">
-                    <div className="p-4 bg-yellow-600/50 rounded-xl mx-auto w-fit mb-4">
-                      <Coins className="w-12 h-12 text-yellow-400" />
-                    </div>
-                    <h4 className="text-white text-xl font-bold mb-2">Permata → Koin</h4>
-                    <p className="text-white/70 mb-4">1 Permata = 100 Koin</p>
-                    <div className="flex items-center justify-center gap-2 text-lg mb-6">
-                      <Gem className="w-6 h-6 text-amber-400" />
-                      <span className="text-white">1</span>
-                      <span className="text-white/70">→</span>
-                      <Coins className="w-6 h-6 text-yellow-400" />
-                      <span className="text-white">100</span>
-                    </div>
-                    <button
-                      onClick={() => handleCurrencyConversion('toCoins')}
-                      disabled={gems < 1}
-                      className="w-full bg-yellow-600 hover:bg-yellow-700 disabled:bg-gray-600 disabled:cursor-not-allowed text-white font-semibold py-3 rounded-lg"
-                    >
-                      Convert 1 Permata
-                    </button>
-                  </div>
-                </div>
-
-                {/* Coins to Gems */}
-                <div className="bg-white/10 rounded-xl p-6 border border-amber-500/30">
-                  <div className="text-center">
-                    <div className="p-4 bg-amber-600/50 rounded-xl mx-auto w-fit mb-4">
-                      <Gem className="w-12 h-12 text-amber-400" />
-                    </div>
-                    <h4 className="text-white text-xl font-bold mb-2">Koin → Permata</h4>
-                    <p className="text-white/70 mb-4">200 Koin = 1 Permata</p>
-                    <div className="flex items-center justify-center gap-2 text-lg mb-6">
-                      <Coins className="w-6 h-6 text-yellow-400" />
-                      <span className="text-white">200</span>
-                      <span className="text-white/70">→</span>
-                      <Gem className="w-6 h-6 text-amber-400" />
-                      <span className="text-white">1</span>
-                    </div>
-                    <button
-                      onClick={() => handleCurrencyConversion('toGems')}
-                      disabled={coins < 200}
-                      className="w-full bg-amber-600 hover:bg-amber-700 disabled:bg-gray-600 disabled:cursor-not-allowed text-white font-semibold py-3 rounded-lg"
-                    >
-                      Convert 200 Koin
-                    </button>
-                  </div>
-                </div>
-              </div>
-
-              <div className="bg-blue-600/20 rounded-xl p-4 border border-blue-500/30">
-                <p className="text-blue-200 text-sm">
-                  <strong>Tips:</strong> Permata lebih berharga dari koin. Gunakan untuk item premium dan turnamen elite.
-                  Koin lebih mudah didapat dan cocok untuk kebutuhan sehari-hari.
-                </p>
               </div>
             </div>
           )}

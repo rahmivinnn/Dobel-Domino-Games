@@ -96,7 +96,7 @@ export default function FriendsMenu({ isOpen, onClose }: FriendsMenuProps) {
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-sm p-4">
-      <div className="relative w-full max-w-md mx-auto bg-gradient-to-br from-amber-900 to-orange-900 rounded-2xl border-4 border-yellow-600 shadow-2xl overflow-hidden">
+      <div className="relative w-full max-w-sm mx-auto bg-gradient-to-br from-amber-900 to-orange-900 rounded-2xl border-4 border-yellow-600 shadow-2xl overflow-hidden">
         
         {/* Header */}
         <div className="relative p-4 border-b-2 border-yellow-600/50">
@@ -149,7 +149,7 @@ export default function FriendsMenu({ isOpen, onClose }: FriendsMenuProps) {
         </div>
 
         {/* Content */}
-        <div className="p-3 h-56 overflow-hidden">
+        <div className="p-3 h-48 overflow-hidden">
           
           {/* Friends List */}
           {activeTab === 'friends' && (
