@@ -21,7 +21,7 @@ export default function MainMenu() {
     <div 
       className="w-full h-screen relative overflow-hidden flex"
       style={{
-        backgroundImage: 'url(/images/village-background.png)',
+        backgroundImage: 'url(/images/tropical-landscape.jpg)',
         backgroundSize: 'cover',
         backgroundPosition: 'center',
         backgroundRepeat: 'no-repeat'

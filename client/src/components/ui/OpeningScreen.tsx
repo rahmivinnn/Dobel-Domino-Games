@@ -40,9 +40,17 @@ export default function OpeningScreen({ onComplete }: OpeningScreenProps) {
   };
 
   return (
-    <div className="min-h-screen w-full relative overflow-hidden bg-gray-900">
-      {/* Unity-style wood texture background */}
-      <div className="absolute inset-0 bg-black/20"></div>
+    <div 
+      className="min-h-screen w-full relative overflow-hidden"
+      style={{
+        backgroundImage: 'url(/images/tropical-landscape.jpg)',
+        backgroundSize: 'cover',
+        backgroundPosition: 'center',
+        backgroundRepeat: 'no-repeat'
+      }}
+    >
+      {/* Overlay untuk contrast */}
+      <div className="absolute inset-0 bg-black/30"></div>
 
       {/* Konten utama */}
       <div className="relative z-10 flex flex-col items-center justify-center min-h-screen p-8">
