@@ -12,6 +12,7 @@ import GameStore from "../economy/GameStore";
 import LeaderboardSystem from "../game/LeaderboardSystem";
 import EconomyDisplay from "../economy/EconomyDisplay";
 import SettingsPanel from "./SettingsPanel";
+import BottomMenuBar from "./BottomMenuBar";
 
 export default function CleanMainMenu() {
   const { profile } = usePlayerData();
@@ -41,6 +42,29 @@ export default function CleanMainMenu() {
   const handleBackToMenu = () => {
     setCurrentGameMode(null);
     setCurrentView(null);
+  };
+
+  const handleMenuClick = (menu: string) => {
+    switch (menu) {
+      case 'friends':
+        // Handle friends menu
+        console.log('Friends menu clicked');
+        break;
+      case 'gifts':
+        setShowDailyRewards(true);
+        break;
+      case 'shop':
+        setShowGameStore(true);
+        break;
+      case 'trophy':
+        setShowLeaderboard(true);
+        break;
+      case 'settings':
+        setShowSettings(true);
+        break;
+      default:
+        console.log('Unknown menu:', menu);
+    }
   };
 
   const getModeInfo = (mode: string) => {
@@ -310,6 +334,11 @@ export default function CleanMainMenu() {
           className="h-[70vh] w-auto drop-shadow-lg"
           style={{ maxHeight: '70vh', width: 'auto' }}
         />
+      </div>
+
+      {/* Bottom Menu Bar - Below Character */}
+      <div className="absolute bottom-6 left-4 z-50">
+        <BottomMenuBar onMenuClick={handleMenuClick} />
       </div>
 
 
