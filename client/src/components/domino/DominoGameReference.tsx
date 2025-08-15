@@ -1012,120 +1012,108 @@ const DominoGameReference: React.FC<DominoGameReferenceProps> = ({ playerData, o
             </div>
           </div>
           
-          {/* Top Player - Higgs Domino Style */}
+          {/* Top Player - Exact Higgs Domino Style */}
           <div className="absolute top-6 left-1/2 transform -translate-x-1/2 z-30">
             {gameState.players.find(p => p.position === 'top') && (
-              <div className="flex items-center gap-3 bg-black/40 backdrop-blur-sm px-4 py-2 rounded-2xl border-2 border-orange-500/80 shadow-xl">
-                {/* Avatar with orange border like Higgs */}
+              <div className="flex items-center gap-2 bg-black/50 backdrop-blur-sm px-3 py-2 rounded-2xl shadow-xl">
+                {/* Avatar with orange-red border exactly like Higgs */}
                 <div className="relative">
-                  <div className="w-12 h-12 rounded-full border-3 border-orange-500 overflow-hidden">
+                  <div className="w-10 h-10 rounded-full border-2 border-red-500 overflow-hidden bg-gradient-to-br from-blue-400 to-green-500">
                     <img 
                       src="/images/w2.png" 
-                      alt="Bot Pintar"
+                      alt="Redmi Not.."
                       className="w-full h-full object-cover"
                     />
                   </div>
                   {/* Turn indicator */}
                   {gameState.players.find(p => p.position === 'top')?.isCurrentTurn && (
-                    <div className="absolute -top-1 -right-1 w-4 h-4 bg-yellow-400 rounded-full animate-pulse border-2 border-white"></div>
+                    <div className="absolute -top-1 -right-1 w-3 h-3 bg-yellow-400 rounded-full animate-pulse border border-white"></div>
                   )}
                 </div>
                 
-                {/* Card count in brown box - Higgs style */}
-                <div className="bg-amber-800 text-white px-3 py-1 rounded-lg font-bold text-sm border border-amber-600">
+                {/* Card count in red box with white text exactly like Higgs */}
+                <div className="bg-red-600 text-white px-2 py-1 rounded font-bold text-sm min-w-[24px] text-center">
                   {gameState.players.find(p => p.position === 'top')?.cardCount}
                 </div>
                 
-                {/* Diamond gem icon in circle - Higgs style */}
-                <div className="w-8 h-8 bg-cyan-400 rounded-full flex items-center justify-center">
-                  <div className="w-4 h-4 bg-white rounded-sm transform rotate-45"></div>
-                </div>
-                
-                {/* Player info - vertical layout like Higgs */}
-                <div className="text-center">
-                  <div className="text-white text-sm font-bold drop-shadow-md">Bot Pintar</div>
-                  <div className="text-yellow-300 text-xs font-semibold">
-                    {(Math.random() * 10000 + 5000).toFixed(0)}
+                {/* Player name and coin amount - exactly like Higgs */}
+                <div className="flex flex-col">
+                  <div className="text-white text-sm font-medium">Redmi Not..</div>
+                  <div className="flex items-center gap-1">
+                    <div className="w-3 h-3 bg-yellow-400 rounded-full"></div>
+                    <span className="text-yellow-300 text-xs font-semibold">7.7M</span>
                   </div>
                 </div>
               </div>
             )}
           </div>
 
-          {/* Left Player - Higgs Domino Style */}
+          {/* Left Player - Exact Higgs Domino Style */}
           <div className="absolute left-6 top-1/2 transform -translate-y-1/2 z-30">
             {gameState.players.find(p => p.position === 'left') && (
-              <div className="flex items-center gap-3 bg-black/40 backdrop-blur-sm px-4 py-2 rounded-2xl border-2 border-orange-500/80 shadow-xl">
-                {/* Avatar with orange border like Higgs */}
+              <div className="flex flex-col items-center gap-1 bg-black/50 backdrop-blur-sm px-3 py-2 rounded-2xl shadow-xl">
+                {/* Avatar with orange-red border exactly like Higgs */}
                 <div className="relative">
-                  <div className="w-12 h-12 rounded-full border-3 border-orange-500 overflow-hidden">
+                  <div className="w-10 h-10 rounded-full border-2 border-red-500 overflow-hidden bg-gradient-to-br from-blue-400 to-green-500">
                     <img 
-                      src="/images/w6.png" 
-                      alt="Master Bot"
+                      src="/images/w2.png" 
+                      alt="RMX1821"
                       className="w-full h-full object-cover"
                     />
                   </div>
                   {/* Turn indicator */}
                   {gameState.players.find(p => p.position === 'left')?.isCurrentTurn && (
-                    <div className="absolute -top-1 -right-1 w-4 h-4 bg-yellow-400 rounded-full animate-pulse border-2 border-white"></div>
+                    <div className="absolute -top-1 -right-1 w-3 h-3 bg-yellow-400 rounded-full animate-pulse border border-white"></div>
                   )}
                 </div>
                 
-                {/* Card count in brown box - Higgs style */}
-                <div className="bg-amber-800 text-white px-3 py-1 rounded-lg font-bold text-sm border border-amber-600">
+                {/* Card count in red box with white text exactly like Higgs */}
+                <div className="bg-red-600 text-white px-2 py-1 rounded font-bold text-sm min-w-[24px] text-center">
                   {gameState.players.find(p => p.position === 'left')?.cardCount}
                 </div>
                 
-                {/* Diamond gem icon in circle - Higgs style */}
-                <div className="w-8 h-8 bg-cyan-400 rounded-full flex items-center justify-center">
-                  <div className="w-4 h-4 bg-white rounded-sm transform rotate-45"></div>
-                </div>
-                
-                {/* Player info - vertical layout like Higgs */}
-                <div className="text-center">
-                  <div className="text-white text-sm font-bold drop-shadow-md">Master Bot</div>
-                  <div className="text-yellow-300 text-xs font-semibold">
-                    {(Math.random() * 15000 + 8000).toFixed(0)}
+                {/* Player name and coin amount - exactly like Higgs */}
+                <div className="flex flex-col items-center">
+                  <div className="text-white text-sm font-medium">RMX1821</div>
+                  <div className="flex items-center gap-1">
+                    <div className="w-3 h-3 bg-yellow-400 rounded-full"></div>
+                    <span className="text-yellow-300 text-xs font-semibold">6.09M</span>
                   </div>
                 </div>
               </div>
             )}
           </div>
 
-          {/* Right Player - Higgs Domino Style */}
+          {/* Right Player - Exact Higgs Domino Style */}
           <div className="absolute right-6 top-1/2 transform -translate-y-1/2 z-30">
             {gameState.players.find(p => p.position === 'right') && (
-              <div className="flex items-center gap-3 bg-black/40 backdrop-blur-sm px-4 py-2 rounded-2xl border-2 border-orange-500/80 shadow-xl">
-                {/* Avatar with orange border like Higgs */}
+              <div className="flex flex-col items-center gap-1 bg-black/50 backdrop-blur-sm px-3 py-2 rounded-2xl shadow-xl">
+                {/* Avatar with orange-red border exactly like Higgs */}
                 <div className="relative">
-                  <div className="w-12 h-12 rounded-full border-3 border-orange-500 overflow-hidden">
+                  <div className="w-10 h-10 rounded-full border-2 border-red-500 overflow-hidden bg-gradient-to-br from-blue-400 to-green-500">
                     <img 
                       src="/images/w2.png" 
-                      alt="Pro Bot"
+                      alt="V2026"
                       className="w-full h-full object-cover"
                     />
                   </div>
                   {/* Turn indicator */}
                   {gameState.players.find(p => p.position === 'right')?.isCurrentTurn && (
-                    <div className="absolute -top-1 -right-1 w-4 h-4 bg-yellow-400 rounded-full animate-pulse border-2 border-white"></div>
+                    <div className="absolute -top-1 -right-1 w-3 h-3 bg-yellow-400 rounded-full animate-pulse border border-white"></div>
                   )}
                 </div>
                 
-                {/* Card count in brown box - Higgs style */}
-                <div className="bg-amber-800 text-white px-3 py-1 rounded-lg font-bold text-sm border border-amber-600">
+                {/* Card count in red box with white text exactly like Higgs */}
+                <div className="bg-red-600 text-white px-2 py-1 rounded font-bold text-sm min-w-[24px] text-center">
                   {gameState.players.find(p => p.position === 'right')?.cardCount}
                 </div>
                 
-                {/* Diamond gem icon in circle - Higgs style */}
-                <div className="w-8 h-8 bg-cyan-400 rounded-full flex items-center justify-center">
-                  <div className="w-4 h-4 bg-white rounded-sm transform rotate-45"></div>
-                </div>
-                
-                {/* Player info - vertical layout like Higgs */}
-                <div className="text-center">
-                  <div className="text-white text-sm font-bold drop-shadow-md">Pro Bot</div>
-                  <div className="text-yellow-300 text-xs font-semibold">
-                    {(Math.random() * 12000 + 6000).toFixed(0)}
+                {/* Player name and coin amount - exactly like Higgs */}
+                <div className="flex flex-col items-center">
+                  <div className="text-white text-sm font-medium">V2026</div>
+                  <div className="flex items-center gap-1">
+                    <div className="w-3 h-3 bg-yellow-400 rounded-full"></div>
+                    <span className="text-yellow-300 text-xs font-semibold">7.74M</span>
                   </div>
                 </div>
               </div>
@@ -1226,12 +1214,12 @@ const DominoGameReference: React.FC<DominoGameReferenceProps> = ({ playerData, o
             </div>
           </div>
 
-          {/* Bottom Player (Human) - Higgs Domino Style */}
+          {/* Bottom Player (Human) - Exact Higgs Domino Style */}
           <div className="absolute bottom-6 left-1/2 transform -translate-x-1/2 z-30">
-            <div className="flex items-center gap-3 bg-black/40 backdrop-blur-sm px-4 py-2 rounded-2xl border-2 border-orange-500/80 shadow-xl">
-              {/* Avatar with orange border like Higgs */}
+            <div className="flex items-center gap-2 bg-black/50 backdrop-blur-sm px-3 py-2 rounded-2xl shadow-xl">
+              {/* Avatar with orange-red border exactly like Higgs */}
               <div className="relative">
-                <div className="w-12 h-12 rounded-full border-3 border-orange-500 overflow-hidden">
+                <div className="w-10 h-10 rounded-full border-2 border-red-500 overflow-hidden bg-gradient-to-br from-blue-400 to-green-500">
                   <img 
                     src="/images/w2.png" 
                     alt={playerData.username}
@@ -1240,25 +1228,21 @@ const DominoGameReference: React.FC<DominoGameReferenceProps> = ({ playerData, o
                 </div>
                 {/* Turn indicator */}
                 {isMyTurn && (
-                  <div className="absolute -top-1 -right-1 w-4 h-4 bg-yellow-400 rounded-full animate-pulse border-2 border-white"></div>
+                  <div className="absolute -top-1 -right-1 w-3 h-3 bg-yellow-400 rounded-full animate-pulse border border-white"></div>
                 )}
               </div>
               
-              {/* Card count in brown box - Higgs style */}
-              <div className="bg-amber-800 text-white px-3 py-1 rounded-lg font-bold text-sm border border-amber-600">
+              {/* Card count in red box with white text exactly like Higgs */}
+              <div className="bg-red-600 text-white px-2 py-1 rounded font-bold text-sm min-w-[24px] text-center">
                 {humanPlayer?.cardCount || 0}
               </div>
               
-              {/* Diamond gem icon in circle - Higgs style */}
-              <div className="w-8 h-8 bg-cyan-400 rounded-full flex items-center justify-center">
-                <div className="w-4 h-4 bg-white rounded-sm transform rotate-45"></div>
-              </div>
-              
-              {/* Player info - vertical layout like Higgs */}
-              <div className="text-center">
-                <div className="text-white text-sm font-bold drop-shadow-md">{playerData.username}</div>
-                <div className="text-yellow-300 text-xs font-semibold">
-                  {(Math.random() * 25000 + 15000).toFixed(0)}
+              {/* Player name and coin amount - exactly like Higgs */}
+              <div className="flex flex-col">
+                <div className="text-white text-sm font-medium">{playerData.username}</div>
+                <div className="flex items-center gap-1">
+                  <div className="w-3 h-3 bg-yellow-400 rounded-full"></div>
+                  <span className="text-yellow-300 text-xs font-semibold">15.2M</span>
                 </div>
               </div>
             </div>
