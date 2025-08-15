@@ -137,11 +137,11 @@ export default function LoadingScreen({ onComplete }: LoadingScreenProps) {
           transition={{ duration: 1.2, delay: 0.5, type: "spring", stiffness: 100 }}
         >
           <div className="relative">
-            {/* Karakter utama dengan animasi breathing */}
+            {/* Karakter utama dengan animasi breathing - DIPERBESAR */}
             <motion.img
               src="/images/w2_new.png"
               alt="Domino Player"
-              className="w-36 h-44 lg:w-48 lg:h-60 object-contain drop-shadow-2xl relative z-10"
+              className="w-52 h-64 lg:w-64 lg:h-80 object-contain drop-shadow-2xl relative z-10"
               animate={{ 
                 y: [0, -3, 0],
                 scale: [1, 1.02, 1]
@@ -149,12 +149,12 @@ export default function LoadingScreen({ onComplete }: LoadingScreenProps) {
               transition={{ duration: 2.5, repeat: Infinity, ease: "easeInOut" }}
             />
             
-            {/* Table domino coklat dengan animated wood grain */}
+            {/* Background area coklat seperti button lobby - DIPERBESAR untuk cover karakter */}
             <motion.div 
-              className="absolute -bottom-2 lg:-bottom-4 left-1/2 transform -translate-x-1/2 w-44 h-24 lg:w-56 lg:h-32 rounded-2xl shadow-2xl z-0"
+              className="absolute -bottom-8 lg:-bottom-12 left-1/2 transform -translate-x-1/2 w-64 h-80 lg:w-80 lg:h-96 rounded-3xl shadow-2xl z-0"
               style={{
-                background: 'linear-gradient(145deg, #8B4513 0%, #A0522D 30%, #CD853F 70%, #8B4513 100%)',
-                border: '3px solid #654321',
+                background: 'linear-gradient(to right, #78350f, #ea580c, #78350f)',
+                border: '4px solid #facc15',
                 boxShadow: '0 8px 32px rgba(0,0,0,0.4), inset 0 2px 8px rgba(255,255,255,0.1)'
               }}
               animate={{ 
@@ -180,40 +180,7 @@ export default function LoadingScreen({ onComplete }: LoadingScreenProps) {
               />
             </motion.div>
             
-            {/* Authentic Indonesian Batik Domino Cards - No Dots */}
-            <div className="absolute -bottom-2 lg:-bottom-4 left-1/2 transform -translate-x-1/2 flex space-x-2 z-20">
-              {[0, 1, 2].map((i) => (
-                <motion.div
-                  key={i}
-                  initial={{ 
-                    rotate: -15 + i * 15,
-                    y: i % 2 === 0 ? 8 : -8,
-                    scale: 0
-                  }}
-                  animate={{ 
-                    rotate: [-15 + i * 15, -12 + i * 12, -15 + i * 15],
-                    y: i % 2 === 0 ? [8, 4, 8] : [-8, -12, -8],
-                    scale: 1
-                  }}
-                  transition={{ 
-                    duration: 3 + i * 0.5, 
-                    repeat: Infinity, 
-                    ease: "easeInOut",
-                    delay: showLogin ? 1.0 + i * 0.3 : 0
-                  }}
-                  style={{
-                    transform: `rotate(${-15 + i * 15}deg)`
-                  }}
-                  className="w-12 h-18 lg:w-16 lg:h-24"
-                >
-                  <img 
-                    src="/images/batik-domino-card.png"
-                    alt="Batik Domino Card"
-                    className="w-full h-full object-contain drop-shadow-xl"
-                  />
-                </motion.div>
-              ))}
-            </div>
+            {/* HAPUS - 3 domino coklat dihapus sesuai permintaan */}
           </div>
         </motion.div>
 
