@@ -65,155 +65,98 @@ const SettingsPanel: React.FC<SettingsPanelProps> = ({ isOpen, onClose }) => {
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 flex items-center justify-center p-4">
-      <div className="rounded-xl shadow-2xl border border-amber-800/50 w-72 h-80 relative overflow-hidden"
-           style={{
-             background: `
-               linear-gradient(135deg, #78350f, #451a03),
-               radial-gradient(circle at 30% 30%, rgba(180, 83, 15, 0.3) 0%, transparent 50%),
-               repeating-linear-gradient(45deg, 
-                 rgba(120, 53, 15, 0.3) 0px, 
-                 rgba(120, 53, 15, 0.3) 2px, 
-                 transparent 2px, 
-                 transparent 8px
-               ),
-               repeating-linear-gradient(-45deg, 
-                 rgba(69, 26, 3, 0.3) 0px, 
-                 rgba(69, 26, 3, 0.3) 1px, 
-                 transparent 1px, 
-                 transparent 6px
-               )
-             `
-           }}>
-        {/* Header - Compact */}
-        <div className="bg-gradient-to-r from-amber-700 via-yellow-700 to-orange-700 p-2 relative">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-sm p-4">
+      <div className="relative w-full max-w-sm mx-auto bg-gradient-to-br from-amber-900 to-orange-900 rounded-2xl border-4 border-yellow-600 shadow-2xl overflow-hidden">
+        {/* Header */}
+        <div className="relative p-4 border-b-2 border-yellow-600/50">
           <button
             onClick={onClose}
-            className="absolute top-1 right-1 bg-white/20 hover:bg-white/30 p-1 rounded-full transition-colors"
+            className="absolute top-4 right-4 w-8 h-8 bg-red-600 hover:bg-red-700 rounded-full flex items-center justify-center text-white transition-colors"
           >
-            <X className="w-4 h-4 text-white" />
+            <X className="w-5 h-5" />
           </button>
           
-          <div className="flex items-center gap-2 pr-8">
-            <div className="p-1 bg-white/20 rounded">
-              <Settings className="w-4 h-4 text-white" />
-            </div>
-            <div>
-              <h2 className="text-sm font-black text-white">Pengaturan</h2>
-              <p className="text-white/80 text-xs">Atur preferensi game</p>
-            </div>
-          </div>
+          <h2 className="text-yellow-300 text-xl font-bold tracking-wide" style={{
+            textShadow: '2px 2px 4px rgba(0,0,0,0.5)'
+          }}>
+            Pengaturan
+          </h2>
         </div>
 
-        {/* Settings Content - Fixed Height */}
-        <div className="p-2 space-y-2 overflow-hidden" style={{ 
-          height: 'calc(100% - 60px)',
-          background: `
-            linear-gradient(135deg, rgba(180, 83, 15, 0.9), rgba(120, 53, 15, 0.9)),
-            repeating-linear-gradient(45deg, 
-              rgba(120, 53, 15, 0.3) 0px, 
-              rgba(120, 53, 15, 0.3) 2px, 
-              transparent 2px, 
-              transparent 8px
-            )
-          `
-        }}>
-          {/* Audio Settings - Compact */}
-          <div className="space-y-2">
-            <h3 className="text-sm font-bold text-white flex items-center gap-1">
-              <Volume2 className="w-4 h-4" />
-              Audio
-            </h3>
-            
-            <div className="space-y-2">
-              {/* Sound Effects */}
-              <div className="flex items-center justify-between">
-                <div className="flex items-center gap-2">
-                  <Volume2 className="w-4 h-4 text-white/80" />
-                  <span className="font-medium text-white text-sm">Suara Efek</span>
+        {/* Content */}
+        <div className="p-3 h-72 overflow-hidden">
+          <div className="space-y-3">
+            {/* Audio Settings */}
+            <div className="bg-black/20 rounded-lg p-3 border border-yellow-600/30">
+              <h3 className="text-white font-bold mb-3 flex items-center gap-2">
+                <Volume2 className="w-4 h-4" />
+                Audio
+              </h3>
+              <div className="space-y-3">
+                <div className="flex items-center justify-between">
+                  <span className="text-yellow-300">Suara Efek</span>
+                  <button
+                    onClick={handleSoundToggle}
+                    className={`w-12 h-6 rounded-full transition-colors ${
+                      soundEnabled ? 'bg-green-600' : 'bg-gray-600'
+                    } relative`}
+                  >
+                    <div className={`w-5 h-5 bg-white rounded-full absolute top-0.5 transition-transform ${
+                      soundEnabled ? 'translate-x-6' : 'translate-x-0.5'
+                    }`} />
+                  </button>
                 </div>
-                <button
-                  onClick={handleSoundToggle}
-                  className={`w-10 h-5 rounded-full transition-colors ${
-                    soundEnabled ? 'bg-green-500' : 'bg-gray-400'
-                  }`}
-                >
-                  <div className={`w-4 h-4 bg-white rounded-full transition-transform ${
-                    soundEnabled ? 'translate-x-5' : 'translate-x-0.5'
-                  }`} />
-                </button>
-              </div>
-
-              {/* Background Music */}
-              <div className="flex items-center justify-between">
-                <div className="flex items-center gap-2">
-                  <Music className="w-4 h-4 text-white/80" />
-                  <span className="font-medium text-white text-sm">Musik Latar</span>
+                <div className="flex items-center justify-between">
+                  <span className="text-yellow-300">Musik Latar</span>
+                  <button
+                    onClick={handleMusicToggle}
+                    className={`w-12 h-6 rounded-full transition-colors ${
+                      musicEnabled ? 'bg-green-600' : 'bg-gray-600'
+                    } relative`}
+                  >
+                    <div className={`w-5 h-5 bg-white rounded-full absolute top-0.5 transition-transform ${
+                      musicEnabled ? 'translate-x-6' : 'translate-x-0.5'
+                    }`} />
+                  </button>
                 </div>
-                <button
-                  onClick={handleMusicToggle}
-                  className={`w-10 h-5 rounded-full transition-colors ${
-                    musicEnabled ? 'bg-green-500' : 'bg-gray-400'
-                  }`}
-                >
-                  <div className={`w-4 h-4 bg-white rounded-full transition-transform ${
-                    musicEnabled ? 'translate-x-5' : 'translate-x-0.5'
-                  }`} />
-                </button>
               </div>
             </div>
-          </div>
 
-          {/* Game Settings - Compact */}
-          <div className="space-y-2">
-            <h3 className="text-sm font-bold text-white flex items-center gap-1">
-              <Gamepad2 className="w-4 h-4" />
-              Kontrol
-            </h3>
-            
-            <div className="space-y-2">
-              {/* Vibration */}
-              <div className="flex items-center justify-between">
-                <div className="flex items-center gap-2">
-                  <Smartphone className="w-4 h-4 text-white/80" />
-                  <span className="font-medium text-white text-sm">Getaran</span>
+            {/* Display Settings */}
+            <div className="bg-black/20 rounded-lg p-3 border border-yellow-600/30">
+              <h3 className="text-white font-bold mb-3 flex items-center gap-2">
+                <Monitor className="w-4 h-4" />
+                Tampilan
+              </h3>
+              <div className="space-y-3">
+                <div className="flex items-center justify-between">
+                  <span className="text-yellow-300">Mode Landscape</span>
+                  <button
+                    onClick={handleLandscapeToggle}
+                    className={`w-12 h-6 rounded-full transition-colors ${
+                      landscapeMode ? 'bg-green-600' : 'bg-gray-600'
+                    } relative`}
+                  >
+                    <div className={`w-5 h-5 bg-white rounded-full absolute top-0.5 transition-transform ${
+                      landscapeMode ? 'translate-x-6' : 'translate-x-0.5'
+                    }`} />
+                  </button>
                 </div>
-                <button
-                  onClick={handleVibrationToggle}
-                  className={`w-10 h-5 rounded-full transition-colors ${
-                    vibrationEnabled ? 'bg-green-500' : 'bg-gray-400'
-                  }`}
-                >
-                  <div className={`w-4 h-4 bg-white rounded-full transition-transform ${
-                    vibrationEnabled ? 'translate-x-5' : 'translate-x-0.5'
-                  }`} />
-                </button>
-              </div>
-
-              {/* Landscape Mode */}
-              <div className="flex items-center justify-between">
-                <div className="flex items-center gap-2">
-                  <Monitor className="w-4 h-4 text-white/80" />
-                  <span className="font-medium text-white text-sm">Mode Landscape</span>
+                <div className="flex items-center justify-between">
+                  <span className="text-yellow-300">Getaran</span>
+                  <button
+                    onClick={handleVibrationToggle}
+                    className={`w-12 h-6 rounded-full transition-colors ${
+                      vibrationEnabled ? 'bg-green-600' : 'bg-gray-600'
+                    } relative`}
+                  >
+                    <div className={`w-5 h-5 bg-white rounded-full absolute top-0.5 transition-transform ${
+                      vibrationEnabled ? 'translate-x-6' : 'translate-x-0.5'
+                    }`} />
+                  </button>
                 </div>
-                <button
-                  onClick={handleLandscapeToggle}
-                  className={`w-10 h-5 rounded-full transition-colors ${
-                    landscapeMode ? 'bg-green-500' : 'bg-gray-400'
-                  }`}
-                >
-                  <div className={`w-4 h-4 bg-white rounded-full transition-transform ${
-                    landscapeMode ? 'translate-x-5' : 'translate-x-0.5'
-                  }`} />
-                </button>
               </div>
             </div>
-          </div>
-
-          {/* Game Information */}
-          <div className="mt-4 text-center text-white/70">
-            <p className="text-xs">Domino Game v1.0</p>
-            <p className="text-xs">© 2025 - Dobel Domino</p>
           </div>
         </div>
       </div>

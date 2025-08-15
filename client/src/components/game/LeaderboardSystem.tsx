@@ -114,131 +114,59 @@ export default function LeaderboardSystem({ isOpen, onClose }: LeaderboardSystem
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 flex items-center justify-center p-4">
-      <div className="rounded-xl shadow-2xl border border-amber-800/50 w-72 h-80 relative overflow-hidden"
-           style={{
-             background: `
-               linear-gradient(135deg, #78350f, #451a03),
-               radial-gradient(circle at 30% 30%, rgba(180, 83, 15, 0.3) 0%, transparent 50%),
-               repeating-linear-gradient(45deg, 
-                 rgba(120, 53, 15, 0.3) 0px, 
-                 rgba(120, 53, 15, 0.3) 2px, 
-                 transparent 2px, 
-                 transparent 8px
-               ),
-               repeating-linear-gradient(-45deg, 
-                 rgba(69, 26, 3, 0.3) 0px, 
-                 rgba(69, 26, 3, 0.3) 1px, 
-                 transparent 1px, 
-                 transparent 6px
-               )
-             `
-           }}>
-        {/* Header - Compact */}
-        <div className="bg-gradient-to-r from-amber-700 via-yellow-700 to-orange-700 p-2 relative">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-sm p-4">
+      <div className="relative w-full max-w-sm mx-auto bg-gradient-to-br from-amber-900 to-orange-900 rounded-2xl border-4 border-yellow-600 shadow-2xl overflow-hidden">
+        {/* Header */}
+        <div className="relative p-4 border-b-2 border-yellow-600/50">
           <button
             onClick={onClose}
-            className="absolute top-1 right-1 bg-white/20 hover:bg-white/30 p-1 rounded-full transition-colors"
+            className="absolute top-4 right-4 w-8 h-8 bg-red-600 hover:bg-red-700 rounded-full flex items-center justify-center text-white transition-colors"
           >
-            <X className="w-4 h-4 text-white" />
+            <X className="w-5 h-5" />
           </button>
           
-          <div className="flex items-center gap-2 pr-8">
-            <div className="p-1 bg-white/20 rounded">
-              <Trophy className="w-4 h-4 text-white" />
-            </div>
-            <div>
-              <h2 className="text-sm font-black text-white">Leaderboard</h2>
-              <p className="text-white/80 text-xs">Season Rankings</p>
-            </div>
-          </div>
+          <h2 className="text-yellow-300 text-xl font-bold tracking-wide" style={{
+            textShadow: '2px 2px 4px rgba(0,0,0,0.5)'
+          }}>
+            Leaderboard
+          </h2>
         </div>
 
-        {/* Tabs - Compact */}
-        <div className="flex border-b border-amber-500/30">
-          {[
-            { id: 'global', label: 'Global', icon: Trophy },
-            { id: 'seasonal', label: 'Rewards', icon: Award }
-          ].map((tab) => (
-            <button
-              key={tab.id}
-              onClick={() => setActiveTab(tab.id as any)}
-              className={`flex-1 flex items-center justify-center gap-1 py-2 px-3 transition-colors ${
-                activeTab === tab.id
-                  ? 'bg-amber-600/50 text-white border-b-2 border-amber-400'
-                  : 'text-white/70 hover:text-white hover:bg-white/10'
-              }`}
-            >
-              <tab.icon className="w-4 h-4" />
-              <span className="font-semibold text-xs">{tab.label}</span>
-            </button>
-          ))}
-        </div>
-
-        {/* Content - Ultra Compact */}
-        <div className="p-2 overflow-hidden" style={{ height: 'calc(100% - 100px)' }}>
-          {activeTab === 'global' && (
-            <div className="space-y-1">
-              {leaderboardData.slice(0, 8).map((entry) => (
+        {/* Content */}
+        <div className="p-3 h-72 overflow-hidden">
+          <div className="space-y-2">
+            {leaderboardData.slice(0, 5).map((entry) => {
+              const RankIcon = getRankIcon(entry.tier);
+              return (
                 <div
                   key={entry.rank}
-                  className={`flex items-center justify-between p-1 rounded text-xs ${
-                    entry.isCurrentUser 
-                      ? 'bg-yellow-600/30 border border-yellow-500/50' 
-                      : 'bg-white/5'
+                  className={`bg-black/20 rounded-lg p-3 border border-yellow-600/30 ${
+                    entry.isCurrentUser ? 'ring-2 ring-yellow-400' : ''
                   }`}
                 >
-                  <div className="flex items-center gap-2">
-                    <div className="flex items-center gap-1">
-                      <span className="text-white font-bold w-4">{entry.rank}</span>
-                      <div 
-                        className="w-4 h-4 rounded-full flex items-center justify-center"
-                        style={{ backgroundColor: getRankColor(entry.tier) }}
-                      >
-                        {React.createElement(getRankIcon(entry.tier), { className: 'w-2 h-2 text-white' })}
-                      </div>
-                    </div>
-                    <div>
-                      <div className="text-white font-bold text-xs">{entry.username}</div>
-                      <div className="text-white/70 text-xs">{entry.tier}</div>
-                    </div>
-                  </div>
-                  <div className="text-right">
-                    <div className="text-white font-bold text-xs">{entry.rankPoints}</div>
-                    <div className="text-white/70 text-xs">{entry.winRate}% WR</div>
-                  </div>
-                </div>
-              ))}
-            </div>
-          )}
-
-          {activeTab === 'seasonal' && (
-            <div className="space-y-1">
-              <h3 className="text-white text-sm font-bold mb-2">Season Rewards</h3>
-              {RANK_TIERS.slice(0, 6).map((tier, index) => (
-                <div key={tier.name} className="bg-white/5 p-1 rounded">
                   <div className="flex items-center justify-between">
-                    <div className="flex items-center gap-1">
-                      <div 
-                        className="w-4 h-4 rounded-full flex items-center justify-center"
-                        style={{ backgroundColor: tier.color }}
-                      >
-                        {React.createElement(tier.icon, { className: 'w-2 h-2 text-white' })}
+                    <div className="flex items-center gap-3">
+                      <div className="w-8 h-8 bg-yellow-600 rounded-full flex items-center justify-center">
+                        <span className="text-white font-bold text-sm">#{entry.rank}</span>
                       </div>
-                      <span className="text-white font-bold text-xs">{tier.name}</span>
+                      <div>
+                        <h4 className="text-white font-bold">{entry.username}</h4>
+                        <div className="flex items-center gap-2">
+                          <RankIcon className="w-4 h-4" style={{ color: getRankColor(entry.tier) }} />
+                          <span className="text-yellow-300 text-sm">{entry.tier}</span>
+                        </div>
+                      </div>
                     </div>
-                    <div className="text-white/70 text-xs">
-                      {tier.name === 'Legend' ? '500 Gems' :
-                       tier.name === 'Master' ? '300 Gems' :
-                       tier.name === 'Diamond' ? '200 Gems' :
-                       tier.name === 'Platinum' ? '150 Gems' :
-                       tier.name === 'Gold' ? '100 Gems' : '50 Gems'}
+                    
+                    <div className="text-right">
+                      <div className="text-white font-bold">{entry.rankPoints}</div>
+                      <div className="text-yellow-300 text-sm">Lv.{entry.level}</div>
                     </div>
                   </div>
                 </div>
-              ))}
-            </div>
-          )}
+              );
+            })}
+          </div>
         </div>
       </div>
     </div>
