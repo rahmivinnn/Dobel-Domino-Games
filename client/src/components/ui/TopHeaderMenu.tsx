@@ -1,5 +1,5 @@
 import React from 'react';
-import { Globe, Calendar, Palette, Gift, Clock, Headphones } from 'lucide-react';
+import { Globe, Calendar, Palette, Gift, RotateCcw, Headphones } from 'lucide-react';
 
 interface TopHeaderMenuProps {
   onMenuClick?: (menu: string) => void;
@@ -32,11 +32,10 @@ const TopHeaderMenu: React.FC<TopHeaderMenuProps> = ({ onMenuClick }) => {
       color: 'from-yellow-400 to-orange-500'
     },
     {
-      id: 'timer',
-      icon: Clock,
-      label: '01:04:05',
-      color: 'from-purple-500 to-pink-600',
-      special: true
+      id: 'spin',
+      icon: RotateCcw,
+      label: 'Spin',
+      color: 'from-purple-500 to-pink-600'
     },
     {
       id: 'service',
@@ -70,15 +69,7 @@ const TopHeaderMenu: React.FC<TopHeaderMenuProps> = ({ onMenuClick }) => {
                     boxShadow: '0 2px 6px rgba(0,0,0,0.3)'
                   }}
                 >
-                  {/* Special timer display */}
-                  {item.special ? (
-                    <div className="text-yellow-300 text-xs font-bold leading-none text-center">
-                      <div style={{ fontSize: '8px', lineHeight: '1' }}>01:04</div>
-                      <div style={{ fontSize: '8px', lineHeight: '1' }}>:05</div>
-                    </div>
-                  ) : (
-                    <IconComponent className="w-5 h-5 text-yellow-300 drop-shadow-sm" />
-                  )}
+                  <IconComponent className="w-5 h-5 text-yellow-300 drop-shadow-sm" />
                   
                   {/* Hover glow */}
                   <div className="absolute inset-0 rounded-full bg-yellow-400/30 opacity-0 group-hover:opacity-100 transition-opacity duration-200"></div>
