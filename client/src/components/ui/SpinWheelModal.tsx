@@ -59,25 +59,51 @@ export default function SpinWheelModal({ isOpen, onClose, onComplete }: SpinWhee
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/90 backdrop-blur-sm p-2 overflow-auto">
-      {/* Enhanced Background with Batik Pattern */}
-      <div 
-        className="absolute inset-0 opacity-30"
-        style={{
-          backgroundImage: `url('/attached_assets/ChatGPT_Image_Aug_11__2025__07_25_49_PM-removebg-preview_1755003893289.png')`,
-          backgroundSize: 'cover',
-          backgroundPosition: 'center',
-          backgroundRepeat: 'no-repeat'
-        }}
-      ></div>
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-md p-4 overflow-auto">
+      {/* Higgs Domino Style Background with floating elements */}
+      <div className="absolute inset-0 overflow-hidden">
+        <div className="absolute top-10 left-10 w-20 h-20 bg-yellow-400/20 rounded-full animate-bounce"></div>
+        <div className="absolute top-32 right-16 w-16 h-16 bg-orange-400/20 rounded-full animate-bounce delay-300"></div>
+        <div className="absolute bottom-20 left-20 w-24 h-24 bg-purple-400/20 rounded-full animate-bounce delay-500"></div>
+        <div className="absolute bottom-32 right-12 w-12 h-12 bg-pink-400/20 rounded-full animate-bounce delay-700"></div>
+        {/* Floating coins */}
+        {Array.from({ length: 8 }, (_, i) => (
+          <div
+            key={i}
+            className="absolute text-2xl animate-bounce"
+            style={{
+              top: `${Math.random() * 80 + 10}%`,
+              left: `${Math.random() * 80 + 10}%`,
+              animationDelay: `${Math.random() * 2}s`,
+              animationDuration: `${2 + Math.random()}s`
+            }}
+          >
+            🪙
+          </div>
+        ))}
+      </div>
       
-      <div className="relative w-64 max-w-[80vw] mx-auto z-10 max-h-[90vh] overflow-y-auto my-auto landscape:w-72 landscape:max-w-[75vw] m-2">
+      <div className="relative w-96 max-w-[90vw] mx-auto z-10 bg-gradient-to-br from-purple-600 via-purple-700 to-indigo-800 rounded-3xl p-8 border-4 border-yellow-400 shadow-2xl">
         
-        {/* Fixed Close Button - Inside Container */}
+        {/* Character Image at Top */}
+        <div className="absolute -top-20 left-1/2 transform -translate-x-1/2">
+          <div className="w-32 h-32 bg-gradient-to-br from-yellow-300 to-orange-400 rounded-full border-4 border-white shadow-xl flex items-center justify-center overflow-hidden">
+            <img 
+              src="/attached_assets/w5_1755232381977.png" 
+              alt="Character"
+              className="w-28 h-28 object-cover"
+              onError={(e) => {
+                e.currentTarget.style.display = 'none';
+                e.currentTarget.parentElement!.innerHTML = '<div class="text-6xl">👩‍💼</div>';
+              }}
+            />
+          </div>
+        </div>
+        
+        {/* Close Button */}
         <button
           onClick={onClose}
-          className="absolute top-2 right-2 w-10 h-10 bg-gradient-to-r from-red-600 to-red-700 rounded-full flex items-center justify-center text-white hover:from-red-700 hover:to-red-800 transition-all duration-300 z-30 border-2 border-yellow-400 shadow-xl"
-          style={{ transform: 'none' }}
+          className="absolute top-4 right-4 w-10 h-10 bg-gradient-to-r from-red-600 to-red-700 rounded-full flex items-center justify-center text-white hover:from-red-700 hover:to-red-800 transition-all duration-300 z-30 border-2 border-yellow-400 shadow-xl"
         >
           <X className="w-5 h-5" />
         </button>
