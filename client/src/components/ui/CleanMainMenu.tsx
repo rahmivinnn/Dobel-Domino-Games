@@ -166,20 +166,20 @@ export default function CleanMainMenu() {
             <div className="grid grid-cols-2 gap-8 max-w-2xl">
               {/* Top Row - XP (Casual/Pairing) and Ranked */}
               {/* Pairing Mode */}
-              <div className="relative bg-gradient-to-br from-amber-400 via-yellow-500 to-orange-600 p-6 rounded-3xl shadow-2xl border-4 border-amber-400/50"
+              <div className="relative bg-gradient-to-br from-amber-900 via-amber-950 to-yellow-900 p-6 rounded-3xl shadow-2xl border-4 border-amber-800/50"
                 style={{
                   background: `
-                    linear-gradient(135deg, #d97706, #b45309),
-                    radial-gradient(circle at 30% 30%, rgba(252, 211, 77, 0.5) 0%, transparent 50%),
+                    linear-gradient(135deg, #78350f, #451a03),
+                    radial-gradient(circle at 30% 30%, rgba(180, 83, 15, 0.3) 0%, transparent 50%),
                     repeating-linear-gradient(45deg, 
-                      rgba(217, 119, 6, 0.2) 0px, 
-                      rgba(217, 119, 6, 0.2) 2px, 
+                      rgba(120, 53, 15, 0.3) 0px, 
+                      rgba(120, 53, 15, 0.3) 2px, 
                       transparent 2px, 
                       transparent 8px
                     ),
                     repeating-linear-gradient(-45deg, 
-                      rgba(180, 83, 9, 0.2) 0px, 
-                      rgba(180, 83, 9, 0.2) 1px, 
+                      rgba(69, 26, 3, 0.3) 0px, 
+                      rgba(69, 26, 3, 0.3) 1px, 
                       transparent 1px, 
                       transparent 6px
                     )
@@ -199,20 +199,20 @@ export default function CleanMainMenu() {
               </div>
 
               {/* Ranked Mode */}
-              <div className="relative bg-gradient-to-br from-amber-400 via-yellow-500 to-orange-600 p-6 rounded-3xl shadow-2xl border-4 border-amber-400/50"
+              <div className="relative bg-gradient-to-br from-amber-900 via-amber-950 to-yellow-900 p-6 rounded-3xl shadow-2xl border-4 border-amber-800/50"
                 style={{
                   background: `
-                    linear-gradient(135deg, #d97706, #b45309),
-                    radial-gradient(circle at 30% 30%, rgba(252, 211, 77, 0.5) 0%, transparent 50%),
+                    linear-gradient(135deg, #78350f, #451a03),
+                    radial-gradient(circle at 30% 30%, rgba(180, 83, 15, 0.3) 0%, transparent 50%),
                     repeating-linear-gradient(45deg, 
-                      rgba(217, 119, 6, 0.2) 0px, 
-                      rgba(217, 119, 6, 0.2) 2px, 
+                      rgba(120, 53, 15, 0.3) 0px, 
+                      rgba(120, 53, 15, 0.3) 2px, 
                       transparent 2px, 
                       transparent 8px
                     ),
                     repeating-linear-gradient(-45deg, 
-                      rgba(180, 83, 9, 0.2) 0px, 
-                      rgba(180, 83, 9, 0.2) 1px, 
+                      rgba(69, 26, 3, 0.3) 0px, 
+                      rgba(69, 26, 3, 0.3) 1px, 
                       transparent 1px, 
                       transparent 6px
                     )
@@ -233,20 +233,20 @@ export default function CleanMainMenu() {
 
               {/* Bottom Row - Tournament and Training */}
               {/* Tournament Mode */}
-              <div className="relative bg-gradient-to-br from-amber-400 via-yellow-500 to-orange-600 p-6 rounded-3xl shadow-2xl border-4 border-amber-400/50"
+              <div className="relative bg-gradient-to-br from-amber-900 via-amber-950 to-yellow-900 p-6 rounded-3xl shadow-2xl border-4 border-amber-800/50"
                 style={{
                   background: `
-                    linear-gradient(135deg, #d97706, #b45309),
-                    radial-gradient(circle at 30% 30%, rgba(252, 211, 77, 0.5) 0%, transparent 50%),
+                    linear-gradient(135deg, #78350f, #451a03),
+                    radial-gradient(circle at 30% 30%, rgba(180, 83, 15, 0.3) 0%, transparent 50%),
                     repeating-linear-gradient(45deg, 
-                      rgba(217, 119, 6, 0.2) 0px, 
-                      rgba(217, 119, 6, 0.2) 2px, 
+                      rgba(120, 53, 15, 0.3) 0px, 
+                      rgba(120, 53, 15, 0.3) 2px, 
                       transparent 2px, 
                       transparent 8px
                     ),
                     repeating-linear-gradient(-45deg, 
-                      rgba(180, 83, 9, 0.2) 0px, 
-                      rgba(180, 83, 9, 0.2) 1px, 
+                      rgba(69, 26, 3, 0.3) 0px, 
+                      rgba(69, 26, 3, 0.3) 1px, 
                       transparent 1px, 
                       transparent 6px
                     )
@@ -266,20 +266,20 @@ export default function CleanMainMenu() {
               </div>
 
               {/* Training Mode */}
-              <div className="relative bg-gradient-to-br from-amber-400 via-yellow-500 to-orange-600 p-6 rounded-3xl shadow-2xl border-4 border-amber-400/50"
+              <div className="relative bg-gradient-to-br from-amber-900 via-amber-950 to-yellow-900 p-6 rounded-3xl shadow-2xl border-4 border-amber-800/50"
                 style={{
                   background: `
-                    linear-gradient(135deg, #d97706, #b45309),
-                    radial-gradient(circle at 30% 30%, rgba(252, 211, 77, 0.5) 0%, transparent 50%),
+                    linear-gradient(135deg, #78350f, #451a03),
+                    radial-gradient(circle at 30% 30%, rgba(180, 83, 15, 0.3) 0%, transparent 50%),
                     repeating-linear-gradient(45deg, 
-                      rgba(217, 119, 6, 0.2) 0px, 
-                      rgba(217, 119, 6, 0.2) 2px, 
+                      rgba(120, 53, 15, 0.3) 0px, 
+                      rgba(120, 53, 15, 0.3) 2px, 
                       transparent 2px, 
                       transparent 8px
                     ),
                     repeating-linear-gradient(-45deg, 
-                      rgba(180, 83, 9, 0.2) 0px, 
-                      rgba(180, 83, 9, 0.2) 1px, 
+                      rgba(69, 26, 3, 0.3) 0px, 
+                      rgba(69, 26, 3, 0.3) 1px, 
                       transparent 1px, 
                       transparent 6px
                     )
