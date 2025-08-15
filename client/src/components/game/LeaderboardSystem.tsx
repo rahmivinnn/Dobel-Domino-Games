@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
-import { Trophy, Star, Crown, Medal, ChevronLeft, ChevronRight, Users, Award, Target } from 'lucide-react';
-import { useEconomy } from '../../lib/stores/useEconomy';
+import { Trophy, Medal, Award, Crown, Users, X } from 'lucide-react';
+import { usePlayerData } from '../../lib/stores/usePlayerData';
 
 interface LeaderboardEntry {
   rank: number;
@@ -20,28 +20,34 @@ interface LeaderboardSystemProps {
   onClose: () => void;
 }
 
-const LeaderboardSystem: React.FC<LeaderboardSystemProps> = ({ isOpen, onClose }) => {
-  const { rankPoints, currentRank, level, gamesPlayed, gamesWon } = useEconomy();
-  const [activeTab, setActiveTab] = useState<'global' | 'seasonal' | 'tournament'>('global');
+export default function LeaderboardSystem({ isOpen, onClose }: LeaderboardSystemProps) {
+  const { profile } = usePlayerData();
   const [leaderboardData, setLeaderboardData] = useState<LeaderboardEntry[]>([]);
+  const [activeTab, setActiveTab] = useState<'global' | 'seasonal'>('global');
 
-  // Rank tiers sesuai dokumen
+  const currentRank = getRankFromPoints(profile.rankPoints);
+  const { rankPoints, level, totalWins: gamesWon, totalGamesPlayed: gamesPlayed } = profile;
+
   const RANK_TIERS = [
     { name: 'Bronze', min: 0, max: 499, color: '#CD7F32', icon: Medal },
     { name: 'Silver', min: 500, max: 999, color: '#C0C0C0', icon: Medal },
-    { name: 'Gold', min: 1000, max: 1499, color: '#FFD700', icon: Star },
-    { name: 'Platinum', min: 1500, max: 1999, color: '#E5E4E2', icon: Star },
-    { name: 'Diamond', min: 2000, max: 2499, color: '#B9F2FF', icon: Award },
+    { name: 'Gold', min: 1000, max: 1499, color: '#FFD700', icon: Award },
+    { name: 'Platinum', min: 1500, max: 1999, color: '#E5E4E2', icon: Award },
+    { name: 'Diamond', min: 2000, max: 2499, color: '#B9F2FF', icon: Trophy },
     { name: 'Master', min: 2500, max: 2999, color: '#9932CC', icon: Crown },
     { name: 'Legend', min: 3000, max: Infinity, color: '#FF6347', icon: Trophy }
   ];
+
+  function getRankFromPoints(points: number): string {
+    const tier = RANK_TIERS.find(t => points >= t.min && points <= t.max);
+    return tier?.name || 'Bronze';
+  }
 
   useEffect(() => {
     generateLeaderboardData();
   }, [activeTab, rankPoints]);
 
   const generateLeaderboardData = () => {
-    // Generate mock leaderboard data for demo purposes
     const mockData: LeaderboardEntry[] = [];
     const currentUserEntry: LeaderboardEntry = {
       rank: 0,
@@ -55,11 +61,10 @@ const LeaderboardSystem: React.FC<LeaderboardSystemProps> = ({ isOpen, onClose }
     };
 
     // Generate top players
-    for (let i = 1; i <= 100; i++) {
-      let points = 3500 - (i * 30) + Math.floor(Math.random() * 50);
+    for (let i = 1; i <= 10; i++) {
+      let points = 3500 - (i * 200) + Math.floor(Math.random() * 100);
       points = Math.max(points, 0);
-
-      const tier = RANK_TIERS.find(t => points >= t.min && points <= t.max)?.name || 'Bronze';
+      const tier = getRankFromPoints(points);
       
       mockData.push({
         rank: i,
@@ -85,15 +90,14 @@ const LeaderboardSystem: React.FC<LeaderboardSystemProps> = ({ isOpen, onClose }
     }
 
     currentUserEntry.rank = userRank;
-    if (userRank <= 100) {
+    if (userRank <= 10) {
       mockData.splice(userRank - 1, 0, currentUserEntry);
-      // Adjust ranks after insertion
       for (let i = userRank; i < mockData.length; i++) {
         mockData[i].rank = i + 1;
       }
     }
 
-    setLeaderboardData(mockData.slice(0, 100));
+    setLeaderboardData(mockData.slice(0, 10));
   };
 
   const getRankIcon = (tier: string) => {
@@ -105,31 +109,6 @@ const LeaderboardSystem: React.FC<LeaderboardSystemProps> = ({ isOpen, onClose }
   const getRankColor = (tier: string) => {
     const rankTier = RANK_TIERS.find(t => t.name === tier);
     return rankTier?.color || '#CD7F32';
-  };
-
-  const getTopRankStyle = (rank: number) => {
-    switch (rank) {
-      case 1:
-        return 'bg-gradient-to-r from-yellow-400 to-yellow-600 text-white';
-      case 2:
-        return 'bg-gradient-to-r from-gray-300 to-gray-500 text-white';
-      case 3:
-        return 'bg-gradient-to-r from-orange-400 to-orange-600 text-white';
-      default:
-        return 'bg-white/10 text-white';
-    }
-  };
-
-  const getSeasonRewards = () => {
-    return [
-      { tier: 'Legend', reward: '500 Permata + Badge Eksklusif + Avatar Legendary' },
-      { tier: 'Master', reward: '300 Permata + Badge Premium + Frame Diamond' },
-      { tier: 'Diamond', reward: '200 Permata + Frame Premium' },
-      { tier: 'Platinum', reward: '150 Permata + Avatar Premium' },
-      { tier: 'Gold', reward: '100 Permata + 5000 Koin' },
-      { tier: 'Silver', reward: '50 Permata + 3000 Koin' },
-      { tier: 'Bronze', reward: '25 Permata + 1000 Koin' }
-    ];
   };
 
   if (!isOpen) return null;
@@ -155,228 +134,113 @@ const LeaderboardSystem: React.FC<LeaderboardSystemProps> = ({ isOpen, onClose }
                )
              `
            }}>
-        {/* Header */}
-        <div className="bg-gradient-to-r from-amber-700 via-yellow-700 to-orange-700 p-3">
-          <div className="flex justify-between items-center">
-            <div className="flex items-center gap-2">
-              <div className="p-2 bg-white/20 rounded-xl">
-                <Trophy className="w-5 h-5 text-white" />
-              </div>
-              <div>
-                <h2 className="text-sm font-black text-white mb-1">Leaderboard</h2>
-                <p className="text-white/80 text-xs">Kompetisi global</p>
-              </div>
+        {/* Header - Compact */}
+        <div className="bg-gradient-to-r from-amber-700 via-yellow-700 to-orange-700 p-2 relative">
+          <button
+            onClick={onClose}
+            className="absolute top-1 right-1 bg-white/20 hover:bg-white/30 p-1 rounded-full transition-colors"
+          >
+            <X className="w-4 h-4 text-white" />
+          </button>
+          
+          <div className="flex items-center gap-2 pr-8">
+            <div className="p-1 bg-white/20 rounded">
+              <Trophy className="w-4 h-4 text-white" />
             </div>
-            <div className="flex items-center gap-4">
-              <div className="text-right">
-                <p className="text-white/80 text-sm">Your Rank</p>
-                <div className="flex items-center gap-2">
-                  <div 
-                    className="w-6 h-6 rounded-full flex items-center justify-center"
-                    style={{ backgroundColor: getRankColor(currentRank) }}
-                  >
-                    {React.createElement(getRankIcon(currentRank), { className: 'w-4 h-4 text-white' })}
-                  </div>
-                  <span className="text-white font-bold">{currentRank}</span>
-                  <span className="text-white/70">({rankPoints} pts)</span>
-                </div>
-              </div>
-              <button 
-                onClick={onClose}
-                className="text-white/80 hover:text-white text-2xl font-bold"
-              >
-                ×
-              </button>
+            <div>
+              <h2 className="text-sm font-black text-white">Leaderboard</h2>
+              <p className="text-white/80 text-xs">Season Rankings</p>
             </div>
           </div>
         </div>
 
-        {/* Tabs */}
+        {/* Tabs - Compact */}
         <div className="flex border-b border-amber-500/30">
           {[
-            { id: 'global', label: 'Global Ranking', icon: Trophy },
-            { id: 'seasonal', label: 'Season Rewards', icon: Award },
-            { id: 'tournament', label: 'Tournament History', icon: Users }
+            { id: 'global', label: 'Global', icon: Trophy },
+            { id: 'seasonal', label: 'Rewards', icon: Award }
           ].map((tab) => (
             <button
               key={tab.id}
               onClick={() => setActiveTab(tab.id as any)}
-              className={`flex-1 flex items-center justify-center gap-2 py-4 px-6 transition-colors ${
+              className={`flex-1 flex items-center justify-center gap-1 py-2 px-3 transition-colors ${
                 activeTab === tab.id
                   ? 'bg-amber-600/50 text-white border-b-2 border-amber-400'
                   : 'text-white/70 hover:text-white hover:bg-white/10'
               }`}
             >
-              <tab.icon className="w-5 h-5" />
-              <span className="font-semibold">{tab.label}</span>
+              <tab.icon className="w-4 h-4" />
+              <span className="font-semibold text-xs">{tab.label}</span>
             </button>
           ))}
         </div>
 
-        {/* Content */}
-        <div className="p-4">
+        {/* Content - Ultra Compact */}
+        <div className="p-2 overflow-hidden" style={{ height: 'calc(100% - 100px)' }}>
           {activeTab === 'global' && (
-            <div className="space-y-4">
-              {/* Top 3 Highlight */}
-              <div className="grid grid-cols-3 gap-2 mb-4">
-                {leaderboardData.slice(0, 3).map((player, index) => (
-                  <div 
-                    key={player.rank}
-                    className={`${getTopRankStyle(player.rank)} rounded-xl p-4 text-center relative overflow-hidden`}
-                  >
-                    {player.rank === 1 && (
-                      <div className="absolute top-0 right-0 p-2">
-                        <Crown className="w-6 h-6 text-yellow-200" />
+            <div className="space-y-1">
+              {leaderboardData.slice(0, 8).map((entry) => (
+                <div
+                  key={entry.rank}
+                  className={`flex items-center justify-between p-1 rounded text-xs ${
+                    entry.isCurrentUser 
+                      ? 'bg-yellow-600/30 border border-yellow-500/50' 
+                      : 'bg-white/5'
+                  }`}
+                >
+                  <div className="flex items-center gap-2">
+                    <div className="flex items-center gap-1">
+                      <span className="text-white font-bold w-4">{entry.rank}</span>
+                      <div 
+                        className="w-4 h-4 rounded-full flex items-center justify-center"
+                        style={{ backgroundColor: getRankColor(entry.tier) }}
+                      >
+                        {React.createElement(getRankIcon(entry.tier), { className: 'w-2 h-2 text-white' })}
                       </div>
-                    )}
-                    <div className="mb-3">
-                      <div className="text-3xl font-bold">#{player.rank}</div>
-                      <div className="font-semibold">{player.username}</div>
                     </div>
-                    <div className="space-y-1 text-sm opacity-90">
-                      <div className="flex items-center justify-center gap-1">
-                        {React.createElement(getRankIcon(player.tier), { className: 'w-4 h-4' })}
-                        <span>{player.tier}</span>
-                      </div>
-                      <div>{player.rankPoints} pts</div>
-                      <div>Level {player.level}</div>
-                      <div>{player.winRate}% WR</div>
+                    <div>
+                      <div className="text-white font-bold text-xs">{entry.username}</div>
+                      <div className="text-white/70 text-xs">{entry.tier}</div>
                     </div>
                   </div>
-                ))}
-              </div>
-
-              {/* Full Leaderboard */}
-              <div className="bg-white/10 rounded-xl overflow-hidden">
-                <div className="bg-amber-600/50 p-4">
-                  <h3 className="text-white font-bold text-lg">Global Rankings</h3>
+                  <div className="text-right">
+                    <div className="text-white font-bold text-xs">{entry.rankPoints}</div>
+                    <div className="text-white/70 text-xs">{entry.winRate}% WR</div>
+                  </div>
                 </div>
-                <div className="space-y-1">
-                  {leaderboardData.slice(3).map((player) => (
-                    <div 
-                      key={`${player.username}-${player.rank}`}
-                      className={`flex items-center justify-between p-4 hover:bg-white/5 transition-colors ${
-                        player.isCurrentUser ? 'bg-amber-600/30 border-l-4 border-amber-400' : ''
-                      }`}
-                    >
-                      <div className="flex items-center gap-4">
-                        <div className="text-white font-bold text-lg w-8">
-                          #{player.rank}
-                        </div>
-                        <div className="flex items-center gap-3">
-                          <div 
-                            className="w-8 h-8 rounded-full flex items-center justify-center"
-                            style={{ backgroundColor: getRankColor(player.tier) }}
-                          >
-                            {React.createElement(getRankIcon(player.tier), { className: 'w-5 h-5 text-white' })}
-                          </div>
-                          <div>
-                            <div className="text-white font-semibold flex items-center gap-2">
-                              {player.username}
-                              {player.isCurrentUser && (
-                                <span className="text-purple-300 text-sm">(You)</span>
-                              )}
-                              {player.badge && (
-                                <Crown className="w-4 h-4 text-yellow-400" />
-                              )}
-                            </div>
-                            <div className="text-white/70 text-sm">{player.tier} • Level {player.level}</div>
-                          </div>
-                        </div>
-                      </div>
-                      <div className="text-right">
-                        <div className="text-white font-bold">{player.rankPoints} pts</div>
-                        <div className="text-white/70 text-sm">
-                          {player.winRate}% WR • {player.gamesPlayed} games
-                        </div>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              </div>
+              ))}
             </div>
           )}
 
           {activeTab === 'seasonal' && (
-            <div className="space-y-6">
-              <div className="bg-gradient-to-r from-purple-600/30 to-pink-600/30 rounded-xl p-6 border border-purple-500/50">
-                <h3 className="text-white text-xl font-bold mb-4 flex items-center gap-2">
-                  <Award className="w-6 h-6 text-purple-400" />
-                  Season 1 Rewards (30 hari tersisa)
-                </h3>
-                <p className="text-white/80 mb-6">
-                  Raih peringkat tertinggi untuk mendapatkan hadiah eksklusif di akhir season!
-                </p>
-                
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-                  {getSeasonRewards().map((reward) => (
-                    <div 
-                      key={reward.tier}
-                      className={`bg-white/10 rounded-xl p-4 border-2 ${
-                        currentRank === reward.tier ? 'border-purple-400 bg-purple-600/20' : 'border-white/20'
-                      }`}
-                    >
-                      <div className="flex items-center gap-3 mb-3">
-                        <div 
-                          className="w-10 h-10 rounded-full flex items-center justify-center"
-                          style={{ backgroundColor: getRankColor(reward.tier) }}
-                        >
-                          {React.createElement(getRankIcon(reward.tier), { className: 'w-6 h-6 text-white' })}
-                        </div>
-                        <div>
-                          <h4 className="text-white font-bold">{reward.tier}</h4>
-                          {currentRank === reward.tier && (
-                            <span className="text-purple-300 text-sm">Current Rank</span>
-                          )}
-                        </div>
+            <div className="space-y-1">
+              <h3 className="text-white text-sm font-bold mb-2">Season Rewards</h3>
+              {RANK_TIERS.slice(0, 6).map((tier, index) => (
+                <div key={tier.name} className="bg-white/5 p-1 rounded">
+                  <div className="flex items-center justify-between">
+                    <div className="flex items-center gap-1">
+                      <div 
+                        className="w-4 h-4 rounded-full flex items-center justify-center"
+                        style={{ backgroundColor: tier.color }}
+                      >
+                        {React.createElement(tier.icon, { className: 'w-2 h-2 text-white' })}
                       </div>
-                      <p className="text-white/80 text-sm">{reward.reward}</p>
+                      <span className="text-white font-bold text-xs">{tier.name}</span>
                     </div>
-                  ))}
-                </div>
-              </div>
-
-              <div className="bg-blue-600/20 rounded-xl p-4 border border-blue-500/30">
-                <p className="text-blue-200 text-sm">
-                  <strong>Season Info:</strong> Season 1 berakhir dalam 30 hari. Semua pemain akan mendapat reward sesuai tier tertinggi yang dicapai selama season. Rank akan direset dan season baru dimulai dengan exclusive rewards baru.
-                </p>
-              </div>
-            </div>
-          )}
-
-          {activeTab === 'tournament' && (
-            <div className="space-y-6">
-              <div className="text-center py-12">
-                <Trophy className="w-16 h-16 text-purple-400 mx-auto mb-4" />
-                <h3 className="text-white text-xl font-bold mb-2">Tournament History</h3>
-                <p className="text-white/70">
-                  Riwayat turnamen dan achievements akan ditampilkan di sini.
-                  Ikuti turnamen untuk mendapatkan riwayat kompetisi!
-                </p>
-                <div className="mt-6 bg-white/10 rounded-xl p-6">
-                  <h4 className="text-white font-bold mb-2">Upcoming Tournaments</h4>
-                  <div className="space-y-3 text-sm text-white/80">
-                    <div className="flex justify-between">
-                      <span>Weekly Bronze Cup</span>
-                      <span>2 hari lagi</span>
-                    </div>
-                    <div className="flex justify-between">
-                      <span>Elite Championship (E-Member)</span>
-                      <span>5 hari lagi</span>
-                    </div>
-                    <div className="flex justify-between">
-                      <span>Season Finals</span>
-                      <span>28 hari lagi</span>
+                    <div className="text-white/70 text-xs">
+                      {tier.name === 'Legend' ? '500 Gems' :
+                       tier.name === 'Master' ? '300 Gems' :
+                       tier.name === 'Diamond' ? '200 Gems' :
+                       tier.name === 'Platinum' ? '150 Gems' :
+                       tier.name === 'Gold' ? '100 Gems' : '50 Gems'}
                     </div>
                   </div>
                 </div>
-              </div>
+              ))}
             </div>
           )}
         </div>
       </div>
     </div>
   );
-};
-
-export default LeaderboardSystem;
+}

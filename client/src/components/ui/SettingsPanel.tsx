@@ -51,67 +51,67 @@ const SettingsPanel: React.FC<SettingsPanelProps> = ({ isOpen, onClose }) => {
           </div>
         </div>
 
-        {/* Settings Content */}
-        <div className="p-3 space-y-3 bg-white/95 backdrop-blur-sm">
-          {/* Audio Settings */}
-          <div className="space-y-4">
-            <h3 className="text-lg font-bold text-gray-800 flex items-center gap-2">
-              <Volume2 className="w-5 h-5" />
+        {/* Settings Content - Fixed Height */}
+        <div className="p-2 space-y-2 bg-white/95 backdrop-blur-sm overflow-hidden" style={{ height: 'calc(100% - 60px)' }}>
+          {/* Audio Settings - Compact */}
+          <div className="space-y-2">
+            <h3 className="text-sm font-bold text-gray-800 flex items-center gap-1">
+              <Volume2 className="w-4 h-4" />
               Audio
             </h3>
             
-            <div className="space-y-3">
+            <div className="space-y-2">
               {/* Sound Effects */}
               <div className="flex items-center justify-between">
-                <div className="flex items-center gap-3">
-                  <Volume2 className="w-5 h-5 text-gray-600" />
-                  <span className="font-medium text-gray-700">Suara Efek</span>
+                <div className="flex items-center gap-2">
+                  <Volume2 className="w-4 h-4 text-gray-600" />
+                  <span className="font-medium text-gray-700 text-sm">Suara Efek</span>
                 </div>
                 <button
                   onClick={() => setSoundEnabled(!soundEnabled)}
-                  className={`w-12 h-6 rounded-full transition-colors ${
+                  className={`w-10 h-5 rounded-full transition-colors ${
                     soundEnabled ? 'bg-green-500' : 'bg-gray-300'
                   }`}
                 >
-                  <div className={`w-5 h-5 bg-white rounded-full transition-transform ${
-                    soundEnabled ? 'translate-x-6' : 'translate-x-1'
+                  <div className={`w-4 h-4 bg-white rounded-full transition-transform ${
+                    soundEnabled ? 'translate-x-5' : 'translate-x-0.5'
                   }`} />
                 </button>
               </div>
 
               {/* Background Music */}
               <div className="flex items-center justify-between">
-                <div className="flex items-center gap-3">
-                  <Music className="w-5 h-5 text-gray-600" />
-                  <span className="font-medium text-gray-700">Musik Latar</span>
+                <div className="flex items-center gap-2">
+                  <Music className="w-4 h-4 text-gray-600" />
+                  <span className="font-medium text-gray-700 text-sm">Musik Latar</span>
                 </div>
                 <button
                   onClick={() => setMusicEnabled(!musicEnabled)}
-                  className={`w-12 h-6 rounded-full transition-colors ${
+                  className={`w-10 h-5 rounded-full transition-colors ${
                     musicEnabled ? 'bg-green-500' : 'bg-gray-300'
                   }`}
                 >
-                  <div className={`w-5 h-5 bg-white rounded-full transition-transform ${
-                    musicEnabled ? 'translate-x-6' : 'translate-x-1'
+                  <div className={`w-4 h-4 bg-white rounded-full transition-transform ${
+                    musicEnabled ? 'translate-x-5' : 'translate-x-0.5'
                   }`} />
                 </button>
               </div>
             </div>
           </div>
 
-          {/* Game Settings */}
-          <div className="space-y-4">
-            <h3 className="text-lg font-bold text-gray-800 flex items-center gap-2">
-              <Gamepad2 className="w-5 h-5" />
+          {/* Game Settings - Compact */}
+          <div className="space-y-2">
+            <h3 className="text-sm font-bold text-gray-800 flex items-center gap-1">
+              <Gamepad2 className="w-4 h-4" />
               Kontrol
             </h3>
             
-            <div className="space-y-3">
+            <div className="space-y-2">
               {/* Vibration */}
               <div className="flex items-center justify-between">
-                <div className="flex items-center gap-3">
-                  <Smartphone className="w-5 h-5 text-gray-600" />
-                  <span className="font-medium text-gray-700">Getaran</span>
+                <div className="flex items-center gap-2">
+                  <Smartphone className="w-4 h-4 text-gray-600" />
+                  <span className="font-medium text-gray-700 text-sm">Getaran</span>
                 </div>
                 <button
                   onClick={() => setVibrationEnabled(!vibrationEnabled)}
