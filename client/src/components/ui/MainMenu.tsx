@@ -82,8 +82,13 @@ export default function MainMenu() {
         <div className="mb-8">
           <div className="relative">
             <div className="p-6 bg-gray-900/95 border border-gray-600 shadow-xl rounded-lg backdrop-blur-sm">
-              <div className="w-24 h-24 bg-gray-800 rounded-lg flex items-center justify-center border border-gray-600">
-                <span className="text-4xl">🎲</span>
+              <div className="w-32 h-32 bg-transparent rounded-lg flex items-center justify-center">
+                <img 
+                  src="/images/esdi-logo.png" 
+                  alt="eSDI Logo" 
+                  className="w-full h-full object-contain"
+                  style={{ filter: 'drop-shadow(0 4px 8px rgba(0,0,0,0.3))' }}
+                />
               </div>
             </div>
           </div>
