@@ -151,7 +151,7 @@ export function getDaysUntilSeasonReset() {
  */
 export const GAME_MODE_INFO = {
   casual: {
-    title: 'Casual/XP Mode',
+    title: 'XP Mode',
     description: 'Mode santai untuk farming XP tanpa risiko rank',
     details: [
       'Jumlah Pemain: 2-4 pemain (matchmaking acak)',
@@ -163,7 +163,7 @@ export const GAME_MODE_INFO = {
     rewards: 'XP only - no rank points affected'
   },
   ranked: {
-    title: 'Ranked/Kompetitif Mode', 
+    title: 'Kompetitif Mode', 
     description: 'Mode serius dengan sistem peringkat Bronze-Legend',
     details: [
       'Jumlah Pemain: 2-4 pemain (matchmaking by rank)',

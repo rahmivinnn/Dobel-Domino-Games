@@ -46,7 +46,7 @@ export default function CleanMainMenu() {
   const getModeInfo = (mode: string) => {
     const modeData = {
       casual: {
-        title: "Casual/XP Mode",
+        title: "XP Mode",
         character: "/images/karakterr.png",
         description: "Mode santai untuk farming XP tanpa risiko rank!",
         details: [
@@ -72,7 +72,7 @@ export default function CleanMainMenu() {
         bgColor: "from-purple-400 to-violet-500"
       },
       ranked: {
-        title: "Ranked/Kompetitif",
+        title: "Kompetitif",
         character: "/images/karakterr4.png",
         description: "Pertandingan serius dengan MMR dan season ranking!",
         details: [

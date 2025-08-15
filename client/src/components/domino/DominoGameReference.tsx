@@ -42,7 +42,7 @@ interface GameState {
   winner: string | null;
   turnTimeLeft: number;
   lastMove: string | null;
-  gameMode: 'casual';
+  gameMode: string;
 }
 
 interface DominoGameReferenceProps {
@@ -73,7 +73,7 @@ const DominoGameReference: React.FC<DominoGameReferenceProps> = ({ playerData, o
     winner: null,
     turnTimeLeft: 90, // Longer turn time for strategic play
     lastMove: null,
-    gameMode: 'casual'
+    gameMode: mode
   });
 
   const [selectedTile, setSelectedTile] = useState<string | null>(null);

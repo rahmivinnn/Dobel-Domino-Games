@@ -21,7 +21,7 @@ interface GameMode {
 const GAME_MODES: GameMode[] = [
   {
     id: 'casual',
-    name: 'Casual/XP Mode',
+    name: 'XP Mode',
     description: 'Mode santai untuk farming XP tanpa risiko rank! Matchmaking acak 2-4 pemain.',
     icon: <Users className="w-8 h-8" />,
     entryFee: {},
@@ -34,7 +34,7 @@ const GAME_MODES: GameMode[] = [
   },
   {
     id: 'ranked',
-    name: 'Ranked/Kompetitif', 
+    name: 'Kompetitif', 
     description: 'Mode serius dengan tier Bronze-Legend! Matchmaking berdasarkan rank, reset season 30 hari.',
     icon: <Crown className="w-8 h-8" />,
     entryFee: {},

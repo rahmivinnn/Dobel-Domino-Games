@@ -43,14 +43,14 @@ const SimpleDominoGame: React.FC<SimpleDominoGameProps> = ({ onBack, mode = 'cas
             { text: 'Menyiapkan meja domino...', delay: 800 },
             { text: 'Mengacak kartu domino...', delay: 1000 },
             { text: 'Memuat bot AI...', delay: 1200 },
-            { text: 'Memulai mode casual...', delay: 800 }
+            { text: 'Memulai permainan...', delay: 800 }
           ];
         case 'ranked':
           return [
             { text: 'Menyiapkan arena kompetitif...', delay: 800 },
             { text: 'Mencari lawan seimbang...', delay: 1000 },
             { text: 'Validasi ranking...', delay: 1200 },
-            { text: 'Memulai pertandingan ranked...', delay: 800 }
+            { text: 'Memulai permainan...', delay: 800 }
           ];
         case 'tournament':
           return [
@@ -121,7 +121,7 @@ const SimpleDominoGame: React.FC<SimpleDominoGameProps> = ({ onBack, mode = 'cas
 
   const startGame = () => {
     setGameInProgress(true);
-    toast.success('Memulai game CASUAL melawan 3 bot AI!');
+    toast.success('Memulai permainan melawan 3 bot AI!');
   };
 
   const handleGameEnd = (result: 'win' | 'lose' | 'draw', xpGained: number) => {
@@ -142,7 +142,7 @@ const SimpleDominoGame: React.FC<SimpleDominoGameProps> = ({ onBack, mode = 'cas
       updateRankPoints(reward.rankPoints);
     }
     // Log the exact reward given
-    console.log(`CASUAL GAME ${gameResult.toUpperCase()}:`, reward);
+    console.log(`GAME ${gameResult.toUpperCase()}:`, reward);
     
     // Update game statistics
     const state = useEconomy.getState();
