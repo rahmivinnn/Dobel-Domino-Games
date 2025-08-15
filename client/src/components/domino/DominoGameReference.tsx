@@ -1002,144 +1002,120 @@ const DominoGameReference: React.FC<DominoGameReferenceProps> = ({ playerData, o
             </div>
           </div>
           
-          {/* Top Player - Bot Pintar (Casino Style) */}
-          <div className="absolute top-8 left-1/2 transform -translate-x-1/2 z-30">
+          {/* Top Player - Higgs Domino Style */}
+          <div className="absolute top-6 left-1/2 transform -translate-x-1/2 z-30">
             {gameState.players.find(p => p.position === 'top') && (
-              <div className="flex flex-col items-center">
-                {/* Turn Icon */}
-                {gameState.players.find(p => p.position === 'top')?.isCurrentTurn && (
-                  <div className="absolute -top-4 left-1/2 transform -translate-x-1/2 w-6 h-6 bg-yellow-400 rounded-full flex items-center justify-center animate-pulse shadow-lg border-2 border-white text-xs">
-                    ⏰
+              <div className="flex items-center gap-3 bg-black/40 backdrop-blur-sm px-4 py-2 rounded-2xl border-2 border-orange-500/80 shadow-xl">
+                {/* Avatar with orange border like Higgs */}
+                <div className="relative">
+                  <div className="w-12 h-12 rounded-full border-3 border-orange-500 overflow-hidden">
+                    <img 
+                      src="/images/w2.png" 
+                      alt="Bot Pintar"
+                      className="w-full h-full object-cover"
+                    />
                   </div>
-                )}
+                  {/* Turn indicator */}
+                  {gameState.players.find(p => p.position === 'top')?.isCurrentTurn && (
+                    <div className="absolute -top-1 -right-1 w-4 h-4 bg-yellow-400 rounded-full animate-pulse border-2 border-white"></div>
+                  )}
+                </div>
                 
-                {/* Enhanced Avatar with Glow Effect */}
-                <div className="relative group">
-                  <div className={`w-16 h-16 rounded-full p-1 shadow-xl transition-all duration-300 ${
-                    gameState.players.find(p => p.position === 'top')?.isCurrentTurn 
-                      ? 'bg-gradient-to-br from-yellow-300 via-amber-400 to-orange-500 animate-pulse shadow-yellow-400/50 shadow-2xl' 
-                      : 'bg-gradient-to-br from-amber-700 to-orange-800 border-2 border-white'
-                  }`}>
-                    <div className="w-full h-full rounded-full bg-gradient-to-br from-white via-gray-100 to-gray-200 flex items-center justify-center overflow-hidden">
-                      <img 
-                        src="/assets/characters/bot-pintar.png" 
-                        alt="Bot Pintar"
-                        className="w-12 h-12 object-cover rounded-full"
-                        onError={(e) => {
-                          console.log('Bot Pintar image failed to load');
-                          e.currentTarget.style.display = 'none';
-                        }}
-                      />
-                    </div>
-                  </div>
-                  
-                  {/* Card Count Badge */}
-                  <div className="absolute -bottom-1 -right-1 bg-gradient-to-br from-amber-500 to-orange-600 text-white text-sm font-bold rounded-full w-8 h-8 flex items-center justify-center border-3 border-white shadow-lg">
-                    {gameState.players.find(p => p.position === 'top')?.cardCount}
-                  </div>
-                  
-                  {/* Player Name with Chip Count */}
-                  <div className="absolute top-full mt-2 left-1/2 transform -translate-x-1/2 text-center">
-                    <div className="text-white font-bold text-sm drop-shadow-lg">Bot Pintar</div>
-                    <div className="bg-black/40 backdrop-blur-sm px-2 py-1 rounded text-xs text-yellow-300 font-semibold mt-1">
-                      💎 {(Math.random() * 10000 + 5000).toFixed(0)}
-                    </div>
+                {/* Card count in brown box - Higgs style */}
+                <div className="bg-amber-800 text-white px-3 py-1 rounded-lg font-bold text-sm border border-amber-600">
+                  {gameState.players.find(p => p.position === 'top')?.cardCount}
+                </div>
+                
+                {/* Diamond gem icon in circle - Higgs style */}
+                <div className="w-8 h-8 bg-cyan-400 rounded-full flex items-center justify-center">
+                  <div className="w-4 h-4 bg-white rounded-sm transform rotate-45"></div>
+                </div>
+                
+                {/* Player info - vertical layout like Higgs */}
+                <div className="text-center">
+                  <div className="text-white text-sm font-bold drop-shadow-md">Bot Pintar</div>
+                  <div className="text-yellow-300 text-xs font-semibold">
+                    {(Math.random() * 10000 + 5000).toFixed(0)}
                   </div>
                 </div>
               </div>
             )}
           </div>
 
-          {/* Left Player - Master AI (Casino Style) */}
-          <div className="absolute left-8 top-1/2 transform -translate-y-1/2 z-30">
+          {/* Left Player - Higgs Domino Style */}
+          <div className="absolute left-6 top-1/2 transform -translate-y-1/2 z-30">
             {gameState.players.find(p => p.position === 'left') && (
-              <div className="flex flex-col items-center">
-                {/* Turn Icon */}
-                {gameState.players.find(p => p.position === 'left')?.isCurrentTurn && (
-                  <div className="absolute -left-4 top-1/2 transform -translate-y-1/2 w-6 h-6 bg-yellow-400 rounded-full flex items-center justify-center animate-pulse shadow-lg border-2 border-white text-xs">
-                    ⏰
+              <div className="flex items-center gap-3 bg-black/40 backdrop-blur-sm px-4 py-2 rounded-2xl border-2 border-orange-500/80 shadow-xl">
+                {/* Avatar with orange border like Higgs */}
+                <div className="relative">
+                  <div className="w-12 h-12 rounded-full border-3 border-orange-500 overflow-hidden">
+                    <img 
+                      src="/images/w6.png" 
+                      alt="Master Bot"
+                      className="w-full h-full object-cover"
+                    />
                   </div>
-                )}
+                  {/* Turn indicator */}
+                  {gameState.players.find(p => p.position === 'left')?.isCurrentTurn && (
+                    <div className="absolute -top-1 -right-1 w-4 h-4 bg-yellow-400 rounded-full animate-pulse border-2 border-white"></div>
+                  )}
+                </div>
                 
-                {/* Enhanced Avatar */}
-                <div className="relative group">
-                  <div className={`w-16 h-16 rounded-full p-1 shadow-xl transition-all duration-300 ${
-                    gameState.players.find(p => p.position === 'left')?.isCurrentTurn 
-                      ? 'bg-gradient-to-br from-yellow-300 via-amber-400 to-orange-500 animate-pulse shadow-yellow-400/50 shadow-2xl' 
-                      : 'bg-gradient-to-br from-amber-700 to-orange-800 border-2 border-white'
-                  }`}>
-                    <div className="w-full h-full rounded-full bg-gradient-to-br from-white via-gray-100 to-gray-200 flex items-center justify-center overflow-hidden">
-                      <img 
-                        src="/assets/characters/master-bot.png" 
-                        alt="Master Bot"
-                        className="w-12 h-12 object-cover rounded-full"
-                        onError={(e) => {
-                          console.log('Master Bot image failed to load');
-                          e.currentTarget.style.display = 'none';
-                        }}
-                      />
-                    </div>
-                  </div>
-                  
-                  {/* Card Count Badge */}
-                  <div className="absolute -bottom-1 -right-1 bg-gradient-to-br from-amber-500 to-orange-600 text-white text-sm font-bold rounded-full w-8 h-8 flex items-center justify-center border-3 border-white shadow-lg">
-                    {gameState.players.find(p => p.position === 'left')?.cardCount}
-                  </div>
-                  
-                  {/* Player Name with Chip Count */}
-                  <div className="absolute left-full ml-2 top-1/2 transform -translate-y-1/2 text-left">
-                    <div className="text-white font-bold text-sm drop-shadow-lg">Master Bot</div>
-                    <div className="bg-black/40 backdrop-blur-sm px-2 py-1 rounded text-xs text-yellow-300 font-semibold mt-1">
-                      💎 {(Math.random() * 15000 + 8000).toFixed(0)}
-                    </div>
+                {/* Card count in brown box - Higgs style */}
+                <div className="bg-amber-800 text-white px-3 py-1 rounded-lg font-bold text-sm border border-amber-600">
+                  {gameState.players.find(p => p.position === 'left')?.cardCount}
+                </div>
+                
+                {/* Diamond gem icon in circle - Higgs style */}
+                <div className="w-8 h-8 bg-cyan-400 rounded-full flex items-center justify-center">
+                  <div className="w-4 h-4 bg-white rounded-sm transform rotate-45"></div>
+                </div>
+                
+                {/* Player info - vertical layout like Higgs */}
+                <div className="text-center">
+                  <div className="text-white text-sm font-bold drop-shadow-md">Master Bot</div>
+                  <div className="text-yellow-300 text-xs font-semibold">
+                    {(Math.random() * 15000 + 8000).toFixed(0)}
                   </div>
                 </div>
               </div>
             )}
           </div>
 
-          {/* Right Player - Pro Bot (Casino Style) */}
-          <div className="absolute right-8 top-1/2 transform -translate-y-1/2 z-30">
+          {/* Right Player - Higgs Domino Style */}
+          <div className="absolute right-6 top-1/2 transform -translate-y-1/2 z-30">
             {gameState.players.find(p => p.position === 'right') && (
-              <div className="flex flex-col items-center">
-                {/* Turn Icon */}
-                {gameState.players.find(p => p.position === 'right')?.isCurrentTurn && (
-                  <div className="absolute -right-4 top-1/2 transform -translate-y-1/2 w-6 h-6 bg-yellow-400 rounded-full flex items-center justify-center animate-pulse shadow-lg border-2 border-white text-xs">
-                    ⏰
+              <div className="flex items-center gap-3 bg-black/40 backdrop-blur-sm px-4 py-2 rounded-2xl border-2 border-orange-500/80 shadow-xl">
+                {/* Avatar with orange border like Higgs */}
+                <div className="relative">
+                  <div className="w-12 h-12 rounded-full border-3 border-orange-500 overflow-hidden">
+                    <img 
+                      src="/images/w2.png" 
+                      alt="Pro Bot"
+                      className="w-full h-full object-cover"
+                    />
                   </div>
-                )}
+                  {/* Turn indicator */}
+                  {gameState.players.find(p => p.position === 'right')?.isCurrentTurn && (
+                    <div className="absolute -top-1 -right-1 w-4 h-4 bg-yellow-400 rounded-full animate-pulse border-2 border-white"></div>
+                  )}
+                </div>
                 
-                {/* Enhanced Avatar */}
-                <div className="relative group">
-                  <div className={`w-16 h-16 rounded-full p-1 shadow-xl transition-all duration-300 ${
-                    gameState.players.find(p => p.position === 'right')?.isCurrentTurn 
-                      ? 'bg-gradient-to-br from-yellow-300 via-amber-400 to-orange-500 animate-pulse shadow-yellow-400/50 shadow-2xl' 
-                      : 'bg-gradient-to-br from-amber-700 to-orange-800 border-2 border-white'
-                  }`}>
-                    <div className="w-full h-full rounded-full bg-gradient-to-br from-white via-gray-100 to-gray-200 flex items-center justify-center overflow-hidden">
-                      <img 
-                        src="/assets/characters/pro-bot.png" 
-                        alt="Pro Bot"
-                        className="w-12 h-12 object-cover rounded-full"
-                        onError={(e) => {
-                          console.log('Pro Bot image failed to load');
-                          e.currentTarget.style.display = 'none';
-                        }}
-                      />
-                    </div>
-                  </div>
-                  
-                  {/* Card Count Badge */}
-                  <div className="absolute -bottom-1 -right-1 bg-gradient-to-br from-amber-500 to-orange-600 text-white text-sm font-bold rounded-full w-8 h-8 flex items-center justify-center border-3 border-white shadow-lg">
-                    {gameState.players.find(p => p.position === 'right')?.cardCount}
-                  </div>
-                  
-                  {/* Player Name with Chip Count */}
-                  <div className="absolute right-full mr-2 top-1/2 transform -translate-y-1/2 text-right">
-                    <div className="text-white font-bold text-sm drop-shadow-lg">Pro Bot</div>
-                    <div className="bg-black/40 backdrop-blur-sm px-2 py-1 rounded text-xs text-yellow-300 font-semibold mt-1">
-                      💎 {(Math.random() * 12000 + 6000).toFixed(0)}
-                    </div>
+                {/* Card count in brown box - Higgs style */}
+                <div className="bg-amber-800 text-white px-3 py-1 rounded-lg font-bold text-sm border border-amber-600">
+                  {gameState.players.find(p => p.position === 'right')?.cardCount}
+                </div>
+                
+                {/* Diamond gem icon in circle - Higgs style */}
+                <div className="w-8 h-8 bg-cyan-400 rounded-full flex items-center justify-center">
+                  <div className="w-4 h-4 bg-white rounded-sm transform rotate-45"></div>
+                </div>
+                
+                {/* Player info - vertical layout like Higgs */}
+                <div className="text-center">
+                  <div className="text-white text-sm font-bold drop-shadow-md">Pro Bot</div>
+                  <div className="text-yellow-300 text-xs font-semibold">
+                    {(Math.random() * 12000 + 6000).toFixed(0)}
                   </div>
                 </div>
               </div>
