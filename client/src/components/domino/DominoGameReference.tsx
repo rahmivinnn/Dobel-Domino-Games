@@ -1006,10 +1006,10 @@ const DominoGameReference: React.FC<DominoGameReferenceProps> = ({ playerData, o
           <div className="absolute top-8 left-1/2 transform -translate-x-1/2 z-30">
             {gameState.players.find(p => p.position === 'top') && (
               <div className="flex flex-col items-center">
-                {/* Enhanced Turn Banner */}
+                {/* Turn Icon */}
                 {gameState.players.find(p => p.position === 'top')?.isCurrentTurn && (
-                  <div className="bg-gradient-to-r from-amber-400 via-yellow-400 to-amber-400 text-black text-sm font-bold px-4 py-2 rounded-full mb-3 shadow-lg animate-pulse border-2 border-yellow-300">
-                    🎯 GILIRAN
+                  <div className="absolute -top-4 left-1/2 transform -translate-x-1/2 w-6 h-6 bg-yellow-400 rounded-full flex items-center justify-center animate-pulse shadow-lg border-2 border-white text-xs">
+                    ⏰
                   </div>
                 )}
                 
@@ -1018,7 +1018,7 @@ const DominoGameReference: React.FC<DominoGameReferenceProps> = ({ playerData, o
                   <div className={`w-16 h-16 rounded-full p-1 shadow-xl transition-all duration-300 ${
                     gameState.players.find(p => p.position === 'top')?.isCurrentTurn 
                       ? 'bg-gradient-to-br from-yellow-300 via-amber-400 to-orange-500 animate-pulse shadow-yellow-400/50 shadow-2xl' 
-                      : 'bg-gradient-to-br from-blue-400 to-blue-600'
+                      : 'bg-gradient-to-br from-amber-700 to-orange-800 border-2 border-white'
                   }`}>
                     <div className="w-full h-full rounded-full bg-gradient-to-br from-white via-gray-100 to-gray-200 flex items-center justify-center overflow-hidden">
                       <img 
@@ -1042,7 +1042,7 @@ const DominoGameReference: React.FC<DominoGameReferenceProps> = ({ playerData, o
                   <div className="absolute top-full mt-2 left-1/2 transform -translate-x-1/2 text-center">
                     <div className="text-white font-bold text-sm drop-shadow-lg">Bot Pintar</div>
                     <div className="bg-black/40 backdrop-blur-sm px-2 py-1 rounded text-xs text-yellow-300 font-semibold mt-1">
-                      💎 {(Math.random() * 10000 + 5000).toFixed(0)}
+                      {(Math.random() * 10000 + 5000).toFixed(0)}
                     </div>
                   </div>
                 </div>
@@ -1054,10 +1054,10 @@ const DominoGameReference: React.FC<DominoGameReferenceProps> = ({ playerData, o
           <div className="absolute left-8 top-1/2 transform -translate-y-1/2 z-30">
             {gameState.players.find(p => p.position === 'left') && (
               <div className="flex flex-col items-center">
-                {/* Enhanced Turn Banner */}
+                {/* Turn Icon */}
                 {gameState.players.find(p => p.position === 'left')?.isCurrentTurn && (
-                  <div className="bg-gradient-to-r from-amber-400 via-yellow-400 to-amber-400 text-black text-sm font-bold px-4 py-2 rounded-full mb-3 shadow-lg animate-pulse border-2 border-yellow-300 rotate-90 origin-center">
-                    🎯 GILIRAN
+                  <div className="absolute -left-4 top-1/2 transform -translate-y-1/2 w-6 h-6 bg-yellow-400 rounded-full flex items-center justify-center animate-pulse shadow-lg border-2 border-white text-xs">
+                    ⏰
                   </div>
                 )}
                 
@@ -1066,7 +1066,7 @@ const DominoGameReference: React.FC<DominoGameReferenceProps> = ({ playerData, o
                   <div className={`w-16 h-16 rounded-full p-1 shadow-xl transition-all duration-300 ${
                     gameState.players.find(p => p.position === 'left')?.isCurrentTurn 
                       ? 'bg-gradient-to-br from-yellow-300 via-amber-400 to-orange-500 animate-pulse shadow-yellow-400/50 shadow-2xl' 
-                      : 'bg-gradient-to-br from-purple-400 to-purple-600'
+                      : 'bg-gradient-to-br from-amber-700 to-orange-800 border-2 border-white'
                   }`}>
                     <div className="w-full h-full rounded-full bg-gradient-to-br from-white via-gray-100 to-gray-200 flex items-center justify-center overflow-hidden">
                       <img 
@@ -1090,7 +1090,7 @@ const DominoGameReference: React.FC<DominoGameReferenceProps> = ({ playerData, o
                   <div className="absolute left-full ml-2 top-1/2 transform -translate-y-1/2 text-left">
                     <div className="text-white font-bold text-sm drop-shadow-lg">Master Bot</div>
                     <div className="bg-black/40 backdrop-blur-sm px-2 py-1 rounded text-xs text-yellow-300 font-semibold mt-1">
-                      💎 {(Math.random() * 15000 + 8000).toFixed(0)}
+                      {(Math.random() * 15000 + 8000).toFixed(0)}
                     </div>
                   </div>
                 </div>
@@ -1102,10 +1102,10 @@ const DominoGameReference: React.FC<DominoGameReferenceProps> = ({ playerData, o
           <div className="absolute right-8 top-1/2 transform -translate-y-1/2 z-30">
             {gameState.players.find(p => p.position === 'right') && (
               <div className="flex flex-col items-center">
-                {/* Enhanced Turn Banner */}
+                {/* Turn Icon */}
                 {gameState.players.find(p => p.position === 'right')?.isCurrentTurn && (
-                  <div className="bg-gradient-to-r from-amber-400 via-yellow-400 to-amber-400 text-black text-sm font-bold px-4 py-2 rounded-full mb-3 shadow-lg animate-pulse border-2 border-yellow-300 -rotate-90 origin-center">
-                    🎯 GILIRAN
+                  <div className="absolute -right-4 top-1/2 transform -translate-y-1/2 w-6 h-6 bg-yellow-400 rounded-full flex items-center justify-center animate-pulse shadow-lg border-2 border-white text-xs">
+                    ⏰
                   </div>
                 )}
                 
@@ -1114,7 +1114,7 @@ const DominoGameReference: React.FC<DominoGameReferenceProps> = ({ playerData, o
                   <div className={`w-16 h-16 rounded-full p-1 shadow-xl transition-all duration-300 ${
                     gameState.players.find(p => p.position === 'right')?.isCurrentTurn 
                       ? 'bg-gradient-to-br from-yellow-300 via-amber-400 to-orange-500 animate-pulse shadow-yellow-400/50 shadow-2xl' 
-                      : 'bg-gradient-to-br from-orange-400 to-orange-600'
+                      : 'bg-gradient-to-br from-amber-700 to-orange-800 border-2 border-white'
                   }`}>
                     <div className="w-full h-full rounded-full bg-gradient-to-br from-white via-gray-100 to-gray-200 flex items-center justify-center overflow-hidden">
                       <img 
@@ -1138,7 +1138,7 @@ const DominoGameReference: React.FC<DominoGameReferenceProps> = ({ playerData, o
                   <div className="absolute right-full mr-2 top-1/2 transform -translate-y-1/2 text-right">
                     <div className="text-white font-bold text-sm drop-shadow-lg">Pro Bot</div>
                     <div className="bg-black/40 backdrop-blur-sm px-2 py-1 rounded text-xs text-yellow-300 font-semibold mt-1">
-                      💎 {(Math.random() * 12000 + 6000).toFixed(0)}
+                      {(Math.random() * 12000 + 6000).toFixed(0)}
                     </div>
                   </div>
                 </div>
@@ -1242,11 +1242,11 @@ const DominoGameReference: React.FC<DominoGameReferenceProps> = ({ playerData, o
 
           {/* Enhanced Human Player Position (Bottom Center) */}
           <div className="absolute bottom-4 left-1/2 transform -translate-x-1/2 z-30">
-            {/* Central Turn Banner */}
+            {/* Turn Icon Indicator */}
             {isMyTurn && (
-              <div className="mb-4 flex justify-center">
-                <div className="bg-gradient-to-r from-amber-400 via-yellow-400 to-amber-400 text-black text-lg font-bold px-6 py-3 rounded-full shadow-xl border-3 border-yellow-300 animate-pulse">
-                  🎯 GILIRAN ANDA! ({gameState.turnTimeLeft}s)
+              <div className="absolute -top-6 left-1/2 transform -translate-x-1/2">
+                <div className="w-8 h-8 bg-yellow-400 rounded-full flex items-center justify-center animate-pulse shadow-lg border-2 border-white">
+                  ⏰
                 </div>
               </div>
             )}
@@ -1258,7 +1258,7 @@ const DominoGameReference: React.FC<DominoGameReferenceProps> = ({ playerData, o
                 <div className={`w-20 h-20 rounded-full p-1 shadow-xl transition-all duration-300 ${
                   isMyTurn 
                     ? 'bg-gradient-to-br from-yellow-300 via-amber-400 to-orange-500 animate-pulse shadow-yellow-400/50 shadow-2xl' 
-                    : 'bg-gradient-to-br from-green-400 to-green-600'
+                    : 'bg-gradient-to-br from-amber-700 to-orange-800 border-2 border-white'
                 }`}>
                   <div className="w-full h-full rounded-full bg-gradient-to-br from-white via-gray-100 to-gray-200 flex items-center justify-center overflow-hidden">
                     <img 
@@ -1283,7 +1283,7 @@ const DominoGameReference: React.FC<DominoGameReferenceProps> = ({ playerData, o
                 <div className="absolute top-full mt-2 left-1/2 transform -translate-x-1/2 text-center">
                   <div className="text-white font-bold text-lg drop-shadow-lg">{playerData.username}</div>
                   <div className="bg-black/40 backdrop-blur-sm px-3 py-1 rounded-full text-sm text-yellow-300 font-semibold mt-1">
-                    💎 {(Math.random() * 25000 + 15000).toFixed(0)}
+                    {(Math.random() * 25000 + 15000).toFixed(0)}
                   </div>
                 </div>
               </div>
