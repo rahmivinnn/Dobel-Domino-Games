@@ -24,11 +24,11 @@ const PlayerProfile: React.FC<PlayerProfileProps> = ({
 
   return (
     <div className="absolute top-6 left-6 z-30">
-      <div className="bg-gradient-to-r from-red-900/95 to-red-800/95 rounded-xl border-2 border-yellow-500 shadow-xl backdrop-blur-sm">
+      <div className="bg-gray-900/95 rounded-lg border border-gray-600 shadow-lg backdrop-blur-sm">
         <div className="flex items-center gap-2 p-2">
           {/* Character Avatar - Half Body */}
           <div className="relative">
-            <div className="w-12 h-16 rounded-lg overflow-hidden bg-gradient-to-b from-yellow-600/30 to-transparent border-2 border-yellow-400/50">
+            <div className="w-12 h-16 rounded overflow-hidden bg-gray-800/50 border border-gray-600">
               <img 
                 src={avatar}
                 alt={playerName}
@@ -42,7 +42,7 @@ const PlayerProfile: React.FC<PlayerProfileProps> = ({
             </div>
             
             {/* Level Badge */}
-            <div className="absolute -top-1 -right-1 w-5 h-5 bg-gradient-to-br from-yellow-400 to-yellow-600 rounded-full border-2 border-white flex items-center justify-center">
+            <div className="absolute -top-1 -right-1 w-5 h-5 bg-blue-600 rounded-full border border-white flex items-center justify-center">
               <span className="text-white text-xs font-bold">{level}</span>
             </div>
           </div>
@@ -52,18 +52,18 @@ const PlayerProfile: React.FC<PlayerProfileProps> = ({
             {/* Player Name */}
             <div className="flex items-center gap-1 mb-1">
               <h3 className="text-white font-semibold text-xs truncate">{playerName}</h3>
-              <Star className="w-2 h-2 text-yellow-200 fill-current" />
+              <Star className="w-2 h-2 text-white fill-current" />
             </div>
             
             {/* XP Progress Bar */}
             <div className="mb-1">
               <div className="flex items-center justify-between mb-1">
-                <span className="text-yellow-200 text-xs">Lv {level}</span>
-                <span className="text-yellow-200 text-xs">{xp}/{maxXp}</span>
+                <span className="text-gray-300 text-xs">Lv {level}</span>
+                <span className="text-gray-300 text-xs">{xp}/{maxXp}</span>
               </div>
               <div className="bg-black/40 rounded-full h-1 overflow-hidden">
                 <div 
-                  className="bg-gradient-to-r from-yellow-400 to-yellow-500 h-full transition-all duration-500"
+                  className="bg-blue-500 h-full transition-all duration-500"
                   style={{ width: `${xpPercentage}%` }}
                 />
               </div>
@@ -72,15 +72,15 @@ const PlayerProfile: React.FC<PlayerProfileProps> = ({
             {/* Currency Display */}
             <div className="flex items-center gap-2">
               <div className="flex items-center gap-1 bg-black/30 px-1 py-0.5 rounded">
-                <Coins className="w-2 h-2 text-yellow-400" />
-                <span className="text-yellow-200 text-xs font-medium">
+                <Coins className="w-2 h-2 text-yellow-500" />
+                <span className="text-gray-300 text-xs">
                   {(coins / 1000).toFixed(0)}k
                 </span>
               </div>
               
               <div className="flex items-center gap-1 bg-black/30 px-1 py-0.5 rounded">
-                <Gem className="w-2 h-2 text-emerald-400" />
-                <span className="text-emerald-200 text-xs font-medium">
+                <Gem className="w-2 h-2 text-emerald-500" />
+                <span className="text-gray-300 text-xs">
                   {gems.toLocaleString()}
                 </span>
               </div>

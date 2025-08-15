@@ -54,7 +54,7 @@ const TopHeaderMenu: React.FC<TopHeaderMenuProps> = ({ onMenuClick }) => {
 
   return (
     <div className="absolute top-4 right-4 z-40">
-      <div className="bg-gradient-to-r from-red-900/95 to-red-800/95 rounded-full px-3 py-2 border-2 border-yellow-500 shadow-xl backdrop-blur-sm">
+      <div className="bg-gray-900/95 rounded-lg px-3 py-2 border border-gray-600 shadow-lg backdrop-blur-sm">
         <div className="flex items-center gap-2">
           {menuItems.map((item) => {
             const IconComponent = item.icon;
@@ -64,22 +64,20 @@ const TopHeaderMenu: React.FC<TopHeaderMenuProps> = ({ onMenuClick }) => {
                 {/* Icon Button - Circular like bottom menu */}
                 <button
                   onClick={() => handleClick(item.id)}
-                  className="relative w-8 h-8 rounded-full bg-gradient-to-br from-yellow-600/30 to-yellow-700/30 hover:from-yellow-500/50 hover:to-yellow-600/50 border-2 border-yellow-400/50 shadow-lg hover:scale-110 transition-all duration-200 flex items-center justify-center group backdrop-blur-sm"
+                  className="relative w-8 h-8 rounded bg-gray-800/50 hover:bg-gray-700/50 border border-gray-600 shadow-sm hover:shadow-md transition-all duration-200 flex items-center justify-center group backdrop-blur-sm"
                   style={{
                     boxShadow: '0 2px 6px rgba(0,0,0,0.3)'
                   }}
                 >
-                  <IconComponent className="w-4 h-4 text-yellow-200 drop-shadow-sm" />
+                  <IconComponent className="w-4 h-4 text-gray-300 drop-shadow-sm" />
                   
                   {/* Hover glow */}
-                  <div className="absolute inset-0 rounded-full bg-yellow-400/30 opacity-0 group-hover:opacity-100 transition-opacity duration-200"></div>
                 </button>
                 
                 {/* Label */}
-                <span className="text-yellow-200 text-xs font-medium mt-1 text-center leading-tight" style={{
-                  textShadow: '1px 1px 2px rgba(0,0,0,0.8)',
+                <span className="text-gray-300 text-xs font-normal mt-1 text-center leading-tight" style={{
                   fontSize: '8px',
-                  fontFamily: 'Georgia, serif'
+                  fontFamily: 'Segoe UI, sans-serif'
                 }}>
                   {item.label}
                 </span>

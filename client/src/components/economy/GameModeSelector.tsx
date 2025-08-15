@@ -119,17 +119,17 @@ const GameModeSelector: React.FC<GameModeSelectorProps> = ({ onModeSelect, onClo
 
   return (
     <div className="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 flex items-center justify-center p-4">
-      <div className="bg-white rounded-3xl shadow-2xl border-4 border-orange-300 max-w-md w-full max-h-[90vh] overflow-y-auto">
+      <div className="bg-gray-900 rounded-lg shadow-2xl border border-gray-600 max-w-md w-full max-h-[90vh] overflow-y-auto">
         {/* HGI Style Header */}
-        <div className="bg-gradient-to-r from-orange-500 via-red-500 to-pink-500 p-6 rounded-t-3xl border-b-4 border-white/20">
+        <div className="bg-gray-800 p-6 rounded-t-lg border-b border-gray-600">
           <div className="flex justify-between items-center">
             <div>
-              <h2 className="text-2xl font-black text-white drop-shadow-lg">Mode Offline</h2>
-              <p className="text-white/90 font-medium">Tidak perlu internet</p>
+              <h2 className="text-2xl font-semibold text-gray-200">Mode Offline</h2>
+              <p className="text-gray-400 font-normal">Tidak perlu internet</p>
             </div>
             <button
               onClick={onClose}
-              className="bg-white/20 hover:bg-white/30 p-2 rounded-full transition-colors border border-white/30"
+              className="bg-gray-700/50 hover:bg-gray-600/50 p-2 rounded transition-colors border border-gray-600"
             >
               <X className="w-6 h-6 text-white" />
             </button>
@@ -137,19 +137,19 @@ const GameModeSelector: React.FC<GameModeSelectorProps> = ({ onModeSelect, onClo
         </div>
 
         {/* Economy Display */}
-        <div className="p-4 bg-gray-800/50 border-b border-gray-700">
+        <div className="p-4 bg-gray-800/30 border-b border-gray-700">
           <div className="flex justify-center gap-6">
-            <div className="flex items-center gap-2 bg-yellow-500/20 px-4 py-2 rounded-full">
+            <div className="flex items-center gap-2 bg-gray-800/50 px-4 py-2 rounded border border-gray-600">
               <Coins className="w-5 h-5 text-yellow-400" />
-              <span className="text-white font-bold">{coins.toLocaleString()}</span>
+              <span className="text-gray-200 font-semibold">{coins.toLocaleString()}</span>
             </div>
-            <div className="flex items-center gap-2 bg-purple-500/20 px-4 py-2 rounded-full">
-              <Gem className="w-5 h-5 text-purple-400" />
-              <span className="text-white font-bold">{gems.toLocaleString()}</span>
+            <div className="flex items-center gap-2 bg-gray-800/50 px-4 py-2 rounded border border-gray-600">
+              <Gem className="w-5 h-5 text-emerald-400" />
+              <span className="text-gray-200 font-semibold">{gems.toLocaleString()}</span>
             </div>
-            <div className="flex items-center gap-2 bg-blue-500/20 px-4 py-2 rounded-full">
+            <div className="flex items-center gap-2 bg-gray-800/50 px-4 py-2 rounded border border-gray-600">
               <Crown className="w-5 h-5 text-blue-400" />
-              <span className="text-white font-bold">{currentRank}</span>
+              <span className="text-gray-200 font-semibold">{currentRank}</span>
             </div>
           </div>
         </div>

@@ -40,54 +40,9 @@ export default function OpeningScreen({ onComplete }: OpeningScreenProps) {
   };
 
   return (
-    <div className="min-h-screen w-full relative overflow-hidden bg-gradient-to-b from-stone-800 via-amber-900 to-orange-900">
+    <div className="min-h-screen w-full relative overflow-hidden bg-gray-900">
       {/* Unity-style wood texture background */}
-      <div 
-        className="absolute inset-0"
-        style={{
-          backgroundImage: `
-            radial-gradient(ellipse at top, rgba(139, 69, 19, 0.4) 0%, transparent 70%),
-            linear-gradient(180deg, rgba(101, 67, 33, 0.8) 0%, rgba(120, 53, 15, 0.6) 50%, rgba(92, 51, 23, 0.9) 100%),
-            repeating-linear-gradient(
-              90deg,
-              rgba(139, 69, 19, 0.1) 0px,
-              rgba(160, 82, 45, 0.1) 2px,
-              rgba(139, 69, 19, 0.1) 4px
-            )
-          `,
-          backgroundBlendMode: 'multiply'
-        }}
-      ></div>
-      
-      {/* Wood grain texture overlay */}
-      <div className="absolute inset-0 opacity-30" 
-        style={{
-          backgroundImage: `repeating-linear-gradient(
-            0deg,
-            rgba(101, 67, 33, 0.3) 0px,
-            rgba(139, 69, 19, 0.1) 1px,
-            rgba(101, 67, 33, 0.3) 2px
-          )`
-        }}
-      ></div>
-      
-      {/* Unity-style floating particles */}
-      <div className="absolute inset-0">
-        {[...Array(8)].map((_, i) => (
-          <div
-            key={i}
-            className="absolute opacity-40 animate-pulse"
-            style={{
-              left: `${20 + Math.random() * 60}%`,
-              top: `${20 + Math.random() * 60}%`,
-              animationDelay: `${Math.random() * 4}s`,
-              animationDuration: `${3 + Math.random() * 2}s`
-            }}
-          >
-            <div className="w-1 h-1 bg-yellow-600 rounded-full shadow-lg"></div>
-          </div>
-        ))}
-      </div>
+      <div className="absolute inset-0 bg-black/20"></div>
 
       {/* Konten utama */}
       <div className="relative z-10 flex flex-col items-center justify-center min-h-screen p-8">
@@ -101,9 +56,6 @@ export default function OpeningScreen({ onComplete }: OpeningScreenProps) {
           }`}
         >
           <div className="relative">
-            {/* Unity-style character backdrop */}
-            <div className="absolute -inset-8 bg-gradient-radial from-amber-700/20 via-transparent to-transparent rounded-full"></div>
-            
             {/* Character platform shadow */}
             <div className="absolute bottom-0 left-1/2 transform -translate-x-1/2 w-32 h-8 bg-black/20 rounded-full blur-md"></div>
             
@@ -112,13 +64,9 @@ export default function OpeningScreen({ onComplete }: OpeningScreenProps) {
               <img
                 src="/images/higgs-character.png"
                 alt="Higgs Character"
-                className="w-full h-full object-contain filter drop-shadow-lg animate-float"
+                className="w-full h-full object-contain"
                 style={{ filter: 'drop-shadow(4px 8px 12px rgba(0,0,0,0.4))' }}
               />
-              
-              {/* Subtle sparkles */}
-              <div className="absolute top-8 right-12 w-1 h-1 bg-yellow-400 rounded-full animate-ping opacity-60"></div>
-              <div className="absolute top-16 left-8 w-1 h-1 bg-amber-300 rounded-full animate-pulse opacity-40"></div>
             </div>
           </div>
         </div>
@@ -131,63 +79,28 @@ export default function OpeningScreen({ onComplete }: OpeningScreenProps) {
         >
           {/* Main welcome panel with Unity-style border */}
           <div className="relative max-w-md mx-auto">
-            {/* Unity-style wooden panel background */}
-            <div 
-              className="relative bg-gradient-to-b from-amber-900 to-yellow-900 p-6 border-4 shadow-2xl"
-              style={{
-                borderColor: '#8B4513',
-                borderStyle: 'ridge',
-                backgroundColor: '#A0522D',
-                backgroundImage: `linear-gradient(45deg, rgba(139,69,19,0.3) 25%, transparent 25%, transparent 75%, rgba(139,69,19,0.3) 75%)`
-              }}
-            >
-              {/* Corner decorations */}
-              <div className="absolute top-1 left-1 w-3 h-3 border-l-2 border-t-2 border-yellow-600"></div>
-              <div className="absolute top-1 right-1 w-3 h-3 border-r-2 border-t-2 border-yellow-600"></div>
-              <div className="absolute bottom-1 left-1 w-3 h-3 border-l-2 border-b-2 border-yellow-600"></div>
-              <div className="absolute bottom-1 right-1 w-3 h-3 border-r-2 border-b-2 border-yellow-600"></div>
+            <div className="relative bg-gray-900/95 p-6 border border-gray-600 shadow-xl rounded-lg backdrop-blur-sm">
               
               <div className="relative z-10">
-                <h1 className="text-2xl font-bold mb-3 text-yellow-100 drop-shadow-lg">
+                <h1 className="text-2xl font-semibold mb-3 text-gray-200">
                   Selamat Datang Kembali!
                 </h1>
-                <div className="text-lg mb-2 text-amber-100">
-                  Halo, <span className="text-yellow-200 font-bold">{profile.username}</span>!
+                <div className="text-lg mb-2 text-gray-200">
+                  Halo, <span className="text-white font-semibold">{profile.username}</span>!
                 </div>
-                <div className="text-amber-200 mb-4">
+                <div className="text-gray-300 mb-4">
                   Siap untuk bermain Domino hari ini?
                 </div>
                 
                 {/* Player info with Unity-style badges */}
                 <div className="flex justify-center items-center space-x-3 text-sm">
-                  <div 
-                    className="px-3 py-1 text-yellow-100 font-medium border-2"
-                    style={{
-                      backgroundColor: '#8B4513',
-                      borderColor: '#CD853F',
-                      borderStyle: 'inset'
-                    }}
-                  >
+                  <div className="px-3 py-1 bg-gray-800/50 border border-gray-600 rounded text-gray-200 font-medium">
                     Level {XPSystem.calculateLevelFromXP(profile.xp)}
                   </div>
-                  <div 
-                    className="px-3 py-1 text-yellow-100 font-medium border-2"
-                    style={{
-                      backgroundColor: '#DAA520',
-                      borderColor: '#FFD700',
-                      borderStyle: 'inset'
-                    }}
-                  >
+                  <div className="px-3 py-1 bg-gray-800/50 border border-gray-600 rounded text-gray-200 font-medium">
                     {profile.coins.toLocaleString()}
                   </div>
-                  <div 
-                    className="px-3 py-1 text-purple-100 font-medium border-2"
-                    style={{
-                      backgroundColor: '#663399',
-                      borderColor: '#9966CC',
-                      borderStyle: 'inset'
-                    }}
-                  >
+                  <div className="px-3 py-1 bg-gray-800/50 border border-gray-600 rounded text-gray-200 font-medium">
                     {profile.gems}
                   </div>
                 </div>
@@ -207,18 +120,7 @@ export default function OpeningScreen({ onComplete }: OpeningScreenProps) {
             <button
               onClick={handleStart}
               className="relative group"
-              style={{
-                background: 'linear-gradient(to bottom, #8B4513 0%, #A0522D 50%, #8B4513 100%)',
-                border: '3px ridge #CD853F',
-                padding: '12px 40px',
-                fontSize: '18px',
-                fontWeight: 'bold',
-                color: '#FFF8DC',
-                textShadow: '2px 2px 4px rgba(0,0,0,0.8)',
-                borderRadius: '8px',
-                boxShadow: '0 6px 12px rgba(0,0,0,0.6), inset 0 1px 2px rgba(255,255,255,0.2)',
-                transition: 'all 0.2s ease'
-              }}
+              className="bg-blue-600 hover:bg-blue-700 border border-blue-500 px-10 py-3 text-lg font-semibold text-white rounded transition-all duration-200 shadow-lg"
               onMouseDown={(e) => {
                 e.currentTarget.style.transform = 'translateY(2px)';
                 e.currentTarget.style.boxShadow = '0 2px 6px rgba(0,0,0,0.6), inset 0 1px 2px rgba(255,255,255,0.2)';
@@ -234,25 +136,16 @@ export default function OpeningScreen({ onComplete }: OpeningScreenProps) {
             >
               MULAI BERMAIN
             </button>
-            
-            {/* Button glow effect */}
-            <div className="absolute -inset-1 bg-gradient-to-r from-yellow-600 to-amber-600 rounded-lg opacity-20 group-hover:opacity-30 blur"></div>
           </div>
           
-          <div className="text-amber-200 text-sm">
+          <div className="text-gray-400 text-sm">
             Klik untuk masuk ke menu utama
           </div>
           
           {/* Unity-style quote panel */}
-          <div 
-            className="max-w-sm p-4 border-2 bg-gradient-to-b from-stone-800 to-stone-900 text-center"
-            style={{
-              borderColor: '#8B4513',
-              borderStyle: 'groove'
-            }}
-          >
-            <div className="text-amber-200 text-sm mb-1">Motivasi Hari Ini:</div>
-            <div className="text-yellow-100 font-medium italic">
+          <div className="max-w-sm p-4 bg-gray-900/95 border border-gray-600 rounded-lg text-center backdrop-blur-sm">
+            <div className="text-gray-400 text-sm mb-1">Motivasi Hari Ini:</div>
+            <div className="text-gray-200 font-medium italic">
               "Setiap permainan adalah kesempatan untuk belajar!"
             </div>
           </div>
@@ -260,14 +153,7 @@ export default function OpeningScreen({ onComplete }: OpeningScreenProps) {
 
         {/* Unity-style interaction hint */}
         <div className="absolute bottom-6 left-1/2 transform -translate-x-1/2">
-          <div 
-            className="px-4 py-2 text-sm text-center border-2 bg-gradient-to-r from-stone-700 to-stone-800 animate-pulse"
-            style={{
-              borderColor: '#8B4513',
-              borderStyle: 'inset',
-              color: '#DEB887'
-            }}
-          >
+          <div className="px-4 py-2 text-sm text-center bg-gray-900/95 border border-gray-600 rounded text-gray-400 backdrop-blur-sm">
             Tap karakter untuk efek spesial
           </div>
         </div>

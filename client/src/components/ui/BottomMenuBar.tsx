@@ -20,22 +20,17 @@ export default function BottomMenuBar({ onMenuClick }: BottomMenuBarProps) {
   };
 
   return (
-    <div className="flex justify-center items-center gap-2 px-3 py-2 bg-gradient-to-r from-amber-900 via-orange-800 to-amber-900 rounded-full border-2 border-yellow-600 shadow-lg">
+    <div className="flex justify-center items-center gap-2 px-3 py-2 bg-gray-900/95 rounded-lg border border-gray-600 shadow-lg backdrop-blur-sm">
       {menuItems.map((item) => {
         const Icon = item.icon;
         return (
           <button
             key={item.id}
             onClick={() => handleClick(item.id)}
-            className="w-8 h-8 bg-gradient-to-br from-amber-700 to-orange-800 hover:from-amber-600 hover:to-orange-700 rounded-full flex items-center justify-center border-2 border-yellow-500 shadow-md transition-all duration-300 hover:scale-110 active:scale-95 group"
+            className="w-8 h-8 bg-gray-800/50 hover:bg-gray-700/50 rounded flex items-center justify-center border border-gray-600 shadow-sm hover:shadow-md transition-all duration-200 group"
             title={item.label}
           >
-            <Icon 
-              className="w-4 h-4 text-yellow-200 group-hover:text-white transition-colors duration-300" 
-              style={{
-                filter: 'drop-shadow(1px 1px 2px rgba(0,0,0,0.5))'
-              }}
-            />
+            <Icon className="w-4 h-4 text-gray-300 group-hover:text-white transition-colors duration-200" />
           </button>
         );
       })}

@@ -58,7 +58,7 @@ export default function SpinWheelModal({ isOpen, onClose, onComplete }: SpinWhee
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-sm p-4">      
-      <div className="relative w-72 max-w-[90vw] mx-auto z-10 bg-gradient-to-br from-red-900 to-red-800 rounded-2xl p-4 border-2 border-yellow-500 shadow-2xl">
+      <div className="relative w-72 max-w-[90vw] mx-auto z-10 bg-gray-900 rounded-lg p-4 border border-gray-600 shadow-xl">
         
         {/* Simple Close Button */}
         <button
@@ -71,9 +71,7 @@ export default function SpinWheelModal({ isOpen, onClose, onComplete }: SpinWhee
         {/* Centered Content */}
         <div className="text-center">
           {/* Title */}
-          <h2 className="text-yellow-200 text-2xl font-semibold mb-6 tracking-wide" style={{
-            textShadow: '2px 2px 4px rgba(0,0,0,0.7)'
-          }}>
+          <h2 className="text-gray-200 text-2xl font-medium mb-6 tracking-wide">
             Spin Wheel
           </h2>
 

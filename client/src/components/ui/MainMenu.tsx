@@ -43,58 +43,30 @@ export default function MainMenu() {
         <div className="flex items-center space-x-3">
           <div
             onClick={() => setShowProfile(true)}
-            className="flex items-center px-4 py-2 cursor-pointer border-3 bg-gradient-to-b from-amber-800 to-amber-900 hover:from-amber-700 hover:to-amber-800 transition-all duration-200"
-            style={{
-              borderColor: '#CD853F',
-              borderStyle: 'ridge',
-              borderRadius: '8px',
-              boxShadow: '0 4px 8px rgba(0,0,0,0.4), inset 0 1px 2px rgba(255,255,255,0.1)'
-            }}
+            className="flex items-center px-4 py-2 cursor-pointer bg-gray-900/95 hover:bg-gray-800/95 transition-all duration-200 rounded-lg border border-gray-600 shadow-lg backdrop-blur-sm"
           >
-            <div 
-              className="w-10 h-10 mr-3 rounded border-2 bg-cover bg-center shadow-md"
-              style={{
-                backgroundColor: '#8B4513',
-                borderColor: '#CD853F'
-              }}
-            >
-              <div className="w-full h-full rounded bg-gradient-to-br from-amber-600 to-amber-800 flex items-center justify-center text-white font-bold">
+            <div className="w-10 h-10 mr-3 rounded border border-gray-600 bg-gray-800 flex items-center justify-center shadow-md">
+              <span className="text-white font-semibold">
                 {profile.username.charAt(0).toUpperCase()}
-              </div>
+              </span>
             </div>
-            <div className="text-left text-amber-100">
-              <div className="font-bold text-base">{profile.username}</div>
-              <div className="text-xs opacity-80">Level {XPSystem.calculateLevelFromXP(profile.xp)}</div>
+            <div className="text-left text-gray-200">
+              <div className="font-semibold text-base">{profile.username}</div>
+              <div className="text-xs text-gray-400">Level {XPSystem.calculateLevelFromXP(profile.xp)}</div>
             </div>
           </div>
         </div>
 
         {/* Unity-style Currency Display */}
         <div className="flex items-center space-x-2">
-          <div 
-            className="flex items-center space-x-2 px-3 py-2 border-2"
-            style={{
-              backgroundColor: '#DAA520',
-              borderColor: '#FFD700',
-              borderStyle: 'inset',
-              borderRadius: '6px'
-            }}
-          >
-            <Coins className="w-4 h-4 text-yellow-100" />
-            <span className="font-bold text-yellow-100">{profile.coins.toLocaleString()}</span>
+          <div className="flex items-center space-x-2 px-3 py-2 bg-gray-800/50 border border-gray-600 rounded">
+            <Coins className="w-4 h-4 text-yellow-400" />
+            <span className="font-semibold text-gray-200">{profile.coins.toLocaleString()}</span>
           </div>
           
-          <div 
-            className="flex items-center space-x-2 px-3 py-2 border-2"
-            style={{
-              backgroundColor: '#663399',
-              borderColor: '#9966CC',
-              borderStyle: 'inset',
-              borderRadius: '6px'
-            }}
-          >
-            <Gem className="w-4 h-4 text-purple-100" />
-            <span className="font-bold text-purple-100">{profile.gems}</span>
+          <div className="flex items-center space-x-2 px-3 py-2 bg-gray-800/50 border border-gray-600 rounded">
+            <Gem className="w-4 h-4 text-emerald-400" />
+            <span className="font-semibold text-gray-200">{profile.gems}</span>
           </div>
           
           <UnityButton variant="secondary" size="sm">
@@ -109,35 +81,15 @@ export default function MainMenu() {
         {/* Unity-style Game Logo */}
         <div className="mb-8">
           <div className="relative">
-            <div 
-              className="p-6 border-4 shadow-2xl"
-              style={{
-                background: 'linear-gradient(to bottom, #DAA520 0%, #FFD700 50%, #DAA520 100%)',
-                borderColor: '#CD853F',
-                borderStyle: 'ridge',
-                borderRadius: '16px',
-                boxShadow: '0 8px 16px rgba(0,0,0,0.6), inset 0 2px 4px rgba(255,255,255,0.3)'
-              }}
-            >
-              <div className="w-24 h-24 bg-gradient-to-br from-amber-700 to-amber-900 rounded-lg flex items-center justify-center shadow-inner">
-                <span className="text-4xl font-bold text-yellow-100">🎲</span>
+            <div className="p-6 bg-gray-900/95 border border-gray-600 shadow-xl rounded-lg backdrop-blur-sm">
+              <div className="w-24 h-24 bg-gray-800 rounded-lg flex items-center justify-center border border-gray-600">
+                <span className="text-4xl">🎲</span>
               </div>
-            </div>
-            <div 
-              className="absolute -top-2 -right-2 px-2 py-1 text-xs font-bold animate-pulse border-2"
-              style={{
-                background: 'linear-gradient(to bottom, #DC143C 0%, #FF6347 50%, #DC143C 100%)',
-                borderColor: '#FFB6C1',
-                color: '#FFF0F5',
-                borderRadius: '12px'
-              }}
-            >
-              NEW!
             </div>
           </div>
           
           <div className="mt-4 text-center">
-            <h1 className="text-3xl font-bold text-yellow-100 drop-shadow-lg">
+            <h1 className="text-3xl font-semibold text-gray-200">
               DOBEL DOMINO
             </h1>
           </div>
@@ -192,89 +144,44 @@ export default function MainMenu() {
         <div className="w-full max-w-4xl grid grid-cols-2 md:grid-cols-4 gap-3">
           
           {/* Daily Rewards */}
-          <div 
-            className="relative p-4 text-center cursor-pointer transition-transform hover:scale-105 border-3"
-            style={{
-              background: 'linear-gradient(to bottom, #4169E1 0%, #6495ED 50%, #4169E1 100%)',
-              borderColor: '#87CEEB',
-              borderStyle: 'ridge',
-              borderRadius: '12px',
-              boxShadow: '0 4px 8px rgba(0,0,0,0.4), inset 0 1px 2px rgba(255,255,255,0.2)'
-            }}
-          >
-            <Gift className="w-8 h-8 mx-auto mb-2 text-white" />
-            <div className="font-bold text-sm text-white">HADIAH</div>
-            <div className="text-xs opacity-80 text-white">HARIAN</div>
-            <div className="absolute -top-1 -right-1 w-4 h-4 bg-red-500 rounded-full animate-ping border border-white"></div>
+          <div className="relative p-4 text-center cursor-pointer transition-transform hover:scale-105 bg-gray-900/95 border border-gray-600 rounded-lg shadow-lg backdrop-blur-sm">
+            <Gift className="w-8 h-8 mx-auto mb-2 text-gray-300" />
+            <div className="font-medium text-sm text-gray-200">HADIAH</div>
+            <div className="text-xs text-gray-400">HARIAN</div>
+            <div className="absolute -top-1 -right-1 w-3 h-3 bg-blue-500 rounded-full border border-gray-600"></div>
           </div>
 
           {/* Leaderboard */}
-          <div 
-            className="p-4 text-center cursor-pointer transition-transform hover:scale-105 border-3"
-            style={{
-              background: 'linear-gradient(to bottom, #FF8C00 0%, #FFA500 50%, #FF8C00 100%)',
-              borderColor: '#FFE4B5',
-              borderStyle: 'ridge',
-              borderRadius: '12px',
-              boxShadow: '0 4px 8px rgba(0,0,0,0.4), inset 0 1px 2px rgba(255,255,255,0.2)'
-            }}
-          >
-            <Star className="w-8 h-8 mx-auto mb-2 text-white" />
-            <div className="font-bold text-sm text-white">PAPAN</div>
-            <div className="text-xs opacity-80 text-white">SKOR</div>
+          <div className="p-4 text-center cursor-pointer transition-transform hover:scale-105 bg-gray-900/95 border border-gray-600 rounded-lg shadow-lg backdrop-blur-sm">
+            <Star className="w-8 h-8 mx-auto mb-2 text-gray-300" />
+            <div className="font-medium text-sm text-gray-200">PAPAN</div>
+            <div className="text-xs text-gray-400">SKOR</div>
           </div>
 
           {/* Shop */}
-          <div 
-            className="p-4 text-center cursor-pointer transition-transform hover:scale-105 border-3"
-            style={{
-              background: 'linear-gradient(to bottom, #DA70D6 0%, #FF69B4 50%, #DA70D6 100%)',
-              borderColor: '#FFB6C1',
-              borderStyle: 'ridge',
-              borderRadius: '12px',
-              boxShadow: '0 4px 8px rgba(0,0,0,0.4), inset 0 1px 2px rgba(255,255,255,0.2)'
-            }}
-          >
-            <Gem className="w-8 h-8 mx-auto mb-2 text-white" />
-            <div className="font-bold text-sm text-white">TOKO</div>
-            <div className="text-xs opacity-80 text-white">PREMIUM</div>
+          <div className="p-4 text-center cursor-pointer transition-transform hover:scale-105 bg-gray-900/95 border border-gray-600 rounded-lg shadow-lg backdrop-blur-sm">
+            <Gem className="w-8 h-8 mx-auto mb-2 text-gray-300" />
+            <div className="font-medium text-sm text-gray-200">TOKO</div>
+            <div className="text-xs text-gray-400">PREMIUM</div>
           </div>
 
           {/* Events */}
-          <div 
-            className="relative p-4 text-center cursor-pointer transition-transform hover:scale-105 border-3"
-            style={{
-              background: 'linear-gradient(to bottom, #00CED1 0%, #48D1CC 50%, #00CED1 100%)',
-              borderColor: '#AFEEEE',
-              borderStyle: 'ridge',
-              borderRadius: '12px',
-              boxShadow: '0 4px 8px rgba(0,0,0,0.4), inset 0 1px 2px rgba(255,255,255,0.2)'
-            }}
-          >
-            <Zap className="w-8 h-8 mx-auto mb-2 text-white" />
-            <div className="font-bold text-sm text-white">EVENT</div>
-            <div className="text-xs opacity-80 text-white">SPESIAL</div>
-            <div className="absolute -top-1 -right-1 w-4 h-4 bg-yellow-400 rounded-full animate-pulse border border-white"></div>
+          <div className="relative p-4 text-center cursor-pointer transition-transform hover:scale-105 bg-gray-900/95 border border-gray-600 rounded-lg shadow-lg backdrop-blur-sm">
+            <Zap className="w-8 h-8 mx-auto mb-2 text-gray-300" />
+            <div className="font-medium text-sm text-gray-200">EVENT</div>
+            <div className="text-xs text-gray-400">SPESIAL</div>
+            <div className="absolute -top-1 -right-1 w-3 h-3 bg-blue-500 rounded-full border border-gray-600"></div>
           </div>
         </div>
       </div>
 
       {/* Unity-style Bottom Banner */}
       <div className="absolute bottom-0 left-0 right-0 p-4">
-        <div 
-          className="p-4 border-3 shadow-2xl"
-          style={{
-            background: 'linear-gradient(to right, #4B0082 0%, #8A2BE2 50%, #FF69B4 100%)',
-            borderColor: '#DDA0DD',
-            borderStyle: 'ridge',
-            borderRadius: '16px',
-            boxShadow: '0 6px 12px rgba(0,0,0,0.6), inset 0 2px 4px rgba(255,255,255,0.2)'
-          }}
-        >
-          <div className="flex items-center justify-between text-white">
+        <div className="p-4 bg-gray-900/95 border border-gray-600 shadow-xl rounded-lg backdrop-blur-sm">
+          <div className="flex items-center justify-between text-gray-200">
             <div>
-              <div className="font-bold text-lg">🎉 Event Spesial!</div>
-              <div className="text-sm opacity-90">Double XP Weekend - Main sekarang!</div>
+              <div className="font-medium text-lg">Event Spesial</div>
+              <div className="text-sm text-gray-400">Double XP Weekend - Main sekarang!</div>
             </div>
             <UnityButton variant="secondary" size="md">
               MAIN
