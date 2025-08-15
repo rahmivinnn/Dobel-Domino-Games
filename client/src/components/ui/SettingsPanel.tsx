@@ -163,7 +163,7 @@ const SettingsPanel: React.FC<SettingsPanelProps> = ({ isOpen, onClose }) => {
           {/* Game Information */}
           <div className="mt-4 text-center text-white/70">
             <p className="text-xs">Domino Game v1.0</p>
-            <p className="text-xs">© 2025 - Higgs Domino Style</p>
+            <p className="text-xs">© 2025 - Dobel Domino</p>
           </div>
         </div>
       </div>
