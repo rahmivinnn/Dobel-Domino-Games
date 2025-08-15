@@ -3,18 +3,18 @@ import { Button } from "../ui/button";
 import { Card } from "../ui/card";
 import UnityButton from "../ui/UnityButton";
 import { Play, Trophy, Gift, Settings, Star, Coins, Gem, Crown, Zap } from "lucide-react";
-import { useDominoGame } from "../../lib/stores/useDominoGame";
+import { useGame } from "../../lib/stores/useGame";
 import { usePlayerData } from "../../lib/stores/usePlayerData";
 import PlayerProfile from "./PlayerProfile";
-import XPSystem from "../../lib/domino/xpSystem";
+import { getLevelFromXP } from "../../lib/gameSystem";
 
 export default function MainMenu() {
-  const { startGame } = useDominoGame();
+  const { start } = useGame();
   const { profile } = usePlayerData();
   const [showProfile, setShowProfile] = useState(false);
 
   const handleStartGame = (mode: 'casual' | 'ranked') => {
-    startGame(mode);
+    start();
   };
 
   return (
@@ -33,7 +33,15 @@ export default function MainMenu() {
       {/* Profile Modal */}
       {showProfile && (
         <div className="absolute inset-0 bg-black/60 backdrop-blur-sm z-50 flex items-center justify-center">
-          <PlayerProfile onClose={() => setShowProfile(false)} />
+          <div className="relative bg-white p-6 rounded-lg">
+            <button 
+              onClick={() => setShowProfile(false)}
+              className="absolute top-2 right-2 text-gray-500 hover:text-gray-700"
+            >
+              ✕
+            </button>
+            <PlayerProfile />
+          </div>
         </div>
       )}
       
@@ -52,7 +60,7 @@ export default function MainMenu() {
             </div>
             <div className="text-left text-gray-200">
               <div className="font-semibold text-base">{profile.username}</div>
-              <div className="text-xs text-gray-400">Level {XPSystem.calculateLevelFromXP(profile.xp)}</div>
+              <div className="text-xs text-gray-400">Level {getLevelFromXP(profile.xp)}</div>
             </div>
           </div>
         </div>
