@@ -98,42 +98,42 @@ export default function Leaderboard({ onClose }: LeaderboardProps) {
           isCurrentPlayer ? 'border-2 border-blue-400 bg-blue-50' : 'bg-white'
         }`}
       >
-        <CardContent className="flex items-center p-4">
-          {/* Rank */}
-          <div className="flex items-center justify-center w-12 h-12 mr-4">
-            {getRankIcon(entry.rank)}
-          </div>
-
-          {/* Avatar */}
-          <div className="w-10 h-10 rounded-full bg-gradient-to-br from-blue-400 to-purple-500 flex items-center justify-center text-white font-bold mr-4">
-            <span className="text-lg">{entry.avatar}</span>
+        <CardContent className="flex flex-col items-center p-3">
+          {/* Rank & Avatar */}
+          <div className="flex items-center gap-2 mb-2">
+            <div className="flex items-center justify-center w-8 h-8">
+              {getRankIcon(entry.rank)}
+            </div>
+            <div className="w-8 h-8 rounded-full bg-gradient-to-br from-blue-400 to-purple-500 flex items-center justify-center text-white font-bold">
+              <span className="text-sm">{entry.avatar}</span>
+            </div>
           </div>
 
           {/* Player Info */}
-          <div className="flex-1">
-            <div className="flex items-center gap-2 mb-1">
-              <h3 className={`font-semibold ${isCurrentPlayer ? 'text-blue-600' : 'text-gray-800'}`}>
+          <div className="text-center">
+            <div className="flex flex-col items-center gap-1 mb-2">
+              <h3 className={`font-semibold text-xs truncate ${isCurrentPlayer ? 'text-blue-600' : 'text-gray-800'}`}>
                 {entry.username}
-                {isCurrentPlayer && <span className="text-sm text-blue-500 ml-1">(You)</span>}
+                {isCurrentPlayer && <span className="text-xs text-blue-500">(You)</span>}
               </h3>
               <Badge 
                 variant="outline" 
-                className={`text-white border-none ${getTierColor(entry.tier)}`}
+                className={`text-white border-none text-xs ${getTierColor(entry.tier)}`}
               >
                 {entry.tier}
               </Badge>
             </div>
             
-            <div className="flex items-center gap-4 text-sm text-gray-600">
-              <span className="flex items-center gap-1">
+            <div className="flex flex-col gap-1 text-xs text-gray-600">
+              <span className="flex items-center justify-center gap-1">
                 <Star className="w-3 h-3" />
-                Level {entry.level}
+                Lv.{entry.level}
               </span>
-              <span className="flex items-center gap-1">
+              <span className="flex items-center justify-center gap-1">
                 <Trophy className="w-3 h-3" />
                 {entry.rankPoints} RP
               </span>
-              <span className="flex items-center gap-1">
+              <span className="flex items-center justify-center gap-1">
                 <Target className="w-3 h-3" />
                 {entry.winRate}% WR
               </span>
@@ -141,8 +141,8 @@ export default function Leaderboard({ onClose }: LeaderboardProps) {
           </div>
 
           {/* Stats */}
-          <div className="text-right">
-            <div className="text-lg font-bold text-green-600">{entry.totalWins}</div>
+          <div className="text-center mt-2">
+            <div className="text-sm font-bold text-green-600">{entry.totalWins}</div>
             <div className="text-xs text-gray-500">Wins</div>
           </div>
         </CardContent>
@@ -211,8 +211,8 @@ export default function Leaderboard({ onClose }: LeaderboardProps) {
               </Badge>
             </div>
             
-            <div className="space-y-0">
-              {leaderboardData.slice(0, 10).map(renderLeaderboardEntry)}
+            <div className="grid grid-cols-3 gap-4">
+              {leaderboardData.slice(0, 15).map(renderLeaderboardEntry)}
               
               {/* Show current player if not in top 10 */}
               {leaderboardData.length > 10 && leaderboardData[leaderboardData.length - 1].rank > 10 && (

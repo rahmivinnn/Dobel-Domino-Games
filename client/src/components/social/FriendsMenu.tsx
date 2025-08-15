@@ -151,43 +151,41 @@ export default function FriendsMenu({ isOpen, onClose }: FriendsMenuProps) {
         {/* Content */}
         <div className="p-2 h-52 overflow-y-auto">
           
-          {/* Friends List */}
+          {/* Friends List - 3 Column Layout */}
           {activeTab === 'friends' && (
-            <div className="space-y-2">
+            <div className="grid grid-cols-3 gap-2">
               {friendsList.map((friend) => (
                 <div key={friend.id} className="bg-black/20 rounded-lg p-2 border border-yellow-600/30">
-                  <div className="flex items-center gap-3">
+                  <div className="flex flex-col items-center gap-2">
                     <div className="relative">
                       <img 
                         src={friend.avatar} 
                         alt={friend.name}
-                        className="w-8 h-8 rounded-full object-cover border-2 border-yellow-500"
+                        className="w-10 h-10 rounded-full object-cover border-2 border-yellow-500"
                       />
-                      <div className={`absolute -bottom-1 -right-1 w-4 h-4 ${getStatusColor(friend.status)} rounded-full border-2 border-white`}></div>
+                      <div className={`absolute -bottom-1 -right-1 w-3 h-3 ${getStatusColor(friend.status)} rounded-full border-2 border-white`}></div>
                     </div>
                     
-                    <div className="flex-1">
-                      <div className="flex items-center gap-2">
-                        <h4 className="text-white font-bold text-sm">{friend.name}</h4>
-                        <span className="text-yellow-400 text-xs">Lv.{friend.level}</span>
-                      </div>
+                    <div className="text-center">
+                      <h4 className="text-white font-bold text-xs truncate">{friend.name}</h4>
+                      <span className="text-yellow-400 text-xs">Lv.{friend.level}</span>
                       <p className="text-yellow-300 text-xs">
-                        {getStatusText(friend.status)} • {friend.lastSeen}
+                        {getStatusText(friend.status)}
                       </p>
                     </div>
                     
-                    <div className="flex gap-2">
+                    <div className="flex gap-1">
                       <button 
                         onClick={() => handleMessageFriend(friend.id)}
-                        className="w-8 h-8 bg-amber-700 hover:bg-amber-600 rounded-full flex items-center justify-center transition-colors border border-yellow-600"
+                        className="w-6 h-6 bg-amber-700 hover:bg-amber-600 rounded-full flex items-center justify-center transition-colors border border-yellow-600"
                       >
-                        <MessageCircle className="w-4 h-4 text-white" />
+                        <MessageCircle className="w-3 h-3 text-white" />
                       </button>
                       <button 
                         onClick={() => handleInviteFriend(friend.id)}
-                        className="w-8 h-8 bg-orange-700 hover:bg-orange-600 rounded-full flex items-center justify-center transition-colors border border-yellow-600"
+                        className="w-6 h-6 bg-orange-700 hover:bg-orange-600 rounded-full flex items-center justify-center transition-colors border border-yellow-600"
                       >
-                        <Users className="w-4 h-4 text-white" />
+                        <Users className="w-3 h-3 text-white" />
                       </button>
                     </div>
                   </div>
@@ -196,33 +194,33 @@ export default function FriendsMenu({ isOpen, onClose }: FriendsMenuProps) {
             </div>
           )}
 
-          {/* Friend Requests */}
+          {/* Friend Requests - 3 Column Layout */}
           {activeTab === 'requests' && (
-            <div className="space-y-2">
+            <div className="grid grid-cols-3 gap-2">
               {requestsList.map((request) => (
                 <div key={request.id} className="bg-black/20 rounded-lg p-2 border border-yellow-600/30">
-                  <div className="flex items-center gap-3">
+                  <div className="flex flex-col items-center gap-2">
                     <img 
                       src={request.avatar} 
                       alt={request.name}
-                      className="w-8 h-8 rounded-full object-cover border-2 border-yellow-500"
+                      className="w-10 h-10 rounded-full object-cover border-2 border-yellow-500"
                     />
                     
-                    <div className="flex-1">
-                      <h4 className="text-white font-bold">{request.name}</h4>
-                      <p className="text-yellow-300 text-sm">Level {request.level}</p>
+                    <div className="text-center">
+                      <h4 className="text-white font-bold text-xs truncate">{request.name}</h4>
+                      <p className="text-yellow-300 text-xs">Level {request.level}</p>
                     </div>
                     
-                    <div className="flex gap-2">
+                    <div className="flex gap-1">
                       <button 
                         onClick={() => handleAcceptRequest(request.id)}
-                        className="px-3 py-1 bg-amber-700 hover:bg-amber-600 text-white text-sm rounded-lg transition-colors border border-yellow-600"
+                        className="px-2 py-1 bg-amber-700 hover:bg-amber-600 text-white text-xs rounded-lg transition-colors border border-yellow-600"
                       >
                         Terima
                       </button>
                       <button 
                         onClick={() => handleRejectRequest(request.id)}
-                        className="px-3 py-1 bg-orange-800 hover:bg-orange-700 text-white text-sm rounded-lg transition-colors border border-yellow-600"
+                        className="px-2 py-1 bg-orange-800 hover:bg-orange-700 text-white text-xs rounded-lg transition-colors border border-yellow-600"
                       >
                         Tolak
                       </button>

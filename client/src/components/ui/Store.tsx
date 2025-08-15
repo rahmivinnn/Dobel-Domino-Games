@@ -221,28 +221,28 @@ export default function Store({ onClose }: StoreProps) {
 
           <TabsContent value="avatars" className="space-y-4">
             <h3 className="text-lg font-semibold">Avatar Collection</h3>
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+            <div className="grid grid-cols-3 gap-4">
               {getItemsByCategory('avatars').map(renderStoreItem)}
             </div>
           </TabsContent>
 
           <TabsContent value="backgrounds" className="space-y-4">
             <h3 className="text-lg font-semibold">Game Backgrounds</h3>
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+            <div className="grid grid-cols-3 gap-4">
               {getItemsByCategory('backgrounds').map(renderStoreItem)}
             </div>
           </TabsContent>
 
           <TabsContent value="card_skins" className="space-y-4">
             <h3 className="text-lg font-semibold">Domino Tile Skins</h3>
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+            <div className="grid grid-cols-3 gap-4">
               {getItemsByCategory('card_skins').map(renderStoreItem)}
             </div>
           </TabsContent>
 
           <TabsContent value="boosters" className="space-y-4">
             <h3 className="text-lg font-semibold">Power-Up Boosters</h3>
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+            <div className="grid grid-cols-3 gap-4">
               {getItemsByCategory('boosters').map(renderStoreItem)}
             </div>
           </TabsContent>
