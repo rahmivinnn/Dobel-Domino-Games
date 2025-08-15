@@ -274,33 +274,32 @@ const GameStore: React.FC<GameStoreProps> = ({ isOpen, onClose }) => {
           </div>
         </div>
 
-        {/* Tabs */}
+        {/* Tabs - Compact */}
         <div className="flex border-b border-amber-500/30">
           {[
             { id: 'items', label: 'Items & Cosmetics', icon: Shirt },
-            { id: 'boosters', label: 'Boosters & Premium', icon: Zap },
-            { id: 'currency', label: 'Currency Exchange', icon: Gem }
+            { id: 'boosters', label: 'Boosters & Premium', icon: Zap }
           ].map((tab) => (
             <button
               key={tab.id}
               onClick={() => setActiveTab(tab.id as any)}
-              className={`flex-1 flex items-center justify-center gap-2 py-4 px-6 transition-colors ${
+              className={`flex-1 flex items-center justify-center gap-1 py-2 px-3 transition-colors ${
                 activeTab === tab.id
                   ? 'bg-amber-600/50 text-white border-b-2 border-amber-400'
                   : 'text-white/70 hover:text-white hover:bg-white/10'
               }`}
             >
-              <tab.icon className="w-5 h-5" />
-              <span className="font-semibold">{tab.label}</span>
+              <tab.icon className="w-4 h-4" />
+              <span className="font-semibold text-xs">{tab.label}</span>
             </button>
           ))}
         </div>
 
-        {/* Content */}
-        <div className="p-4">
+        {/* Content - Ultra Compact */}
+        <div className="p-2" style={{ height: 'calc(100% - 120px)', overflow: 'hidden' }}>
           {activeTab === 'items' && (
-            <div className="grid grid-cols-2 gap-3">
-              {storeItems.map((item) => {
+            <div className="grid grid-cols-2 gap-1">
+              {storeItems.slice(0, 4).map((item) => {
                 const isOwned = 
                   (item.category === 'avatar' && ownedAvatars.includes(item.id)) ||
                   (item.category === 'frame' && ownedFrames.includes(item.id)) ||
@@ -308,14 +307,14 @@ const GameStore: React.FC<GameStoreProps> = ({ isOpen, onClose }) => {
                   (item.category === 'cards' && ownedCards.includes(item.id));
 
                 return (
-                  <div key={item.id} className="bg-white/10 rounded-xl p-4 border border-amber-500/30">
-                    <div className="flex items-center gap-3 mb-3">
-                      <div className="p-2 bg-amber-600/50 rounded-lg">
-                        {item.icon}
+                  <div key={item.id} className="bg-white/10 rounded-lg p-2 border border-amber-500/30">
+                    <div className="flex items-center gap-1 mb-1">
+                      <div className="p-1 bg-amber-600/50 rounded">
+                        {React.cloneElement(item.icon, { className: 'w-3 h-3' })}
                       </div>
                       <div>
-                        <h3 className="text-white font-bold">{item.name}</h3>
-                        <p className="text-white/70 text-sm">{item.description}</p>
+                        <h3 className="text-white font-bold text-xs">{item.name}</h3>
+                        <p className="text-white/70 text-xs">{item.category}</p>
                       </div>
                     </div>
                     

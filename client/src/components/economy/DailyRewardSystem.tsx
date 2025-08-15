@@ -176,69 +176,61 @@ const DailyRewardSystem: React.FC<DailyRewardSystemProps> = ({ isOpen, onClose }
           </div>
         </div>
 
-        {/* Streak Progress */}
-        <div className="p-3 bg-white/95 backdrop-blur-sm">
-          <div className="text-center mb-2">
-            <h3 className="text-gray-800 font-bold mb-2">Streak Mingguan</h3>
-            <div className="bg-black/30 rounded-full h-3 overflow-hidden">
+        {/* Streak Progress - Compact */}
+        <div className="p-2 bg-white/95 backdrop-blur-sm">
+          <div className="text-center mb-1">
+            <h3 className="text-gray-800 font-bold text-sm mb-1">Streak Mingguan</h3>
+            <div className="bg-black/30 rounded-full h-2 overflow-hidden">
               <div 
                 className="bg-gradient-to-r from-yellow-400 to-orange-500 h-full transition-all duration-500"
                 style={{ width: `${(getCurrentStreak() / 7) * 100}%` }}
               ></div>
             </div>
-            <p className="text-gray-600 text-sm mt-2">
+            <p className="text-gray-600 text-xs mt-1">
               {getCurrentStreak()}/7 hari - Reset setiap minggu
             </p>
           </div>
         </div>
 
-        {/* Rewards Grid */}
-        <div className="p-3 bg-white/95 backdrop-blur-sm">
+        {/* Rewards Grid - Ultra Compact */}
+        <div className="p-2 bg-white/95 backdrop-blur-sm" style={{ height: 'calc(100% - 120px)' }}>
           <div className="grid grid-cols-7 gap-1 mb-2">
             {rewards.map((reward) => (
               <div
                 key={reward.day}
                 className={`
-                  relative bg-gradient-to-br p-2 rounded-xl border-2 text-center transition-all duration-300
+                  relative bg-gradient-to-br p-1 rounded border text-center transition-all duration-300
                   ${reward.claimed 
-                    ? 'from-green-600 to-emerald-700 border-green-400/50 shadow-green-400/20' 
+                    ? 'from-green-600 to-emerald-700 border-green-400/50' 
                     : reward.day === getCurrentStreak() + 1 && canClaim
-                    ? 'from-yellow-500 to-orange-600 border-yellow-400/70 shadow-yellow-400/30 animate-pulse'
+                    ? 'from-yellow-500 to-orange-600 border-yellow-400/70 animate-pulse'
                     : 'from-gray-700 to-gray-800 border-gray-600/30'
                   }
-                  hover:scale-105 shadow-xl
                 `}
               >
                 {/* Day Number */}
-                <div className="text-white font-bold text-lg mb-2">
-                  Hari {reward.day}
+                <div className="text-white font-bold text-xs mb-1">
+                  Ha{reward.day}
                 </div>
 
-                {/* Rewards */}
-                <div className="space-y-1 text-xs">
-                  <div className="flex items-center justify-center gap-1 text-yellow-200">
-                    <Coins className="w-3 h-3" />
-                    <span>{reward.coins}</span>
-                  </div>
-                  
-                  {reward.gems && (
-                    <div className="flex items-center justify-center gap-1 text-purple-200">
-                      <Gem className="w-3 h-3" />
-                      <span>{reward.gems}</span>
-                    </div>
-                  )}
-                  
-                  {reward.xp && (
-                    <div className="flex items-center justify-center gap-1 text-blue-200">
-                      <Star className="w-3 h-3" />
-                      <span>{reward.xp}</span>
-                    </div>
-                  )}
+                {/* Rewards - Compact */}
+                <div className="text-xs text-yellow-200">
+                  {reward.coins}
                 </div>
+                {reward.gems && (
+                  <div className="text-xs text-purple-200">
+                    {reward.gems}
+                  </div>
+                )}
+                {reward.xp && (
+                  <div className="text-xs text-blue-200">
+                    {reward.xp}
+                  </div>
+                )}
 
                 {/* Special Badge */}
                 {reward.special && (
-                  <div className="absolute -top-1 -right-1 bg-red-500 text-white text-xs px-1 rounded-full">
+                  <div className="absolute -top-1 -right-1 bg-red-500 text-white text-xs rounded-full w-3 h-3 flex items-center justify-center">
                     ✨
                   </div>
                 )}
