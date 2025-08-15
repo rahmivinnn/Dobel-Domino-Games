@@ -14,6 +14,11 @@ export default function BottomMenuBar({ onMenuClick }: BottomMenuBarProps) {
     { id: 'settings', icon: Settings, label: 'Pengaturan' }
   ];
 
+  const handleClick = (menuId: string) => {
+    console.log('BottomMenuBar: Button clicked -', menuId);
+    onMenuClick?.(menuId);
+  };
+
   return (
     <div className="flex justify-center items-center gap-4 px-6 py-3 bg-gradient-to-r from-amber-900 via-orange-800 to-amber-900 rounded-full border-2 border-yellow-600 shadow-lg">
       {menuItems.map((item) => {
@@ -21,8 +26,8 @@ export default function BottomMenuBar({ onMenuClick }: BottomMenuBarProps) {
         return (
           <button
             key={item.id}
-            onClick={() => onMenuClick?.(item.id)}
-            className="w-12 h-12 bg-gradient-to-br from-amber-700 to-orange-800 hover:from-amber-600 hover:to-orange-700 rounded-full flex items-center justify-center border-2 border-yellow-500 shadow-md transition-all duration-300 hover:scale-110 group"
+            onClick={() => handleClick(item.id)}
+            className="w-12 h-12 bg-gradient-to-br from-amber-700 to-orange-800 hover:from-amber-600 hover:to-orange-700 rounded-full flex items-center justify-center border-2 border-yellow-500 shadow-md transition-all duration-300 hover:scale-110 active:scale-95 group"
             title={item.label}
           >
             <Icon 

@@ -45,21 +45,26 @@ export default function CleanMainMenu() {
   };
 
   const handleMenuClick = (menu: string) => {
+    console.log('Menu clicked:', menu);
     switch (menu) {
       case 'friends':
-        // Handle friends menu
-        console.log('Friends menu clicked');
+        console.log('Opening friends menu');
+        // Handle friends menu - placeholder for now
         break;
       case 'gifts':
+        console.log('Opening daily rewards');
         setShowDailyRewards(true);
         break;
       case 'shop':
+        console.log('Opening game store');
         setShowGameStore(true);
         break;
       case 'trophy':
+        console.log('Opening leaderboard');
         setShowLeaderboard(true);
         break;
       case 'settings':
+        console.log('Opening settings');
         setShowSettings(true);
         break;
       default:
@@ -326,18 +331,18 @@ export default function CleanMainMenu() {
         </div>
       </div>
 
-      {/* New Character Image - Bottom Left */}
-      <div className="absolute bottom-4 left-4 z-40">
+      {/* New Character Image - Bottom Left (Raised Position) */}
+      <div className="absolute bottom-20 left-4 z-40">
         <img 
           src="/assets/characters/lobby-character.png" 
           alt="Lobby Character"
-          className="h-[70vh] w-auto drop-shadow-lg"
-          style={{ maxHeight: '70vh', width: 'auto' }}
+          className="h-[60vh] w-auto drop-shadow-lg"
+          style={{ maxHeight: '60vh', width: 'auto' }}
         />
       </div>
 
       {/* Bottom Menu Bar - Below Character */}
-      <div className="absolute bottom-6 left-4 z-50">
+      <div className="absolute bottom-4 left-4 z-50">
         <BottomMenuBar onMenuClick={handleMenuClick} />
       </div>
 
