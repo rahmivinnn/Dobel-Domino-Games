@@ -320,42 +320,7 @@ const GameStore: React.FC<GameStoreProps> = ({ isOpen, onClose }) => {
               </div>
             </div>
 
-            {/* Boosters Section */}
-            <div>
-              <h3 className="text-white text-xl font-bold mb-4 flex items-center gap-2">
-                <Zap className="w-6 h-6 text-yellow-400" />
-                Boosters & Premium
-              </h3>
-              <div className="grid grid-cols-3 gap-6">
-                {[
-                  { label: 'XP Boost 1H', price: 5, icon: Zap },
-                  { label: 'XP Boost 1D', price: 20, icon: Zap },
-                  { label: 'VIP Member', price: 100, icon: Crown }
-                ].map((item, index) => (
-                  <div key={index} className="bg-white/10 rounded-lg p-4 border border-purple-500/30 flex flex-col items-center min-h-[140px]">
-                    <div className="text-center mb-3">
-                      <div className="p-3 bg-yellow-600/50 rounded-lg mx-auto w-16 h-16 flex items-center justify-center mb-3">
-                        <item.icon className="w-8 h-8 text-yellow-400" />
-                      </div>
-                      <h4 className="text-white font-bold text-lg mb-2">{item.label}</h4>
-                    </div>
-                    
-                    <div className="text-center mt-auto">
-                      <div className="flex items-center justify-center gap-2 mb-3">
-                        <Gem className="w-5 h-5 text-purple-400" />
-                        <span className="text-white font-bold text-lg">{item.price}</span>
-                      </div>
-                      <button 
-                        onClick={() => handleBoosterBuy(item.label, item.price)}
-                        className="px-6 py-3 bg-yellow-600 hover:bg-yellow-700 text-white font-semibold text-base rounded-lg transition-colors"
-                      >
-                        Buy Now
-                      </button>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </div>
+
 
             {/* Currency Exchange Section */}
             <div>
