@@ -61,7 +61,7 @@ export default function LoadingScreen({ onComplete }: LoadingScreenProps) {
     <div 
       className="fixed inset-0 z-50 overflow-hidden"
       style={{
-        backgroundImage: 'url(/images/village-background.png)',
+        backgroundImage: 'url(/images/new-bg.png)',
         backgroundSize: 'cover',
         backgroundPosition: 'center',
         backgroundRepeat: 'no-repeat',
