@@ -198,6 +198,19 @@ const GameStore: React.FC<GameStoreProps> = ({ isOpen, onClose }) => {
     }
   };
 
+  const handleBoosterBuy = (label: string, price: number) => {
+    if (spendGems(price)) {
+      if (label.includes('XP Boost')) {
+        activateXPBoost();
+      } else if (label.includes('VIP Member')) {
+        useEconomy.setState({ hasPremiumMembership: true });
+      }
+      toast.success(`Berhasil membeli ${label}!`);
+    } else {
+      toast.error(`Permata tidak cukup! Butuh ${price} permata`);
+    }
+  };
+
   const handleCurrencyConversion = (type: 'toCoins' | 'toGems') => {
     const conversion = getCurrencyConversion();
     
@@ -383,7 +396,10 @@ const GameStore: React.FC<GameStoreProps> = ({ isOpen, onClose }) => {
                           <Gem className="w-2 h-2 text-purple-400" />
                           <span className="text-white font-bold text-xs">{item.price}</span>
                         </div>
-                        <button className="px-1 py-0.5 bg-yellow-600 hover:bg-yellow-700 text-white font-semibold text-xs rounded">
+                        <button 
+                          onClick={() => handleBoosterBuy(item.label, item.price)}
+                          className="px-1 py-0.5 bg-yellow-600 hover:bg-yellow-700 text-white font-semibold text-xs rounded"
+                        >
                           Buy
                         </button>
                       </div>

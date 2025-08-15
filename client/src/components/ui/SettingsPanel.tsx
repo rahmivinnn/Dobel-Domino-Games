@@ -1,5 +1,6 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { X, Volume2, Music, Gamepad2, Monitor, Smartphone, Settings } from 'lucide-react';
+import { toast } from 'sonner';
 
 interface SettingsPanelProps {
   isOpen: boolean;
@@ -7,10 +8,59 @@ interface SettingsPanelProps {
 }
 
 const SettingsPanel: React.FC<SettingsPanelProps> = ({ isOpen, onClose }) => {
-  const [soundEnabled, setSoundEnabled] = useState(true);
-  const [musicEnabled, setMusicEnabled] = useState(true);
-  const [vibrationEnabled, setVibrationEnabled] = useState(true);
-  const [landscapeMode, setLandscapeMode] = useState(true);
+  const [soundEnabled, setSoundEnabled] = useState(() => {
+    const saved = localStorage.getItem('dobel_domino_sound');
+    return saved !== null ? JSON.parse(saved) : true;
+  });
+  const [musicEnabled, setMusicEnabled] = useState(() => {
+    const saved = localStorage.getItem('dobel_domino_music');
+    return saved !== null ? JSON.parse(saved) : true;
+  });
+  const [vibrationEnabled, setVibrationEnabled] = useState(() => {
+    const saved = localStorage.getItem('dobel_domino_vibration');
+    return saved !== null ? JSON.parse(saved) : true;
+  });
+  const [landscapeMode, setLandscapeMode] = useState(() => {
+    const saved = localStorage.getItem('dobel_domino_landscape');
+    return saved !== null ? JSON.parse(saved) : true;
+  });
+
+  // Save settings to localStorage
+  useEffect(() => {
+    localStorage.setItem('dobel_domino_sound', JSON.stringify(soundEnabled));
+  }, [soundEnabled]);
+
+  useEffect(() => {
+    localStorage.setItem('dobel_domino_music', JSON.stringify(musicEnabled));
+  }, [musicEnabled]);
+
+  useEffect(() => {
+    localStorage.setItem('dobel_domino_vibration', JSON.stringify(vibrationEnabled));
+  }, [vibrationEnabled]);
+
+  useEffect(() => {
+    localStorage.setItem('dobel_domino_landscape', JSON.stringify(landscapeMode));
+  }, [landscapeMode]);
+
+  const handleSoundToggle = () => {
+    setSoundEnabled(!soundEnabled);
+    toast.success(soundEnabled ? 'Suara efek dimatikan' : 'Suara efek dinyalakan');
+  };
+
+  const handleMusicToggle = () => {
+    setMusicEnabled(!musicEnabled);
+    toast.success(musicEnabled ? 'Musik latar dimatikan' : 'Musik latar dinyalakan');
+  };
+
+  const handleVibrationToggle = () => {
+    setVibrationEnabled(!vibrationEnabled);
+    toast.success(vibrationEnabled ? 'Getaran dimatikan' : 'Getaran dinyalakan');
+  };
+
+  const handleLandscapeToggle = () => {
+    setLandscapeMode(!landscapeMode);
+    toast.success(landscapeMode ? 'Mode portrait diaktifkan' : 'Mode landscape diaktifkan');
+  };
 
   if (!isOpen) return null;
 
@@ -83,7 +133,7 @@ const SettingsPanel: React.FC<SettingsPanelProps> = ({ isOpen, onClose }) => {
                   <span className="font-medium text-white text-sm">Suara Efek</span>
                 </div>
                 <button
-                  onClick={() => setSoundEnabled(!soundEnabled)}
+                  onClick={handleSoundToggle}
                   className={`w-10 h-5 rounded-full transition-colors ${
                     soundEnabled ? 'bg-green-500' : 'bg-gray-400'
                   }`}
@@ -101,7 +151,7 @@ const SettingsPanel: React.FC<SettingsPanelProps> = ({ isOpen, onClose }) => {
                   <span className="font-medium text-white text-sm">Musik Latar</span>
                 </div>
                 <button
-                  onClick={() => setMusicEnabled(!musicEnabled)}
+                  onClick={handleMusicToggle}
                   className={`w-10 h-5 rounded-full transition-colors ${
                     musicEnabled ? 'bg-green-500' : 'bg-gray-400'
                   }`}
@@ -129,7 +179,7 @@ const SettingsPanel: React.FC<SettingsPanelProps> = ({ isOpen, onClose }) => {
                   <span className="font-medium text-white text-sm">Getaran</span>
                 </div>
                 <button
-                  onClick={() => setVibrationEnabled(!vibrationEnabled)}
+                  onClick={handleVibrationToggle}
                   className={`w-10 h-5 rounded-full transition-colors ${
                     vibrationEnabled ? 'bg-green-500' : 'bg-gray-400'
                   }`}
@@ -147,7 +197,7 @@ const SettingsPanel: React.FC<SettingsPanelProps> = ({ isOpen, onClose }) => {
                   <span className="font-medium text-white text-sm">Mode Landscape</span>
                 </div>
                 <button
-                  onClick={() => setLandscapeMode(!landscapeMode)}
+                  onClick={handleLandscapeToggle}
                   className={`w-10 h-5 rounded-full transition-colors ${
                     landscapeMode ? 'bg-green-500' : 'bg-gray-400'
                   }`}
