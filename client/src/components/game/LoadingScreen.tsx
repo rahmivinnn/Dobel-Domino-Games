@@ -60,13 +60,15 @@ const LoadingScreen: React.FC<LoadingScreenProps> = ({ mode, loadingText }) => {
         
         {/* Loading text */}
         <div className="text-center">
-          <div className="text-2xl font-bold text-yellow-200 mb-2" style={{
-            textShadow: '2px 2px 4px rgba(0,0,0,0.8)'
+          <div className="text-2xl font-semibold text-yellow-200 mb-2" style={{
+            textShadow: '2px 2px 4px rgba(0,0,0,0.8)',
+            fontFamily: 'Georgia, serif'
           }}>
             {loadingText}
           </div>
           <div className="text-yellow-100/70" style={{
-            textShadow: '1px 1px 2px rgba(0,0,0,0.6)'
+            textShadow: '1px 1px 2px rgba(0,0,0,0.6)',
+            fontFamily: 'Georgia, serif'
           }}>
             Mempersiapkan permainan...
           </div>

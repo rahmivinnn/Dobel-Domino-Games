@@ -73,7 +73,8 @@ const UnityButton: React.FC<UnityButtonProps> = ({
 
   const baseStyle = {
     border: '2px solid',
-    fontWeight: 'bold',
+    fontWeight: '600',
+    fontFamily: 'Georgia, serif',
     textShadow: '1px 1px 3px rgba(0,0,0,0.7)',
     boxShadow: '0 4px 12px rgba(0,0,0,0.4), inset 0 1px 2px rgba(255,255,255,0.2)',
     transition: 'all 0.2s ease',

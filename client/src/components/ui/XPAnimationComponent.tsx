@@ -55,8 +55,9 @@ export default function XPAnimationComponent({
           <div className="text-6xl mb-4 text-yellow-400">
             {isMVP ? "★" : "🏆"}
           </div>
-          <h2 className="text-3xl font-bold text-yellow-200 mb-2" style={{
-            textShadow: '2px 2px 4px rgba(0,0,0,0.8)'
+          <h2 className="text-3xl font-semibold text-yellow-200 mb-2" style={{
+            textShadow: '2px 2px 4px rgba(0,0,0,0.8)',
+            fontFamily: 'Georgia, serif'
           }}>
             {isMVP ? "MVP BONUS!" : "XP DIDAPAT!"}
           </h2>
@@ -67,18 +68,19 @@ export default function XPAnimationComponent({
         <div className="text-center">
           <div className="flex items-center justify-center gap-3 mb-4">
             <TrendingUp className="w-8 h-8 text-green-400" />
-            <span className="text-5xl font-bold text-green-400 tabular-nums" style={{
-              textShadow: '2px 2px 4px rgba(0,0,0,0.8)'
+            <span className="text-5xl font-semibold text-green-400 tabular-nums" style={{
+              textShadow: '2px 2px 4px rgba(0,0,0,0.8)',
+              fontFamily: 'Georgia, serif'
             }}>
               +{currentXP}
             </span>
-            <span className="text-2xl text-white font-bold">XP</span>
+            <span className="text-2xl text-white font-semibold">XP</span>
           </div>
           
           {isMVP && (
             <div className="flex items-center justify-center gap-2 text-yellow-400">
               <Star className="w-5 h-5" />
-              <span className="font-bold">Most Valuable Player</span>
+              <span className="font-semibold">Most Valuable Player</span>
               <Star className="w-5 h-5" />
             </div>
           )}

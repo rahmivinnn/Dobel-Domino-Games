@@ -51,7 +51,7 @@ const PlayerProfile: React.FC<PlayerProfileProps> = ({
           <div className="flex-1 min-w-0">
             {/* Player Name */}
             <div className="flex items-center gap-1 mb-1">
-              <h3 className="text-white font-bold text-xs truncate">{playerName}</h3>
+              <h3 className="text-white font-semibold text-xs truncate">{playerName}</h3>
               <Star className="w-2 h-2 text-yellow-200 fill-current" />
             </div>
             
@@ -73,14 +73,14 @@ const PlayerProfile: React.FC<PlayerProfileProps> = ({
             <div className="flex items-center gap-2">
               <div className="flex items-center gap-1 bg-black/30 px-1 py-0.5 rounded">
                 <Coins className="w-2 h-2 text-yellow-400" />
-                <span className="text-yellow-200 text-xs font-bold">
+                <span className="text-yellow-200 text-xs font-medium">
                   {(coins / 1000).toFixed(0)}k
                 </span>
               </div>
               
               <div className="flex items-center gap-1 bg-black/30 px-1 py-0.5 rounded">
                 <Gem className="w-2 h-2 text-emerald-400" />
-                <span className="text-emerald-200 text-xs font-bold">
+                <span className="text-emerald-200 text-xs font-medium">
                   {gems.toLocaleString()}
                 </span>
               </div>

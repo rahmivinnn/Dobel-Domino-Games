@@ -76,9 +76,10 @@ const TopHeaderMenu: React.FC<TopHeaderMenuProps> = ({ onMenuClick }) => {
                 </button>
                 
                 {/* Label */}
-                <span className="text-yellow-200 text-xs font-bold mt-1 text-center leading-tight" style={{
+                <span className="text-yellow-200 text-xs font-medium mt-1 text-center leading-tight" style={{
                   textShadow: '1px 1px 2px rgba(0,0,0,0.8)',
-                  fontSize: '8px'
+                  fontSize: '8px',
+                  fontFamily: 'Georgia, serif'
                 }}>
                   {item.label}
                 </span>

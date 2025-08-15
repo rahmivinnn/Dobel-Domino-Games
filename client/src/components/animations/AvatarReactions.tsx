@@ -114,8 +114,9 @@ const AvatarReaction: React.FC<AvatarReactionProps> = ({ playerId, position, tri
               {/* Reaction bubble background */}
               <div className="bg-red-900/90 backdrop-blur-sm rounded px-3 py-2 border border-yellow-500/50 shadow-lg">
                 <div className="flex items-center gap-1">
-                  <span className="text-sm text-yellow-200 font-bold" style={{
-                    textShadow: '1px 1px 2px rgba(0,0,0,0.8)'
+                  <span className="text-sm text-yellow-200 font-medium" style={{
+                    textShadow: '1px 1px 2px rgba(0,0,0,0.8)',
+                    fontFamily: 'Georgia, serif'
                   }}>{currentReaction}</span>
                 </div>
               </div>

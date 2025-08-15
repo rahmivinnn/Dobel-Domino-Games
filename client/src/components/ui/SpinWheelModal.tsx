@@ -71,7 +71,7 @@ export default function SpinWheelModal({ isOpen, onClose, onComplete }: SpinWhee
         {/* Centered Content */}
         <div className="text-center">
           {/* Title */}
-          <h2 className="text-yellow-200 text-2xl font-bold mb-6 tracking-wide" style={{
+          <h2 className="text-yellow-200 text-2xl font-semibold mb-6 tracking-wide" style={{
             textShadow: '2px 2px 4px rgba(0,0,0,0.7)'
           }}>
             Spin Wheel
@@ -177,11 +177,11 @@ export default function SpinWheelModal({ isOpen, onClose, onComplete }: SpinWhee
                 }}
               >
                 <div 
-                  className="text-white font-bold text-xs tracking-wider landscape:text-xs"
+                  className="text-white font-medium text-xs tracking-wider landscape:text-xs"
                   style={{
-                    fontFamily: 'Impact, Arial Black, sans-serif',
+                    fontFamily: 'Georgia, serif',
                     fontSize: '10px',
-                    fontWeight: 'bold'
+                    fontWeight: '500'
                   }}
                 >
                   {isSpinning ? '...' : 'SPIN'}
@@ -205,12 +205,12 @@ export default function SpinWheelModal({ isOpen, onClose, onComplete }: SpinWhee
           {/* Dark Brown Style Result Display */}
           {wonReward && (
             <div className="text-center mb-4 p-4 bg-gradient-to-br from-yellow-600 to-yellow-700 rounded-lg border-2 border-yellow-400 shadow-lg">
-              <div className="text-white font-bold text-lg mb-2" style={{
+              <div className="text-white font-semibold text-lg mb-2" style={{
                 textShadow: '2px 2px 4px rgba(0,0,0,0.8)'
               }}>
                 Selamat!
               </div>
-              <div className="text-yellow-100 font-bold text-xl" style={{
+              <div className="text-yellow-100 font-semibold text-xl" style={{
                 textShadow: '2px 2px 4px rgba(0,0,0,0.8)'
               }}>
                 {wonReward.label}
@@ -223,7 +223,7 @@ export default function SpinWheelModal({ isOpen, onClose, onComplete }: SpinWhee
             {hasSpun && (
               <button
                 onClick={handleClaim}
-                className="bg-gradient-to-br from-yellow-600 to-yellow-700 hover:from-yellow-500 hover:to-yellow-600 text-white font-bold py-3 px-6 rounded-lg border-2 border-yellow-400 shadow-lg transition-all duration-300 hover:scale-105"
+                className="bg-gradient-to-br from-yellow-600 to-yellow-700 hover:from-yellow-500 hover:to-yellow-600 text-white font-semibold py-3 px-6 rounded-lg border-2 border-yellow-400 shadow-lg transition-all duration-300 hover:scale-105"
                 style={{
                   textShadow: '2px 2px 4px rgba(0,0,0,0.8)'
                 }}
