@@ -42,7 +42,6 @@ const SimpleDominoGame: React.FC<SimpleDominoGameProps> = ({ onBack, mode = 'cas
           return [
             { text: 'Menyiapkan meja domino...', delay: 800 },
             { text: 'Mengacak kartu domino...', delay: 1000 },
-            { text: 'Memuat bot AI...', delay: 1200 },
             { text: 'Memulai permainan...', delay: 800 }
           ];
         case 'ranked':
@@ -62,8 +61,7 @@ const SimpleDominoGame: React.FC<SimpleDominoGameProps> = ({ onBack, mode = 'cas
         case 'training':
           return [
             { text: 'Menyiapkan arena latihan...', delay: 800 },
-            { text: 'Memuat AI trainer...', delay: 1000 },
-            { text: 'Setting mode practice...', delay: 1200 },
+            { text: 'Setting mode practice...', delay: 1000 },
             { text: 'Memulai sesi training...', delay: 800 }
           ];
         default:

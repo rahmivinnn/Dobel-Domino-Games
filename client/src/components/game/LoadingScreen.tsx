@@ -62,7 +62,7 @@ const LoadingScreen: React.FC<LoadingScreenProps> = ({ mode, loadingText }) => {
             {loadingText}
           </div>
           <div className="text-white/70">
-            Mohon tunggu sebentar...
+            Mempersiapkan permainan...
           </div>
         </div>
         
