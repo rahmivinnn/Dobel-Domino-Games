@@ -111,20 +111,41 @@ export default function SpinWheelModal({ isOpen, onClose, onComplete }: SpinWhee
               }}></div>
             )}
             
-            {/* Fire Particles */}
+            {/* Fire Sparks - Flying Particles */}
             {isSpinning && (
               <>
-                <div className="absolute -top-2 left-1/2 w-2 h-2 bg-orange-500 rounded-full fire-particles" style={{
-                  animationDelay: '0s'
+                {/* Multiple sparks flying in different directions */}
+                <div className="absolute top-1/2 right-0 w-1 h-1 bg-orange-500 rounded-full fire-spark-right" style={{
+                  animationDelay: '0s',
+                  boxShadow: '0 0 4px #ff4500'
                 }}></div>
-                <div className="absolute top-1/2 -right-2 w-2 h-2 bg-red-500 rounded-full fire-particles" style={{
-                  animationDelay: '0.5s'
+                <div className="absolute top-1/2 right-1 w-1.5 h-1.5 bg-red-500 rounded-full fire-spark-right" style={{
+                  animationDelay: '0.3s',
+                  boxShadow: '0 0 6px #ff0000'
                 }}></div>
-                <div className="absolute -bottom-2 left-1/2 w-2 h-2 bg-yellow-500 rounded-full fire-particles" style={{
-                  animationDelay: '1s'
+                <div className="absolute top-1/2 left-0 w-1 h-1 bg-yellow-500 rounded-full fire-spark-left" style={{
+                  animationDelay: '0.7s',
+                  boxShadow: '0 0 4px #ffd700'
                 }}></div>
-                <div className="absolute top-1/2 -left-2 w-2 h-2 bg-orange-400 rounded-full fire-particles" style={{
-                  animationDelay: '1.5s'
+                <div className="absolute top-1/2 left-1 w-1.5 h-1.5 bg-orange-400 rounded-full fire-spark-left" style={{
+                  animationDelay: '1s',
+                  boxShadow: '0 0 5px #ff8c00'
+                }}></div>
+                <div className="absolute top-0 left-1/2 w-1 h-1 bg-red-400 rounded-full fire-spark-up" style={{
+                  animationDelay: '0.2s',
+                  boxShadow: '0 0 4px #ff6347'
+                }}></div>
+                <div className="absolute top-1 left-1/2 w-1.5 h-1.5 bg-orange-600 rounded-full fire-spark-up" style={{
+                  animationDelay: '0.8s',
+                  boxShadow: '0 0 6px #ff4500'
+                }}></div>
+                <div className="absolute bottom-0 left-1/2 w-1 h-1 bg-yellow-400 rounded-full fire-spark-down" style={{
+                  animationDelay: '0.5s',
+                  boxShadow: '0 0 4px #ffff00'
+                }}></div>
+                <div className="absolute bottom-1 left-1/2 w-1.5 h-1.5 bg-red-600 rounded-full fire-spark-down" style={{
+                  animationDelay: '1.2s',
+                  boxShadow: '0 0 5px #dc143c'
                 }}></div>
               </>
             )}
