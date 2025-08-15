@@ -147,8 +147,8 @@ const DailyRewardSystem: React.FC<DailyRewardSystemProps> = ({ isOpen, onClose }
           </div>
         </div>
 
-        {/* Rewards Grid - Improved */}
-        <div className="p-3 overflow-hidden" style={{
+        {/* Rewards Grid - Game Style */}
+        <div className="p-2 overflow-hidden" style={{
           height: 'calc(100% - 100px)',
           background: `
             linear-gradient(135deg, rgba(180, 83, 15, 0.9), rgba(120, 53, 15, 0.9)),
@@ -160,74 +160,79 @@ const DailyRewardSystem: React.FC<DailyRewardSystemProps> = ({ isOpen, onClose }
             )
           `
         }}>
-          <div className="grid grid-cols-7 gap-2">
+          <div className="grid grid-cols-7 gap-1">
             {[
-              { day: 1, type: 'basic', bg: 'bg-green-600', border: 'border-green-400' },
-              { day: 2, type: 'basic', bg: 'bg-green-600', border: 'border-green-400' },
-              { day: 3, type: 'basic', bg: 'bg-green-600', border: 'border-green-400' },
-              { day: 4, coins: 300, gems: 200, bg: 'bg-orange-600', border: 'border-orange-400' },
-              { day: 5, coins: 350, gems: 200, bg: 'bg-blue-600', border: 'border-blue-400' },
-              { day: 6, coins: 400, bg: 'bg-blue-600', border: 'border-blue-400' },
-              { day: 7, coins: 1000, gems: 25, special: 500, bg: 'bg-purple-700', border: 'border-purple-500' }
+              { day: 1, type: 'basic' },
+              { day: 2, type: 'basic' },
+              { day: 3, type: 'basic' },
+              { day: 4, coins: 300, gems: 200 },
+              { day: 5, coins: 350, gems: 200 },
+              { day: 6, coins: 400 },
+              { day: 7, coins: 1000, gems: 25, special: 500 }
             ].map((reward, index) => {
               const isCompleted = index < dailyLoginStreak;
               const isToday = index === dailyLoginStreak && canClaim;
+              const isUpcoming = index >= dailyLoginStreak;
 
               return (
                 <div
                   key={reward.day}
                   className={`
-                    relative rounded-xl text-center transition-all duration-300 cursor-pointer border-2 h-20
+                    relative rounded text-center transition-all duration-300 cursor-pointer border h-16 flex flex-col
                     ${isCompleted 
-                      ? `${reward.bg} ${reward.border} shadow-lg` 
+                      ? 'bg-green-600 border-green-400 shadow-md' 
                       : isToday 
-                      ? 'bg-white/20 border-white/50 animate-pulse shadow-lg' 
-                      : 'bg-gray-600/80 border-gray-500/50'
+                      ? 'bg-white/20 border-white/60 animate-pulse shadow-md' 
+                      : reward.day <= 3
+                      ? 'bg-green-600/50 border-green-500/50'
+                      : reward.day === 4
+                      ? 'bg-yellow-700/70 border-yellow-600/70'
+                      : reward.day === 5
+                      ? 'bg-blue-700/70 border-blue-600/70'
+                      : reward.day === 6
+                      ? 'bg-blue-700/70 border-blue-600/70'
+                      : 'bg-purple-800/70 border-purple-700/70'
                     }
                   `}
                   onClick={isToday ? handleClaim : undefined}
                 >
-                  {/* Day Header */}
-                  <div className="bg-black/20 rounded-t-xl px-1 py-0.5">
-                    <div className="text-xs font-bold text-white">
-                      Hari{reward.day}
-                    </div>
+                  {/* Day Label */}
+                  <div className="text-xs font-bold text-white p-1">
+                    Ha{reward.day}
                   </div>
 
                   {/* Reward Content */}
-                  <div className="p-1 flex-1 flex flex-col justify-center">
+                  <div className="flex-1 flex flex-col justify-center px-1 text-center">
                     {reward.type === 'basic' ? (
-                      <div className="text-xs text-white/90 font-medium">-</div>
+                      <div className="text-xs text-white/90">-</div>
                     ) : reward.day === 4 || reward.day === 5 ? (
-                      <div className="space-y-0">
+                      <>
                         <div className="text-xs font-bold text-yellow-200">{reward.coins}</div>
-                        <div className="text-xs font-bold text-blue-200">{reward.gems}</div>
-                      </div>
+                        <div className="text-xs text-blue-200">{reward.gems}</div>
+                      </>
                     ) : reward.day === 6 ? (
                       <div className="text-xs font-bold text-yellow-200">{reward.coins}</div>
                     ) : (
-                      <div className="space-y-0">
+                      <>
                         <div className="text-xs font-bold text-yellow-200">{reward.coins}</div>
                         <div className="text-xs text-blue-200">{reward.gems}</div>
                         <div className="text-xs text-orange-200">{reward.special}</div>
-                      </div>
+                      </>
                     )}
                   </div>
 
                   {/* Completion Check */}
                   {isCompleted && (
-                    <div className="absolute top-1 right-1">
-                      <div className="w-4 h-4 bg-green-400 rounded-full flex items-center justify-center border border-white">
-                        <svg className="w-2 h-2 text-white" fill="currentColor" viewBox="0 0 20 20">
-                          <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
-                        </svg>
+                    <div className="absolute top-0 right-0">
+                      <div className="w-3 h-3 bg-green-400 rounded-full flex items-center justify-center">
+                        <span className="text-white text-xs">✓</span>
                       </div>
                     </div>
                   )}
 
                   {/* Special Badge untuk hari 7 */}
                   {reward.day === 7 && (
-                    <div className="absolute -top-1 -right-1 w-4 h-4 bg-orange-500 rounded-full flex items-center justify-center border border-white">
+                    <div className="absolute -top-1 -right-1 w-3 h-3 bg-orange-500 rounded-full flex items-center justify-center">
                       <span className="text-white text-xs">★</span>
                     </div>
                   )}
@@ -237,27 +242,19 @@ const DailyRewardSystem: React.FC<DailyRewardSystemProps> = ({ isOpen, onClose }
           </div>
 
           {/* Claim Button */}
-          {canClaim && (
-            <div className="mt-2">
-              <button
-                onClick={handleClaim}
-                className="w-full bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 text-white font-bold py-2 px-4 rounded-lg transition-all duration-300 text-sm"
-              >
-                Kembali besok untuk
-              </button>
-            </div>
-          )}
-
-          {!canClaim && dailyLoginStreak < 7 && (
-            <div className="mt-2">
-              <button
-                disabled
-                className="w-full bg-gray-600 text-gray-300 font-bold py-2 px-4 rounded-lg cursor-not-allowed text-sm"
-              >
-                Kembali besok untuk
-              </button>
-            </div>
-          )}
+          <div className="mt-2">
+            <button
+              onClick={canClaim ? handleClaim : undefined}
+              disabled={!canClaim}
+              className={`w-full font-bold py-2 px-4 rounded-lg transition-all duration-300 text-sm ${
+                canClaim 
+                  ? 'bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 text-white' 
+                  : 'bg-gray-600 text-gray-300 cursor-not-allowed'
+              }`}
+            >
+              Kembali besok untuk
+            </button>
+          </div>
         </div>
       </div>
     </div>
