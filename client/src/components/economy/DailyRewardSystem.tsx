@@ -111,7 +111,10 @@ const DailyRewardSystem: React.FC<DailyRewardSystemProps> = ({ isOpen, onClose }
     claimDailyReward();
     
     // Show success message
-    toast.success(loginReward.message);
+    const rewardMessage = loginReward.type === 'coins' 
+      ? `+${loginReward.amount} koin dari daily login!`
+      : `+${loginReward.amount} permata dari daily login!`;
+    toast.success(rewardMessage);
     
     // Refresh rewards
     generateDailyRewards();
@@ -129,8 +132,8 @@ const DailyRewardSystem: React.FC<DailyRewardSystemProps> = ({ isOpen, onClose }
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 flex items-center justify-center p-4">
-      <div className="rounded-3xl shadow-2xl border-4 border-amber-600 max-w-2xl w-full max-h-[90vh] overflow-y-auto relative overflow-hidden"
+    <div className="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 flex items-center justify-center p-2">
+      <div className="rounded-3xl shadow-2xl border-4 border-amber-600 max-w-lg w-full max-h-[95vh] overflow-y-auto relative overflow-hidden"
            style={{
              background: `
                linear-gradient(135deg, #92400e, #78350f),

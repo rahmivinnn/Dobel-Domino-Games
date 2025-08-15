@@ -25,7 +25,21 @@ export default function PlayerProfile({ onClose }: PlayerProfileProps) {
     : 0;
 
   return (
-    <Card className="w-full max-w-2xl max-h-[90vh] overflow-y-auto bg-gradient-to-b from-amber-900 to-orange-800 text-white">
+    <div className="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 flex items-center justify-center p-2">
+      <div className="w-full max-w-md max-h-[95vh] overflow-y-auto rounded-3xl shadow-2xl border-4 border-amber-600 relative"
+           style={{
+             background: `
+               linear-gradient(135deg, #92400e, #78350f),
+               radial-gradient(circle at 30% 30%, rgba(252, 211, 77, 0.2) 0%, transparent 50%),
+               repeating-linear-gradient(45deg, 
+                 rgba(120, 53, 15, 0.1) 0px, 
+                 rgba(120, 53, 15, 0.1) 2px, 
+                 transparent 2px, 
+                 transparent 8px
+               )
+             `
+           }}>
+    <Card className="bg-transparent border-0 text-white">
       <CardHeader className="relative">
         <Button
           variant="ghost"
@@ -208,5 +222,7 @@ export default function PlayerProfile({ onClose }: PlayerProfileProps) {
         </div>
       </CardContent>
     </Card>
+      </div>
+    </div>
   );
 }

@@ -174,9 +174,9 @@ const GameStore: React.FC<GameStoreProps> = ({ isOpen, onClose }) => {
     const booster = getXPBoosterCost(duration);
     
     if (spendGems(booster.gems)) {
-      activateXPBoost(booster.durationMs);
+      activateXPBoost();
       const durationText = duration === 'hour' ? '1 jam' : duration === 'day' ? '1 hari' : '1 minggu';
-      toast.success(`XP Booster ${durationText} aktif! +${booster.multiplier}x XP`);
+      toast.success(`XP Booster ${durationText} aktif! +2x XP`);
     } else {
       toast.error(`Permata tidak cukup! Butuh ${booster.gems} permata`);
     }
@@ -223,8 +223,20 @@ const GameStore: React.FC<GameStoreProps> = ({ isOpen, onClose }) => {
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 flex items-center justify-center p-4">
-      <div className="bg-gradient-to-br from-amber-900 via-yellow-900 to-orange-900 rounded-3xl shadow-2xl border border-amber-500/30 max-w-4xl w-full max-h-[90vh] overflow-hidden">
+    <div className="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 flex items-center justify-center p-2">
+      <div className="rounded-3xl shadow-2xl border-4 border-amber-600 max-w-2xl w-full max-h-[95vh] overflow-hidden relative"
+           style={{
+             background: `
+               linear-gradient(135deg, #92400e, #78350f),
+               radial-gradient(circle at 30% 30%, rgba(252, 211, 77, 0.2) 0%, transparent 50%),
+               repeating-linear-gradient(45deg, 
+                 rgba(120, 53, 15, 0.1) 0px, 
+                 rgba(120, 53, 15, 0.1) 2px, 
+                 transparent 2px, 
+                 transparent 8px
+               )
+             `
+           }}>
         {/* Header */}
         <div className="bg-gradient-to-r from-amber-700 via-yellow-700 to-orange-700 p-6">
           <div className="flex justify-between items-center">
