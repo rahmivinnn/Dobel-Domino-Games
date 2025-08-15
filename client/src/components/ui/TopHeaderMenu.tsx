@@ -55,42 +55,39 @@ const TopHeaderMenu: React.FC<TopHeaderMenuProps> = ({ onMenuClick }) => {
 
   return (
     <div className="absolute top-4 right-4 z-40">
-      <div className="bg-gradient-to-r from-amber-900/95 to-orange-900/95 rounded-full px-3 py-2 border-2 border-yellow-600 shadow-xl backdrop-blur-sm">
-        <div className="flex items-center gap-2">
+      <div className="bg-gradient-to-r from-amber-900/95 to-orange-900/95 rounded-full px-4 py-2 border-2 border-yellow-600 shadow-xl backdrop-blur-sm">
+        <div className="flex items-center gap-3">
           {menuItems.map((item) => {
             const IconComponent = item.icon;
             
             return (
               <div key={item.id} className="flex flex-col items-center">
-                {/* Icon Button */}
+                {/* Icon Button - Circular like bottom menu */}
                 <button
                   onClick={() => handleClick(item.id)}
-                  className={`relative w-10 h-10 rounded-lg bg-gradient-to-br ${item.color} border-2 border-yellow-400/50 shadow-lg hover:scale-105 transition-all duration-200 flex items-center justify-center group`}
+                  className="relative w-10 h-10 rounded-full bg-gradient-to-br from-amber-600/30 to-orange-600/30 hover:from-amber-500/50 hover:to-orange-500/50 border-2 border-yellow-400/50 shadow-lg hover:scale-110 transition-all duration-200 flex items-center justify-center group backdrop-blur-sm"
                   style={{
-                    boxShadow: '0 4px 8px rgba(0,0,0,0.3), inset 0 1px 2px rgba(255,255,255,0.2)'
+                    boxShadow: '0 2px 6px rgba(0,0,0,0.3)'
                   }}
                 >
                   {/* Special timer display */}
                   {item.special ? (
-                    <div className="text-white text-xs font-bold leading-none text-center">
+                    <div className="text-yellow-300 text-xs font-bold leading-none text-center">
                       <div style={{ fontSize: '8px', lineHeight: '1' }}>01:04</div>
                       <div style={{ fontSize: '8px', lineHeight: '1' }}>:05</div>
                     </div>
                   ) : (
-                    <IconComponent className="w-5 h-5 text-white drop-shadow-sm" />
+                    <IconComponent className="w-5 h-5 text-yellow-300 drop-shadow-sm" />
                   )}
                   
-                  {/* Highlight effect */}
-                  <div className="absolute top-1 left-1 w-2 h-2 bg-white/30 rounded-full"></div>
-                  
                   {/* Hover glow */}
-                  <div className="absolute inset-0 rounded-lg bg-yellow-400/20 opacity-0 group-hover:opacity-100 transition-opacity duration-200"></div>
+                  <div className="absolute inset-0 rounded-full bg-yellow-400/30 opacity-0 group-hover:opacity-100 transition-opacity duration-200"></div>
                 </button>
                 
                 {/* Label */}
-                <span className="text-white text-xs font-bold mt-1 text-center leading-tight" style={{
+                <span className="text-yellow-300 text-xs font-bold mt-1 text-center leading-tight" style={{
                   textShadow: '1px 1px 2px rgba(0,0,0,0.8)',
-                  fontSize: '10px'
+                  fontSize: '9px'
                 }}>
                   {item.label}
                 </span>
