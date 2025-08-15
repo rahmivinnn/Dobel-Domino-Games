@@ -29,14 +29,14 @@ export default function CleanMainMenu() {
 
   // Array of character images - using the ones you provided
   const characterImages = [
-    "/attached_assets/w1_1755234922892.png",
-    "/attached_assets/w2_1755234922906.png",
-    "/attached_assets/w3_1755234922907.png",
-    "/attached_assets/w4_1755234922907.png",
-    "/attached_assets/w5_1755234922907.png",
-    "/attached_assets/w6_1755234922908.png",
-    "/attached_assets/w7_1755234922908.png",
-    "/attached_assets/w8_1755234922908.png"
+    "/images/w1_1755234922892.png",
+    "/images/w2_1755234922906.png", 
+    "/images/w3_1755234922907.png",
+    "/images/w4_1755234922907.png",
+    "/images/w5_1755234922907.png",
+    "/images/w6_1755234922908.png",
+    "/images/w7_1755234922908.png",
+    "/images/w8_1755234922908.png"
   ];
 
   // Auto-rotate character every 3 seconds
@@ -326,6 +326,11 @@ export default function CleanMainMenu() {
           alt="Lobby Character"
           className="h-[60vh] w-auto drop-shadow-lg transition-opacity duration-500"
           style={{ maxHeight: '60vh', width: 'auto' }}
+          onLoad={() => console.log('Character image loaded:', characterImages[currentCharacterIndex])}
+          onError={(e) => {
+            console.log('Character image failed to load:', characterImages[currentCharacterIndex]);
+            console.log('Error:', e);
+          }}
         />
       </div>
 
