@@ -11,24 +11,24 @@ const AvatarReaction: React.FC<AvatarReactionProps> = ({ playerId, position, tri
   const [currentReaction, setCurrentReaction] = useState<string | null>(null);
   const [showReaction, setShowReaction] = useState(false);
 
-  // Higgs Domino style reactions
+  // Simplified reactions without emojis
   const reactions = [
-    { emoji: '😄', text: 'Nice!', color: 'text-yellow-400' },
-    { emoji: '😎', text: 'Cool!', color: 'text-blue-400' },
-    { emoji: '🤔', text: 'Hmm...', color: 'text-purple-400' },
-    { emoji: '😅', text: 'Oops!', color: 'text-orange-400' },
-    { emoji: '🎉', text: 'Yeah!', color: 'text-green-400' },
-    { emoji: '😤', text: 'Argh!', color: 'text-red-400' },
-    { emoji: '👍', text: 'Good!', color: 'text-emerald-400' },
-    { emoji: '🔥', text: 'Fire!', color: 'text-orange-500' }
+    { emoji: '', text: 'Nice!', color: 'text-blue-400' },
+    { emoji: '', text: 'Cool!', color: 'text-blue-400' },
+    { emoji: '', text: 'Hmm...', color: 'text-gray-400' },
+    { emoji: '', text: 'Oops!', color: 'text-gray-400' },
+    { emoji: '', text: 'Good!', color: 'text-green-400' },
+    { emoji: '', text: 'No!', color: 'text-red-400' },
+    { emoji: '', text: 'Yes!', color: 'text-green-400' },
+    { emoji: '', text: 'Win!', color: 'text-blue-500' }
   ];
 
   // Random reaction trigger
   useEffect(() => {
     const interval = setInterval(() => {
-      if (Math.random() > 0.85) { // 15% chance every 3 seconds
+      if (Math.random() > 0.90) { // 10% chance every 3 seconds
         const randomReaction = reactions[Math.floor(Math.random() * reactions.length)];
-        setCurrentReaction(randomReaction.emoji);
+        setCurrentReaction(randomReaction.text);
         setShowReaction(true);
         
         setTimeout(() => {
@@ -45,14 +45,14 @@ const AvatarReaction: React.FC<AvatarReactionProps> = ({ playerId, position, tri
   useEffect(() => {
     if (trigger) {
       let reactionIndex = 0;
-      if (trigger.includes('win')) reactionIndex = 4; // 🎉
-      else if (trigger.includes('lose')) reactionIndex = 5; // 😤
-      else if (trigger.includes('good')) reactionIndex = 6; // 👍
-      else if (trigger.includes('fire')) reactionIndex = 7; // 🔥
+      if (trigger.includes('win')) reactionIndex = 4; // Good!
+      else if (trigger.includes('lose')) reactionIndex = 5; // No!
+      else if (trigger.includes('good')) reactionIndex = 6; // Yes!
+      else if (trigger.includes('fire')) reactionIndex = 7; // Win!
       else reactionIndex = Math.floor(Math.random() * reactions.length);
       
       const reaction = reactions[reactionIndex];
-      setCurrentReaction(reaction.emoji);
+      setCurrentReaction(reaction.text);
       setShowReaction(true);
       
       setTimeout(() => {
@@ -112,16 +112,12 @@ const AvatarReaction: React.FC<AvatarReactionProps> = ({ playerId, position, tri
           >
             <div className="relative">
               {/* Reaction bubble background */}
-              <div className="bg-black/80 backdrop-blur-sm rounded-full px-3 py-2 border border-white/20 shadow-lg">
+              <div className="bg-gray-800/90 backdrop-blur-sm rounded px-2 py-1 border border-gray-600 shadow-lg">
                 <div className="flex items-center gap-1">
-                  <span className="text-xl">{currentReaction}</span>
+                  <span className="text-sm text-white font-medium">{currentReaction}</span>
                 </div>
               </div>
               
-              {/* Floating sparkles around reaction */}
-              <div className="absolute -top-1 -right-1 w-2 h-2 bg-yellow-400 rounded-full animate-bounce opacity-60"></div>
-              <div className="absolute -bottom-1 -left-1 w-1.5 h-1.5 bg-blue-400 rounded-full animate-bounce opacity-60" style={{ animationDelay: '0.2s' }}></div>
-              <div className="absolute top-0 -left-2 w-1 h-1 bg-green-400 rounded-full animate-bounce opacity-60" style={{ animationDelay: '0.4s' }}></div>
             </div>
           </motion.div>
         )}
