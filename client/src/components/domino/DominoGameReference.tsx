@@ -917,7 +917,7 @@ const DominoGameReference: React.FC<DominoGameReferenceProps> = ({ playerData, o
           </div>
         </button>
         
-        {/* 2x Double Bonus Button - Brown */}
+        {/* 2x Double Bonus Button with Card Vector - Brown */}
         <button 
           onClick={() => {
             setShowSpinPopup(true);
@@ -925,8 +925,17 @@ const DominoGameReference: React.FC<DominoGameReferenceProps> = ({ playerData, o
           }}
           className="bg-gradient-to-br from-amber-800 to-amber-900 hover:from-amber-700 hover:to-amber-800 p-3 rounded-full transition-all duration-200 border-2 border-amber-600 shadow-xl group relative"
         >
-          <div className="w-5 h-5 text-amber-100 group-hover:scale-110 transition-transform flex items-center justify-center font-bold text-xs">
-            2x
+          <div className="w-5 h-5 text-amber-100 group-hover:scale-110 transition-transform flex items-center justify-center">
+            <div className="relative">
+              {/* Card vector icon */}
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" className="opacity-60">
+                <path d="M19 3H5C3.9 3 3 3.9 3 5v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-2 10h-4v4h-2v-4H7v-2h4V7h2v4h4v2z"/>
+              </svg>
+              {/* 2x text overlay */}
+              <div className="absolute inset-0 flex items-center justify-center font-bold text-xs">
+                2x
+              </div>
+            </div>
           </div>
           {/* Sparkle effect */}
           <div className="absolute -top-1 -right-1 w-3 h-3 bg-yellow-400 rounded-full flex items-center justify-center text-xs animate-pulse">
@@ -943,6 +952,36 @@ const DominoGameReference: React.FC<DominoGameReferenceProps> = ({ playerData, o
         >
           <ArrowLeft className="w-5 h-5 text-white" />
         </button>
+      </div>
+
+      {/* Game Mode Notification Bar - Brown Lobby Style */}
+      <div className="absolute top-4 left-1/2 transform -translate-x-1/2 z-50">
+        <div 
+          className="px-6 py-3 rounded-2xl shadow-xl border-2 border-amber-600 min-w-[300px]"
+          style={{
+            background: `
+              linear-gradient(135deg, #92400e, #78350f),
+              radial-gradient(circle at 30% 30%, rgba(252, 211, 77, 0.2) 0%, transparent 50%)
+            `
+          }}
+        >
+          <div className="flex items-center justify-between">
+            <div className="flex flex-col">
+              <div className="text-white text-sm font-medium">Ronde game ini selesai</div>
+              <div className="flex items-center gap-2">
+                <span className="text-white text-sm">Hadiah:</span>
+                <span className="text-yellow-300 font-bold">200</span>
+                <div className="w-4 h-4 bg-yellow-400 rounded-sm flex items-center justify-center text-xs">💎</div>
+              </div>
+            </div>
+            <div className="text-white text-xs opacity-80">07:00-08:00</div>
+          </div>
+          <div className="mt-2">
+            <div className="bg-amber-700 text-white text-center py-1 px-4 rounded-lg text-sm font-bold">
+              Double Bonus
+            </div>
+          </div>
+        </div>
       </div>
 
 
@@ -1022,7 +1061,8 @@ const DominoGameReference: React.FC<DominoGameReferenceProps> = ({ playerData, o
                     <img 
                       src="/images/w2.png" 
                       alt="Redmi Not.."
-                      className="w-full h-full object-cover"
+                      className="w-full h-full object-cover object-center scale-110"
+                      style={{ objectPosition: 'center top' }}
                     />
                   </div>
                   {/* Turn indicator */}
@@ -1058,7 +1098,8 @@ const DominoGameReference: React.FC<DominoGameReferenceProps> = ({ playerData, o
                     <img 
                       src="/images/w2.png" 
                       alt="RMX1821"
-                      className="w-full h-full object-cover"
+                      className="w-full h-full object-cover object-center scale-110"
+                      style={{ objectPosition: 'center top' }}
                     />
                   </div>
                   {/* Turn indicator */}
@@ -1094,7 +1135,8 @@ const DominoGameReference: React.FC<DominoGameReferenceProps> = ({ playerData, o
                     <img 
                       src="/images/w2.png" 
                       alt="V2026"
-                      className="w-full h-full object-cover"
+                      className="w-full h-full object-cover object-center scale-110"
+                      style={{ objectPosition: 'center top' }}
                     />
                   </div>
                   {/* Turn indicator */}
@@ -1223,7 +1265,8 @@ const DominoGameReference: React.FC<DominoGameReferenceProps> = ({ playerData, o
                   <img 
                     src="/images/w2.png" 
                     alt={playerData.username}
-                    className="w-full h-full object-cover"
+                    className="w-full h-full object-cover object-center scale-110"
+                    style={{ objectPosition: 'center top' }}
                   />
                 </div>
                 {/* Turn indicator */}
