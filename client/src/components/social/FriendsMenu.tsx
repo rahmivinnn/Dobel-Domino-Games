@@ -8,18 +8,71 @@ interface FriendsMenuProps {
 
 export default function FriendsMenu({ isOpen, onClose }: FriendsMenuProps) {
   const [activeTab, setActiveTab] = useState<'friends' | 'requests' | 'find'>('friends');
-
-  // Mock friends data - in real app this would come from API
-  const friends = [
+  const [friendsList, setFriendsList] = useState([
     { id: 1, name: "Ahmad Rizki", level: 25, status: "online", lastSeen: "Sekarang", avatar: "/images/w1_1755234922892.png" },
     { id: 2, name: "Siti Aisyah", level: 32, status: "playing", lastSeen: "Bermain Domino", avatar: "/images/w2_1755234922906.png" },
     { id: 3, name: "Budi Santoso", level: 18, status: "offline", lastSeen: "2 jam lalu", avatar: "/images/w3_1755234922907.png" }
-  ];
-
-  const friendRequests = [
+  ]);
+  const [requestsList, setRequestsList] = useState([
     { id: 1, name: "Dewi Sartika", level: 22, avatar: "/images/w6_1755234922908.png" },
     { id: 2, name: "Andi Wijaya", level: 35, avatar: "/images/w7_1755234922908.png" }
-  ];
+  ]);
+  const [searchQuery, setSearchQuery] = useState("");
+
+  // Button handlers
+  const handleAcceptRequest = (requestId: number) => {
+    const request = requestsList.find(r => r.id === requestId);
+    if (request) {
+      // Move request to friends list
+      setFriendsList(prev => [...prev, {
+        id: Date.now(),
+        name: request.name,
+        level: request.level,
+        status: "online",
+        lastSeen: "Baru bergabung",
+        avatar: request.avatar
+      }]);
+      // Remove from requests
+      setRequestsList(prev => prev.filter(r => r.id !== requestId));
+      console.log(`Friend request accepted: ${request.name}`);
+    }
+  };
+
+  const handleRejectRequest = (requestId: number) => {
+    const request = requestsList.find(r => r.id === requestId);
+    if (request) {
+      setRequestsList(prev => prev.filter(r => r.id !== requestId));
+      console.log(`Friend request rejected: ${request.name}`);
+    }
+  };
+
+  const handleMessageFriend = (friendId: number) => {
+    const friend = friendsList.find(f => f.id === friendId);
+    if (friend) {
+      console.log(`Opening chat with: ${friend.name}`);
+      // In real app, this would open a chat interface
+    }
+  };
+
+  const handleInviteFriend = (friendId: number) => {
+    const friend = friendsList.find(f => f.id === friendId);
+    if (friend) {
+      console.log(`Inviting ${friend.name} to play`);
+      // In real app, this would send a game invitation
+    }
+  };
+
+  const handleSearchPlayers = () => {
+    if (searchQuery.trim()) {
+      console.log(`Searching for players: ${searchQuery}`);
+      // In real app, this would perform a search API call
+    }
+  };
+
+  const handleScanNearbyPlayers = () => {
+    console.log("Scanning for nearby players...");
+    // In real app, this would scan for nearby players using geolocation
+  };
 
   const getStatusColor = (status: string) => {
     switch (status) {
@@ -70,7 +123,7 @@ export default function FriendsMenu({ isOpen, onClose }: FriendsMenuProps) {
                   : 'text-yellow-300 hover:bg-yellow-600/20'
               }`}
             >
-              Teman ({friends.length})
+              Teman ({friendsList.length})
             </button>
             <button
               onClick={() => setActiveTab('requests')}
@@ -80,7 +133,7 @@ export default function FriendsMenu({ isOpen, onClose }: FriendsMenuProps) {
                   : 'text-yellow-300 hover:bg-yellow-600/20'
               }`}
             >
-              Permintaan ({friendRequests.length})
+              Permintaan ({requestsList.length})
             </button>
             <button
               onClick={() => setActiveTab('find')}
@@ -101,7 +154,7 @@ export default function FriendsMenu({ isOpen, onClose }: FriendsMenuProps) {
           {/* Friends List */}
           {activeTab === 'friends' && (
             <div className="space-y-2">
-              {friends.map((friend) => (
+              {friendsList.map((friend) => (
                 <div key={friend.id} className="bg-black/20 rounded-lg p-3 border border-yellow-600/30">
                   <div className="flex items-center gap-3">
                     <div className="relative">
@@ -124,10 +177,16 @@ export default function FriendsMenu({ isOpen, onClose }: FriendsMenuProps) {
                     </div>
                     
                     <div className="flex gap-2">
-                      <button className="w-8 h-8 bg-amber-700 hover:bg-amber-600 rounded-full flex items-center justify-center transition-colors border border-yellow-600">
+                      <button 
+                        onClick={() => handleMessageFriend(friend.id)}
+                        className="w-8 h-8 bg-amber-700 hover:bg-amber-600 rounded-full flex items-center justify-center transition-colors border border-yellow-600"
+                      >
                         <MessageCircle className="w-4 h-4 text-white" />
                       </button>
-                      <button className="w-8 h-8 bg-orange-700 hover:bg-orange-600 rounded-full flex items-center justify-center transition-colors border border-yellow-600">
+                      <button 
+                        onClick={() => handleInviteFriend(friend.id)}
+                        className="w-8 h-8 bg-orange-700 hover:bg-orange-600 rounded-full flex items-center justify-center transition-colors border border-yellow-600"
+                      >
                         <Users className="w-4 h-4 text-white" />
                       </button>
                     </div>
@@ -140,7 +199,7 @@ export default function FriendsMenu({ isOpen, onClose }: FriendsMenuProps) {
           {/* Friend Requests */}
           {activeTab === 'requests' && (
             <div className="space-y-2">
-              {friendRequests.map((request) => (
+              {requestsList.map((request) => (
                 <div key={request.id} className="bg-black/20 rounded-lg p-3 border border-yellow-600/30">
                   <div className="flex items-center gap-3">
                     <img 
@@ -155,10 +214,16 @@ export default function FriendsMenu({ isOpen, onClose }: FriendsMenuProps) {
                     </div>
                     
                     <div className="flex gap-2">
-                      <button className="px-3 py-1 bg-amber-700 hover:bg-amber-600 text-white text-sm rounded-lg transition-colors border border-yellow-600">
+                      <button 
+                        onClick={() => handleAcceptRequest(request.id)}
+                        className="px-3 py-1 bg-amber-700 hover:bg-amber-600 text-white text-sm rounded-lg transition-colors border border-yellow-600"
+                      >
                         Terima
                       </button>
-                      <button className="px-3 py-1 bg-orange-800 hover:bg-orange-700 text-white text-sm rounded-lg transition-colors border border-yellow-600">
+                      <button 
+                        onClick={() => handleRejectRequest(request.id)}
+                        className="px-3 py-1 bg-orange-800 hover:bg-orange-700 text-white text-sm rounded-lg transition-colors border border-yellow-600"
+                      >
                         Tolak
                       </button>
                     </div>
@@ -179,11 +244,17 @@ export default function FriendsMenu({ isOpen, onClose }: FriendsMenuProps) {
                 
                 <input 
                   type="text" 
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
                   placeholder="Masukkan nama pengguna..."
                   className="w-full p-2 bg-black/40 border border-yellow-600/50 rounded-lg text-white placeholder-yellow-300/60 focus:border-yellow-400 focus:outline-none text-sm"
+                  onKeyPress={(e) => e.key === 'Enter' && handleSearchPlayers()}
                 />
                 
-                <button className="w-full mt-2 py-2 bg-amber-700 hover:bg-amber-600 text-white font-bold rounded-lg transition-colors border border-yellow-600 text-sm">
+                <button 
+                  onClick={handleSearchPlayers}
+                  className="w-full mt-2 py-2 bg-amber-700 hover:bg-amber-600 text-white font-bold rounded-lg transition-colors border border-yellow-600 text-sm"
+                >
                   Cari Pemain
                 </button>
               </div>
@@ -194,7 +265,10 @@ export default function FriendsMenu({ isOpen, onClose }: FriendsMenuProps) {
                   Pemain Terdekat
                 </h4>
                 <p className="text-yellow-300/80 text-xs mb-2">Temukan pemain yang sedang online di sekitar Anda</p>
-                <button className="w-full py-2 bg-orange-700 hover:bg-orange-600 text-white font-bold rounded-lg transition-colors border border-yellow-600 text-sm">
+                <button 
+                  onClick={handleScanNearbyPlayers}
+                  className="w-full py-2 bg-orange-700 hover:bg-orange-600 text-white font-bold rounded-lg transition-colors border border-yellow-600 text-sm"
+                >
                   Scan Pemain Terdekat
                 </button>
               </div>
