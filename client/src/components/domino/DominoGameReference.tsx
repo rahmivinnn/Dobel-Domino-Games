@@ -461,7 +461,7 @@ const DominoGameReference: React.FC<DominoGameReferenceProps> = ({ playerData, o
           moveDescription += " (STRATEGIC!)";
         }
         
-        newState.lastMove = moveDescription;
+        newState.lastMove = null;
         
         // Move executed silently
         
@@ -495,7 +495,7 @@ const DominoGameReference: React.FC<DominoGameReferenceProps> = ({ playerData, o
             drawDescription += " (STRATEGIC DRAW)";
           }
           
-          newState.lastMove = drawDescription;
+          newState.lastMove = null;
           
           // Draw executed silently
         }
@@ -508,7 +508,7 @@ const DominoGameReference: React.FC<DominoGameReferenceProps> = ({ playerData, o
         }));
         
         newState.players = updatedPlayers;
-        newState.lastMove = `${bot.name} melewati giliran`;
+        newState.lastMove = null;
         
         // Pass executed silently
       }
@@ -673,7 +673,7 @@ const DominoGameReference: React.FC<DominoGameReferenceProps> = ({ playerData, o
         board: newBoard,
         currentTurn: nextPlayer.id,
         turnTimeLeft: 90, // Extended time for strategic gameplay
-        lastMove: `Anda memainkan [${tileToPlay.top}|${tileToPlay.bottom}]`
+        lastMove: null
       };
 
       // Human move executed silently
@@ -730,7 +730,7 @@ const DominoGameReference: React.FC<DominoGameReferenceProps> = ({ playerData, o
         boneyard: newBoneyard,
         currentTurn: nextPlayer.id,
         turnTimeLeft: 90, // Extended time for strategic gameplay
-        lastMove: `Anda mengambil kartu [${drawnTile.top}|${drawnTile.bottom}]`
+        lastMove: null
       };
 
       // Human draw executed silently
@@ -1510,14 +1510,7 @@ const DominoGameReference: React.FC<DominoGameReferenceProps> = ({ playerData, o
             </div>
           )}
 
-          {/* Game status info - Bottom Right (moved up) */}
-          {gameState.lastMove && (
-            <div className="absolute bottom-24 right-6 z-30">
-              <div className="bg-black/30 backdrop-blur-sm text-white px-4 py-2 rounded-2xl text-sm font-medium border border-white/20 max-w-xs">
-                {gameState.lastMove}
-              </div>
-            </div>
-          )}
+          {/* Game status info removed - no more move notifications */}
         </div>
       </div>
 
