@@ -1186,8 +1186,8 @@ const DominoGameReference: React.FC<DominoGameReferenceProps> = ({ playerData, o
                         key={tile.id} 
                         className={`bg-gradient-to-br from-white via-gray-50 to-gray-100 rounded-lg border-2 border-gray-800 shadow-xl flex items-center justify-center relative flex-shrink-0 transition-all duration-500 hover:scale-105 ${
                           isRotated 
-                            ? 'w-16 h-32 flex-col' // Portrait orientation
-                            : 'w-32 h-16 flex-row'  // Landscape orientation
+                            ? 'w-12 h-24 flex-col' // Portrait orientation - smaller
+                            : 'w-24 h-12 flex-row'  // Landscape orientation - smaller
                         }`}
                         style={{
                           transform: isRotated ? 'rotate(90deg)' : 'rotate(0deg)',
@@ -1201,9 +1201,9 @@ const DominoGameReference: React.FC<DominoGameReferenceProps> = ({ playerData, o
                       >
                         {/* First half dots */}
                         <div className="flex-1 flex items-center justify-center">
-                          <div className="grid grid-cols-3 gap-1 p-2">
+                          <div className="grid grid-cols-3 gap-0.5 p-1.5">
                             {Array.from({ length: tile.top }, (_, i) => (
-                              <div key={i} className="w-2.5 h-2.5 bg-black rounded-full"></div>
+                              <div key={i} className="w-1.5 h-1.5 bg-black rounded-full"></div>
                             ))}
                           </div>
                         </div>
@@ -1213,9 +1213,9 @@ const DominoGameReference: React.FC<DominoGameReferenceProps> = ({ playerData, o
                         
                         {/* Second half dots */}
                         <div className="flex-1 flex items-center justify-center">
-                          <div className="grid grid-cols-3 gap-1 p-2">
+                          <div className="grid grid-cols-3 gap-0.5 p-1.5">
                             {Array.from({ length: tile.bottom }, (_, i) => (
-                              <div key={i} className="w-2.5 h-2.5 bg-black rounded-full"></div>
+                              <div key={i} className="w-1.5 h-1.5 bg-black rounded-full"></div>
                             ))}
                           </div>
                         </div>
@@ -1311,7 +1311,7 @@ const DominoGameReference: React.FC<DominoGameReferenceProps> = ({ playerData, o
                           onDragStart={(e) => handleDragStart(e, tile.id)}
                           onDragEnd={handleDragEnd}
                           className={`
-                            w-16 h-32 bg-gradient-to-br from-white via-gray-50 to-gray-100 rounded-lg border-2 border-gray-800 shadow-xl cursor-pointer transition-all duration-300 flex-shrink-0 flex flex-col items-center justify-center relative
+                            w-12 h-24 bg-gradient-to-br from-white via-gray-50 to-gray-100 rounded-lg border-2 border-gray-800 shadow-xl cursor-pointer transition-all duration-300 flex-shrink-0 flex flex-col items-center justify-center relative
                             ${draggedTile === tile.id ? 'scale-75 opacity-50' : 'hover:scale-110 hover:shadow-2xl hover:z-10 hover:-translate-y-2'}
                             ${!isMyTurn ? 'cursor-not-allowed opacity-60' : 'cursor-grab active:cursor-grabbing'}
                           `}
@@ -1326,28 +1326,28 @@ const DominoGameReference: React.FC<DominoGameReferenceProps> = ({ playerData, o
                         >
                           {/* Enhanced Drag indicator */}
                           {isMyTurn && (
-                            <div className="absolute -top-3 -right-3 w-6 h-6 bg-gradient-to-br from-blue-400 to-blue-600 rounded-full flex items-center justify-center shadow-lg animate-bounce">
-                              <div className="w-3 h-3 bg-white rounded-full"></div>
+                            <div className="absolute -top-2 -right-2 w-4 h-4 bg-gradient-to-br from-blue-400 to-blue-600 rounded-full flex items-center justify-center shadow-lg animate-bounce">
+                              <div className="w-2 h-2 bg-white rounded-full"></div>
                             </div>
                           )}
                           
                           {/* Top half dots with shadow */}
                           <div className="flex-1 flex items-center justify-center z-10">
-                            <div className="grid grid-cols-3 gap-1 p-3">
+                            <div className="grid grid-cols-3 gap-0.5 p-2">
                               {Array.from({ length: tile.top }, (_, i) => (
-                                <div key={i} className="w-3 h-3 bg-black rounded-full shadow-sm"></div>
+                                <div key={i} className="w-2 h-2 bg-black rounded-full shadow-sm"></div>
                               ))}
                             </div>
                           </div>
                           
                           {/* Center divider with gradient */}
-                          <div className="w-full h-1 bg-gradient-to-r from-black/50 via-black to-black/50 z-10"></div>
+                          <div className="w-full h-0.5 bg-gradient-to-r from-black/50 via-black to-black/50 z-10"></div>
                           
                           {/* Bottom half dots with shadow */}
                           <div className="flex-1 flex items-center justify-center z-10">
-                            <div className="grid grid-cols-3 gap-1 p-3">
+                            <div className="grid grid-cols-3 gap-0.5 p-2">
                               {Array.from({ length: tile.bottom }, (_, i) => (
-                                <div key={i} className="w-3 h-3 bg-black rounded-full shadow-sm"></div>
+                                <div key={i} className="w-2 h-2 bg-black rounded-full shadow-sm"></div>
                               ))}
                             </div>
                           </div>
