@@ -529,25 +529,36 @@ const DominoGameLive: React.FC<DominoGameLiveProps> = ({ mode, playerData, onBac
             <div className="absolute top-6 left-1/2 transform -translate-x-1/2 z-20">
               {gameState.players[1] && (
                 <div className="flex flex-col items-center">
-                  {/* Modern Player Badge - Top Player */}
-                  <div className={`flex items-center gap-3 px-4 py-2 rounded-full shadow-2xl mb-2 transition-all duration-300 border-2 ${
-                    gameState.currentPlayer === gameState.players[1].id 
-                      ? 'bg-gradient-to-r from-yellow-400 via-amber-400 to-yellow-400 text-black border-yellow-300 ring-4 ring-yellow-200/50 scale-110 animate-pulse shadow-yellow-400/50' 
-                      : 'bg-gradient-to-r from-white via-gray-50 to-white text-gray-800 border-gray-200 hover:scale-105 shadow-lg'
-                  }`}>
+                  {/* Profile sesuai referensi - Format baru */}
+                  <div className="flex items-start gap-2">
+                    {/* Profile bulat */}
                     <div className="relative">
-                      <div className="w-12 h-12 rounded-full bg-gradient-to-br from-blue-400 to-indigo-600 p-0.5 shadow-xl">
+                      <div className="w-16 h-16 rounded-full bg-gradient-to-br from-orange-400 to-red-600 p-1 shadow-xl">
                         <img
                           src="/images/w6_new.png"
                           alt={gameState.players[1].name}
                           className="w-full h-full rounded-full border-2 border-white object-cover"
                         />
                       </div>
-                      <div className="absolute -bottom-1 -right-1 bg-gradient-to-br from-red-500 to-red-700 text-white text-sm font-black rounded-full w-6 h-6 flex items-center justify-center shadow-xl border-2 border-white">
-                        {gameState.handsCount[gameState.players[1].id] || 7}
+                      {/* Permata dalam bulatan kecil */}
+                      <div className="absolute -top-1 -right-1 w-6 h-6 bg-gradient-to-br from-blue-400 to-purple-600 rounded-full flex items-center justify-center border-2 border-white shadow-lg">
+                        <span className="text-white text-xs">💎</span>
                       </div>
                     </div>
-                    <div className="text-sm font-black">{gameState.players[1].name}</div>
+                    
+                    {/* Nomor di area coklat */}
+                    <div className="bg-gradient-to-r from-amber-800 to-orange-900 text-white font-black text-lg px-3 py-2 rounded-lg shadow-lg border border-yellow-600">
+                      {gameState.handsCount[gameState.players[1].id] || 7}
+                    </div>
+                  </div>
+                  
+                  {/* Nama dan koin di bawah */}
+                  <div className="text-center mt-2">
+                    <div className="text-white font-bold text-sm drop-shadow-lg">{gameState.players[1].name}</div>
+                    <div className="flex items-center justify-center gap-1 mt-1">
+                      <span className="text-yellow-400 text-xs">🪙</span>
+                      <span className="text-yellow-300 text-xs font-semibold">7.74M</span>
+                    </div>
                   </div>
                   
                   {/* Player Cards - Face Down & Curved */}
@@ -576,23 +587,38 @@ const DominoGameLive: React.FC<DominoGameLiveProps> = ({ mode, playerData, onBac
             <div className="absolute left-6 top-1/2 transform -translate-y-1/2 z-20">
               {gameState.players[2] && (
                 <div className="flex items-center gap-3">
-                  {/* Player Info */}
-                  <div className={`flex flex-col items-center gap-1 px-2 py-2 rounded-full shadow-xl transition-all duration-300 ${
-                    gameState.currentPlayer === gameState.players[2].id 
-                      ? 'bg-gradient-to-br from-yellow-300 via-yellow-400 to-yellow-300 text-black ring-3 ring-yellow-200/50 scale-105 animate-pulse shadow-yellow-400/50' 
-                      : 'bg-gradient-to-br from-white via-gray-50 to-white text-gray-800 hover:scale-105'
-                  }`}>
-                    <div className="relative">
-                      <img
-                        src="/images/w2_new.png"
-                        alt={gameState.players[2].name}
-                        className="w-8 h-8 rounded-full border-2 border-white shadow-lg"
-                      />
-                      <div className="absolute -bottom-1 -right-1 bg-gradient-to-br from-red-400 to-red-600 text-white text-xs font-bold rounded-full w-5 h-5 flex items-center justify-center shadow-lg border border-white">
+                  {/* Profile sesuai referensi - Format baru */}
+                  <div className="flex flex-col items-center gap-2">
+                    <div className="flex items-start gap-2">
+                      {/* Profile bulat */}
+                      <div className="relative">
+                        <div className="w-12 h-12 rounded-full bg-gradient-to-br from-orange-400 to-red-600 p-1 shadow-xl">
+                          <img
+                            src="/images/w2_new.png"
+                            alt={gameState.players[2].name}
+                            className="w-full h-full rounded-full border-2 border-white object-cover"
+                          />
+                        </div>
+                        {/* Permata dalam bulatan kecil */}
+                        <div className="absolute -top-1 -right-1 w-5 h-5 bg-gradient-to-br from-blue-400 to-purple-600 rounded-full flex items-center justify-center border-2 border-white shadow-lg">
+                          <span className="text-white text-[10px]">💎</span>
+                        </div>
+                      </div>
+                      
+                      {/* Nomor di area coklat */}
+                      <div className="bg-gradient-to-r from-amber-800 to-orange-900 text-white font-black text-sm px-2 py-1 rounded-lg shadow-lg border border-yellow-600">
                         {gameState.handsCount[gameState.players[2].id] || 7}
                       </div>
                     </div>
-                    <div className="text-xs font-bold text-center">{gameState.players[2].name}</div>
+                    
+                    {/* Nama dan koin di bawah */}
+                    <div className="text-center">
+                      <div className="text-white font-bold text-xs drop-shadow-lg">{gameState.players[2].name}</div>
+                      <div className="flex items-center justify-center gap-1 mt-0.5">
+                        <span className="text-yellow-400 text-[10px]">🪙</span>
+                        <span className="text-yellow-300 text-[10px] font-semibold">5.2M</span>
+                      </div>
+                    </div>
                   </div>
                   
                   {/* Player Cards - Vertical & Curved */}
@@ -785,23 +811,38 @@ const DominoGameLive: React.FC<DominoGameLiveProps> = ({ mode, playerData, onBac
                     ))}
                   </div>
 
-                  {/* Player Info */}
-                  <div className={`flex items-center gap-3 px-4 py-2 rounded-full shadow-xl mb-4 transition-all duration-300 ${
-                    gameState.isMyTurn 
-                      ? 'bg-gradient-to-r from-yellow-300 via-yellow-400 to-yellow-300 text-black ring-3 ring-yellow-200/50 scale-105 shadow-yellow-400/50' 
-                      : 'bg-gradient-to-r from-white via-gray-50 to-white text-gray-800 hover:scale-105'
-                  }`}>
-                    <div className="relative">
-                      <img
-                        src="/images/w2_new.png"
-                        alt="ANDA"
-                        className="w-10 h-10 rounded-full border-3 border-white shadow-lg"
-                      />
-                      <div className="absolute -bottom-1 -right-1 bg-gradient-to-br from-red-400 to-red-600 text-white text-sm font-bold rounded-full w-6 h-6 flex items-center justify-center shadow-lg border border-white">
+                  {/* Profile sesuai referensi - Format baru ANDA */}
+                  <div className="flex flex-col items-center gap-2 mb-4">
+                    <div className="flex items-start gap-2">
+                      {/* Profile bulat */}
+                      <div className="relative">
+                        <div className="w-16 h-16 rounded-full bg-gradient-to-br from-orange-400 to-red-600 p-1 shadow-xl">
+                          <img
+                            src="/images/w2_new.png"
+                            alt="ANDA"
+                            className="w-full h-full rounded-full border-2 border-white object-cover"
+                          />
+                        </div>
+                        {/* Permata dalam bulatan kecil */}
+                        <div className="absolute -top-1 -right-1 w-6 h-6 bg-gradient-to-br from-blue-400 to-purple-600 rounded-full flex items-center justify-center border-2 border-white shadow-lg">
+                          <span className="text-white text-xs">💎</span>
+                        </div>
+                      </div>
+                      
+                      {/* Nomor di area coklat */}
+                      <div className="bg-gradient-to-r from-amber-800 to-orange-900 text-white font-black text-lg px-3 py-2 rounded-lg shadow-lg border border-yellow-600">
                         {gameState.myHand.length}
                       </div>
                     </div>
-                    <div className="text-sm font-bold">ANDA</div>
+                    
+                    {/* Nama dan koin di bawah */}
+                    <div className="text-center">
+                      <div className="text-white font-bold text-sm drop-shadow-lg">ANDA</div>
+                      <div className="flex items-center justify-center gap-1 mt-1">
+                        <span className="text-yellow-400 text-xs">🪙</span>
+                        <span className="text-yellow-300 text-xs font-semibold">12.5M</span>
+                      </div>
+                    </div>
                   </div>
 
                   {/* Action Buttons */}

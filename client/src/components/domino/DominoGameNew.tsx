@@ -753,26 +753,37 @@ const DominoGameNew: React.FC<DominoGameNewProps> = ({ mode, playerData, onGameE
           <div className="absolute top-6 left-1/2 transform -translate-x-1/2 z-20">
             {gameState.players.find(p => p.position === 'top') && (
               <div className="flex flex-col items-center">
-                <div className={`flex items-center gap-3 px-4 py-2 rounded-full shadow-xl border-2 transition-all duration-300 ${
-                  gameState.players.find(p => p.position === 'top')?.isCurrentTurn 
-                    ? 'bg-gradient-to-r from-yellow-400 via-amber-400 to-yellow-400 text-black border-yellow-300 ring-4 ring-yellow-200/50 scale-110' 
-                    : 'bg-gradient-to-r from-white via-gray-50 to-white text-gray-800 border-gray-200'
-                }`}>
-                  <div className="relative">
-                    <div className="w-14 h-14 rounded-full bg-gradient-to-br from-blue-400 to-indigo-600 p-0.5 shadow-xl">
-                      <img
-                        src={gameState.players.find(p => p.position === 'top')?.avatar}
-                        alt="Top Player"
-                        className="w-full h-full rounded-full border-2 border-white object-cover"
-                      />
+                {/* Profile sesuai referensi - Format baru TOP */}
+                <div className="flex flex-col items-center gap-2">
+                  <div className="flex items-start gap-2">
+                    {/* Profile bulat */}
+                    <div className="relative">
+                      <div className="w-16 h-16 rounded-full bg-gradient-to-br from-orange-400 to-red-600 p-1 shadow-xl">
+                        <img
+                          src={gameState.players.find(p => p.position === 'top')?.avatar}
+                          alt="Top Player"
+                          className="w-full h-full rounded-full border-2 border-white object-cover"
+                        />
+                      </div>
+                      {/* Permata dalam bulatan kecil */}
+                      <div className="absolute -top-1 -right-1 w-6 h-6 bg-gradient-to-br from-blue-400 to-purple-600 rounded-full flex items-center justify-center border-2 border-white shadow-lg">
+                        <span className="text-white text-xs">💎</span>
+                      </div>
                     </div>
-                    <div className="absolute -bottom-1 -right-1 bg-gradient-to-br from-red-500 to-red-700 text-white text-sm font-black rounded-full w-6 h-6 flex items-center justify-center shadow-xl border-2 border-white">
+                    
+                    {/* Nomor di area coklat */}
+                    <div className="bg-gradient-to-r from-amber-800 to-orange-900 text-white font-black text-lg px-3 py-2 rounded-lg shadow-lg border border-yellow-600">
                       {gameState.players.find(p => p.position === 'top')?.cardCount}
                     </div>
                   </div>
-                  <div>
-                    <div className="text-sm font-black">{gameState.players.find(p => p.position === 'top')?.name}</div>
-                    <div className="text-xs opacity-80">{gameState.players.find(p => p.position === 'top')?.rank}</div>
+                  
+                  {/* Nama dan koin di bawah */}
+                  <div className="text-center">
+                    <div className="text-white font-bold text-sm drop-shadow-lg">{gameState.players.find(p => p.position === 'top')?.name}</div>
+                    <div className="flex items-center justify-center gap-1 mt-1">
+                      <span className="text-yellow-400 text-xs">🪙</span>
+                      <span className="text-yellow-300 text-xs font-semibold">8.9M</span>
+                    </div>
                   </div>
                 </div>
               </div>
@@ -782,25 +793,36 @@ const DominoGameNew: React.FC<DominoGameNewProps> = ({ mode, playerData, onGameE
           {/* Left Player */}
           <div className="absolute left-6 top-1/2 transform -translate-y-1/2 z-20">
             {gameState.players.find(p => p.position === 'left') && (
-              <div className={`flex items-center gap-3 px-4 py-2 rounded-full shadow-xl border-2 transition-all duration-300 ${
-                gameState.players.find(p => p.position === 'left')?.isCurrentTurn 
-                  ? 'bg-gradient-to-r from-yellow-400 via-amber-400 to-yellow-400 text-black border-yellow-300 ring-4 ring-yellow-200/50 scale-110' 
-                  : 'bg-gradient-to-r from-white via-gray-50 to-white text-gray-800 border-gray-200'
-              }`}>
-                <div>
-                  <div className="text-sm font-black text-right">{gameState.players.find(p => p.position === 'left')?.name}</div>
-                  <div className="text-xs opacity-80 text-right">{gameState.players.find(p => p.position === 'left')?.rank}</div>
-                </div>
-                <div className="relative">
-                  <div className="w-14 h-14 rounded-full bg-gradient-to-br from-green-400 to-emerald-600 p-0.5 shadow-xl">
-                    <img
-                      src={gameState.players.find(p => p.position === 'left')?.avatar}
-                      alt="Left Player"
-                      className="w-full h-full rounded-full border-2 border-white object-cover"
-                    />
+              {/* Profile sesuai referensi - Format baru LEFT */}
+              <div className="flex flex-col items-center gap-2">
+                <div className="flex items-start gap-2">
+                  {/* Profile bulat */}
+                  <div className="relative">
+                    <div className="w-14 h-14 rounded-full bg-gradient-to-br from-orange-400 to-red-600 p-1 shadow-xl">
+                      <img
+                        src={gameState.players.find(p => p.position === 'left')?.avatar}
+                        alt="Left Player"
+                        className="w-full h-full rounded-full border-2 border-white object-cover"
+                      />
+                    </div>
+                    {/* Permata dalam bulatan kecil */}
+                    <div className="absolute -top-1 -right-1 w-6 h-6 bg-gradient-to-br from-blue-400 to-purple-600 rounded-full flex items-center justify-center border-2 border-white shadow-lg">
+                      <span className="text-white text-xs">💎</span>
+                    </div>
                   </div>
-                  <div className="absolute -bottom-1 -right-1 bg-gradient-to-br from-red-500 to-red-700 text-white text-sm font-black rounded-full w-6 h-6 flex items-center justify-center shadow-xl border-2 border-white">
+                  
+                  {/* Nomor di area coklat */}
+                  <div className="bg-gradient-to-r from-amber-800 to-orange-900 text-white font-black text-lg px-3 py-2 rounded-lg shadow-lg border border-yellow-600">
                     {gameState.players.find(p => p.position === 'left')?.cardCount}
+                  </div>
+                </div>
+                
+                {/* Nama dan koin di bawah */}
+                <div className="text-center">
+                  <div className="text-white font-bold text-sm drop-shadow-lg">{gameState.players.find(p => p.position === 'left')?.name}</div>
+                  <div className="flex items-center justify-center gap-1 mt-1">
+                    <span className="text-yellow-400 text-xs">🪙</span>
+                    <span className="text-yellow-300 text-xs font-semibold">6.3M</span>
                   </div>
                 </div>
               </div>
@@ -810,26 +832,37 @@ const DominoGameNew: React.FC<DominoGameNewProps> = ({ mode, playerData, onGameE
           {/* Right Player */}
           <div className="absolute right-6 top-1/2 transform -translate-y-1/2 z-20">
             {gameState.players.find(p => p.position === 'right') && (
-              <div className={`flex items-center gap-3 px-4 py-2 rounded-full shadow-xl border-2 transition-all duration-300 ${
-                gameState.players.find(p => p.position === 'right')?.isCurrentTurn 
-                  ? 'bg-gradient-to-r from-yellow-400 via-amber-400 to-yellow-400 text-black border-yellow-300 ring-4 ring-yellow-200/50 scale-110' 
-                  : 'bg-gradient-to-r from-white via-gray-50 to-white text-gray-800 border-gray-200'
-              }`}>
-                <div className="relative">
-                  <div className="w-14 h-14 rounded-full bg-gradient-to-br from-purple-400 to-pink-600 p-0.5 shadow-xl">
-                    <img
-                      src={gameState.players.find(p => p.position === 'right')?.avatar}
-                      alt="Right Player"
-                      className="w-full h-full rounded-full border-2 border-white object-cover"
-                    />
+              {/* Profile sesuai referensi - Format baru RIGHT */}
+              <div className="flex flex-col items-center gap-2">
+                <div className="flex items-start gap-2">
+                  {/* Profile bulat */}
+                  <div className="relative">
+                    <div className="w-14 h-14 rounded-full bg-gradient-to-br from-orange-400 to-red-600 p-1 shadow-xl">
+                      <img
+                        src={gameState.players.find(p => p.position === 'right')?.avatar}
+                        alt="Right Player"
+                        className="w-full h-full rounded-full border-2 border-white object-cover"
+                      />
+                    </div>
+                    {/* Permata dalam bulatan kecil */}
+                    <div className="absolute -top-1 -right-1 w-6 h-6 bg-gradient-to-br from-blue-400 to-purple-600 rounded-full flex items-center justify-center border-2 border-white shadow-lg">
+                      <span className="text-white text-xs">💎</span>
+                    </div>
                   </div>
-                  <div className="absolute -bottom-1 -right-1 bg-gradient-to-br from-red-500 to-red-700 text-white text-sm font-black rounded-full w-6 h-6 flex items-center justify-center shadow-xl border-2 border-white">
+                  
+                  {/* Nomor di area coklat */}
+                  <div className="bg-gradient-to-r from-amber-800 to-orange-900 text-white font-black text-lg px-3 py-2 rounded-lg shadow-lg border border-yellow-600">
                     {gameState.players.find(p => p.position === 'right')?.cardCount}
                   </div>
                 </div>
-                <div>
-                  <div className="text-sm font-black">{gameState.players.find(p => p.position === 'right')?.name}</div>
-                  <div className="text-xs opacity-80">{gameState.players.find(p => p.position === 'right')?.rank}</div>
+                
+                {/* Nama dan koin di bawah */}
+                <div className="text-center">
+                  <div className="text-white font-bold text-sm drop-shadow-lg">{gameState.players.find(p => p.position === 'right')?.name}</div>
+                  <div className="flex items-center justify-center gap-1 mt-1">
+                    <span className="text-yellow-400 text-xs">🪙</span>
+                    <span className="text-yellow-300 text-xs font-semibold">4.1M</span>
+                  </div>
                 </div>
               </div>
             )}
@@ -938,27 +971,37 @@ const DominoGameNew: React.FC<DominoGameNewProps> = ({ mode, playerData, onGameE
                 ))}
               </div>
 
-              {/* Human player info */}
-              <div className={`flex items-center gap-3 px-4 py-2 rounded-full shadow-xl mb-4 border-2 transition-all duration-300 ${
-                isMyTurn 
-                  ? 'bg-gradient-to-r from-yellow-300 via-yellow-400 to-yellow-300 text-black ring-3 ring-yellow-200/50 scale-105 border-yellow-300' 
-                  : 'bg-gradient-to-r from-white via-gray-50 to-white text-gray-800 hover:scale-105 border-gray-200'
-              }`}>
-                <div className="relative">
-                  <div className="w-14 h-14 rounded-full bg-gradient-to-br from-emerald-400 to-green-600 p-0.5 shadow-xl">
-                    <img
-                      src="/images/w2_new.png"
-                      alt="You"
-                      className="w-full h-full rounded-full border-2 border-white object-cover"
-                    />
+              {/* Profile sesuai referensi - Format baru ANDA */}
+              <div className="flex flex-col items-center gap-2 mb-4">
+                <div className="flex items-start gap-2">
+                  {/* Profile bulat */}
+                  <div className="relative">
+                    <div className="w-16 h-16 rounded-full bg-gradient-to-br from-orange-400 to-red-600 p-1 shadow-xl">
+                      <img
+                        src="/images/w2_new.png"
+                        alt="You"
+                        className="w-full h-full rounded-full border-2 border-white object-cover"
+                      />
+                    </div>
+                    {/* Permata dalam bulatan kecil */}
+                    <div className="absolute -top-1 -right-1 w-6 h-6 bg-gradient-to-br from-blue-400 to-purple-600 rounded-full flex items-center justify-center border-2 border-white shadow-lg">
+                      <span className="text-white text-xs">💎</span>
+                    </div>
                   </div>
-                  <div className="absolute -bottom-1 -right-1 bg-gradient-to-br from-red-500 to-red-700 text-white text-sm font-black rounded-full w-6 h-6 flex items-center justify-center shadow-xl border-2 border-white">
+                  
+                  {/* Nomor di area coklat */}
+                  <div className="bg-gradient-to-r from-amber-800 to-orange-900 text-white font-black text-lg px-3 py-2 rounded-lg shadow-lg border border-yellow-600">
                     {humanPlayer?.cardCount || 0}
                   </div>
                 </div>
-                <div>
-                  <div className="text-sm font-black">ANDA</div>
-                  <div className="text-xs opacity-80">{humanPlayer?.rank || 'Unranked'}</div>
+                
+                {/* Nama dan koin di bawah */}
+                <div className="text-center">
+                  <div className="text-white font-bold text-sm drop-shadow-lg">ANDA</div>
+                  <div className="flex items-center justify-center gap-1 mt-1">
+                    <span className="text-yellow-400 text-xs">🪙</span>
+                    <span className="text-yellow-300 text-xs font-semibold">15.2M</span>
+                  </div>
                 </div>
               </div>
 
