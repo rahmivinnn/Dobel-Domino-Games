@@ -126,10 +126,10 @@ export default function FriendsMenu({ isOpen, onClose }: FriendsMenuProps) {
                     </div>
                     
                     <div className="flex gap-2">
-                      <button className="w-8 h-8 bg-blue-600 hover:bg-blue-700 rounded-full flex items-center justify-center transition-colors">
+                      <button className="w-8 h-8 bg-amber-700 hover:bg-amber-600 rounded-full flex items-center justify-center transition-colors border border-yellow-600">
                         <MessageCircle className="w-4 h-4 text-white" />
                       </button>
-                      <button className="w-8 h-8 bg-green-600 hover:bg-green-700 rounded-full flex items-center justify-center transition-colors">
+                      <button className="w-8 h-8 bg-orange-700 hover:bg-orange-600 rounded-full flex items-center justify-center transition-colors border border-yellow-600">
                         <Users className="w-4 h-4 text-white" />
                       </button>
                     </div>
@@ -157,10 +157,10 @@ export default function FriendsMenu({ isOpen, onClose }: FriendsMenuProps) {
                     </div>
                     
                     <div className="flex gap-2">
-                      <button className="px-3 py-1 bg-green-600 hover:bg-green-700 text-white text-sm rounded-lg transition-colors">
+                      <button className="px-3 py-1 bg-amber-700 hover:bg-amber-600 text-white text-sm rounded-lg transition-colors border border-yellow-600">
                         Terima
                       </button>
-                      <button className="px-3 py-1 bg-red-600 hover:bg-red-700 text-white text-sm rounded-lg transition-colors">
+                      <button className="px-3 py-1 bg-orange-800 hover:bg-orange-700 text-white text-sm rounded-lg transition-colors border border-yellow-600">
                         Tolak
                       </button>
                     </div>
@@ -172,31 +172,31 @@ export default function FriendsMenu({ isOpen, onClose }: FriendsMenuProps) {
 
           {/* Find Friends */}
           {activeTab === 'find' && (
-            <div className="space-y-4">
-              <div className="bg-black/20 rounded-lg p-4 border border-yellow-600/30">
-                <h4 className="text-yellow-300 font-bold mb-3 flex items-center gap-2">
-                  <UserPlus className="w-5 h-5" />
+            <div className="space-y-3">
+              <div className="bg-black/20 rounded-lg p-3 border border-yellow-600/30">
+                <h4 className="text-yellow-300 font-bold mb-2 flex items-center gap-2 text-sm">
+                  <UserPlus className="w-4 h-4" />
                   Cari Teman Baru
                 </h4>
                 
                 <input 
                   type="text" 
                   placeholder="Masukkan nama pengguna..."
-                  className="w-full p-3 bg-black/40 border border-yellow-600/50 rounded-lg text-white placeholder-yellow-300/60 focus:border-yellow-400 focus:outline-none"
+                  className="w-full p-2 bg-black/40 border border-yellow-600/50 rounded-lg text-white placeholder-yellow-300/60 focus:border-yellow-400 focus:outline-none text-sm"
                 />
                 
-                <button className="w-full mt-3 py-2 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-lg transition-colors">
+                <button className="w-full mt-2 py-2 bg-amber-700 hover:bg-amber-600 text-white font-bold rounded-lg transition-colors border border-yellow-600 text-sm">
                   Cari Pemain
                 </button>
               </div>
 
-              <div className="bg-black/20 rounded-lg p-4 border border-yellow-600/30">
-                <h4 className="text-yellow-300 font-bold mb-3 flex items-center gap-2">
-                  <Trophy className="w-5 h-5" />
+              <div className="bg-black/20 rounded-lg p-3 border border-yellow-600/30">
+                <h4 className="text-yellow-300 font-bold mb-2 flex items-center gap-2 text-sm">
+                  <Trophy className="w-4 h-4" />
                   Pemain Terdekat
                 </h4>
-                <p className="text-yellow-300/80 text-sm mb-3">Temukan pemain yang sedang online di sekitar Anda</p>
-                <button className="w-full py-2 bg-purple-600 hover:bg-purple-700 text-white font-bold rounded-lg transition-colors">
+                <p className="text-yellow-300/80 text-xs mb-2">Temukan pemain yang sedang online di sekitar Anda</p>
+                <button className="w-full py-2 bg-orange-700 hover:bg-orange-600 text-white font-bold rounded-lg transition-colors border border-yellow-600 text-sm">
                   Scan Pemain Terdekat
                 </button>
               </div>
