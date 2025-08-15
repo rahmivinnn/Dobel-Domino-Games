@@ -328,29 +328,26 @@ const GameStore: React.FC<GameStoreProps> = ({ isOpen, onClose }) => {
               </h3>
               <div className="grid grid-cols-3 gap-3">
                 {[
-                  { label: 'XP Boost 1H', price: 5, icon: Zap, description: 'Double XP for 1 hour' },
-                  { label: 'XP Boost 1D', price: 20, icon: Zap, description: 'Double XP for 1 day' },
-                  { label: 'VIP Member', price: 100, icon: Crown, description: 'Premium membership' },
-                  { label: 'Premium Avatar', price: 50, icon: Star, description: 'Exclusive avatar' },
-                  { label: 'Double Coins', price: 30, icon: Coins, description: 'Double coin rewards' },
-                  { label: 'Lucky Charm', price: 75, icon: Trophy, description: 'Increase win chances' }
+                  { label: 'XP Boost 1H', price: 5, icon: Zap },
+                  { label: 'XP Boost 1D', price: 20, icon: Zap },
+                  { label: 'VIP Member', price: 100, icon: Crown }
                 ].map((item, index) => (
-                  <div key={index} className="bg-white/10 rounded-lg p-3 border border-purple-500/30 flex flex-col items-center min-h-[120px]">
-                    <div className="text-center mb-2">
-                      <div className="p-2 bg-yellow-600/50 rounded-lg mx-auto w-10 h-10 flex items-center justify-center mb-2">
-                        <item.icon className="w-5 h-5 text-yellow-400" />
+                  <div key={index} className="bg-white/10 rounded-lg p-2 border border-purple-500/30 flex flex-col items-center h-24">
+                    <div className="text-center mb-1">
+                      <div className="p-1 bg-yellow-600/50 rounded-lg mx-auto w-8 h-8 flex items-center justify-center mb-1">
+                        <item.icon className="w-4 h-4 text-yellow-400" />
                       </div>
-                      <h4 className="text-white font-bold text-sm mb-1">{item.label}</h4>
+                      <h4 className="text-white font-bold text-xs">{item.label}</h4>
                     </div>
                     
                     <div className="text-center mt-auto">
-                      <div className="flex items-center justify-center gap-1 mb-2">
-                        <Gem className="w-4 h-4 text-purple-400" />
-                        <span className="text-white font-bold text-sm">{item.price}</span>
+                      <div className="flex items-center justify-center gap-1 mb-1">
+                        <Gem className="w-3 h-3 text-purple-400" />
+                        <span className="text-white font-bold text-xs">{item.price}</span>
                       </div>
                       <button 
                         onClick={() => handleBoosterBuy(item.label, item.price)}
-                        className="px-3 py-2 bg-yellow-600 hover:bg-yellow-700 text-white font-semibold text-xs rounded transition-colors"
+                        className="px-2 py-1 bg-yellow-600 hover:bg-yellow-700 text-white font-semibold text-xs rounded transition-colors"
                       >
                         Buy
                       </button>
@@ -367,60 +364,57 @@ const GameStore: React.FC<GameStoreProps> = ({ isOpen, onClose }) => {
                 Exchange
               </h3>
               <div className="grid grid-cols-3 gap-2">
-                <div className="bg-white/10 rounded-lg p-3 border border-green-500/30 flex flex-col items-center min-h-[120px]">
-                  <div className="text-center mb-2">
-                    <div className="p-2 bg-green-600/50 rounded-lg mx-auto w-12 h-12 flex items-center justify-center mb-2">
+                <div className="bg-white/10 rounded-lg p-2 border border-green-500/30 flex flex-col items-center h-24">
+                  <div className="text-center mb-1">
+                    <div className="p-1 bg-green-600/50 rounded-lg mx-auto w-8 h-8 flex items-center justify-center mb-1">
                       <div className="flex gap-1 items-center">
-                        <Gem className="w-4 h-4 text-purple-400" />
+                        <Gem className="w-3 h-3 text-purple-400" />
                         <span className="text-white text-xs">→</span>
-                        <Coins className="w-4 h-4 text-yellow-400" />
+                        <Coins className="w-3 h-3 text-yellow-400" />
                       </div>
                     </div>
-                    <h4 className="text-white font-bold text-sm mb-1">Gems → Coins</h4>
-                    <p className="text-yellow-300 text-xs">1 Gem = 100 Coins</p>
+                    <h4 className="text-white font-bold text-xs">Gems → Coins</h4>
                   </div>
                   
                   <button 
                     onClick={() => handleCurrencyConversion('toCoins')}
-                    className="px-3 py-2 bg-green-600 hover:bg-green-700 text-white font-semibold text-xs rounded transition-colors mt-auto"
+                    className="px-2 py-1 bg-green-600 hover:bg-green-700 text-white font-semibold text-xs rounded transition-colors mt-auto"
                   >
                     Convert
                   </button>
                 </div>
 
-                <div className="bg-white/10 rounded-lg p-3 border border-blue-500/30 flex flex-col items-center min-h-[120px]">
-                  <div className="text-center mb-2">
-                    <div className="p-2 bg-blue-600/50 rounded-lg mx-auto w-12 h-12 flex items-center justify-center mb-2">
+                <div className="bg-white/10 rounded-lg p-2 border border-blue-500/30 flex flex-col items-center h-24">
+                  <div className="text-center mb-1">
+                    <div className="p-1 bg-blue-600/50 rounded-lg mx-auto w-8 h-8 flex items-center justify-center mb-1">
                       <div className="flex gap-1 items-center">
-                        <Coins className="w-4 h-4 text-yellow-400" />
+                        <Coins className="w-3 h-3 text-yellow-400" />
                         <span className="text-white text-xs">→</span>
-                        <Gem className="w-4 h-4 text-purple-400" />
+                        <Gem className="w-3 h-3 text-purple-400" />
                       </div>
                     </div>
-                    <h4 className="text-white font-bold text-sm mb-1">Coins → Gems</h4>
-                    <p className="text-yellow-300 text-xs">200 Coins = 1 Gem</p>
+                    <h4 className="text-white font-bold text-xs">Coins → Gems</h4>
                   </div>
                   
                   <button 
                     onClick={() => handleCurrencyConversion('toGems')}
-                    className="px-3 py-2 bg-blue-600 hover:bg-blue-700 text-white font-semibold text-xs rounded transition-colors mt-auto"
+                    className="px-2 py-1 bg-blue-600 hover:bg-blue-700 text-white font-semibold text-xs rounded transition-colors mt-auto"
                   >
                     Convert
                   </button>
                 </div>
 
-                <div className="bg-white/10 rounded-lg p-3 border border-yellow-500/30 flex flex-col items-center min-h-[120px]">
-                  <div className="text-center mb-2">
-                    <div className="p-2 bg-yellow-600/50 rounded-lg mx-auto w-12 h-12 flex items-center justify-center mb-2">
-                      <Crown className="w-5 h-5 text-yellow-400" />
+                <div className="bg-white/10 rounded-lg p-2 border border-yellow-500/30 flex flex-col items-center h-24">
+                  <div className="text-center mb-1">
+                    <div className="p-1 bg-yellow-600/50 rounded-lg mx-auto w-8 h-8 flex items-center justify-center mb-1">
+                      <Crown className="w-4 h-4 text-yellow-400" />
                     </div>
-                    <h4 className="text-white font-bold text-sm mb-1">Top-Up</h4>
-                    <p className="text-yellow-300 text-xs">Buy gems with money</p>
+                    <h4 className="text-white font-bold text-xs">Top-Up</h4>
                   </div>
                   
                   <button 
                     disabled
-                    className="px-3 py-2 bg-gray-600 text-gray-300 font-semibold text-xs rounded cursor-not-allowed mt-auto"
+                    className="px-2 py-1 bg-gray-600 text-gray-300 font-semibold text-xs rounded cursor-not-allowed mt-auto"
                   >
                     Soon
                   </button>
