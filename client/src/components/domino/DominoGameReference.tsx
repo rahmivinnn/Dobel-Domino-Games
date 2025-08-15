@@ -991,68 +991,29 @@ const DominoGameReference: React.FC<DominoGameReferenceProps> = ({ playerData, o
 
       {/* Enhanced Casino-Style Game Table */}
       <div className="absolute inset-0 overflow-hidden">
-        {/* Background with elegant gradient and spotlight effect */}
-        <div className="w-full h-full bg-gradient-to-br from-green-800 via-emerald-700 to-teal-800 relative overflow-hidden">
+        {/* Background with domino table image */}
+        <div 
+          className="w-full h-full relative overflow-hidden"
+          style={{
+            backgroundImage: 'url(/images/domino-table-bg.png)',
+            backgroundSize: 'cover',
+            backgroundPosition: 'center',
+            backgroundRepeat: 'no-repeat'
+          }}
+        >
+          {/* Dark overlay for better visibility */}
+          <div className="absolute inset-0 bg-black/20"></div>
+          
           {/* Spotlight effect on table area */}
           <div className="absolute inset-0">
             <div 
               className="w-full h-full opacity-30"
               style={{
                 background: `
-                  radial-gradient(ellipse 800px 600px at center, rgba(255,255,255,0.15) 0%, transparent 60%),
-                  radial-gradient(circle at 30% 40%, rgba(0,0,0,0.2) 0%, transparent 50%)
+                  radial-gradient(ellipse 800px 600px at center, rgba(255,255,255,0.1) 0%, transparent 60%)
                 `
               }}
             />
-          </div>
-
-          {/* Oval Casino Table */}
-          <div className="absolute inset-0 flex items-center justify-center">
-            <div 
-              className="relative"
-              style={{
-                width: '85%',
-                height: '70%',
-                maxWidth: '900px',
-                maxHeight: '600px',
-                marginLeft: '10%'
-              }}
-            >
-              {/* Table Surface - Oval Shape */}
-              <div 
-                className="absolute inset-0 bg-gradient-to-br from-green-600 to-green-800 shadow-2xl"
-                style={{
-                  borderRadius: '50%',
-                  boxShadow: `
-                    inset 0 0 50px rgba(0,0,0,0.3),
-                    0 20px 40px rgba(0,0,0,0.4),
-                    0 0 100px rgba(0,0,0,0.2)
-                  `
-                }}
-              >
-                {/* Felt texture pattern */}
-                <div 
-                  className="absolute inset-0 opacity-20"
-                  style={{
-                    borderRadius: '50%',
-                    backgroundImage: `
-                      repeating-linear-gradient(45deg, 
-                        transparent, 
-                        transparent 2px, 
-                        rgba(0,0,0,0.1) 2px, 
-                        rgba(0,0,0,0.1) 4px
-                      )
-                    `
-                  }}
-                />
-                
-                {/* Inner border highlight */}
-                <div 
-                  className="absolute inset-4 border-2 border-green-400/30 opacity-50"
-                  style={{ borderRadius: '50%' }}
-                />
-              </div>
-            </div>
           </div>
           
           {/* Top Player - Exact Higgs Domino Style - Centered */}
@@ -1513,6 +1474,7 @@ const DominoGameReference: React.FC<DominoGameReferenceProps> = ({ playerData, o
           {/* Game status info removed - no more move notifications */}
         </div>
       </div>
+      </div>
 
       {/* Enhanced Casino-Style Game End Modal */}
       {gameState.gameEnded && (
@@ -1741,7 +1703,6 @@ const DominoGameReference: React.FC<DominoGameReferenceProps> = ({ playerData, o
           </div>
         </div>
       )}
-      </div>
     </SimpleScreenShake>
   );
 };
