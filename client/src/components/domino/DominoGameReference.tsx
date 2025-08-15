@@ -1015,7 +1015,7 @@ const DominoGameReference: React.FC<DominoGameReferenceProps> = ({ playerData, o
           {/* Top Player - Exact Higgs Domino Style */}
           <div className="absolute top-6 left-1/2 transform -translate-x-1/2 z-30">
             {gameState.players.find(p => p.position === 'top') && (
-              <div className="flex items-center gap-2 bg-black/50 backdrop-blur-sm px-3 py-2 rounded-2xl shadow-xl">
+              <div className="flex items-center gap-2">
                 {/* Avatar with orange-red border exactly like Higgs */}
                 <div className="relative">
                   <div className="w-10 h-10 rounded-full border-2 border-red-500 overflow-hidden bg-gradient-to-br from-blue-400 to-green-500">
@@ -1031,8 +1031,8 @@ const DominoGameReference: React.FC<DominoGameReferenceProps> = ({ playerData, o
                   )}
                 </div>
                 
-                {/* Card count in red box with white text exactly like Higgs */}
-                <div className="bg-red-600 text-white px-2 py-1 rounded font-bold text-sm min-w-[24px] text-center">
+                {/* Card count in brown box with white text */}
+                <div className="bg-amber-800 text-white px-2 py-1 rounded font-bold text-sm min-w-[24px] text-center border border-amber-600">
                   {gameState.players.find(p => p.position === 'top')?.cardCount}
                 </div>
                 
@@ -1051,7 +1051,7 @@ const DominoGameReference: React.FC<DominoGameReferenceProps> = ({ playerData, o
           {/* Left Player - Exact Higgs Domino Style */}
           <div className="absolute left-6 top-1/2 transform -translate-y-1/2 z-30">
             {gameState.players.find(p => p.position === 'left') && (
-              <div className="flex flex-col items-center gap-1 bg-black/50 backdrop-blur-sm px-3 py-2 rounded-2xl shadow-xl">
+              <div className="flex flex-col items-center gap-1">
                 {/* Avatar with orange-red border exactly like Higgs */}
                 <div className="relative">
                   <div className="w-10 h-10 rounded-full border-2 border-red-500 overflow-hidden bg-gradient-to-br from-blue-400 to-green-500">
@@ -1067,8 +1067,8 @@ const DominoGameReference: React.FC<DominoGameReferenceProps> = ({ playerData, o
                   )}
                 </div>
                 
-                {/* Card count in red box with white text exactly like Higgs */}
-                <div className="bg-red-600 text-white px-2 py-1 rounded font-bold text-sm min-w-[24px] text-center">
+                {/* Card count in brown box with white text */}
+                <div className="bg-amber-800 text-white px-2 py-1 rounded font-bold text-sm min-w-[24px] text-center border border-amber-600">
                   {gameState.players.find(p => p.position === 'left')?.cardCount}
                 </div>
                 
@@ -1087,7 +1087,7 @@ const DominoGameReference: React.FC<DominoGameReferenceProps> = ({ playerData, o
           {/* Right Player - Exact Higgs Domino Style */}
           <div className="absolute right-6 top-1/2 transform -translate-y-1/2 z-30">
             {gameState.players.find(p => p.position === 'right') && (
-              <div className="flex flex-col items-center gap-1 bg-black/50 backdrop-blur-sm px-3 py-2 rounded-2xl shadow-xl">
+              <div className="flex flex-col items-center gap-1">
                 {/* Avatar with orange-red border exactly like Higgs */}
                 <div className="relative">
                   <div className="w-10 h-10 rounded-full border-2 border-red-500 overflow-hidden bg-gradient-to-br from-blue-400 to-green-500">
@@ -1103,8 +1103,8 @@ const DominoGameReference: React.FC<DominoGameReferenceProps> = ({ playerData, o
                   )}
                 </div>
                 
-                {/* Card count in red box with white text exactly like Higgs */}
-                <div className="bg-red-600 text-white px-2 py-1 rounded font-bold text-sm min-w-[24px] text-center">
+                {/* Card count in brown box with white text */}
+                <div className="bg-amber-800 text-white px-2 py-1 rounded font-bold text-sm min-w-[24px] text-center border border-amber-600">
                   {gameState.players.find(p => p.position === 'right')?.cardCount}
                 </div>
                 
@@ -1216,7 +1216,7 @@ const DominoGameReference: React.FC<DominoGameReferenceProps> = ({ playerData, o
 
           {/* Bottom Player (Human) - Exact Higgs Domino Style */}
           <div className="absolute bottom-6 left-1/2 transform -translate-x-1/2 z-30">
-            <div className="flex items-center gap-2 bg-black/50 backdrop-blur-sm px-3 py-2 rounded-2xl shadow-xl">
+            <div className="flex items-center gap-2">
               {/* Avatar with orange-red border exactly like Higgs */}
               <div className="relative">
                 <div className="w-10 h-10 rounded-full border-2 border-red-500 overflow-hidden bg-gradient-to-br from-blue-400 to-green-500">
@@ -1232,8 +1232,8 @@ const DominoGameReference: React.FC<DominoGameReferenceProps> = ({ playerData, o
                 )}
               </div>
               
-              {/* Card count in red box with white text exactly like Higgs */}
-              <div className="bg-red-600 text-white px-2 py-1 rounded font-bold text-sm min-w-[24px] text-center">
+              {/* Card count in brown box with white text */}
+              <div className="bg-amber-800 text-white px-2 py-1 rounded font-bold text-sm min-w-[24px] text-center border border-amber-600">
                 {humanPlayer?.cardCount || 0}
               </div>
               
@@ -1318,33 +1318,7 @@ const DominoGameReference: React.FC<DominoGameReferenceProps> = ({ playerData, o
             </div>
           </div>
 
-          {/* Mobile-Style Action Buttons - Bottom Right */}
-          <div className="absolute bottom-6 right-6 z-40 flex flex-col gap-3">
-            {isMyTurn && (
-              <>
-                <button 
-                  className="bg-gradient-to-r from-orange-500 to-red-600 hover:from-orange-400 hover:to-red-500 text-white font-bold px-6 py-3 rounded-full shadow-xl transition-all duration-300 transform hover:scale-105 border-2 border-orange-300"
-                  onClick={() => {
-                    console.log('Skip turn clicked');
-                    setShowCombo(true);
-                    setTimeout(() => setShowCombo(false), 2000);
-                  }}
-                >
-                  ⏭️ SKIP
-                </button>
-                <button 
-                  className="bg-gradient-to-r from-blue-500 to-indigo-600 hover:from-blue-400 hover:to-indigo-500 text-white font-bold px-6 py-3 rounded-full shadow-xl transition-all duration-300 transform hover:scale-105 border-2 border-blue-300"
-                  onClick={() => {
-                    console.log('Draw card clicked');
-                    setScreenShake(true);
-                    setTimeout(() => setScreenShake(false), 500);
-                  }}
-                >
-                  🃏 DRAW
-                </button>
-              </>
-            )}
-          </div>
+
 
           {/* Game status info - Bottom Right */}
           {gameState.lastMove && (
