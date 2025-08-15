@@ -25,9 +25,6 @@ export default function LeaderboardSystem({ isOpen, onClose }: LeaderboardSystem
   const [leaderboardData, setLeaderboardData] = useState<LeaderboardEntry[]>([]);
   const [activeTab, setActiveTab] = useState<'global' | 'seasonal'>('global');
 
-  const currentRank = getRankFromPoints(profile.rankPoints);
-  const { rankPoints, level, totalWins: gamesWon, totalGamesPlayed: gamesPlayed } = profile;
-
   const RANK_TIERS = [
     { name: 'Bronze', min: 0, max: 499, color: '#CD7F32', icon: Medal },
     { name: 'Silver', min: 500, max: 999, color: '#C0C0C0', icon: Medal },
@@ -42,6 +39,9 @@ export default function LeaderboardSystem({ isOpen, onClose }: LeaderboardSystem
     const tier = RANK_TIERS.find(t => points >= t.min && points <= t.max);
     return tier?.name || 'Bronze';
   }
+
+  const currentRank = getRankFromPoints(profile.rankPoints);
+  const { rankPoints, level, totalWins: gamesWon, totalGamesPlayed: gamesPlayed } = profile;
 
   useEffect(() => {
     generateLeaderboardData();

@@ -1,17 +1,8 @@
 import React, { useState, useEffect } from 'react';
-import { Gift, Coins, Gem, Star, Calendar, Flame, Crown, Trophy } from 'lucide-react';
+import { Gift, Coins, Gem, Star, Calendar, Flame, Crown, Trophy, X } from 'lucide-react';
 import { useEconomy } from '../../lib/stores/useEconomy';
 import { getDailyLoginReward } from '../../lib/gameRewards';
 import { toast } from 'sonner';
-
-interface DailyReward {
-  day: number;
-  coins: number;
-  gems?: number;
-  xp?: number;
-  special?: string;
-  claimed: boolean;
-}
 
 interface DailyRewardSystemProps {
   isOpen: boolean;
@@ -29,104 +20,59 @@ const DailyRewardSystem: React.FC<DailyRewardSystemProps> = ({ isOpen, onClose }
     addXP
   } = useEconomy();
 
-  const [rewards, setRewards] = useState<DailyReward[]>([]);
   const [canClaim, setCanClaim] = useState(false);
 
+  // Rewards sesuai gambar yang ditampilkan user
+  const weeklyRewards = [
+    { day: 1, claimed: dailyLoginStreak >= 1 },
+    { day: 2, claimed: dailyLoginStreak >= 2 },
+    { day: 3, claimed: dailyLoginStreak >= 3 },
+    { day: 4, coins: 300, gems: 200, claimed: dailyLoginStreak >= 4 },
+    { day: 5, coins: 350, gems: 200, claimed: dailyLoginStreak >= 5 },
+    { day: 6, coins: 400, claimed: dailyLoginStreak >= 6 },
+    { day: 7, coins: 1000, gems: 25, special: 500, claimed: dailyLoginStreak >= 7 }
+  ];
+
   useEffect(() => {
-    generateDailyRewards();
     checkClaimEligibility();
-  }, [dailyLoginStreak, lastLoginDate, dailyRewardsClaimed]);
-
-  const generateDailyRewards = () => {
-    const dailyRewards: DailyReward[] = [];
-    
-    for (let day = 1; day <= 7; day++) {
-      let reward: DailyReward = {
-        day,
-        coins: 100 + (day * 50), // Base + progression
-        claimed: day <= dailyLoginStreak
-      };
-
-      // Special bonuses
-      switch (day) {
-        case 3:
-          reward.gems = 5;
-          reward.special = "Bonus Gems!";
-          break;
-        case 5:
-          reward.xp = 200;
-          reward.special = "XP Boost!";
-          break;
-        case 7:
-          reward.coins = 1000;
-          reward.gems = 25;
-          reward.xp = 500;
-          reward.special = "Weekly Jackpot!";
-          break;
-      }
-
-      dailyRewards.push(reward);
-    }
-    
-    setRewards(dailyRewards);
-  };
+  }, [dailyLoginStreak, lastLoginDate]);
 
   const checkClaimEligibility = () => {
     const today = new Date().toDateString();
-    const lastLogin = lastLoginDate;
-    const yesterday = new Date(Date.now() - 86400000).toDateString();
+    const lastLogin = lastLoginDate ? new Date(lastLoginDate).toDateString() : '';
     
-    // Can claim if:
-    // 1. Never logged in before (first time)
-    // 2. Last login was yesterday (consecutive)
-    // 3. Haven't claimed today yet
-    const isEligible = (
-      !lastLogin || 
-      lastLogin === yesterday || 
-      (lastLogin !== today && !dailyRewardsClaimed)
-    );
-    
-    setCanClaim(isEligible);
+    if (today !== lastLogin && dailyLoginStreak < 7) {
+      setCanClaim(true);
+    } else {
+      setCanClaim(false);
+    }
   };
 
-  const handleClaimReward = () => {
-    if (!canClaim) {
-      toast.error('Reward sudah diklaim hari ini!');
-      return;
-    }
+  const handleClaim = () => {
+    if (!canClaim) return;
 
     const nextDay = dailyLoginStreak + 1;
+    const reward = weeklyRewards[nextDay - 1];
     
-    // Use the systematic reward calculation
-    const loginReward = getDailyLoginReward(nextDay);
-    
-    // Add rewards using calculated amounts
-    if (loginReward.type === 'coins') {
-      addCoins(loginReward.amount);
-    } else {
-      addGems(loginReward.amount);
+    if (reward) {
+      if (reward.coins) {
+        addCoins(reward.coins);
+        toast.success(`+${reward.coins} Koin!`);
+      }
+      if (reward.gems) {
+        addGems(reward.gems);
+        toast.success(`+${reward.gems} Permata!`);
+      }
+      if (reward.special) {
+        addCoins(reward.special);
+        toast.success(`Bonus Special: +${reward.special} Koin!`);
+      }
     }
-    
-    // Update daily login
-    claimDailyReward();
-    
-    // Show success message
-    const rewardMessage = loginReward.type === 'coins' 
-      ? `+${loginReward.amount} koin dari daily login!`
-      : `+${loginReward.amount} permata dari daily login!`;
-    toast.success(rewardMessage);
-    
-    // Refresh rewards
-    generateDailyRewards();
-    setCanClaim(false);
-  };
 
-  const getCurrentStreak = () => {
-    const today = new Date().toDateString();
-    if (lastLoginDate === today && dailyRewardsClaimed) {
-      return dailyLoginStreak;
-    }
-    return dailyLoginStreak;
+    claimDailyReward();
+    setCanClaim(false);
+    
+    toast.success(`Hari ${nextDay} berhasil diklaim!`);
   };
 
   if (!isOpen) return null;
@@ -152,27 +98,26 @@ const DailyRewardSystem: React.FC<DailyRewardSystemProps> = ({ isOpen, onClose }
                )
              `
            }}>
-        {/* Header */}
-        <div className="bg-gradient-to-r from-amber-700 via-yellow-700 to-orange-700 p-3 rounded-t-2xl">
-          <div className="flex justify-between items-center">
-            <div className="flex items-center gap-2">
-              <div className="p-2 bg-white/20 rounded-full">
-                <Gift className="w-5 h-5 text-white" />
-              </div>
-              <div>
-                <h2 className="text-sm font-black text-white mb-1">Daily Login</h2>
-                <div className="flex items-center gap-1 text-amber-100">
-                  <Flame className="w-3 h-3" />
-                  <span className="text-xs">Streak: {getCurrentStreak()}</span>
-                </div>
+        {/* Header - Compact */}
+        <div className="bg-gradient-to-r from-amber-700 via-yellow-700 to-orange-700 p-2 relative">
+          <button
+            onClick={onClose}
+            className="absolute top-1 right-1 bg-white/20 hover:bg-white/30 p-1 rounded-full transition-colors"
+          >
+            <X className="w-4 h-4 text-white" />
+          </button>
+          
+          <div className="flex items-center gap-2 pr-8">
+            <div className="p-1 bg-white/20 rounded">
+              <Gift className="w-4 h-4 text-white" />
+            </div>
+            <div>
+              <h2 className="text-sm font-black text-white">Daily Login</h2>
+              <div className="flex items-center gap-1 text-amber-100">
+                <Flame className="w-3 h-3" />
+                <span className="text-xs">Streak: {dailyLoginStreak}</span>
               </div>
             </div>
-            <button
-              onClick={onClose}
-              className="bg-white/20 hover:bg-white/30 p-2 rounded-full transition-colors"
-            >
-              <span className="text-white text-xl">×</span>
-            </button>
           </div>
         </div>
 
@@ -180,105 +125,100 @@ const DailyRewardSystem: React.FC<DailyRewardSystemProps> = ({ isOpen, onClose }
         <div className="p-2 bg-white/95 backdrop-blur-sm">
           <div className="text-center mb-1">
             <h3 className="text-gray-800 font-bold text-sm mb-1">Streak Mingguan</h3>
-            <div className="bg-black/30 rounded-full h-2 overflow-hidden">
+            <div className="bg-gray-300 rounded-full h-1 overflow-hidden">
               <div 
                 className="bg-gradient-to-r from-yellow-400 to-orange-500 h-full transition-all duration-500"
-                style={{ width: `${(getCurrentStreak() / 7) * 100}%` }}
+                style={{ width: `${(dailyLoginStreak / 7) * 100}%` }}
               ></div>
             </div>
             <p className="text-gray-600 text-xs mt-1">
-              {getCurrentStreak()}/7 hari - Reset setiap minggu
+              {dailyLoginStreak}/7 hari - Reset setiap minggu
             </p>
           </div>
         </div>
 
         {/* Rewards Grid - Ultra Compact */}
-        <div className="p-2 bg-white/95 backdrop-blur-sm" style={{ height: 'calc(100% - 120px)' }}>
-          <div className="grid grid-cols-7 gap-1 mb-2">
-            {rewards.map((reward) => (
-              <div
-                key={reward.day}
-                className={`
-                  relative bg-gradient-to-br p-1 rounded border text-center transition-all duration-300
-                  ${reward.claimed 
-                    ? 'from-green-600 to-emerald-700 border-green-400/50' 
-                    : reward.day === getCurrentStreak() + 1 && canClaim
-                    ? 'from-yellow-500 to-orange-600 border-yellow-400/70 animate-pulse'
-                    : 'from-gray-700 to-gray-800 border-gray-600/30'
-                  }
-                `}
-              >
-                {/* Day Number */}
-                <div className="text-white font-bold text-xs mb-1">
-                  Ha{reward.day}
-                </div>
+        <div className="p-2 bg-white/95 backdrop-blur-sm overflow-hidden" style={{ height: 'calc(100% - 100px)' }}>
+          <div className="grid grid-cols-7 gap-1">
+            {weeklyRewards.map((reward, index) => {
+              const isCompleted = reward.claimed;
+              const isToday = index === dailyLoginStreak && canClaim;
+              const isUpcoming = index > dailyLoginStreak;
 
-                {/* Rewards - Compact */}
-                <div className="text-xs text-yellow-200">
-                  {reward.coins}
-                </div>
-                {reward.gems && (
-                  <div className="text-xs text-purple-200">
-                    {reward.gems}
+              return (
+                <div
+                  key={reward.day}
+                  className={`
+                    relative p-1 rounded text-center transition-all duration-300 cursor-pointer border
+                    ${isCompleted ? 'bg-green-600 border-green-400' : ''}
+                    ${isToday ? 'bg-gray-700 border-gray-500 animate-pulse' : ''}
+                    ${isUpcoming ? 'bg-gray-700 border-gray-500' : ''}
+                  `}
+                  onClick={isToday ? handleClaim : undefined}
+                >
+                  {/* Day Number */}
+                  <div className="text-xs font-bold text-white mb-1">
+                    Ha{reward.day}
                   </div>
-                )}
-                {reward.xp && (
-                  <div className="text-xs text-blue-200">
-                    {reward.xp}
-                  </div>
-                )}
 
-                {/* Special Badge */}
-                {reward.special && (
-                  <div className="absolute -top-1 -right-1 bg-red-500 text-white text-xs rounded-full w-3 h-3 flex items-center justify-center">
-                    ✨
-                  </div>
-                )}
-
-                {/* Status */}
-                {reward.claimed && (
-                  <div className="absolute inset-0 flex items-center justify-center bg-black/50 rounded-3xl">
-                    <div className="bg-green-500 rounded-full p-1">
-                      <span className="text-white text-xs">✓</span>
+                  {/* Reward Content */}
+                  {reward.day <= 3 ? (
+                    <div className="text-xs text-white/70">-</div>
+                  ) : reward.day === 7 ? (
+                    <div className="space-y-0">
+                      <div className="text-xs font-bold text-yellow-300">{reward.coins}</div>
+                      <div className="text-xs text-purple-300">{reward.gems}</div>
+                      <div className="text-xs text-orange-300">{reward.special}</div>
                     </div>
-                  </div>
-                )}
-              </div>
-            ))}
+                  ) : (
+                    <div className="space-y-0">
+                      <div className="text-xs font-bold text-yellow-300">{reward.coins}</div>
+                      {reward.gems && <div className="text-xs text-purple-300">{reward.gems}</div>}
+                    </div>
+                  )}
+
+                  {/* Completion Check */}
+                  {isCompleted && (
+                    <div className="absolute top-0 right-0">
+                      <div className="w-3 h-3 bg-green-500 rounded-full flex items-center justify-center">
+                        <svg className="w-2 h-2 text-white" fill="currentColor" viewBox="0 0 20 20">
+                          <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
+                        </svg>
+                      </div>
+                    </div>
+                  )}
+
+                  {/* Special Badge untuk hari 7 */}
+                  {reward.day === 7 && (
+                    <div className="absolute -top-1 -right-1 w-2 h-2 bg-orange-500 rounded-full"></div>
+                  )}
+                </div>
+              );
+            })}
           </div>
 
           {/* Claim Button */}
-          <div className="text-center">
-            {canClaim ? (
+          {canClaim && (
+            <div className="mt-3">
               <button
-                onClick={handleClaimReward}
-                className="bg-gradient-to-r from-yellow-500 to-orange-600 hover:from-yellow-600 hover:to-orange-700 text-white font-bold px-8 py-4 rounded-2xl shadow-xl transform transition-all duration-300 hover:scale-105 border-2 border-yellow-400/50"
+                onClick={handleClaim}
+                className="w-full bg-gradient-to-r from-amber-600 to-orange-600 hover:from-amber-700 hover:to-orange-700 text-white font-bold py-2 px-4 rounded-lg transition-all duration-300"
               >
-                <Gift className="w-5 h-5 inline mr-2" />
-                Claim Reward Hari {getCurrentStreak() + 1}
+                Kembali besok untuk
               </button>
-            ) : (
-              <div className="bg-gray-700/50 text-gray-400 font-bold px-8 py-4 rounded-2xl border border-gray-600/50">
-                <Calendar className="w-5 h-5 inline mr-2" />
-                Kembali besok untuk reward selanjutnya!
-              </div>
-            )}
-          </div>
-
-          {/* Tips */}
-          <div className="mt-6 bg-gray-100 rounded-3xl p-4">
-            <h4 className="text-gray-800 font-bold mb-2 text-center">💡 Tips Streak</h4>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-sm text-gray-600">
-              <div className="text-center">
-                <Flame className="w-4 h-4 text-orange-400 mx-auto mb-1" />
-                <p>Login setiap hari untuk mempertahankan streak</p>
-              </div>
-              <div className="text-center">
-                <Trophy className="w-4 h-4 text-yellow-400 mx-auto mb-1" />
-                <p>Hari ke-7 memberikan jackpot mingguan!</p>
-              </div>
             </div>
-          </div>
+          )}
+
+          {!canClaim && dailyLoginStreak < 7 && (
+            <div className="mt-3">
+              <button
+                disabled
+                className="w-full bg-gray-500 text-gray-300 font-bold py-2 px-4 rounded-lg cursor-not-allowed"
+              >
+                Kembali besok untuk
+              </button>
+            </div>
+          )}
         </div>
       </div>
     </div>
