@@ -11,16 +11,16 @@ const AvatarReaction: React.FC<AvatarReactionProps> = ({ playerId, position, tri
   const [currentReaction, setCurrentReaction] = useState<string | null>(null);
   const [showReaction, setShowReaction] = useState(false);
 
-  // Simplified reactions without emojis
+  // Casino-style reactions
   const reactions = [
-    { emoji: '', text: 'Nice!', color: 'text-blue-400' },
+    { emoji: '', text: 'Nice!', color: 'text-yellow-400' },
     { emoji: '', text: 'Cool!', color: 'text-blue-400' },
-    { emoji: '', text: 'Hmm...', color: 'text-gray-400' },
-    { emoji: '', text: 'Oops!', color: 'text-gray-400' },
+    { emoji: '', text: 'Hmm...', color: 'text-purple-400' },
+    { emoji: '', text: 'Oops!', color: 'text-orange-400' },
     { emoji: '', text: 'Good!', color: 'text-green-400' },
     { emoji: '', text: 'No!', color: 'text-red-400' },
-    { emoji: '', text: 'Yes!', color: 'text-green-400' },
-    { emoji: '', text: 'Win!', color: 'text-blue-500' }
+    { emoji: '', text: 'Yes!', color: 'text-emerald-400' },
+    { emoji: '', text: 'Win!', color: 'text-yellow-500' }
   ];
 
   // Random reaction trigger
@@ -112,9 +112,11 @@ const AvatarReaction: React.FC<AvatarReactionProps> = ({ playerId, position, tri
           >
             <div className="relative">
               {/* Reaction bubble background */}
-              <div className="bg-gray-800/90 backdrop-blur-sm rounded px-2 py-1 border border-gray-600 shadow-lg">
+              <div className="bg-red-900/90 backdrop-blur-sm rounded px-3 py-2 border border-yellow-500/50 shadow-lg">
                 <div className="flex items-center gap-1">
-                  <span className="text-sm text-white font-medium">{currentReaction}</span>
+                  <span className="text-sm text-yellow-200 font-bold" style={{
+                    textShadow: '1px 1px 2px rgba(0,0,0,0.8)'
+                  }}>{currentReaction}</span>
                 </div>
               </div>
               

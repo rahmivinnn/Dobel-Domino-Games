@@ -12,16 +12,16 @@ export default function SpinWheelModal({ isOpen, onClose, onComplete }: SpinWhee
   const [hasSpun, setHasSpun] = useState(false);
   const [wonReward, setWonReward] = useState<any>(null);
 
-  // Wheel segments with muted colors
+  // Wheel segments with casino colors
   const segments = [
-    { id: 1, label: "500 XP", color: "#7c2d2d", reward: { type: "xp", amount: 500 } },
-    { id: 2, label: "100 Koin", color: "#7c5d2d", reward: { type: "coins", amount: 100 } },
-    { id: 3, label: "25 Berlian", color: "#4c3d7c", reward: { type: "gems", amount: 25 } },
-    { id: 4, label: "1000 XP", color: "#2d5a2d", reward: { type: "xp", amount: 1000 } },
-    { id: 5, label: "250 Koin", color: "#6b4d2d", reward: { type: "coins", amount: 250 } },
-    { id: 6, label: "10 Berlian", color: "#5a2d4c", reward: { type: "gems", amount: 10 } },
-    { id: 7, label: "JACKPOT!", color: "#3d2d1a", reward: { type: "special", amount: 2000 } },
-    { id: 8, label: "50 Berlian", color: "#2d3d5a", reward: { type: "gems", amount: 50 } }
+    { id: 1, label: "500 XP", color: "#dc2626", reward: { type: "xp", amount: 500 } },
+    { id: 2, label: "100 Koin", color: "#d97706", reward: { type: "coins", amount: 100 } },
+    { id: 3, label: "25 Berlian", color: "#7c3aed", reward: { type: "gems", amount: 25 } },
+    { id: 4, label: "1000 XP", color: "#059669", reward: { type: "xp", amount: 1000 } },
+    { id: 5, label: "250 Koin", color: "#ca8a04", reward: { type: "coins", amount: 250 } },
+    { id: 6, label: "10 Berlian", color: "#be185d", reward: { type: "gems", amount: 10 } },
+    { id: 7, label: "JACKPOT!", color: "#b91c1c", reward: { type: "special", amount: 2000 } },
+    { id: 8, label: "50 Berlian", color: "#1d4ed8", reward: { type: "gems", amount: 50 } }
   ];
 
   const segmentAngle = 360 / segments.length; // 45 degrees per segment
@@ -58,7 +58,7 @@ export default function SpinWheelModal({ isOpen, onClose, onComplete }: SpinWhee
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-sm p-4">      
-      <div className="relative w-72 max-w-[90vw] mx-auto z-10 bg-gradient-to-br from-gray-800 to-gray-900 rounded-2xl p-4 border-2 border-gray-600 shadow-2xl">
+      <div className="relative w-72 max-w-[90vw] mx-auto z-10 bg-gradient-to-br from-red-900 to-red-800 rounded-2xl p-4 border-2 border-yellow-500 shadow-2xl">
         
         {/* Simple Close Button */}
         <button
@@ -71,8 +71,8 @@ export default function SpinWheelModal({ isOpen, onClose, onComplete }: SpinWhee
         {/* Centered Content */}
         <div className="text-center">
           {/* Title */}
-          <h2 className="text-gray-300 text-2xl font-bold mb-6 tracking-wide" style={{
-            textShadow: '1px 1px 2px rgba(0,0,0,0.5)'
+          <h2 className="text-yellow-200 text-2xl font-bold mb-6 tracking-wide" style={{
+            textShadow: '2px 2px 4px rgba(0,0,0,0.7)'
           }}>
             Spin Wheel
           </h2>
@@ -87,19 +87,19 @@ export default function SpinWheelModal({ isOpen, onClose, onComplete }: SpinWhee
             onClick={!hasSpun && !isSpinning ? handleSpin : undefined}
           >
             
-            {/* Subtle spinning effect */}
+            {/* Casino glow effect */}
             {isSpinning && (
               <div className="absolute -inset-2 rounded-full" style={{
-                background: 'conic-gradient(from 0deg, #4a5568, #2d3748, #4a5568)',
-                filter: 'blur(1px)',
-                opacity: 0.5
+                background: 'conic-gradient(from 0deg, #fbbf24, #f59e0b, #d97706, #fbbf24)',
+                filter: 'blur(2px)',
+                opacity: 0.8
               }}></div>
             )}
             
             
             {/* Wheel Base */}
-            <div className="absolute inset-0 rounded-full border-2 border-gray-500 bg-gray-800 shadow-lg" style={{
-              boxShadow: '0 4px 15px rgba(0, 0, 0, 0.5)'
+            <div className="absolute inset-0 rounded-full border-3 border-yellow-400 bg-red-900 shadow-lg" style={{
+              boxShadow: '0 6px 20px rgba(0, 0, 0, 0.6), inset 0 2px 4px rgba(255, 215, 0, 0.3)'
             }}></div>
             
             {/* Wheel Segments */}
@@ -172,8 +172,8 @@ export default function SpinWheelModal({ isOpen, onClose, onComplete }: SpinWhee
                   ${!hasSpun && !isSpinning ? 'cursor-pointer' : ''}
                 `}
                 style={{
-                  background: 'radial-gradient(circle at 30% 30%, #4a5568 0%, #2d3748 50%, #1a202c 100%)',
-                  boxShadow: '0 2px 6px rgba(0,0,0,0.4)'
+                  background: 'radial-gradient(circle at 30% 30%, #fbbf24 0%, #f59e0b 50%, #d97706 100%)',
+                  boxShadow: '0 4px 10px rgba(0,0,0,0.4), inset 0 1px 2px rgba(255,255,255,0.3)'
                 }}
               >
                 <div 
@@ -187,28 +187,31 @@ export default function SpinWheelModal({ isOpen, onClose, onComplete }: SpinWhee
                   {isSpinning ? '...' : 'SPIN'}
                 </div>
                 {/* Unity-style inner ring */}
-                <div className="absolute inset-1 border border-gray-400 rounded-full opacity-40"></div>
+                <div className="absolute inset-1 border border-yellow-200 rounded-full opacity-60"></div>
+                <div className="absolute top-0.5 left-0.5 w-1.5 h-1.5 bg-white/40 rounded-full blur-sm"></div>
               </div>
             </div>
             
 
             {/* Pointer */}
             <div className="absolute top-1 left-1/2 transform -translate-x-1/2 z-10">
-              <div className="w-0 h-0 border-l-4 border-r-4 border-b-8 border-transparent border-b-gray-300"></div>
+              <div className="w-0 h-0 border-l-6 border-r-6 border-b-12 border-transparent border-b-yellow-400 relative">
+                <div className="absolute top-1 left-1/2 w-0 h-0 border-l-2 border-r-2 border-b-4 border-transparent border-b-yellow-200 transform -translate-x-1/2"></div>
+              </div>
             </div>
 
           </div>
 
           {/* Dark Brown Style Result Display */}
           {wonReward && (
-            <div className="text-center mb-4 p-4 bg-gradient-to-br from-gray-700 to-gray-800 rounded-lg border-2 border-gray-500 shadow-lg">
+            <div className="text-center mb-4 p-4 bg-gradient-to-br from-yellow-600 to-yellow-700 rounded-lg border-2 border-yellow-400 shadow-lg">
               <div className="text-white font-bold text-lg mb-2" style={{
                 textShadow: '2px 2px 4px rgba(0,0,0,0.8)'
               }}>
                 Selamat!
               </div>
-              <div className="text-gray-300 font-bold text-xl" style={{
-                textShadow: '1px 1px 2px rgba(0,0,0,0.8)'
+              <div className="text-yellow-100 font-bold text-xl" style={{
+                textShadow: '2px 2px 4px rgba(0,0,0,0.8)'
               }}>
                 {wonReward.label}
               </div>
@@ -220,7 +223,7 @@ export default function SpinWheelModal({ isOpen, onClose, onComplete }: SpinWhee
             {hasSpun && (
               <button
                 onClick={handleClaim}
-                className="bg-gradient-to-br from-gray-700 to-gray-800 hover:from-gray-600 hover:to-gray-700 text-white font-bold py-3 px-6 rounded-lg border-2 border-gray-500 shadow-lg transition-all duration-300 hover:scale-105"
+                className="bg-gradient-to-br from-yellow-600 to-yellow-700 hover:from-yellow-500 hover:to-yellow-600 text-white font-bold py-3 px-6 rounded-lg border-2 border-yellow-400 shadow-lg transition-all duration-300 hover:scale-105"
                 style={{
                   textShadow: '2px 2px 4px rgba(0,0,0,0.8)'
                 }}
@@ -233,7 +236,7 @@ export default function SpinWheelModal({ isOpen, onClose, onComplete }: SpinWhee
           {/* Simple instruction */}
           {!hasSpun && !isSpinning && (
             <div className="text-center mt-4">
-              <p className="text-gray-300 text-sm">
+              <p className="text-yellow-200 text-sm">
                 Klik untuk putar
               </p>
             </div>

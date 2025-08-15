@@ -54,7 +54,7 @@ const TopHeaderMenu: React.FC<TopHeaderMenuProps> = ({ onMenuClick }) => {
 
   return (
     <div className="absolute top-4 right-4 z-40">
-      <div className="bg-gradient-to-r from-gray-800/95 to-gray-900/95 rounded-full px-3 py-2 border-2 border-gray-600 shadow-xl backdrop-blur-sm">
+      <div className="bg-gradient-to-r from-red-900/95 to-red-800/95 rounded-full px-3 py-2 border-2 border-yellow-500 shadow-xl backdrop-blur-sm">
         <div className="flex items-center gap-2">
           {menuItems.map((item) => {
             const IconComponent = item.icon;
@@ -64,19 +64,19 @@ const TopHeaderMenu: React.FC<TopHeaderMenuProps> = ({ onMenuClick }) => {
                 {/* Icon Button - Circular like bottom menu */}
                 <button
                   onClick={() => handleClick(item.id)}
-                  className="relative w-8 h-8 rounded-full bg-gradient-to-br from-gray-600/30 to-gray-700/30 hover:from-gray-500/50 hover:to-gray-600/50 border-2 border-gray-400/50 shadow-lg hover:scale-105 transition-all duration-200 flex items-center justify-center group backdrop-blur-sm"
+                  className="relative w-8 h-8 rounded-full bg-gradient-to-br from-yellow-600/30 to-yellow-700/30 hover:from-yellow-500/50 hover:to-yellow-600/50 border-2 border-yellow-400/50 shadow-lg hover:scale-110 transition-all duration-200 flex items-center justify-center group backdrop-blur-sm"
                   style={{
                     boxShadow: '0 2px 6px rgba(0,0,0,0.3)'
                   }}
                 >
-                  <IconComponent className="w-4 h-4 text-gray-300 drop-shadow-sm" />
+                  <IconComponent className="w-4 h-4 text-yellow-200 drop-shadow-sm" />
                   
                   {/* Hover glow */}
-                  <div className="absolute inset-0 rounded-full bg-gray-400/20 opacity-0 group-hover:opacity-100 transition-opacity duration-200"></div>
+                  <div className="absolute inset-0 rounded-full bg-yellow-400/30 opacity-0 group-hover:opacity-100 transition-opacity duration-200"></div>
                 </button>
                 
                 {/* Label */}
-                <span className="text-gray-300 text-xs font-bold mt-1 text-center leading-tight" style={{
+                <span className="text-yellow-200 text-xs font-bold mt-1 text-center leading-tight" style={{
                   textShadow: '1px 1px 2px rgba(0,0,0,0.8)',
                   fontSize: '8px'
                 }}>
