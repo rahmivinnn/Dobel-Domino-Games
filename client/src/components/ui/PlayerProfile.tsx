@@ -1,136 +1,94 @@
 import React from 'react';
-import { Button } from "./button";
-import { Card, CardContent, CardHeader, CardTitle } from "./card";
-import { Badge } from "./badge";
-import { usePlayerData } from "../../lib/stores/usePlayerData";
-import { X } from "lucide-react";
+import { Coins, Gem, Star } from 'lucide-react';
 
 interface PlayerProfileProps {
-  onClose: () => void;
+  playerName?: string;
+  level?: number;
+  coins?: number;
+  gems?: number;
+  avatar?: string;
+  xp?: number;
+  maxXp?: number;
 }
 
-export default function PlayerProfile({ onClose }: PlayerProfileProps) {
-  const { profile } = usePlayerData();
-
-  const currentLevel = Math.floor(profile.xp / 1000) + 1;
-  const xpForNext = currentLevel * 1000;
-  const xpProgress = ((profile.xp % 1000) / 1000) * 100;
-  const winRate = profile.totalGamesPlayed > 0 
-    ? Math.round((profile.totalWins / profile.totalGamesPlayed) * 100)
-    : 0;
+const PlayerProfile: React.FC<PlayerProfileProps> = ({
+  playerName = "Vina 1984",
+  level = 15,
+  coins = 470228,
+  gems = 2335,
+  avatar = "/attached_assets/karakterr1_1755238279624.png",
+  xp = 750,
+  maxXp = 1000
+}) => {
+  const xpPercentage = (xp / maxXp) * 100;
 
   return (
-    <div className="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 flex items-center justify-center p-4">
-      <div className="w-72 h-80 rounded-xl shadow-2xl border border-amber-800/50 relative overflow-hidden"
-           style={{
-             background: `
-               linear-gradient(135deg, #78350f, #451a03),
-               radial-gradient(circle at 30% 30%, rgba(180, 83, 15, 0.3) 0%, transparent 50%),
-               repeating-linear-gradient(45deg, 
-                 rgba(120, 53, 15, 0.3) 0px, 
-                 rgba(120, 53, 15, 0.3) 2px, 
-                 transparent 2px, 
-                 transparent 8px
-               ),
-               repeating-linear-gradient(-45deg, 
-                 rgba(69, 26, 3, 0.3) 0px, 
-                 rgba(69, 26, 3, 0.3) 1px, 
-                 transparent 1px, 
-                 transparent 6px
-               )
-             `
-           }}>
-    <Card className="bg-transparent border-0 text-white h-full">
-      <CardHeader className="relative p-2">
-        <Button
-          variant="ghost"
-          size="sm"
-          onClick={onClose}
-          className="absolute top-0 right-0 text-white hover:bg-white hover:bg-opacity-20 h-4 w-4 p-0"
-        >
-          <X className="w-2 h-2" />
-        </Button>
-        
-        <div className="text-center space-y-1">
-          <div className="w-8 h-8 bg-gradient-to-br from-amber-400 to-orange-600 rounded-full mx-auto flex items-center justify-center">
-            <span className="text-sm font-bold text-black">
-              {(profile.username || 'Player').charAt(0).toUpperCase()}
-            </span>
-          </div>
-          
-          <div>
-            <CardTitle className="text-sm font-black">{profile.username || 'Player'}</CardTitle>
-            <Badge variant="secondary" className="bg-yellow-600 text-white font-bold text-xs px-1 py-0">
-              Level {currentLevel}
-            </Badge>
-          </div>
-        </div>
-      </CardHeader>
-
-      <CardContent className="p-2 pt-0">
-        {/* Currencies - Compact */}
-        <div className="grid grid-cols-2 gap-1 mb-1">
-          <div className="bg-yellow-600 text-white py-1 px-2 rounded text-center">
-            <div className="text-xs font-bold">{profile.coins.toLocaleString()}</div>
-            <div className="text-xs opacity-80">Coins</div>
-          </div>
-          
-          <div className="bg-purple-600 text-white py-1 px-2 rounded text-center">
-            <div className="text-xs font-bold">{profile.gems.toLocaleString()}</div>
-            <div className="text-xs opacity-80">Gems</div>
-          </div>
-        </div>
-
-        {/* Stats Grid - Ultra Compact */}
-        <div className="grid grid-cols-4 gap-1 mb-1">
-          <div className="bg-orange-600 text-white py-1 px-1 rounded text-center">
-            <div className="text-xs font-bold">{profile.rankPoints}</div>
-            <div className="text-xs opacity-80">RP</div>
-          </div>
-          
-          <div className="bg-green-600 text-white py-1 px-1 rounded text-center">
-            <div className="text-xs font-bold">{profile.totalWins}</div>
-            <div className="text-xs opacity-80">Win</div>
-          </div>
-          
-          <div className="bg-red-600 text-white py-1 px-1 rounded text-center">
-            <div className="text-xs font-bold">{profile.totalLosses}</div>
-            <div className="text-xs opacity-80">Loss</div>
-          </div>
-          
-          <div className="bg-blue-600 text-white py-1 px-1 rounded text-center">
-            <div className="text-xs font-bold">{winRate}%</div>
-            <div className="text-xs opacity-80">Rate</div>
-          </div>
-        </div>
-
-        {/* Login Streak - Compact */}
-        <div className="bg-green-600 text-white py-2 px-3 rounded text-center mb-1">
-          <div className="text-sm font-bold">{profile.dailyLoginStreak} hari berturut</div>
-          <div className="text-xs opacity-80">Login Streak</div>
-        </div>
-
-        {/* Customization Section */}
-        <div>
-          <h3 className="text-xs font-bold mb-1 text-white">Customization</h3>
-          <div className="grid grid-cols-3 gap-1">
-            <div className="bg-amber-700 text-white py-1 px-1 rounded text-center">
-              <div className="text-xs font-bold">Avatar</div>
-              <div className="text-xs opacity-80">Default</div>
+    <div className="absolute top-4 left-4 z-30">
+      <div className="bg-gradient-to-r from-amber-900/95 to-orange-900/95 rounded-2xl border-2 border-yellow-600 shadow-xl backdrop-blur-sm">
+        <div className="flex items-center gap-3 p-3">
+          {/* Character Avatar - Half Body */}
+          <div className="relative">
+            <div className="w-16 h-20 rounded-xl overflow-hidden bg-gradient-to-b from-amber-600/30 to-transparent border-2 border-yellow-500/50">
+              <img 
+                src={avatar}
+                alt={playerName}
+                className="w-full h-full object-cover object-top scale-110"
+                style={{ 
+                  transformOrigin: 'center top',
+                  clipPath: 'polygon(0 0, 100% 0, 100% 80%, 0 80%)'
+                }}
+              />
             </div>
-            <div className="bg-amber-700 text-white py-1 px-1 rounded text-center">
-              <div className="text-xs font-bold">Background</div>
-              <div className="text-xs opacity-80">Default</div>
+            
+            {/* Level Badge */}
+            <div className="absolute -top-1 -right-1 w-6 h-6 bg-gradient-to-br from-yellow-400 to-orange-500 rounded-full border-2 border-white flex items-center justify-center">
+              <span className="text-white text-xs font-bold">{level}</span>
             </div>
-            <div className="bg-amber-700 text-white py-1 px-1 rounded text-center">
-              <div className="text-xs font-bold">Card Skin</div>
-              <div className="text-xs opacity-80">Default</div>
+          </div>
+          
+          {/* Player Info */}
+          <div className="flex-1 min-w-0">
+            {/* Player Name */}
+            <div className="flex items-center gap-1 mb-1">
+              <h3 className="text-white font-bold text-sm truncate">{playerName}</h3>
+              <Star className="w-3 h-3 text-yellow-400 fill-current" />
+            </div>
+            
+            {/* XP Progress Bar */}
+            <div className="mb-2">
+              <div className="flex items-center justify-between mb-1">
+                <span className="text-yellow-300 text-xs">Level {level}</span>
+                <span className="text-yellow-300 text-xs">{xp}/{maxXp}</span>
+              </div>
+              <div className="bg-black/40 rounded-full h-1.5 overflow-hidden">
+                <div 
+                  className="bg-gradient-to-r from-yellow-400 to-orange-500 h-full transition-all duration-500"
+                  style={{ width: `${xpPercentage}%` }}
+                />
+              </div>
+            </div>
+            
+            {/* Currency Display */}
+            <div className="flex items-center gap-3">
+              <div className="flex items-center gap-1 bg-black/30 px-2 py-1 rounded-lg">
+                <Coins className="w-3 h-3 text-yellow-400" />
+                <span className="text-yellow-300 text-xs font-bold">
+                  {coins.toLocaleString()}
+                </span>
+              </div>
+              
+              <div className="flex items-center gap-1 bg-black/30 px-2 py-1 rounded-lg">
+                <Gem className="w-3 h-3 text-purple-400" />
+                <span className="text-purple-300 text-xs font-bold">
+                  {gems.toLocaleString()}
+                </span>
+              </div>
             </div>
           </div>
         </div>
-      </CardContent>
-    </Card>
-    </div>
+      </div>
     </div>
   );
-}
+};
+
+export default PlayerProfile;

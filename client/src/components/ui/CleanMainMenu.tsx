@@ -177,6 +177,17 @@ export default function CleanMainMenu() {
         touchAction: 'none'
       }}
     >
+      {/* Player Profile - Top Left */}
+      <PlayerProfile 
+        playerName="Vina 1984"
+        level={15}
+        coins={470228}
+        gems={2335}
+        avatar="/attached_assets/karakterr1_1755238279624.png"
+        xp={750}
+        maxXp={1000}
+      />
+
       {/* Profile Modal */}
       {showProfile && (
         <div className="absolute inset-0 bg-black/60 backdrop-blur-sm z-50 flex items-center justify-center">
