@@ -57,29 +57,7 @@ export default function SpinWheelModal({ isOpen, onClose, onComplete }: SpinWhee
   if (!isOpen) return null;
 
   return (
-    <div 
-      className="fixed inset-0 z-50 flex items-center justify-center p-4"
-      style={{
-        backgroundImage: 'url(/images/new-bg.png)',
-        backgroundSize: 'cover',
-        backgroundPosition: 'center',
-        backgroundRepeat: 'no-repeat'
-      }}
-    >
-      {/* Overlay */}
-      <div className="absolute inset-0 bg-black/40"></div>
-      
-      {/* Character positioned for landscape */}
-      <div className="absolute left-4 bottom-4 z-10 lg:left-8 lg:bottom-8">
-        <img 
-          src="/images/w8.png" 
-          alt="Spin Character"
-          className="h-32 lg:h-48 w-auto drop-shadow-2xl"
-          onError={(e) => {
-            e.currentTarget.src = "/images/w2.png";
-          }}
-        />
-      </div>
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black">
       
       {/* Simple container - just the wheel */}
       <div className="relative z-20 flex items-center justify-center">
