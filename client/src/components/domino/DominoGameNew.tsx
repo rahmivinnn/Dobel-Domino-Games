@@ -984,7 +984,7 @@ const DominoGameNew: React.FC<DominoGameNewProps> = ({ mode, playerData, onGameE
                         <div className="flex-1 flex items-center justify-center z-10">
                           <div className="grid grid-cols-3 gap-1">
                             {Array.from({ length: tile.top }, (_, i) => (
-                              <div key={i} className="w-2 h-2 bg-gradient-to-br from-gray-800 to-gray-900 rounded-full shadow-sm"></div>
+                              <div key={i} className="w-2 h-2 bg-gradient-to-br from-amber-600 to-amber-800 rounded-full shadow-sm border border-amber-700"></div>
                             ))}
                           </div>
                         </div>
@@ -996,7 +996,7 @@ const DominoGameNew: React.FC<DominoGameNewProps> = ({ mode, playerData, onGameE
                         <div className="flex-1 flex items-center justify-center z-10">
                           <div className="grid grid-cols-3 gap-1">
                             {Array.from({ length: tile.bottom }, (_, i) => (
-                              <div key={i} className="w-2 h-2 bg-gradient-to-br from-gray-800 to-black rounded-full shadow-md"></div>
+                              <div key={i} className="w-2 h-2 bg-gradient-to-br from-amber-600 to-amber-800 rounded-full shadow-md border border-amber-700"></div>
                             ))}
                           </div>
                         </div>
@@ -1026,7 +1026,7 @@ const DominoGameNew: React.FC<DominoGameNewProps> = ({ mode, playerData, onGameE
               )}
 
               {/* Human player cards */}
-              <div className="flex gap-1 mb-4 max-w-full overflow-x-auto p-2">
+              <div className="flex gap-1 mb-4 max-w-full overflow-x-auto p-2 justify-center">
                 {humanPlayer?.cards.map((tile, index) => (
                   <div
                     key={tile.id}
@@ -1047,7 +1047,7 @@ const DominoGameNew: React.FC<DominoGameNewProps> = ({ mode, playerData, onGameE
                       <div className="flex-1 flex items-center justify-center z-10">
                         <div className="grid grid-cols-3 gap-0.5">
                           {Array.from({ length: tile.top }, (_, i) => (
-                            <div key={i} className="w-1.5 h-1.5 bg-gradient-to-br from-gray-800 to-black rounded-full shadow-md"></div>
+                            <div key={i} className="w-1.5 h-1.5 bg-gradient-to-br from-amber-600 to-amber-800 rounded-full shadow-md border border-amber-700"></div>
                           ))}
                         </div>
                       </div>
@@ -1061,7 +1061,7 @@ const DominoGameNew: React.FC<DominoGameNewProps> = ({ mode, playerData, onGameE
                       <div className="flex-1 flex items-center justify-center z-10">
                         <div className="grid grid-cols-3 gap-0.5">
                           {Array.from({ length: tile.bottom }, (_, i) => (
-                            <div key={i} className="w-1.5 h-1.5 bg-gradient-to-br from-gray-800 to-gray-900 rounded-full shadow-sm"></div>
+                            <div key={i} className="w-1.5 h-1.5 bg-gradient-to-br from-amber-600 to-amber-800 rounded-full shadow-sm border border-amber-700"></div>
                           ))}
                         </div>
                       </div>

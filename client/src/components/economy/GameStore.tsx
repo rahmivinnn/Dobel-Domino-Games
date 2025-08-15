@@ -236,8 +236,8 @@ const GameStore: React.FC<GameStoreProps> = ({ isOpen, onClose }) => {
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-sm p-4">
-      <div className="relative w-full max-w-7xl mx-auto bg-gradient-to-br from-amber-900 to-orange-900 rounded-2xl border-4 border-yellow-600 shadow-2xl overflow-hidden flex flex-col" style={{ height: '85vh' }}>
+    <div className="fixed inset-0 z-50 flex items-end justify-center bg-black/70 backdrop-blur-sm p-4">
+      <div className="relative w-full max-w-7xl mx-auto bg-gradient-to-br from-amber-900 to-orange-900 rounded-t-2xl border-4 border-yellow-600 shadow-2xl overflow-hidden flex flex-col mb-16" style={{ height: '60vh' }}>
         {/* Header */}
         <div className="relative p-4 border-b-2 border-yellow-600/50">
           <button
