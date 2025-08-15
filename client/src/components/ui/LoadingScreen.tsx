@@ -109,19 +109,6 @@ export default function LoadingScreen({ onComplete }: LoadingScreenProps) {
         ))}
       </div>
       
-      {/* Animated Logo di kanan atas */}
-      <motion.div 
-        className="absolute top-4 right-4 z-10 lg:top-6 lg:right-6"
-        initial={{ scale: 0, rotate: -180, opacity: 0 }}
-        animate={{ scale: 1, rotate: 0, opacity: 1 }}
-        transition={{ duration: 1.2, delay: 0.3, type: "spring" }}
-      >
-        <img 
-          src="/images/domino-logo.png"
-          alt="Dobel Domino"
-          className="w-20 h-20 lg:w-24 lg:h-24 object-contain drop-shadow-xl"
-        />
-      </motion.div>
 
       {/* Main content - Optimized for landscape mobile */}
       <div className="relative h-full flex items-center justify-between px-4 lg:px-8 py-4">
