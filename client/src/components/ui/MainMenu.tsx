@@ -21,7 +21,7 @@ export default function MainMenu() {
     <div 
       className="w-full h-screen relative overflow-hidden flex"
       style={{
-        backgroundImage: 'url(/images/tropical-landscape.png?v=2)',
+        backgroundImage: 'url(/images/tropical-landscape.png?v=999)',
         backgroundSize: 'cover',
         backgroundPosition: 'center',
         backgroundRepeat: 'no-repeat'
@@ -92,7 +92,7 @@ export default function MainMenu() {
             <div className="p-6 bg-gray-900/95 border border-gray-600 shadow-xl rounded-lg backdrop-blur-sm">
               <div className="w-32 h-32 bg-transparent rounded-lg flex items-center justify-center">
                 <img 
-                  src="/images/esdi-logo.png?v=2" 
+                  src="/images/esdi-logo.png?v=999" 
                   alt="eSDI Logo" 
                   className="w-full h-full object-contain"
                   style={{ filter: 'drop-shadow(0 4px 8px rgba(0,0,0,0.3))' }}
