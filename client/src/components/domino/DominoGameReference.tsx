@@ -1055,8 +1055,8 @@ const DominoGameReference: React.FC<DominoGameReferenceProps> = ({ playerData, o
             </div>
           </div>
           
-          {/* Top Player - Exact Higgs Domino Style */}
-          <div className="absolute top-6 left-1/2 transform -translate-x-1/2 z-30">
+          {/* Top Player - Exact Higgs Domino Style - Centered */}
+          <div className="absolute top-16 left-1/2 transform -translate-x-1/2 z-30">
             {gameState.players.find(p => p.position === 'top') && (
               <div className="flex items-center gap-2">
                 {/* Avatar with orange-red border exactly like Higgs */}
@@ -1093,8 +1093,8 @@ const DominoGameReference: React.FC<DominoGameReferenceProps> = ({ playerData, o
             )}
           </div>
 
-          {/* Left Player - Exact Higgs Domino Style */}
-          <div className="absolute left-6 top-1/2 transform -translate-y-1/2 z-30">
+          {/* Left Player - Exact Higgs Domino Style - Centered */}
+          <div className="absolute left-16 top-1/2 transform -translate-y-1/2 z-30">
             {gameState.players.find(p => p.position === 'left') && (
               <div className="flex flex-col items-center gap-1">
                 {/* Avatar with orange-red border exactly like Higgs */}
@@ -1131,8 +1131,8 @@ const DominoGameReference: React.FC<DominoGameReferenceProps> = ({ playerData, o
             )}
           </div>
 
-          {/* Right Player - Exact Higgs Domino Style */}
-          <div className="absolute right-6 top-1/2 transform -translate-y-1/2 z-30">
+          {/* Right Player - Exact Higgs Domino Style - Centered */}
+          <div className="absolute right-16 top-1/2 transform -translate-y-1/2 z-30">
             {gameState.players.find(p => p.position === 'right') && (
               <div className="flex flex-col items-center gap-1">
                 {/* Avatar with orange-red border exactly like Higgs */}
@@ -1169,8 +1169,8 @@ const DominoGameReference: React.FC<DominoGameReferenceProps> = ({ playerData, o
             )}
           </div>
 
-          {/* Clean Center Board with Drag Drop Zones */}
-          <div className="absolute inset-0 flex items-center justify-center z-10 px-16 py-32">
+          {/* Clean Center Board with Drag Drop Zones - More Centered */}
+          <div className="absolute inset-0 flex items-center justify-center z-10 px-24 py-24">
             <div className="flex items-center gap-4 max-w-full overflow-x-auto">
               {/* Left Drop Zone */}
               {gameState.board.length > 0 && (
