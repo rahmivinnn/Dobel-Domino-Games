@@ -217,12 +217,11 @@ export default function CleanMainMenu() {
         </div>
       </div>
 
-      {/* Main Content Area - Full Screen */}
-      <div className="absolute inset-0 flex items-center justify-center">
-        <div className="w-full max-w-4xl px-4 ml-32">
+      {/* Main Content Area - Centered and Visible */}
+      <div className="absolute inset-0 flex items-center justify-center pt-20 pb-32">
+        <div className="w-full max-w-2xl px-4 z-50">
           {/* Image-Based Game Mode Buttons - 2x2 Grid Layout */}
-          <div className="flex justify-center">
-            <div className="grid grid-cols-2 gap-8 max-w-2xl">
+          <div className="grid grid-cols-2 gap-6">
               {/* Top Row - XP (Casual/Pairing) and Ranked */}
               {/* Pairing Mode */}
               <div className="relative group">
@@ -349,7 +348,6 @@ export default function CleanMainMenu() {
                 </button>
               </div>
             </div>
-          </div>
         </div>
       </div>
 
