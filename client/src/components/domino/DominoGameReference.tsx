@@ -1361,9 +1361,73 @@ const DominoGameReference: React.FC<DominoGameReferenceProps> = ({ playerData, o
 
 
 
-          {/* Game status info - Bottom Right */}
+          {/* Domino Card Counter - Bottom Center */}
+          <div className="absolute bottom-6 left-1/2 transform -translate-x-1/2 z-30">
+            <div className="flex items-center gap-4 bg-black/50 backdrop-blur-sm px-6 py-3 rounded-2xl border border-white/20">
+              {gameState.players.map((player, index) => (
+                <div key={player.id} className="flex items-center gap-2">
+                  <div className="text-green-400 font-bold text-lg">{player.cardCount}</div>
+                  <div className="w-6 h-8 bg-green-600 rounded border-2 border-white flex items-center justify-center">
+                    <div className="grid grid-cols-2 gap-0.5">
+                      <div className="w-1 h-1 bg-white rounded-full"></div>
+                      <div className="w-1 h-1 bg-white rounded-full"></div>
+                      <div className="w-1 h-1 bg-white rounded-full"></div>
+                      <div className="w-1 h-1 bg-white rounded-full"></div>
+                    </div>
+                  </div>
+                  {player.cardCount === 2 && (
+                    <div className="w-6 h-8 bg-green-600 rounded border-2 border-white flex items-center justify-center">
+                      <div className="grid grid-cols-2 gap-0.5">
+                        <div className="w-1 h-1 bg-white rounded-full"></div>
+                        <div className="w-1 h-1 bg-white rounded-full"></div>
+                      </div>
+                    </div>
+                  )}
+                  {player.cardCount === 1 && (
+                    <div className="w-6 h-8 bg-green-600 rounded border-2 border-white flex items-center justify-center">
+                      <div className="w-1 h-1 bg-white rounded-full"></div>
+                    </div>
+                  )}
+                  {player.cardCount === 0 && (
+                    <div className="w-6 h-8 bg-green-600 rounded border-2 border-white flex items-center justify-center">
+                      <div className="text-white text-xs font-bold">0</div>
+                    </div>
+                  )}
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* Brown Lobby-Style Action Buttons - Bottom Right */}
+          <div className="absolute bottom-6 right-6 z-30 flex gap-3">
+            {/* Rose/Gift Button */}
+            <button className="w-12 h-12 rounded-full border-2 border-amber-600 shadow-xl relative group transition-all duration-200"
+              style={{
+                background: 'linear-gradient(135deg, #92400e, #78350f)'
+              }}
+              onClick={() => console.log('Gift/Rose clicked')}
+            >
+              <div className="text-red-400 text-xl group-hover:scale-110 transition-transform">🌹</div>
+              <div className="absolute -top-1 -right-1 w-5 h-5 bg-red-600 rounded-full flex items-center justify-center text-white text-xs font-bold">
+                0
+              </div>
+            </button>
+
+            {/* Smiley/Emoticon Button */}
+            <button className="w-12 h-12 rounded-full border-2 border-amber-600 shadow-xl relative group transition-all duration-200"
+              style={{
+                background: 'linear-gradient(135deg, #92400e, #78350f)'
+              }}
+              onClick={() => console.log('Emoticon clicked')}
+            >
+              <div className="text-yellow-400 text-xl group-hover:scale-110 transition-transform">😊</div>
+              <div className="absolute bottom-0 right-0 text-white text-xs">↓</div>
+            </button>
+          </div>
+
+          {/* Game status info - Bottom Right (moved up) */}
           {gameState.lastMove && (
-            <div className="absolute bottom-6 right-6 z-30">
+            <div className="absolute bottom-24 right-6 z-30">
               <div className="bg-black/30 backdrop-blur-sm text-white px-4 py-2 rounded-2xl text-sm font-medium border border-white/20 max-w-xs">
                 {gameState.lastMove}
               </div>
