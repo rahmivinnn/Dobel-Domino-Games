@@ -207,13 +207,13 @@ export default function CleanMainMenu() {
               {/* Pairing Mode */}
               <div className="relative p-6 rounded-3xl shadow-2xl border-4 border-yellow-600 hover:border-yellow-400 transition-all duration-300 group"
                 style={{
-                  background: 'linear-gradient(to right, #78350f, #ea580c, #78350f)'
+                  background: 'linear-gradient(to right, #451a03, #9a3412, #451a03)'
                 }}
                 onMouseEnter={(e) => {
-                  e.currentTarget.style.background = 'linear-gradient(to right, #92400e, #f59e0b, #92400e)';
+                  e.currentTarget.style.background = 'linear-gradient(to right, #78350f, #ea580c, #78350f)';
                 }}
                 onMouseLeave={(e) => {
-                  e.currentTarget.style.background = 'linear-gradient(to right, #78350f, #ea580c, #78350f)';
+                  e.currentTarget.style.background = 'linear-gradient(to right, #451a03, #9a3412, #451a03)';
                 }}
               >
                 <button 
@@ -231,13 +231,13 @@ export default function CleanMainMenu() {
               {/* Ranked Mode */}
               <div className="relative p-6 rounded-3xl shadow-2xl border-4 border-yellow-600 hover:border-yellow-400 transition-all duration-300 group"
                 style={{
-                  background: 'linear-gradient(to right, #78350f, #ea580c, #78350f)'
+                  background: 'linear-gradient(to right, #451a03, #9a3412, #451a03)'
                 }}
                 onMouseEnter={(e) => {
-                  e.currentTarget.style.background = 'linear-gradient(to right, #92400e, #f59e0b, #92400e)';
+                  e.currentTarget.style.background = 'linear-gradient(to right, #78350f, #ea580c, #78350f)';
                 }}
                 onMouseLeave={(e) => {
-                  e.currentTarget.style.background = 'linear-gradient(to right, #78350f, #ea580c, #78350f)';
+                  e.currentTarget.style.background = 'linear-gradient(to right, #451a03, #9a3412, #451a03)';
                 }}
               >
                 <button 
@@ -256,13 +256,13 @@ export default function CleanMainMenu() {
               {/* Tournament Mode */}
               <div className="relative p-6 rounded-3xl shadow-2xl border-4 border-yellow-600 hover:border-yellow-400 transition-all duration-300 group"
                 style={{
-                  background: 'linear-gradient(to right, #78350f, #ea580c, #78350f)'
+                  background: 'linear-gradient(to right, #451a03, #9a3412, #451a03)'
                 }}
                 onMouseEnter={(e) => {
-                  e.currentTarget.style.background = 'linear-gradient(to right, #92400e, #f59e0b, #92400e)';
+                  e.currentTarget.style.background = 'linear-gradient(to right, #78350f, #ea580c, #78350f)';
                 }}
                 onMouseLeave={(e) => {
-                  e.currentTarget.style.background = 'linear-gradient(to right, #78350f, #ea580c, #78350f)';
+                  e.currentTarget.style.background = 'linear-gradient(to right, #451a03, #9a3412, #451a03)';
                 }}
               >
                 <button 
@@ -280,13 +280,13 @@ export default function CleanMainMenu() {
               {/* Training Mode */}
               <div className="relative p-6 rounded-3xl shadow-2xl border-4 border-yellow-600 hover:border-yellow-400 transition-all duration-300 group"
                 style={{
-                  background: 'linear-gradient(to right, #78350f, #ea580c, #78350f)'
+                  background: 'linear-gradient(to right, #451a03, #9a3412, #451a03)'
                 }}
                 onMouseEnter={(e) => {
-                  e.currentTarget.style.background = 'linear-gradient(to right, #92400e, #f59e0b, #92400e)';
+                  e.currentTarget.style.background = 'linear-gradient(to right, #78350f, #ea580c, #78350f)';
                 }}
                 onMouseLeave={(e) => {
-                  e.currentTarget.style.background = 'linear-gradient(to right, #78350f, #ea580c, #78350f)';
+                  e.currentTarget.style.background = 'linear-gradient(to right, #451a03, #9a3412, #451a03)';
                 }}
               >
                 <button 

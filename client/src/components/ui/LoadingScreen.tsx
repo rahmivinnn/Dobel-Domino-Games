@@ -153,7 +153,7 @@ export default function LoadingScreen({ onComplete }: LoadingScreenProps) {
             <motion.div 
               className="absolute -bottom-8 lg:-bottom-12 left-1/2 transform -translate-x-1/2 w-64 h-80 lg:w-80 lg:h-96 rounded-3xl shadow-2xl z-0"
               style={{
-                background: 'linear-gradient(to right, #78350f, #ea580c, #78350f)',
+                background: 'linear-gradient(to right, #451a03, #9a3412, #451a03)',
                 border: '4px solid #facc15',
                 boxShadow: '0 8px 32px rgba(0,0,0,0.4), inset 0 2px 8px rgba(255,255,255,0.1)'
               }}
