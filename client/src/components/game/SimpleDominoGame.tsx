@@ -18,8 +18,8 @@ const SimpleDominoGame: React.FC<SimpleDominoGameProps> = ({ onBack, mode = 'cas
     coins, gems, addCoins, addXP, addGems, spendCoins, spendGems, 
     updateRankPoints, gamesPlayed, gamesWon 
   } = useEconomy();
-  const [gameInProgress, setGameInProgress] = useState(false);
-  const [showSpinner, setShowSpinner] = useState(true);
+  const [gameInProgress, setGameInProgress] = useState(true);
+  const [showSpinner, setShowSpinner] = useState(false);
   const [loadingText, setLoadingText] = useState('Menyiapkan permainan...');
   const [hasPayedEntry, setHasPayedEntry] = useState(false);
   
@@ -34,67 +34,8 @@ const SimpleDominoGame: React.FC<SimpleDominoGameProps> = ({ onBack, mode = 'cas
     gems: gems,
   }), [coins, gems]);
 
-  // Loading sequence with spin animation
+  // Direct game start - bypass loading sequence
   useEffect(() => {
-    const getModeLoadingSteps = (gameMode: string) => {
-      switch (gameMode) {
-        case 'casual':
-          return [
-            { text: 'Menyiapkan meja domino...', delay: 800 },
-            { text: 'Mengacak kartu domino...', delay: 1000 },
-            { text: 'Memulai permainan...', delay: 800 }
-          ];
-        case 'ranked':
-          return [
-            { text: 'Menyiapkan arena kompetitif...', delay: 800 },
-            { text: 'Mencari lawan seimbang...', delay: 1000 },
-            { text: 'Validasi ranking...', delay: 1200 },
-            { text: 'Memulai permainan...', delay: 800 }
-          ];
-        case 'tournament':
-          return [
-            { text: 'Memuat bracket tournament...', delay: 800 },
-            { text: 'Mendaftarkan peserta...', delay: 1000 },
-            { text: 'Menyiapkan hadiah...', delay: 1200 },
-            { text: 'Memulai tournament...', delay: 800 }
-          ];
-        case 'training':
-          return [
-            { text: 'Menyiapkan arena latihan...', delay: 800 },
-            { text: 'Setting mode practice...', delay: 1000 },
-            { text: 'Memulai sesi training...', delay: 800 }
-          ];
-        default:
-          return [
-            { text: 'Menyiapkan meja domino...', delay: 800 },
-            { text: 'Mengacak kartu domino...', delay: 1000 },
-            { text: 'Menunggu pemain lain...', delay: 1200 },
-            { text: 'Memulai permainan...', delay: 800 }
-          ];
-      }
-    };
-
-    const loadingSteps = getModeLoadingSteps(mode);
-    
-    let currentStep = 0;
-    
-    const runLoadingSequence = () => {
-      if (currentStep < loadingSteps.length) {
-        setLoadingText(loadingSteps[currentStep].text);
-        setTimeout(() => {
-          currentStep++;
-          runLoadingSequence();
-        }, loadingSteps[currentStep].delay);
-      } else {
-        // Complete loading and start game
-        setTimeout(() => {
-          setShowSpinner(false);
-          setGameInProgress(true);
-          toast.success('Game dimulai!');
-        }, 500);
-      }
-    };
-    
     // Check entry cost and pay if needed (only if not already paid)
     if (!hasPayedEntry) {
       const entryCost = getGameEntryCost(mode);
@@ -113,9 +54,10 @@ const SimpleDominoGame: React.FC<SimpleDominoGameProps> = ({ onBack, mode = 'cas
         toast.success(`Berhasil join ${mode}! Entry fee dibayar.`);
       }
     }
-
-    runLoadingSequence();
-  }, [mode, hasPayedEntry]); // Removed spendCoins/spendGems to prevent infinite loop
+    
+    // Start game immediately
+    toast.success('Game dimulai!');
+  }, [mode, hasPayedEntry]);
 
   const startGame = () => {
     setGameInProgress(true);
