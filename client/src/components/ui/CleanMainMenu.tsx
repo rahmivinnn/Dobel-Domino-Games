@@ -189,7 +189,15 @@ export default function CleanMainMenu() {
       {/* Profile Modal */}
       {showProfile && (
         <div className="absolute inset-0 bg-black/60 backdrop-blur-sm z-50 flex items-center justify-center">
-          <PlayerProfile onClose={() => setShowProfile(false)} />
+          <div className="relative bg-white p-6 rounded-lg">
+            <button 
+              onClick={() => setShowProfile(false)}
+              className="absolute top-2 right-2 text-gray-500 hover:text-gray-700"
+            >
+              ✕
+            </button>
+            <PlayerProfile />
+          </div>
         </div>
       )}
 
@@ -217,99 +225,127 @@ export default function CleanMainMenu() {
             <div className="grid grid-cols-2 gap-8 max-w-2xl">
               {/* Top Row - XP (Casual/Pairing) and Ranked */}
               {/* Pairing Mode */}
-              <div className="relative p-6 rounded-3xl shadow-2xl border-4 border-yellow-600 hover:border-yellow-400 transition-all duration-300 group"
-                style={{
-                  background: 'linear-gradient(to right, #451a03, #9a3412, #451a03)'
-                }}
-                onMouseEnter={(e) => {
-                  e.currentTarget.style.background = 'linear-gradient(to right, #78350f, #ea580c, #78350f)';
-                }}
-                onMouseLeave={(e) => {
-                  e.currentTarget.style.background = 'linear-gradient(to right, #451a03, #9a3412, #451a03)';
-                }}
-              >
+              <div className="relative group">
                 <button 
-                  className="group relative cursor-pointer hover:scale-105 transition-all duration-300 hover:drop-shadow-2xl w-20 lg:w-24 mx-auto block"
+                  className="w-full h-32 rounded-2xl shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105 group relative overflow-hidden"
+                  style={{
+                    background: 'linear-gradient(135deg, #C2410C 0%, #EA580C 50%, #DC2626 100%)'
+                  }}
                   onClick={() => handleGameMode('casual')}
                 >
-                  <img 
-                    src="/assets/game-modes/pairing.png" 
-                    alt="Pairing Mode"
-                    className="w-full h-auto group-hover:brightness-110 transition-all duration-300"
-                  />
+                  {/* Domino icon */}
+                  <div className="absolute top-3 left-1/2 transform -translate-x-1/2">
+                    <div className="w-8 h-8 bg-yellow-100 rounded-lg flex items-center justify-center">
+                      <div className="grid grid-cols-2 gap-0.5">
+                        <div className="w-1.5 h-1.5 bg-gray-800 rounded-full"></div>
+                        <div className="w-1.5 h-1.5 bg-gray-800 rounded-full"></div>
+                        <div className="w-1.5 h-1.5 bg-gray-800 rounded-full"></div>
+                        <div className="w-1.5 h-1.5 bg-gray-800 rounded-full"></div>
+                      </div>
+                    </div>
+                  </div>
+                  {/* Text */}
+                  <div className="absolute bottom-4 left-0 right-0 text-center">
+                    <div className="text-white font-bold text-sm leading-tight drop-shadow-lg">
+                      Room<br/>Pairing
+                    </div>
+                  </div>
+                  {/* Shine effect */}
+                  <div className="absolute inset-0 bg-gradient-to-tr from-transparent via-white/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
                 </button>
               </div>
 
               {/* Ranked Mode */}
-              <div className="relative p-6 rounded-3xl shadow-2xl border-4 border-yellow-600 hover:border-yellow-400 transition-all duration-300 group"
-                style={{
-                  background: 'linear-gradient(to right, #451a03, #9a3412, #451a03)'
-                }}
-                onMouseEnter={(e) => {
-                  e.currentTarget.style.background = 'linear-gradient(to right, #78350f, #ea580c, #78350f)';
-                }}
-                onMouseLeave={(e) => {
-                  e.currentTarget.style.background = 'linear-gradient(to right, #451a03, #9a3412, #451a03)';
-                }}
-              >
+              <div className="relative group">
                 <button 
-                  className="group relative cursor-pointer hover:scale-105 transition-all duration-300 hover:drop-shadow-2xl w-20 lg:w-24 mx-auto block"
+                  className="w-full h-32 rounded-2xl shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105 group relative overflow-hidden"
+                  style={{
+                    background: 'linear-gradient(135deg, #B45309 0%, #D97706 50%, #F59E0B 100%)'
+                  }}
                   onClick={() => handleGameMode('ranked')}
                 >
-                  <img 
-                    src="/assets/game-modes/ranked.png" 
-                    alt="Ranked"
-                    className="w-full h-auto group-hover:brightness-110 transition-all duration-300"
-                  />
+                  {/* Domino icon */}
+                  <div className="absolute top-3 left-1/2 transform -translate-x-1/2">
+                    <div className="w-8 h-8 bg-yellow-100 rounded-lg flex items-center justify-center">
+                      <div className="grid grid-cols-2 gap-0.5">
+                        <div className="w-1.5 h-1.5 bg-gray-800 rounded-full"></div>
+                        <div className="w-1.5 h-1.5 bg-gray-800 rounded-full"></div>
+                        <div className="w-1.5 h-1.5 bg-gray-800 rounded-full"></div>
+                        <div className="w-1.5 h-1.5 bg-gray-800 rounded-full"></div>
+                      </div>
+                    </div>
+                  </div>
+                  {/* Text */}
+                  <div className="absolute bottom-4 left-0 right-0 text-center">
+                    <div className="text-white font-bold text-sm leading-tight drop-shadow-lg">
+                      Ranked
+                    </div>
+                  </div>
+                  {/* Shine effect */}
+                  <div className="absolute inset-0 bg-gradient-to-tr from-transparent via-white/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
                 </button>
               </div>
 
               {/* Bottom Row - Tournament and Training */}
               {/* Tournament Mode */}
-              <div className="relative p-6 rounded-3xl shadow-2xl border-4 border-yellow-600 hover:border-yellow-400 transition-all duration-300 group"
-                style={{
-                  background: 'linear-gradient(to right, #451a03, #9a3412, #451a03)'
-                }}
-                onMouseEnter={(e) => {
-                  e.currentTarget.style.background = 'linear-gradient(to right, #78350f, #ea580c, #78350f)';
-                }}
-                onMouseLeave={(e) => {
-                  e.currentTarget.style.background = 'linear-gradient(to right, #451a03, #9a3412, #451a03)';
-                }}
-              >
+              <div className="relative group">
                 <button 
-                  className="group relative cursor-pointer hover:scale-105 transition-all duration-300 hover:drop-shadow-2xl w-20 lg:w-24 mx-auto block"
+                  className="w-full h-32 rounded-2xl shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105 group relative overflow-hidden"
+                  style={{
+                    background: 'linear-gradient(135deg, #7C2D12 0%, #B45309 50%, #EA580C 100%)'
+                  }}
                   onClick={() => handleGameMode('tournament')}
                 >
-                  <img 
-                    src="/assets/game-modes/tournament.png" 
-                    alt="Tournament"
-                    className="w-full h-auto group-hover:brightness-110 transition-all duration-300"
-                  />
+                  {/* Domino icon */}
+                  <div className="absolute top-3 left-1/2 transform -translate-x-1/2">
+                    <div className="w-8 h-8 bg-yellow-100 rounded-lg flex items-center justify-center">
+                      <div className="grid grid-cols-2 gap-0.5">
+                        <div className="w-1.5 h-1.5 bg-gray-800 rounded-full"></div>
+                        <div className="w-1.5 h-1.5 bg-gray-800 rounded-full"></div>
+                        <div className="w-1.5 h-1.5 bg-gray-800 rounded-full"></div>
+                        <div className="w-1.5 h-1.5 bg-gray-800 rounded-full"></div>
+                      </div>
+                    </div>
+                  </div>
+                  {/* Text */}
+                  <div className="absolute bottom-4 left-0 right-0 text-center">
+                    <div className="text-white font-bold text-sm leading-tight drop-shadow-lg">
+                      Room<br/>Tournament
+                    </div>
+                  </div>
+                  {/* Shine effect */}
+                  <div className="absolute inset-0 bg-gradient-to-tr from-transparent via-white/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
                 </button>
               </div>
 
               {/* Training Mode */}
-              <div className="relative p-6 rounded-3xl shadow-2xl border-4 border-yellow-600 hover:border-yellow-400 transition-all duration-300 group"
-                style={{
-                  background: 'linear-gradient(to right, #451a03, #9a3412, #451a03)'
-                }}
-                onMouseEnter={(e) => {
-                  e.currentTarget.style.background = 'linear-gradient(to right, #78350f, #ea580c, #78350f)';
-                }}
-                onMouseLeave={(e) => {
-                  e.currentTarget.style.background = 'linear-gradient(to right, #451a03, #9a3412, #451a03)';
-                }}
-              >
+              <div className="relative group">
                 <button 
-                  className="group relative cursor-pointer hover:scale-105 transition-all duration-300 hover:drop-shadow-2xl w-20 lg:w-24 mx-auto block"
+                  className="w-full h-32 rounded-2xl shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105 group relative overflow-hidden"
+                  style={{
+                    background: 'linear-gradient(135deg, #92400E 0%, #CA8A04 50%, #EAB308 100%)'
+                  }}
                   onClick={() => handleGameMode('training')}
                 >
-                  <img 
-                    src="/assets/game-modes/training.png" 
-                    alt="Training Mode"
-                    className="w-full h-auto group-hover:brightness-110 transition-all duration-300"
-                  />
+                  {/* Domino icon */}
+                  <div className="absolute top-3 left-1/2 transform -translate-x-1/2">
+                    <div className="w-8 h-8 bg-yellow-100 rounded-lg flex items-center justify-center">
+                      <div className="grid grid-cols-2 gap-0.5">
+                        <div className="w-1.5 h-1.5 bg-gray-800 rounded-full"></div>
+                        <div className="w-1.5 h-1.5 bg-gray-800 rounded-full"></div>
+                        <div className="w-1.5 h-1.5 bg-gray-800 rounded-full"></div>
+                        <div className="w-1.5 h-1.5 bg-gray-800 rounded-full"></div>
+                      </div>
+                    </div>
+                  </div>
+                  {/* Text */}
+                  <div className="absolute bottom-4 left-0 right-0 text-center">
+                    <div className="text-white font-bold text-sm leading-tight drop-shadow-lg">
+                      Training
+                    </div>
+                  </div>
+                  {/* Shine effect */}
+                  <div className="absolute inset-0 bg-gradient-to-tr from-transparent via-white/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
                 </button>
               </div>
             </div>
