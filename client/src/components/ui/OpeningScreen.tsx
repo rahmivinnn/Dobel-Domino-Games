@@ -1,9 +1,9 @@
 import React, { useState, useEffect } from 'react';
 import { Button } from './button';
 import { Card } from './card';
-import { useDominoGame } from '../../lib/stores/useDominoGame';
+import { useGame } from '../../lib/stores/useGame';
 import { usePlayerData } from '../../lib/stores/usePlayerData';
-import XPSystem from '../../lib/domino/xpSystem';
+import { getLevelFromXP } from '../../lib/gameSystem';
 
 interface OpeningScreenProps {
   onComplete: () => void;
@@ -15,7 +15,7 @@ export default function OpeningScreen({ onComplete }: OpeningScreenProps) {
   const [showTitle, setShowTitle] = useState(false);
   const [showButtons, setShowButtons] = useState(false);
   const { profile } = usePlayerData();
-  const { setGameState } = useDominoGame();
+  const { start } = useGame();
 
   useEffect(() => {
     const sequence = [
@@ -35,7 +35,7 @@ export default function OpeningScreen({ onComplete }: OpeningScreenProps) {
   }, [currentStep]);
 
   const handleStart = () => {
-    setGameState('menu');
+    start();
     onComplete();
   };
 
@@ -103,7 +103,7 @@ export default function OpeningScreen({ onComplete }: OpeningScreenProps) {
                 {/* Player info with Unity-style badges */}
                 <div className="flex justify-center items-center space-x-3 text-sm">
                   <div className="px-3 py-1 bg-gray-800/50 border border-gray-600 rounded text-gray-200 font-medium">
-                    Level {XPSystem.calculateLevelFromXP(profile.xp)}
+                    Level {getLevelFromXP(profile.xp)}
                   </div>
                   <div className="px-3 py-1 bg-gray-800/50 border border-gray-600 rounded text-gray-200 font-medium">
                     {profile.coins.toLocaleString()}
@@ -127,7 +127,6 @@ export default function OpeningScreen({ onComplete }: OpeningScreenProps) {
           <div className="relative">
             <button
               onClick={handleStart}
-              className="relative group"
               className="bg-blue-600 hover:bg-blue-700 border border-blue-500 px-10 py-3 text-lg font-semibold text-white rounded transition-all duration-200 shadow-lg"
               onMouseDown={(e) => {
                 e.currentTarget.style.transform = 'translateY(2px)';
