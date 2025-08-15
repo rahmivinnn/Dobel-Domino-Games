@@ -13,9 +13,7 @@ export default function FriendsMenu({ isOpen, onClose }: FriendsMenuProps) {
   const friends = [
     { id: 1, name: "Ahmad Rizki", level: 25, status: "online", lastSeen: "Sekarang", avatar: "/images/w1_1755234922892.png" },
     { id: 2, name: "Siti Aisyah", level: 32, status: "playing", lastSeen: "Bermain Domino", avatar: "/images/w2_1755234922906.png" },
-    { id: 3, name: "Budi Santoso", level: 18, status: "offline", lastSeen: "2 jam lalu", avatar: "/images/w3_1755234922907.png" },
-    { id: 4, name: "Maya Indah", level: 41, status: "online", lastSeen: "Sekarang", avatar: "/images/w4_1755234922907.png" },
-    { id: 5, name: "Rizky Pratama", level: 29, status: "offline", lastSeen: "1 hari lalu", avatar: "/images/w5_1755234922907.png" }
+    { id: 3, name: "Budi Santoso", level: 18, status: "offline", lastSeen: "2 jam lalu", avatar: "/images/w3_1755234922907.png" }
   ];
 
   const friendRequests = [
@@ -98,7 +96,7 @@ export default function FriendsMenu({ isOpen, onClose }: FriendsMenuProps) {
         </div>
 
         {/* Content */}
-        <div className="p-3 max-h-72 overflow-y-auto">
+        <div className="p-3 h-56 overflow-hidden">
           
           {/* Friends List */}
           {activeTab === 'friends' && (
