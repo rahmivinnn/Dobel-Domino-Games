@@ -1042,7 +1042,7 @@ const DominoGameReference: React.FC<DominoGameReferenceProps> = ({ playerData, o
                   <div className="absolute top-full mt-2 left-1/2 transform -translate-x-1/2 text-center">
                     <div className="text-white font-bold text-sm drop-shadow-lg">Bot Pintar</div>
                     <div className="bg-black/40 backdrop-blur-sm px-2 py-1 rounded text-xs text-yellow-300 font-semibold mt-1">
-                      {(Math.random() * 10000 + 5000).toFixed(0)}
+                      💎 {(Math.random() * 10000 + 5000).toFixed(0)}
                     </div>
                   </div>
                 </div>
@@ -1090,7 +1090,7 @@ const DominoGameReference: React.FC<DominoGameReferenceProps> = ({ playerData, o
                   <div className="absolute left-full ml-2 top-1/2 transform -translate-y-1/2 text-left">
                     <div className="text-white font-bold text-sm drop-shadow-lg">Master Bot</div>
                     <div className="bg-black/40 backdrop-blur-sm px-2 py-1 rounded text-xs text-yellow-300 font-semibold mt-1">
-                      {(Math.random() * 15000 + 8000).toFixed(0)}
+                      💎 {(Math.random() * 15000 + 8000).toFixed(0)}
                     </div>
                   </div>
                 </div>
@@ -1138,7 +1138,7 @@ const DominoGameReference: React.FC<DominoGameReferenceProps> = ({ playerData, o
                   <div className="absolute right-full mr-2 top-1/2 transform -translate-y-1/2 text-right">
                     <div className="text-white font-bold text-sm drop-shadow-lg">Pro Bot</div>
                     <div className="bg-black/40 backdrop-blur-sm px-2 py-1 rounded text-xs text-yellow-300 font-semibold mt-1">
-                      {(Math.random() * 12000 + 6000).toFixed(0)}
+                      💎 {(Math.random() * 12000 + 6000).toFixed(0)}
                     </div>
                   </div>
                 </div>
@@ -1283,7 +1283,7 @@ const DominoGameReference: React.FC<DominoGameReferenceProps> = ({ playerData, o
                 <div className="absolute top-full mt-2 left-1/2 transform -translate-x-1/2 text-center">
                   <div className="text-white font-bold text-lg drop-shadow-lg">{playerData.username}</div>
                   <div className="bg-black/40 backdrop-blur-sm px-3 py-1 rounded-full text-sm text-yellow-300 font-semibold mt-1">
-                    {(Math.random() * 25000 + 15000).toFixed(0)}
+                    💎 {(Math.random() * 25000 + 15000).toFixed(0)}
                   </div>
                 </div>
               </div>
