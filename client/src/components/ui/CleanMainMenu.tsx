@@ -30,25 +30,19 @@ export default function CleanMainMenu() {
   const [showFriends, setShowFriends] = useState(false);
   const [currentCharacterIndex, setCurrentCharacterIndex] = useState(0);
 
-  // Array of character images - using the ones you provided
+  // Array of character poses - 2 different poses
   const characterImages = [
-    "/images/w1_1755234922892.png",
-    "/images/w2_1755234922906.png", 
-    "/images/w3_1755234922907.png",
-    "/images/w4_1755234922907.png",
-    "/images/w5_1755234922907.png",
-    "/images/w6_1755234922908.png",
-    "/images/w7_1755234922908.png",
-    "/images/w8_1755234922908.png"
+    "/images/character-pose1.png", // Pose 1: thinking pose
+    "/images/character-pose2.png"  // Pose 2: welcoming pose with hands up
   ];
 
-  // Auto-rotate character every 4 seconds with smooth fade
+  // Auto-rotate between 2 poses every 3 seconds
   useEffect(() => {
     const interval = setInterval(() => {
       setCurrentCharacterIndex((prevIndex) => 
         (prevIndex + 1) % characterImages.length
       );
-    }, 4000); // Change every 4 seconds for more comfortable viewing
+    }, 3000); // Change every 3 seconds between 2 poses
 
     return () => clearInterval(interval);
   }, [characterImages.length]);
