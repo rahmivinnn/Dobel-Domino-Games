@@ -20,17 +20,34 @@ export default function BottomMenuBar({ onMenuClick }: BottomMenuBarProps) {
   };
 
   return (
-    <div className="flex justify-center items-center gap-2 px-3 py-2 bg-gray-900/95 rounded-lg border border-gray-600 shadow-lg backdrop-blur-sm">
+    <div className="flex justify-center items-center gap-3 px-4 py-3 rounded-2xl border-2 shadow-2xl" style={{
+      background: 'linear-gradient(145deg, #8b4513, #a0522d)',
+      borderColor: '#cd853f',
+      boxShadow: '0 8px 24px rgba(139, 69, 19, 0.4), inset 0 1px 3px rgba(255, 255, 255, 0.2)'
+    }}>
       {menuItems.map((item) => {
         const Icon = item.icon;
         return (
           <button
             key={item.id}
             onClick={() => handleClick(item.id)}
-            className="w-8 h-8 bg-gray-800/50 hover:bg-gray-700/50 rounded flex items-center justify-center border border-gray-600 shadow-sm hover:shadow-md transition-all duration-200 group"
+            className="w-12 h-12 rounded-xl flex items-center justify-center border-2 shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-110 active:scale-95 group"
+            style={{
+              background: 'linear-gradient(145deg, #daa520, #b8860b)',
+              borderColor: '#ffd700',
+              boxShadow: '0 4px 12px rgba(218, 165, 32, 0.3), inset 0 1px 2px rgba(255, 255, 255, 0.3)'
+            }}
+            onMouseEnter={(e) => {
+              e.currentTarget.style.background = 'linear-gradient(145deg, #ffd700, #daa520)';
+            }}
+            onMouseLeave={(e) => {
+              e.currentTarget.style.background = 'linear-gradient(145deg, #daa520, #b8860b)';
+            }}
             title={item.label}
           >
-            <Icon className="w-4 h-4 text-gray-300 group-hover:text-white transition-colors duration-200" />
+            <Icon className="w-5 h-5 text-amber-900 group-hover:text-amber-800 transition-colors duration-300" style={{
+              filter: 'drop-shadow(0 1px 2px rgba(0,0,0,0.3))'
+            }} />
           </button>
         );
       })}

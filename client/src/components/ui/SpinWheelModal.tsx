@@ -58,12 +58,21 @@ export default function SpinWheelModal({ isOpen, onClose, onComplete }: SpinWhee
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-sm p-4">      
-      <div className="relative w-72 max-w-[90vw] mx-auto z-10 bg-gray-900 rounded-lg p-4 border border-gray-600 shadow-xl">
+      <div className="relative w-80 max-w-[90vw] mx-auto z-10 rounded-2xl p-6 border-2 shadow-2xl" style={{
+        background: 'linear-gradient(145deg, #654321, #8b4513)',
+        borderColor: '#cd853f',
+        boxShadow: '0 12px 32px rgba(101, 67, 33, 0.6), inset 0 2px 4px rgba(255, 255, 255, 0.1)'
+      }}>
         
         {/* Simple Close Button */}
         <button
           onClick={onClose}
-          className="absolute top-3 right-3 w-8 h-8 bg-red-600 hover:bg-red-700 rounded-full flex items-center justify-center text-white transition-colors"
+          className="absolute top-3 right-3 w-10 h-10 rounded-xl flex items-center justify-center text-white transition-all duration-300 hover:scale-110 border-2"
+          style={{
+            background: 'linear-gradient(145deg, #dc2626, #991b1b)',
+            borderColor: '#fca5a5',
+            boxShadow: '0 4px 12px rgba(220, 38, 38, 0.4)'
+          }}
         >
           ✕
         </button>
@@ -71,7 +80,12 @@ export default function SpinWheelModal({ isOpen, onClose, onComplete }: SpinWhee
         {/* Centered Content */}
         <div className="text-center">
           {/* Title */}
-          <h2 className="text-gray-200 text-2xl font-medium mb-6 tracking-wide">
+          <h2 className="text-3xl font-bold mb-6 tracking-wide" style={{
+            background: 'linear-gradient(145deg, #ffd700, #daa520)',
+            WebkitBackgroundClip: 'text',
+            WebkitTextFillColor: 'transparent',
+            textShadow: '0 2px 4px rgba(0,0,0,0.8)'
+          }}>
             Spin Wheel
           </h2>
 

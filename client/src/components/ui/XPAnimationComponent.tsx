@@ -48,54 +48,92 @@ export default function XPAnimationComponent({
 
   return (
     <div className="fixed inset-0 flex items-center justify-center z-50 pointer-events-none">
-      <div className="bg-gray-900/90 backdrop-blur-md rounded-lg p-8 border border-gray-600/60 shadow-xl">
+      <div className="backdrop-blur-md rounded-2xl p-8 border-2 shadow-2xl" style={{
+        background: 'linear-gradient(145deg, #654321, #8b4513)',
+        borderColor: '#cd853f',
+        boxShadow: '0 12px 32px rgba(101, 67, 33, 0.6), inset 0 2px 4px rgba(255, 255, 255, 0.1)'
+      }}>
         
         {/* Header */}
         <div className="text-center mb-6">
-          <div className="text-4xl mb-4 text-blue-500">
+          <div className="text-5xl mb-4" style={{
+            background: 'linear-gradient(145deg, #ffd700, #daa520)',
+            WebkitBackgroundClip: 'text',
+            WebkitTextFillColor: 'transparent',
+            filter: 'drop-shadow(0 2px 4px rgba(0,0,0,0.5))'
+          }}>
             {isMVP ? "★" : "+"}
           </div>
-          <h2 className="text-3xl font-medium text-gray-200 mb-2">
+          <h2 className="text-4xl font-bold mb-2" style={{
+            background: 'linear-gradient(145deg, #ffd700, #daa520)',
+            WebkitBackgroundClip: 'text',
+            WebkitTextFillColor: 'transparent',
+            textShadow: '0 2px 4px rgba(0,0,0,0.8)'
+          }}>
             {isMVP ? "MVP BONUS!" : "XP DIDAPAT!"}
           </h2>
-          <p className="text-gray-400">{reason}</p>
+          <p className="text-yellow-200 font-semibold" style={{ textShadow: '0 1px 2px rgba(0,0,0,0.8)' }}>{reason}</p>
         </div>
 
         {/* XP Counter */}
         <div className="text-center">
-          <div className="flex items-center justify-center gap-3 mb-4">
-            <TrendingUp className="w-8 h-8 text-green-400" />
-            <span className="text-5xl font-medium text-green-500 tabular-nums">
+          <div className="flex items-center justify-center gap-4 mb-6">
+            <TrendingUp className="w-10 h-10" style={{
+              color: '#10b981',
+              filter: 'drop-shadow(0 2px 4px rgba(16, 185, 129, 0.5))'
+            }} />
+            <span className="text-6xl font-bold tabular-nums" style={{
+              background: 'linear-gradient(145deg, #10b981, #059669)',
+              WebkitBackgroundClip: 'text',
+              WebkitTextFillColor: 'transparent',
+              textShadow: '0 3px 6px rgba(16, 185, 129, 0.4)'
+            }}>
               +{currentXP}
             </span>
-            <span className="text-2xl text-white font-medium">XP</span>
+            <span className="text-3xl font-bold" style={{
+              color: '#ffd700',
+              textShadow: '0 2px 4px rgba(0,0,0,0.8)'
+            }}>XP</span>
           </div>
           
           {isMVP && (
-            <div className="flex items-center justify-center gap-2 text-blue-500">
-              <Star className="w-5 h-5" />
-              <span className="font-medium">Most Valuable Player</span>
-              <Star className="w-5 h-5" />
+            <div className="flex items-center justify-center gap-3 px-4 py-2 rounded-xl border-2" style={{
+              background: 'linear-gradient(145deg, #7c3aed, #6d28d9)',
+              borderColor: '#a855f7',
+              boxShadow: '0 4px 12px rgba(124, 58, 237, 0.3)'
+            }}>
+              <Star className="w-6 h-6 text-yellow-300" style={{ filter: 'drop-shadow(0 1px 2px rgba(0,0,0,0.5))' }} />
+              <span className="font-bold text-yellow-100" style={{ textShadow: '0 1px 2px rgba(0,0,0,0.8)' }}>Most Valuable Player</span>
+              <Star className="w-6 h-6 text-yellow-300" style={{ filter: 'drop-shadow(0 1px 2px rgba(0,0,0,0.5))' }} />
             </div>
           )}
         </div>
 
         {/* Game Decoration */}
-        <div className="text-center mt-6 text-gray-500">
-          <div className="flex items-center justify-center gap-2">
-            <span>◆</span>
-            <span>Dobel Domino</span>
-            <span>◆</span>
+        <div className="text-center mt-6">
+          <div className="flex items-center justify-center gap-3 px-4 py-2 rounded-xl" style={{
+            background: 'linear-gradient(145deg, #92400e, #b45309)',
+            border: '1px solid #d97706'
+          }}>
+            <span className="text-yellow-300 text-lg" style={{ filter: 'drop-shadow(0 1px 2px rgba(0,0,0,0.5))' }}>◆</span>
+            <span className="text-yellow-100 font-bold" style={{ textShadow: '0 1px 2px rgba(0,0,0,0.8)' }}>Dobel Domino</span>
+            <span className="text-yellow-300 text-lg" style={{ filter: 'drop-shadow(0 1px 2px rgba(0,0,0,0.5))' }}>◆</span>
           </div>
         </div>
 
         {/* Progress Bar Animation */}
         <div className="mt-6">
-          <div className="bg-white/20 rounded-full h-2 overflow-hidden">
+          <div className="rounded-full h-3 overflow-hidden border-2" style={{
+            background: 'linear-gradient(90deg, #422006, #654321)',
+            borderColor: '#cd853f',
+            boxShadow: 'inset 0 1px 3px rgba(0,0,0,0.4)'
+          }}>
             <div 
-              className="bg-green-500 h-full rounded-full transition-all duration-1000 ease-out"
+              className="h-full rounded-full transition-all duration-1000 ease-out"
               style={{ 
-                width: `${Math.min(100, (currentXP / xpGained) * 100)}%` 
+                width: `${Math.min(100, (currentXP / xpGained) * 100)}%`,
+                background: 'linear-gradient(90deg, #10b981, #059669)',
+                boxShadow: '0 0 8px rgba(16, 185, 129, 0.6)'
               }}
             ></div>
           </div>
