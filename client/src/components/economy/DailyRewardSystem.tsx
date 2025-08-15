@@ -147,8 +147,8 @@ const DailyRewardSystem: React.FC<DailyRewardSystemProps> = ({ isOpen, onClose }
           </div>
         </div>
 
-        {/* Rewards Grid - Clean & Professional */}
-        <div className="p-3" style={{
+        {/* Rewards List - Leaderboard Style */}
+        <div className="p-3 space-y-2 overflow-y-auto" style={{
           height: 'calc(100% - 100px)',
           background: `
             linear-gradient(135deg, rgba(180, 83, 15, 0.9), rgba(120, 53, 15, 0.9)),
@@ -160,102 +160,122 @@ const DailyRewardSystem: React.FC<DailyRewardSystemProps> = ({ isOpen, onClose }
             )
           `
         }}>
-          <div className="grid grid-cols-7 gap-2 mb-3">
-            {[
-              { day: 1, type: 'basic' },
-              { day: 2, type: 'basic' },
-              { day: 3, type: 'basic' },
-              { day: 4, coins: 300, gems: 200 },
-              { day: 5, coins: 350, gems: 200 },
-              { day: 6, coins: 400 },
-              { day: 7, coins: 1000, gems: 25, special: 500 }
-            ].map((reward, index) => {
-              const isCompleted = index < dailyLoginStreak;
-              const isToday = index === dailyLoginStreak && canClaim;
+          {[
+            { day: 1, type: 'basic' },
+            { day: 2, type: 'basic' },
+            { day: 3, type: 'basic' },
+            { day: 4, coins: 300, gems: 200 },
+            { day: 5, coins: 350, gems: 200 },
+            { day: 6, coins: 400 },
+            { day: 7, coins: 1000, gems: 25, special: 500 }
+          ].map((reward, index) => {
+            const isCompleted = index < dailyLoginStreak;
+            const isToday = index === dailyLoginStreak && canClaim;
 
-              return (
-                <div
-                  key={reward.day}
-                  className={`
-                    relative rounded-lg text-center transition-all duration-300 cursor-pointer border-2 h-20 flex flex-col overflow-hidden
-                    ${isCompleted 
-                      ? 'bg-green-600 border-green-400 shadow-lg' 
-                      : isToday 
-                      ? 'bg-yellow-600/80 border-yellow-400 animate-pulse shadow-lg' 
-                      : reward.day <= 3
-                      ? 'bg-green-600/60 border-green-500/60'
-                      : reward.day === 4
-                      ? 'bg-orange-700/80 border-orange-600/80'
-                      : reward.day === 5
-                      ? 'bg-blue-700/80 border-blue-600/80'
-                      : reward.day === 6
-                      ? 'bg-blue-700/80 border-blue-600/80'
-                      : 'bg-purple-800/80 border-purple-700/80'
-                    }
-                  `}
-                  onClick={isToday ? handleClaim : undefined}
-                >
-                  {/* Day Header with gradient */}
-                  <div className="bg-gradient-to-b from-black/40 to-black/20 py-1 px-1">
-                    <div className="text-xs font-bold text-white">
-                      Ha{reward.day}
+            return (
+              <div
+                key={reward.day}
+                className={`
+                  relative rounded-lg p-3 transition-all duration-300 cursor-pointer border flex items-center justify-between
+                  ${isCompleted 
+                    ? 'bg-green-600/90 border-green-400 shadow-lg' 
+                    : isToday 
+                    ? 'bg-yellow-600/80 border-yellow-400 animate-pulse shadow-lg' 
+                    : reward.day <= 3
+                    ? 'bg-green-600/40 border-green-500/50'
+                    : reward.day === 4
+                    ? 'bg-orange-700/60 border-orange-600/70'
+                    : reward.day === 5
+                    ? 'bg-blue-700/60 border-blue-600/70'
+                    : reward.day === 6
+                    ? 'bg-blue-700/60 border-blue-600/70'
+                    : 'bg-purple-800/60 border-purple-700/70'
+                  }
+                `}
+                onClick={isToday ? handleClaim : undefined}
+              >
+                {/* Day Info */}
+                <div className="flex items-center gap-3">
+                  <div className="w-8 h-8 rounded-lg bg-black/20 flex items-center justify-center">
+                    <span className="text-sm font-bold text-white">
+                      {reward.day}
+                    </span>
+                  </div>
+                  <div>
+                    <div className="text-sm font-bold text-white">
+                      Hari {reward.day}
+                    </div>
+                    <div className="text-xs text-white/70">
+                      Daily Login Reward
                     </div>
                   </div>
+                </div>
 
-                  {/* Reward Content - Centered */}
-                  <div className="flex-1 flex flex-col justify-center items-center px-1 py-1">
-                    {reward.type === 'basic' ? (
-                      <div className="text-sm text-white font-semibold">-</div>
-                    ) : reward.day === 4 || reward.day === 5 ? (
-                      <div className="space-y-0">
-                        <div className="text-xs font-bold text-yellow-200">{reward.coins}</div>
-                        <div className="text-xs font-semibold text-purple-200">{reward.gems}</div>
-                      </div>
-                    ) : reward.day === 6 ? (
-                      <div className="text-xs font-bold text-yellow-200">{reward.coins}</div>
-                    ) : (
-                      <div className="space-y-0">
-                        <div className="text-xs font-bold text-yellow-200">{reward.coins}</div>
-                        <div className="text-xs text-purple-200">{reward.gems}</div>
-                        <div className="text-xs text-orange-200">{reward.special}</div>
-                      </div>
-                    )}
-                  </div>
-
-                  {/* Completion Check - Better positioned */}
-                  {isCompleted && (
-                    <div className="absolute top-1 right-1">
-                      <div className="w-4 h-4 bg-green-500 rounded-full flex items-center justify-center border border-white shadow-sm">
-                        <svg className="w-2 h-2 text-white" fill="currentColor" viewBox="0 0 20 20">
-                          <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
-                        </svg>
-                      </div>
+                {/* Reward Display */}
+                <div className="flex items-center gap-2">
+                  {reward.type === 'basic' ? (
+                    <div className="text-sm text-white/90 font-medium px-2 py-1 bg-black/20 rounded">
+                      -
                     </div>
-                  )}
-
-                  {/* Special Badge untuk hari 7 */}
-                  {reward.day === 7 && (
-                    <div className="absolute -top-1 -right-1 w-4 h-4 bg-orange-500 rounded-full flex items-center justify-center border border-white shadow-md">
-                      <span className="text-white text-xs font-bold">★</span>
+                  ) : (
+                    <div className="flex flex-col items-end gap-1">
+                      {reward.coins && (
+                        <div className="flex items-center gap-1 bg-yellow-600/30 px-2 py-1 rounded text-xs">
+                          <Coins className="w-3 h-3 text-yellow-300" />
+                          <span className="font-bold text-yellow-200">{reward.coins}</span>
+                        </div>
+                      )}
+                      {reward.gems && (
+                        <div className="flex items-center gap-1 bg-purple-600/30 px-2 py-1 rounded text-xs">
+                          <Gem className="w-3 h-3 text-purple-300" />
+                          <span className="font-bold text-purple-200">{reward.gems}</span>
+                        </div>
+                      )}
+                      {reward.special && (
+                        <div className="flex items-center gap-1 bg-orange-600/30 px-2 py-1 rounded text-xs">
+                          <Star className="w-3 h-3 text-orange-300" />
+                          <span className="font-bold text-orange-200">{reward.special}</span>
+                        </div>
+                      )}
                     </div>
                   )}
                 </div>
-              );
-            })}
-          </div>
 
-          {/* Claim Button - Professional styling */}
-          <button
-            onClick={canClaim ? handleClaim : undefined}
-            disabled={!canClaim}
-            className={`w-full font-bold py-2.5 px-4 rounded-lg transition-all duration-300 text-sm shadow-lg ${
-              canClaim 
-                ? 'bg-gradient-to-r from-blue-600 to-indigo-700 hover:from-blue-700 hover:to-indigo-800 text-white border border-blue-400/50' 
-                : 'bg-gray-700 text-gray-400 cursor-not-allowed border border-gray-600'
-            }`}
-          >
-            Kembali besok untuk
-          </button>
+                {/* Status Indicator */}
+                {isCompleted && (
+                  <div className="absolute top-2 right-2">
+                    <div className="w-4 h-4 bg-green-500 rounded-full flex items-center justify-center border border-white shadow-sm">
+                      <svg className="w-2 h-2 text-white" fill="currentColor" viewBox="0 0 20 20">
+                        <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
+                      </svg>
+                    </div>
+                  </div>
+                )}
+
+                {/* Special Badge untuk hari 7 */}
+                {reward.day === 7 && (
+                  <div className="absolute -top-1 -left-1 w-4 h-4 bg-orange-500 rounded-full flex items-center justify-center border border-white shadow-md">
+                    <span className="text-white text-xs font-bold">★</span>
+                  </div>
+                )}
+              </div>
+            );
+          })}
+
+          {/* Claim Button - At bottom */}
+          <div className="mt-3 pt-2 border-t border-white/20">
+            <button
+              onClick={canClaim ? handleClaim : undefined}
+              disabled={!canClaim}
+              className={`w-full font-bold py-2.5 px-4 rounded-lg transition-all duration-300 text-sm shadow-lg ${
+                canClaim 
+                  ? 'bg-gradient-to-r from-blue-600 to-indigo-700 hover:from-blue-700 hover:to-indigo-800 text-white border border-blue-400/50' 
+                  : 'bg-gray-700 text-gray-400 cursor-not-allowed border border-gray-600'
+              }`}
+            >
+              Kembali besok untuk
+            </button>
+          </div>
         </div>
       </div>
     </div>
