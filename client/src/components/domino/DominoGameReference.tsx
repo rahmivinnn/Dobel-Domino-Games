@@ -1055,8 +1055,8 @@ const DominoGameReference: React.FC<DominoGameReferenceProps> = ({ playerData, o
             </div>
           </div>
           
-          {/* Top Player - Left Side Like Reference */}
-          <div className="absolute top-20 left-32 z-30">
+          {/* Top Player - Exact Higgs Domino Style - Centered */}
+          <div className="absolute top-12 left-1/2 transform -translate-x-1/2 z-30">
             {gameState.players.find(p => p.position === 'top') && (
               <div className="flex items-center gap-2">
                 {/* Avatar with orange-red border exactly like Higgs */}
@@ -1093,8 +1093,8 @@ const DominoGameReference: React.FC<DominoGameReferenceProps> = ({ playerData, o
             )}
           </div>
 
-          {/* Left Player - Left Side Like Reference */}
-          <div className="absolute left-8 top-1/2 transform -translate-y-1/2 z-30">
+          {/* Left Player - Exact Higgs Domino Style - Centered */}
+          <div className="absolute left-12 top-1/2 transform -translate-y-1/2 z-30">
             {gameState.players.find(p => p.position === 'left') && (
               <div className="flex flex-col items-center gap-1">
                 {/* Avatar with orange-red border exactly like Higgs */}
@@ -1131,8 +1131,8 @@ const DominoGameReference: React.FC<DominoGameReferenceProps> = ({ playerData, o
             )}
           </div>
 
-          {/* Right Player - Left Side Like Reference */}
-          <div className="absolute left-56 top-1/2 transform -translate-y-1/2 z-30">
+          {/* Right Player - Exact Higgs Domino Style - Centered */}
+          <div className="absolute right-12 top-1/2 transform -translate-y-1/2 z-30">
             {gameState.players.find(p => p.position === 'right') && (
               <div className="flex flex-col items-center gap-1">
                 {/* Avatar with orange-red border exactly like Higgs */}
@@ -1169,8 +1169,8 @@ const DominoGameReference: React.FC<DominoGameReferenceProps> = ({ playerData, o
             )}
           </div>
 
-          {/* Clean Left Board with Drag Drop Zones - Left Side Like Reference */}
-          <div className="absolute inset-0 flex items-center justify-start z-10 pl-8 pr-16 py-20">
+          {/* Clean Center Board with Drag Drop Zones - Properly Centered */}
+          <div className="absolute inset-0 flex items-center justify-center z-10 px-16 py-20">
             <div className="flex items-center gap-4 max-w-full overflow-x-auto">
               {/* Left Drop Zone */}
               {gameState.board.length > 0 && (
@@ -1263,8 +1263,8 @@ const DominoGameReference: React.FC<DominoGameReferenceProps> = ({ playerData, o
             </div>
           </div>
 
-          {/* Bottom Player (Human) - Left Side Like Reference */}
-          <div className="absolute bottom-16 left-32 z-30">
+          {/* Bottom Player (Human) - Exact Higgs Domino Style - Centered */}
+          <div className="absolute bottom-16 left-1/2 transform -translate-x-1/2 z-30">
             <div className="flex items-center gap-2">
               {/* Avatar with orange-red border exactly like Higgs */}
               <div className="relative">
