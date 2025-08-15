@@ -1068,10 +1068,7 @@ const DominoGameReference: React.FC<DominoGameReferenceProps> = ({ playerData, o
                       style={{ objectPosition: 'center top' }}
                     />
                   </div>
-                  {/* Yellow Card Counter Badge */}
-                  <div className="absolute -top-1 -right-1 w-6 h-6 bg-gradient-to-b from-yellow-300 to-yellow-500 rounded-full flex items-center justify-center border-2 border-white shadow-lg">
-                    <div className="text-black font-bold text-xs">{gameState.players.find(p => p.id === 'bot1')?.cardCount || 7}</div>
-                  </div>
+
                   {/* Turn indicator */}
                   {gameState.players.find(p => p.position === 'top')?.isCurrentTurn && (
                     <div className="absolute -top-1 -right-1 w-3 h-3 bg-yellow-400 rounded-full animate-pulse border border-white"></div>
@@ -1109,10 +1106,7 @@ const DominoGameReference: React.FC<DominoGameReferenceProps> = ({ playerData, o
                       style={{ objectPosition: 'center top' }}
                     />
                   </div>
-                  {/* Yellow Card Counter Badge */}
-                  <div className="absolute -top-1 -right-1 w-6 h-6 bg-gradient-to-b from-yellow-300 to-yellow-500 rounded-full flex items-center justify-center border-2 border-white shadow-lg">
-                    <div className="text-black font-bold text-xs">{gameState.players.find(p => p.id === 'bot2')?.cardCount || 7}</div>
-                  </div>
+
                   {/* Turn indicator */}
                   {gameState.players.find(p => p.position === 'left')?.isCurrentTurn && (
                     <div className="absolute -bottom-1 -left-1 w-3 h-3 bg-yellow-400 rounded-full animate-pulse border border-white"></div>
@@ -1150,10 +1144,7 @@ const DominoGameReference: React.FC<DominoGameReferenceProps> = ({ playerData, o
                       style={{ objectPosition: 'center top' }}
                     />
                   </div>
-                  {/* Yellow Card Counter Badge */}
-                  <div className="absolute -top-1 -right-1 w-6 h-6 bg-gradient-to-b from-yellow-300 to-yellow-500 rounded-full flex items-center justify-center border-2 border-white shadow-lg">
-                    <div className="text-black font-bold text-xs">{gameState.players.find(p => p.id === 'bot3')?.cardCount || 7}</div>
-                  </div>
+
                   {/* Turn indicator */}
                   {gameState.players.find(p => p.position === 'right')?.isCurrentTurn && (
                     <div className="absolute -bottom-1 -left-1 w-3 h-3 bg-yellow-400 rounded-full animate-pulse border border-white"></div>
@@ -1284,10 +1275,7 @@ const DominoGameReference: React.FC<DominoGameReferenceProps> = ({ playerData, o
                     style={{ objectPosition: 'center top' }}
                   />
                 </div>
-                {/* Yellow Card Counter Badge */}
-                <div className="absolute -top-1 -right-1 w-6 h-6 bg-gradient-to-b from-yellow-300 to-yellow-500 rounded-full flex items-center justify-center border-2 border-white shadow-lg">
-                  <div className="text-black font-bold text-xs">{humanPlayer?.cardCount || 7}</div>
-                </div>
+
                 {/* Turn indicator */}
                 {isMyTurn && (
                   <div className="absolute -bottom-1 -left-1 w-3 h-3 bg-yellow-400 rounded-full animate-pulse border border-white"></div>
