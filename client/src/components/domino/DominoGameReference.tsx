@@ -910,34 +910,42 @@ const DominoGameReference: React.FC<DominoGameReferenceProps> = ({ playerData, o
         />
       {/* Floating Control Buttons - Top Right - Higgs Style */}
       <div className="absolute top-4 right-4 z-50 flex flex-col gap-3">
-        {/* Hamburger Menu Button - Brown */}
+        {/* Hamburger Menu Button - Elegant Gold */}
         <button 
           onClick={() => setShowMenuPopup(!showMenuPopup)}
-          className="bg-gradient-to-br from-amber-800 to-amber-900 hover:from-amber-700 hover:to-amber-800 p-3 rounded-full transition-all duration-200 border-2 border-amber-600 shadow-xl group relative"
+          className="bg-gradient-to-br from-yellow-400 to-yellow-600 hover:scale-105 p-3 rounded-2xl transition-all duration-300 border border-yellow-500/40 shadow-lg shadow-yellow-800/30 group relative"
+          style={{
+            fontFamily: 'Poppins, sans-serif',
+            filter: 'drop-shadow(0 0 8px rgba(255, 215, 0, 0.3))'
+          }}
         >
-          <div className="w-5 h-5 text-amber-100 group-hover:scale-110 transition-transform flex flex-col justify-center items-center gap-1">
-            <div className="w-4 h-0.5 bg-amber-100 rounded-full"></div>
-            <div className="w-4 h-0.5 bg-amber-100 rounded-full"></div>
-            <div className="w-4 h-0.5 bg-amber-100 rounded-full"></div>
+          <div className="w-5 h-5 text-white group-hover:scale-110 transition-transform flex flex-col justify-center items-center gap-1" style={{ filter: 'drop-shadow(0 0 4px rgba(255, 255, 255, 0.5))' }}>
+            <div className="w-4 h-0.5 bg-white rounded-full shadow-sm"></div>
+            <div className="w-4 h-0.5 bg-white rounded-full shadow-sm"></div>
+            <div className="w-4 h-0.5 bg-white rounded-full shadow-sm"></div>
           </div>
         </button>
         
-        {/* 2x Double Bonus Button with Card Vector - Brown */}
+        {/* 2x Double Bonus Button with Card Vector - Elegant Gold */}
         <button 
           onClick={() => {
             setShowSpinPopup(true);
             console.log('Double bonus clicked');
           }}
-          className="bg-gradient-to-br from-amber-800 to-amber-900 hover:from-amber-700 hover:to-amber-800 p-3 rounded-full transition-all duration-200 border-2 border-amber-600 shadow-xl group relative"
+          className="bg-gradient-to-br from-yellow-400 to-yellow-600 hover:scale-105 p-3 rounded-2xl transition-all duration-300 border border-yellow-500/40 shadow-lg shadow-yellow-800/30 group relative"
+          style={{
+            fontFamily: 'Poppins, sans-serif',
+            filter: 'drop-shadow(0 0 8px rgba(255, 215, 0, 0.3))'
+          }}
         >
-          <div className="w-5 h-5 text-amber-100 group-hover:scale-110 transition-transform flex items-center justify-center">
+          <div className="w-5 h-5 text-white group-hover:scale-110 transition-transform flex items-center justify-center" style={{ filter: 'drop-shadow(0 0 4px rgba(255, 255, 255, 0.5))' }}>
             <div className="relative">
               {/* Card vector icon */}
               <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" className="opacity-60">
                 <path d="M19 3H5C3.9 3 3 3.9 3 5v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-2 10h-4v4h-2v-4H7v-2h4V7h2v4h4v2z"/>
               </svg>
               {/* 2x text overlay */}
-              <div className="absolute inset-0 flex items-center justify-center font-bold text-xs">
+              <div className="absolute inset-0 flex items-center justify-center font-bold text-xs" style={{ fontFamily: 'Playfair Display, serif' }}>
                 2x
               </div>
             </div>
@@ -1136,13 +1144,17 @@ const DominoGameReference: React.FC<DominoGameReferenceProps> = ({ playerData, o
               {/* Left Drop Zone */}
               {gameState.board.length > 0 && (
                 <div 
-                  className={`w-12 h-20 border-2 border-dashed rounded-lg flex items-center justify-center transition-all duration-200 ${
-                    isDragging && draggedTile ? 'border-blue-400 bg-blue-400/10 scale-110' : 'border-white/30 bg-white/5'
+                  className={`w-12 h-20 border-2 rounded-lg flex items-center justify-center transition-all duration-300 ${
+                    isDragging && draggedTile ? 'border-yellow-400 bg-yellow-400/20 scale-110 shadow-lg shadow-yellow-400/30' : 'border-yellow-500/40 bg-yellow-500/10'
                   }`}
+                  style={{
+                    borderStyle: isDragging && draggedTile ? 'solid' : 'dashed',
+                    filter: isDragging && draggedTile ? 'drop-shadow(0 0 12px rgba(255, 215, 0, 0.4))' : 'drop-shadow(0 0 6px rgba(255, 215, 0, 0.2))'
+                  }}
                   onDragOver={(e) => handleDragOver(e, 'left')}
                   onDrop={(e) => handleDrop(e, 'left')}
                 >
-                  <div className="text-white/50 text-xs font-medium">KIRI</div>
+                  <div className="text-yellow-300 text-xs font-medium" style={{ fontFamily: 'Poppins, sans-serif', textShadow: '0 0 4px rgba(255, 215, 0, 0.5)' }}>KIRI</div>
                 </div>
               )}
               
@@ -1150,13 +1162,17 @@ const DominoGameReference: React.FC<DominoGameReferenceProps> = ({ playerData, o
               <div className="flex gap-1">
                 {gameState.board.length === 0 ? (
                   <div 
-                    className={`flex items-center justify-center p-6 border-2 border-dashed rounded-xl transition-all duration-200 ${
-                      isDragging && draggedTile ? 'border-blue-400 bg-blue-400/10' : 'border-white/30 bg-white/5'
+                    className={`flex items-center justify-center p-6 border-2 rounded-xl transition-all duration-300 ${
+                      isDragging && draggedTile ? 'border-yellow-400 bg-yellow-400/20 shadow-lg shadow-yellow-400/30' : 'border-yellow-500/40 bg-yellow-500/10'
                     }`}
+                    style={{
+                      borderStyle: isDragging && draggedTile ? 'solid' : 'dashed',
+                      filter: isDragging && draggedTile ? 'drop-shadow(0 0 12px rgba(255, 215, 0, 0.4))' : 'drop-shadow(0 0 8px rgba(255, 215, 0, 0.2))'
+                    }}
                     onDragOver={(e) => handleDragOver(e, 'center')}
                     onDrop={(e) => handleDrop(e, 'center')}
                   >
-                    <div className="text-white/70 text-base font-medium">
+                    <div className="text-yellow-300 text-base font-medium" style={{ fontFamily: 'Poppins, sans-serif', textShadow: '0 0 6px rgba(255, 215, 0, 0.6)' }}>
                       {isDragging ? 'Letakkan di sini' : 'Drag kartu ke sini'}
                     </div>
                   </div>
@@ -1212,13 +1228,17 @@ const DominoGameReference: React.FC<DominoGameReferenceProps> = ({ playerData, o
               {/* Right Drop Zone */}
               {gameState.board.length > 0 && (
                 <div 
-                  className={`w-12 h-20 border-2 border-dashed rounded-lg flex items-center justify-center transition-all duration-200 ${
-                    isDragging && draggedTile ? 'border-blue-400 bg-blue-400/10 scale-110' : 'border-white/30 bg-white/5'
+                  className={`w-12 h-20 border-2 rounded-lg flex items-center justify-center transition-all duration-300 ${
+                    isDragging && draggedTile ? 'border-yellow-400 bg-yellow-400/20 scale-110 shadow-lg shadow-yellow-400/30' : 'border-yellow-500/40 bg-yellow-500/10'
                   }`}
+                  style={{
+                    borderStyle: isDragging && draggedTile ? 'solid' : 'dashed',
+                    filter: isDragging && draggedTile ? 'drop-shadow(0 0 12px rgba(255, 215, 0, 0.4))' : 'drop-shadow(0 0 6px rgba(255, 215, 0, 0.2))'
+                  }}
                   onDragOver={(e) => handleDragOver(e, 'right')}
                   onDrop={(e) => handleDrop(e, 'right')}
                 >
-                  <div className="text-white/50 text-xs font-medium">KANAN</div>
+                  <div className="text-yellow-300 text-xs font-medium" style={{ fontFamily: 'Poppins, sans-serif', textShadow: '0 0 4px rgba(255, 215, 0, 0.5)' }}>KANAN</div>
                 </div>
               )}
             </div>
@@ -1244,17 +1264,23 @@ const DominoGameReference: React.FC<DominoGameReferenceProps> = ({ playerData, o
                 )}
               </div>
               
-              {/* Card count in brown box with white text */}
-              <div className="bg-amber-800 text-white px-2 py-1 rounded font-bold text-sm min-w-[24px] text-center border border-amber-600">
+              {/* Card count in elegant gold frame */}
+              <div 
+                className="bg-gradient-to-br from-yellow-400 to-yellow-600 text-white px-3 py-1 rounded-2xl font-bold text-sm min-w-[28px] text-center border border-yellow-500/40 shadow-lg shadow-yellow-800/30"
+                style={{
+                  fontFamily: 'Playfair Display, serif',
+                  filter: 'drop-shadow(0 0 6px rgba(255, 215, 0, 0.4))'
+                }}
+              >
                 {humanPlayer?.cardCount || 0}
               </div>
               
-              {/* Player name and coin amount - exactly like Higgs */}
-              <div className="flex flex-col">
-                <div className="text-white text-sm font-medium">{playerData.username}</div>
+              {/* Player name and coin amount - elegant gold frame */}
+              <div className="flex flex-col bg-gradient-to-r from-yellow-500/20 to-yellow-600/20 px-3 py-2 rounded-2xl border border-yellow-500/30" style={{ filter: 'drop-shadow(0 0 8px rgba(255, 215, 0, 0.2))' }}>
+                <div className="text-white text-sm font-medium" style={{ fontFamily: 'Poppins, sans-serif', textShadow: '0 0 4px rgba(0, 0, 0, 0.5)' }}>{playerData.username}</div>
                 <div className="flex items-center gap-1">
-                  <div className="w-3 h-3 bg-yellow-400 rounded-full"></div>
-                  <span className="text-yellow-300 text-xs font-semibold">15.2M</span>
+                  <div className="w-3 h-3 bg-gradient-to-br from-yellow-400 to-yellow-600 rounded-full shadow-sm" style={{ filter: 'drop-shadow(0 0 4px rgba(255, 215, 0, 0.6))' }}></div>
+                  <span className="text-yellow-300 text-xs font-semibold" style={{ fontFamily: 'Playfair Display, serif', textShadow: '0 0 4px rgba(255, 215, 0, 0.5)' }}>15.2M</span>
                 </div>
               </div>
             </div>
@@ -1281,8 +1307,8 @@ const DominoGameReference: React.FC<DominoGameReferenceProps> = ({ playerData, o
                           onDragStart={(e) => handleDragStart(e, tile.id)}
                           onDragEnd={handleDragEnd}
                           className={`
-                            w-12 h-24 bg-gradient-to-br from-white via-gray-50 to-gray-100 rounded-lg border-2 border-gray-800 shadow-xl cursor-pointer transition-all duration-300 flex-shrink-0 flex flex-col items-center justify-center relative
-                            ${draggedTile === tile.id ? 'scale-75 opacity-50' : 'hover:scale-110 hover:shadow-2xl hover:z-10 hover:-translate-y-2'}
+                            w-12 h-24 bg-gradient-to-br from-white via-gray-50 to-gray-100 rounded-2xl border-2 border-gray-800 shadow-xl cursor-pointer transition-all duration-300 flex-shrink-0 flex flex-col items-center justify-center relative
+                            ${draggedTile === tile.id ? 'scale-75 opacity-50 ring-4 ring-yellow-400/50' : 'hover:scale-110 hover:shadow-2xl hover:z-10 hover:-translate-y-2 hover:ring-4 hover:ring-blue-400/30'}
                             ${!isMyTurn ? 'cursor-not-allowed opacity-60' : 'cursor-grab active:cursor-grabbing'}
                           `}
                           style={{
@@ -1290,13 +1316,15 @@ const DominoGameReference: React.FC<DominoGameReferenceProps> = ({ playerData, o
                             boxShadow: `
                               0 15px 35px rgba(0,0,0,0.4),
                               inset 0 2px 0 rgba(255,255,255,0.9),
-                              inset 0 -2px 0 rgba(0,0,0,0.3)
-                            `
+                              inset 0 -2px 0 rgba(0,0,0,0.3),
+                              ${draggedTile === tile.id ? '0 0 20px rgba(255, 215, 0, 0.6)' : ''}
+                            `,
+                            filter: draggedTile === tile.id ? 'drop-shadow(0 0 12px rgba(255, 215, 0, 0.8))' : ''
                           }}
                         >
                           {/* Enhanced Drag indicator */}
                           {isMyTurn && (
-                            <div className="absolute -top-2 -right-2 w-4 h-4 bg-gradient-to-br from-blue-400 to-blue-600 rounded-full flex items-center justify-center shadow-lg animate-bounce">
+                            <div className="absolute -top-2 -right-2 w-4 h-4 bg-gradient-to-br from-yellow-400 to-yellow-600 rounded-full flex items-center justify-center shadow-lg animate-bounce" style={{ filter: 'drop-shadow(0 0 6px rgba(255, 215, 0, 0.8))' }}>
                               <div className="w-2 h-2 bg-white rounded-full"></div>
                             </div>
                           )}
@@ -1305,7 +1333,7 @@ const DominoGameReference: React.FC<DominoGameReferenceProps> = ({ playerData, o
                           <div className="flex-1 flex items-center justify-center z-10">
                             <div className="grid grid-cols-3 gap-0.5 p-2">
                               {Array.from({ length: tile.top }, (_, i) => (
-                                <div key={i} className="w-2 h-2 bg-black rounded-full shadow-sm"></div>
+                                <div key={i} className="w-2 h-2 bg-black rounded-full shadow-md" style={{ filter: 'drop-shadow(0 1px 2px rgba(0, 0, 0, 0.5))' }}></div>
                               ))}
                             </div>
                           </div>
@@ -1317,7 +1345,7 @@ const DominoGameReference: React.FC<DominoGameReferenceProps> = ({ playerData, o
                           <div className="flex-1 flex items-center justify-center z-10">
                             <div className="grid grid-cols-3 gap-0.5 p-2">
                               {Array.from({ length: tile.bottom }, (_, i) => (
-                                <div key={i} className="w-2 h-2 bg-black rounded-full shadow-sm"></div>
+                                <div key={i} className="w-2 h-2 bg-black rounded-full shadow-md" style={{ filter: 'drop-shadow(0 1px 2px rgba(0, 0, 0, 0.5))' }}></div>
                               ))}
                             </div>
                           </div>
@@ -1332,12 +1360,12 @@ const DominoGameReference: React.FC<DominoGameReferenceProps> = ({ playerData, o
 
 
 
-          {/* Domino Card Counter - Bottom Center */}
+          {/* Domino Card Counter - Bottom Center - Elegant Gold Frame */}
           <div className="absolute bottom-2 left-1/2 transform -translate-x-1/2 z-30">
-            <div className="flex items-center gap-4 px-6 py-3 rounded-2xl">
+            <div className="flex items-center gap-4 px-6 py-3 rounded-2xl bg-gradient-to-r from-yellow-500/20 to-yellow-600/20 border border-yellow-500/30" style={{ filter: 'drop-shadow(0 0 12px rgba(255, 215, 0, 0.3))' }}>
               {gameState.players.map((player, index) => (
                 <div key={player.id} className="flex items-center gap-2">
-                  <div className="text-white font-bold text-lg">{player.cardCount}</div>
+                  <div className="text-white font-bold text-lg" style={{ fontFamily: 'Playfair Display, serif', textShadow: '0 0 6px rgba(255, 215, 0, 0.5)' }}>{player.cardCount}</div>
                   <div className="w-6 h-8 bg-white rounded border-2 border-black flex items-center justify-center">
                     <div className="grid grid-cols-2 gap-0.5">
                       <div className="w-1 h-1 bg-black rounded-full"></div>
@@ -1599,8 +1627,8 @@ const DominoGameReference: React.FC<DominoGameReferenceProps> = ({ playerData, o
             }}
           >
             <div className="text-center">
-              <div className="text-white text-2xl font-bold mb-2">Event Bonus Spin</div>
-              <div className="text-white/80 text-sm mb-6">Selasa - Kamis 12:00-14:00</div>
+              <div className="text-white text-2xl font-bold mb-2" style={{ fontFamily: 'Playfair Display, serif', textShadow: '0 0 8px rgba(255, 215, 0, 0.5)' }}>Event Bonus Spin</div>
+              <div className="text-white/80 text-sm mb-6" style={{ fontFamily: 'Poppins, sans-serif' }}>Selasa - Kamis 12:00-14:00</div>
               
               {!isSpinning && !spinResult && (
                 <div className="space-y-6">
@@ -1631,7 +1659,11 @@ const DominoGameReference: React.FC<DominoGameReferenceProps> = ({ playerData, o
                         console.log('Spin reward:', result);
                       }, 3000);
                     }}
-                    className="bg-white text-amber-800 font-bold px-8 py-4 rounded-xl shadow-lg hover:bg-amber-50 transition-colors text-lg border-2 border-amber-600"
+                    className="bg-gradient-to-br from-yellow-400 to-yellow-600 text-white font-bold px-8 py-4 rounded-2xl shadow-lg shadow-yellow-800/30 hover:scale-105 transition-all duration-300 text-lg border border-yellow-500/40"
+                    style={{
+                      fontFamily: 'Poppins, sans-serif',
+                      filter: 'drop-shadow(0 0 8px rgba(255, 215, 0, 0.4))'
+                    }}
                   >
                     PUTAR SEKARANG!
                   </button>
@@ -1656,8 +1688,8 @@ const DominoGameReference: React.FC<DominoGameReferenceProps> = ({ playerData, o
                     </div>
                   </div>
                   <div className="text-white space-y-2">
-                    <div className="text-xl font-bold">Sedang memutar...</div>
-                    <div className="text-sm opacity-80">Tunggu sebentar ya!</div>
+                    <div className="text-xl font-bold" style={{ fontFamily: 'Playfair Display, serif', textShadow: '0 0 6px rgba(255, 215, 0, 0.5)' }}>Sedang memutar...</div>
+                    <div className="text-sm opacity-80" style={{ fontFamily: 'Poppins, sans-serif' }}>Tunggu sebentar ya!</div>
                   </div>
                 </div>
               )}
@@ -1670,9 +1702,9 @@ const DominoGameReference: React.FC<DominoGameReferenceProps> = ({ playerData, o
                     </div>
                   </div>
                   <div className="text-white space-y-2">
-                    <div className="text-2xl font-bold">SELAMAT!</div>
-                    <div className="text-lg">
-                      Anda mendapat <span className="font-bold text-yellow-300">
+                    <div className="text-2xl font-bold" style={{ fontFamily: 'Playfair Display, serif', textShadow: '0 0 8px rgba(255, 215, 0, 0.6)' }}>SELAMAT!</div>
+                    <div className="text-lg" style={{ fontFamily: 'Poppins, sans-serif' }}>
+                      Anda mendapat <span className="font-bold text-yellow-300" style={{ fontFamily: 'Playfair Display, serif', textShadow: '0 0 6px rgba(255, 215, 0, 0.8)' }}>
                         {spinResult.amount} {spinResult.type === 'coins' ? 'Koin' : spinResult.type === 'xp' ? 'XP' : 'Permata'}
                       </span>
                     </div>
@@ -1682,7 +1714,11 @@ const DominoGameReference: React.FC<DominoGameReferenceProps> = ({ playerData, o
                       setShowSpinPopup(false);
                       setSpinResult(null);
                     }}
-                    className="bg-white text-purple-600 font-bold px-8 py-4 rounded-xl shadow-lg hover:bg-gray-100 transition-colors"
+                    className="bg-gradient-to-br from-yellow-400 to-yellow-600 text-white font-bold px-8 py-4 rounded-2xl shadow-lg shadow-yellow-800/30 hover:scale-105 transition-all duration-300"
+                    style={{
+                      fontFamily: 'Poppins, sans-serif',
+                      filter: 'drop-shadow(0 0 8px rgba(255, 215, 0, 0.4))'
+                    }}
                   >
                     TERIMA
                   </button>
