@@ -227,45 +227,42 @@ export default function CleanMainMenu() {
                 <button 
                   className="w-full h-36 rounded-lg relative overflow-hidden transition-all duration-200 hover:scale-[1.02] active:scale-[0.98]"
                   style={{
-                    background: 'linear-gradient(145deg, #2a1810 0%, #3d2817 20%, #4a3018 40%, #5c3a1e 60%, #6b4423 80%, #7a4d28 100%)',
-                    boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.1), inset 0 -1px 0 rgba(0,0,0,0.3), 0 4px 8px rgba(0,0,0,0.4)'
+                    background: 'linear-gradient(135deg, #8B4513 0%, #A0522D 25%, #CD853F 50%, #D2691E 75%, #DEB887 100%)',
+                    boxShadow: '0 6px 20px rgba(139,69,19,0.4), inset 0 1px 0 rgba(255,255,255,0.2)'
                   }}
                   onClick={() => handleGameMode('casual')}
                 >
-                  {/* Gold border effect */}
-                  <div className="absolute inset-0 rounded-lg" style={{
-                    background: 'linear-gradient(145deg, transparent 0%, rgba(255,215,0,0.1) 50%, transparent 100%)',
-                    border: '1px solid rgba(255,215,0,0.3)'
+                  {/* Bright border effect */}
+                  <div className="absolute inset-0 rounded-lg border-2" style={{
+                    borderImage: 'linear-gradient(45deg, rgba(255,215,0,0.6), rgba(255,140,0,0.6)) 1'
                   }}></div>
                   
-                  {/* Realistic domino icon */}
+                  {/* Bright domino icon */}
                   <div className="absolute top-4 left-1/2 transform -translate-x-1/2">
                     <div className="w-10 h-10 rounded-md flex items-center justify-center" style={{
-                      background: 'linear-gradient(145deg, #f8f8f8 0%, #e0e0e0 50%, #d0d0d0 100%)',
-                      boxShadow: 'inset 1px 1px 2px rgba(255,255,255,0.8), inset -1px -1px 2px rgba(0,0,0,0.2), 0 2px 4px rgba(0,0,0,0.3)'
+                      background: 'linear-gradient(145deg, #FFFFFF 0%, #F5F5F5 50%, #E0E0E0 100%)',
+                      boxShadow: '0 3px 8px rgba(0,0,0,0.3), inset 0 1px 2px rgba(255,255,255,0.8)'
                     }}>
                       <div className="grid grid-cols-2 gap-1">
-                        <div className="w-2 h-2 bg-gray-800 rounded-full shadow-inner"></div>
-                        <div className="w-2 h-2 bg-gray-800 rounded-full shadow-inner"></div>
-                        <div className="w-2 h-2 bg-gray-800 rounded-full shadow-inner"></div>
-                        <div className="w-2 h-2 bg-gray-800 rounded-full shadow-inner"></div>
+                        <div className="w-2 h-2 bg-black rounded-full shadow-sm"></div>
+                        <div className="w-2 h-2 bg-black rounded-full shadow-sm"></div>
+                        <div className="w-2 h-2 bg-black rounded-full shadow-sm"></div>
+                        <div className="w-2 h-2 bg-black rounded-full shadow-sm"></div>
                       </div>
                     </div>
                   </div>
                   
-                  {/* Professional text styling */}
+                  {/* Bright text styling */}
                   <div className="absolute bottom-4 left-0 right-0 text-center">
-                    <div className="text-yellow-100 font-bold text-sm leading-tight" style={{
-                      textShadow: '1px 1px 2px rgba(0,0,0,0.8), 0 0 4px rgba(255,215,0,0.3)'
+                    <div className="text-white font-bold text-sm leading-tight" style={{
+                      textShadow: '2px 2px 4px rgba(0,0,0,0.8)'
                     }}>
                       ROOM<br/>PAIRING
                     </div>
                   </div>
                   
-                  {/* Hover glow effect */}
-                  <div className="absolute inset-0 rounded-lg opacity-0 group-hover:opacity-100 transition-opacity duration-300" style={{
-                    background: 'radial-gradient(circle at center, rgba(255,215,0,0.1) 0%, transparent 70%)'
-                  }}></div>
+                  {/* Hover effect */}
+                  <div className="absolute inset-0 rounded-lg opacity-0 group-hover:opacity-100 transition-opacity duration-300 bg-white/10"></div>
                 </button>
               </div>
 
@@ -274,40 +271,37 @@ export default function CleanMainMenu() {
                 <button 
                   className="w-full h-36 rounded-lg relative overflow-hidden transition-all duration-200 hover:scale-[1.02] active:scale-[0.98]"
                   style={{
-                    background: 'linear-gradient(145deg, #1a1a2e 0%, #16213e 20%, #0f3460 40%, #1e3a8a 60%, #3b82f6 80%, #60a5fa 100%)',
-                    boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.1), inset 0 -1px 0 rgba(0,0,0,0.3), 0 4px 8px rgba(0,0,0,0.4)'
+                    background: 'linear-gradient(135deg, #1E40AF 0%, #3B82F6 25%, #60A5FA 50%, #93C5FD 75%, #DBEAFE 100%)',
+                    boxShadow: '0 6px 20px rgba(59,130,246,0.4), inset 0 1px 0 rgba(255,255,255,0.2)'
                   }}
                   onClick={() => handleGameMode('ranked')}
                 >
-                  {/* Silver border effect */}
-                  <div className="absolute inset-0 rounded-lg" style={{
-                    background: 'linear-gradient(145deg, transparent 0%, rgba(192,192,192,0.15) 50%, transparent 100%)',
-                    border: '1px solid rgba(192,192,192,0.3)'
+                  {/* Bright border effect */}
+                  <div className="absolute inset-0 rounded-lg border-2" style={{
+                    borderImage: 'linear-gradient(45deg, rgba(147,197,253,0.8), rgba(59,130,246,0.8)) 1'
                   }}></div>
                   
                   {/* Trophy icon for ranked */}
                   <div className="absolute top-4 left-1/2 transform -translate-x-1/2">
                     <div className="w-10 h-10 rounded-md flex items-center justify-center" style={{
-                      background: 'linear-gradient(145deg, #ffd700 0%, #ffed4e 50%, #fbbf24 100%)',
-                      boxShadow: 'inset 1px 1px 2px rgba(255,255,255,0.8), inset -1px -1px 2px rgba(0,0,0,0.2), 0 2px 4px rgba(0,0,0,0.3)'
+                      background: 'linear-gradient(145deg, #FEF3C7 0%, #FDE68A 50%, #F59E0B 100%)',
+                      boxShadow: '0 3px 8px rgba(0,0,0,0.3), inset 0 1px 2px rgba(255,255,255,0.8)'
                     }}>
                       <div className="text-amber-900 text-lg font-bold">🏆</div>
                     </div>
                   </div>
                   
-                  {/* Professional text styling */}
+                  {/* Bright text styling */}
                   <div className="absolute bottom-4 left-0 right-0 text-center">
-                    <div className="text-blue-100 font-bold text-sm leading-tight" style={{
-                      textShadow: '1px 1px 2px rgba(0,0,0,0.8), 0 0 4px rgba(59,130,246,0.4)'
+                    <div className="text-white font-bold text-sm leading-tight" style={{
+                      textShadow: '2px 2px 4px rgba(0,0,0,0.8)'
                     }}>
                       RANKED
                     </div>
                   </div>
                   
-                  {/* Hover glow effect */}
-                  <div className="absolute inset-0 rounded-lg opacity-0 group-hover:opacity-100 transition-opacity duration-300" style={{
-                    background: 'radial-gradient(circle at center, rgba(59,130,246,0.15) 0%, transparent 70%)'
-                  }}></div>
+                  {/* Hover effect */}
+                  <div className="absolute inset-0 rounded-lg opacity-0 group-hover:opacity-100 transition-opacity duration-300 bg-white/10"></div>
                 </button>
               </div>
 
@@ -316,40 +310,37 @@ export default function CleanMainMenu() {
                 <button 
                   className="w-full h-36 rounded-lg relative overflow-hidden transition-all duration-200 hover:scale-[1.02] active:scale-[0.98]"
                   style={{
-                    background: 'linear-gradient(145deg, #2d1b69 0%, #4c1d95 20%, #6b21a8 40%, #7c3aed 60%, #8b5cf6 80%, #a78bfa 100%)',
-                    boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.1), inset 0 -1px 0 rgba(0,0,0,0.3), 0 4px 8px rgba(0,0,0,0.4)'
+                    background: 'linear-gradient(135deg, #7C2D92 0%, #9333EA 25%, #A855F7 50%, #C084FC 75%, #E9D5FF 100%)',
+                    boxShadow: '0 6px 20px rgba(147,51,234,0.4), inset 0 1px 0 rgba(255,255,255,0.2)'
                   }}
                   onClick={() => handleGameMode('tournament')}
                 >
-                  {/* Purple border effect */}
-                  <div className="absolute inset-0 rounded-lg" style={{
-                    background: 'linear-gradient(145deg, transparent 0%, rgba(168,85,247,0.15) 50%, transparent 100%)',
-                    border: '1px solid rgba(168,85,247,0.3)'
+                  {/* Bright border effect */}
+                  <div className="absolute inset-0 rounded-lg border-2" style={{
+                    borderImage: 'linear-gradient(45deg, rgba(192,132,252,0.8), rgba(147,51,234,0.8)) 1'
                   }}></div>
                   
                   {/* Crown icon for tournament */}
                   <div className="absolute top-4 left-1/2 transform -translate-x-1/2">
                     <div className="w-10 h-10 rounded-md flex items-center justify-center" style={{
-                      background: 'linear-gradient(145deg, #ffd700 0%, #ffed4e 50%, #fbbf24 100%)',
-                      boxShadow: 'inset 1px 1px 2px rgba(255,255,255,0.8), inset -1px -1px 2px rgba(0,0,0,0.2), 0 2px 4px rgba(0,0,0,0.3)'
+                      background: 'linear-gradient(145deg, #FEF3C7 0%, #FDE68A 50%, #F59E0B 100%)',
+                      boxShadow: '0 3px 8px rgba(0,0,0,0.3), inset 0 1px 2px rgba(255,255,255,0.8)'
                     }}>
                       <div className="text-amber-900 text-lg font-bold">👑</div>
                     </div>
                   </div>
                   
-                  {/* Professional text styling */}
+                  {/* Bright text styling */}
                   <div className="absolute bottom-4 left-0 right-0 text-center">
-                    <div className="text-purple-100 font-bold text-sm leading-tight" style={{
-                      textShadow: '1px 1px 2px rgba(0,0,0,0.8), 0 0 4px rgba(168,85,247,0.4)'
+                    <div className="text-white font-bold text-sm leading-tight" style={{
+                      textShadow: '2px 2px 4px rgba(0,0,0,0.8)'
                     }}>
                       ROOM<br/>TOURNAMENT
                     </div>
                   </div>
                   
-                  {/* Hover glow effect */}
-                  <div className="absolute inset-0 rounded-lg opacity-0 group-hover:opacity-100 transition-opacity duration-300" style={{
-                    background: 'radial-gradient(circle at center, rgba(168,85,247,0.15) 0%, transparent 70%)'
-                  }}></div>
+                  {/* Hover effect */}
+                  <div className="absolute inset-0 rounded-lg opacity-0 group-hover:opacity-100 transition-opacity duration-300 bg-white/10"></div>
                 </button>
               </div>
 
@@ -358,40 +349,37 @@ export default function CleanMainMenu() {
                 <button 
                   className="w-full h-36 rounded-lg relative overflow-hidden transition-all duration-200 hover:scale-[1.02] active:scale-[0.98]"
                   style={{
-                    background: 'linear-gradient(145deg, #134e4a 0%, #0f766e 20%, #0d9488 40%, #14b8a6 60%, #2dd4bf 80%, #5eead4 100%)',
-                    boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.1), inset 0 -1px 0 rgba(0,0,0,0.3), 0 4px 8px rgba(0,0,0,0.4)'
+                    background: 'linear-gradient(135deg, #059669 0%, #10B981 25%, #34D399 50%, #6EE7B7 75%, #D1FAE5 100%)',
+                    boxShadow: '0 6px 20px rgba(16,185,129,0.4), inset 0 1px 0 rgba(255,255,255,0.2)'
                   }}
                   onClick={() => handleGameMode('training')}
                 >
-                  {/* Teal border effect */}
-                  <div className="absolute inset-0 rounded-lg" style={{
-                    background: 'linear-gradient(145deg, transparent 0%, rgba(45,212,191,0.15) 50%, transparent 100%)',
-                    border: '1px solid rgba(45,212,191,0.3)'
+                  {/* Bright border effect */}
+                  <div className="absolute inset-0 rounded-lg border-2" style={{
+                    borderImage: 'linear-gradient(45deg, rgba(110,231,183,0.8), rgba(16,185,129,0.8)) 1'
                   }}></div>
                   
                   {/* Book/Study icon for training */}
                   <div className="absolute top-4 left-1/2 transform -translate-x-1/2">
                     <div className="w-10 h-10 rounded-md flex items-center justify-center" style={{
-                      background: 'linear-gradient(145deg, #f8f8f8 0%, #e0e0e0 50%, #d0d0d0 100%)',
-                      boxShadow: 'inset 1px 1px 2px rgba(255,255,255,0.8), inset -1px -1px 2px rgba(0,0,0,0.2), 0 2px 4px rgba(0,0,0,0.3)'
+                      background: 'linear-gradient(145deg, #FFFFFF 0%, #F5F5F5 50%, #E0E0E0 100%)',
+                      boxShadow: '0 3px 8px rgba(0,0,0,0.3), inset 0 1px 2px rgba(255,255,255,0.8)'
                     }}>
                       <div className="text-gray-700 text-lg font-bold">📚</div>
                     </div>
                   </div>
                   
-                  {/* Professional text styling */}
+                  {/* Bright text styling */}
                   <div className="absolute bottom-4 left-0 right-0 text-center">
-                    <div className="text-teal-100 font-bold text-sm leading-tight" style={{
-                      textShadow: '1px 1px 2px rgba(0,0,0,0.8), 0 0 4px rgba(45,212,191,0.4)'
+                    <div className="text-white font-bold text-sm leading-tight" style={{
+                      textShadow: '2px 2px 4px rgba(0,0,0,0.8)'
                     }}>
                       TRAINING
                     </div>
                   </div>
                   
-                  {/* Hover glow effect */}
-                  <div className="absolute inset-0 rounded-lg opacity-0 group-hover:opacity-100 transition-opacity duration-300" style={{
-                    background: 'radial-gradient(circle at center, rgba(45,212,191,0.15) 0%, transparent 70%)'
-                  }}></div>
+                  {/* Hover effect */}
+                  <div className="absolute inset-0 rounded-lg opacity-0 group-hover:opacity-100 transition-opacity duration-300 bg-white/10"></div>
                 </button>
               </div>
             </div>
