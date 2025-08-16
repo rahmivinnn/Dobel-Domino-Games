@@ -217,134 +217,181 @@ export default function CleanMainMenu() {
         </div>
       </div>
 
-      {/* Main Content Area - Centered and Visible */}
+      {/* Main Content Area - Professional Game Style */}
       <div className="absolute inset-0 flex items-center justify-center pt-20 pb-32">
         <div className="w-full max-w-2xl px-4 z-50">
-          {/* Image-Based Game Mode Buttons - 2x2 Grid Layout */}
-          <div className="grid grid-cols-2 gap-6">
-              {/* Top Row - XP (Casual/Pairing) and Ranked */}
-              {/* Pairing Mode */}
+          {/* Professional Game Mode Buttons - 2x2 Grid Layout */}
+          <div className="grid grid-cols-2 gap-4">
+              {/* Room Pairing Mode */}
               <div className="relative group">
                 <button 
-                  className="w-full h-32 rounded-2xl shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105 group relative overflow-hidden"
+                  className="w-full h-36 rounded-lg relative overflow-hidden transition-all duration-200 hover:scale-[1.02] active:scale-[0.98]"
                   style={{
-                    background: 'linear-gradient(135deg, #C2410C 0%, #EA580C 50%, #DC2626 100%)'
+                    background: 'linear-gradient(145deg, #2a1810 0%, #3d2817 20%, #4a3018 40%, #5c3a1e 60%, #6b4423 80%, #7a4d28 100%)',
+                    boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.1), inset 0 -1px 0 rgba(0,0,0,0.3), 0 4px 8px rgba(0,0,0,0.4)'
                   }}
                   onClick={() => handleGameMode('casual')}
                 >
-                  {/* Domino icon */}
-                  <div className="absolute top-3 left-1/2 transform -translate-x-1/2">
-                    <div className="w-8 h-8 bg-yellow-100 rounded-lg flex items-center justify-center">
-                      <div className="grid grid-cols-2 gap-0.5">
-                        <div className="w-1.5 h-1.5 bg-gray-800 rounded-full"></div>
-                        <div className="w-1.5 h-1.5 bg-gray-800 rounded-full"></div>
-                        <div className="w-1.5 h-1.5 bg-gray-800 rounded-full"></div>
-                        <div className="w-1.5 h-1.5 bg-gray-800 rounded-full"></div>
+                  {/* Gold border effect */}
+                  <div className="absolute inset-0 rounded-lg" style={{
+                    background: 'linear-gradient(145deg, transparent 0%, rgba(255,215,0,0.1) 50%, transparent 100%)',
+                    border: '1px solid rgba(255,215,0,0.3)'
+                  }}></div>
+                  
+                  {/* Realistic domino icon */}
+                  <div className="absolute top-4 left-1/2 transform -translate-x-1/2">
+                    <div className="w-10 h-10 rounded-md flex items-center justify-center" style={{
+                      background: 'linear-gradient(145deg, #f8f8f8 0%, #e0e0e0 50%, #d0d0d0 100%)',
+                      boxShadow: 'inset 1px 1px 2px rgba(255,255,255,0.8), inset -1px -1px 2px rgba(0,0,0,0.2), 0 2px 4px rgba(0,0,0,0.3)'
+                    }}>
+                      <div className="grid grid-cols-2 gap-1">
+                        <div className="w-2 h-2 bg-gray-800 rounded-full shadow-inner"></div>
+                        <div className="w-2 h-2 bg-gray-800 rounded-full shadow-inner"></div>
+                        <div className="w-2 h-2 bg-gray-800 rounded-full shadow-inner"></div>
+                        <div className="w-2 h-2 bg-gray-800 rounded-full shadow-inner"></div>
                       </div>
                     </div>
                   </div>
-                  {/* Text */}
+                  
+                  {/* Professional text styling */}
                   <div className="absolute bottom-4 left-0 right-0 text-center">
-                    <div className="text-white font-bold text-sm leading-tight drop-shadow-lg">
-                      Room<br/>Pairing
+                    <div className="text-yellow-100 font-bold text-sm leading-tight" style={{
+                      textShadow: '1px 1px 2px rgba(0,0,0,0.8), 0 0 4px rgba(255,215,0,0.3)'
+                    }}>
+                      ROOM<br/>PAIRING
                     </div>
                   </div>
-                  {/* Shine effect */}
-                  <div className="absolute inset-0 bg-gradient-to-tr from-transparent via-white/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                  
+                  {/* Hover glow effect */}
+                  <div className="absolute inset-0 rounded-lg opacity-0 group-hover:opacity-100 transition-opacity duration-300" style={{
+                    background: 'radial-gradient(circle at center, rgba(255,215,0,0.1) 0%, transparent 70%)'
+                  }}></div>
                 </button>
               </div>
 
               {/* Ranked Mode */}
               <div className="relative group">
                 <button 
-                  className="w-full h-32 rounded-2xl shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105 group relative overflow-hidden"
+                  className="w-full h-36 rounded-lg relative overflow-hidden transition-all duration-200 hover:scale-[1.02] active:scale-[0.98]"
                   style={{
-                    background: 'linear-gradient(135deg, #B45309 0%, #D97706 50%, #F59E0B 100%)'
+                    background: 'linear-gradient(145deg, #1a1a2e 0%, #16213e 20%, #0f3460 40%, #1e3a8a 60%, #3b82f6 80%, #60a5fa 100%)',
+                    boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.1), inset 0 -1px 0 rgba(0,0,0,0.3), 0 4px 8px rgba(0,0,0,0.4)'
                   }}
                   onClick={() => handleGameMode('ranked')}
                 >
-                  {/* Domino icon */}
-                  <div className="absolute top-3 left-1/2 transform -translate-x-1/2">
-                    <div className="w-8 h-8 bg-yellow-100 rounded-lg flex items-center justify-center">
-                      <div className="grid grid-cols-2 gap-0.5">
-                        <div className="w-1.5 h-1.5 bg-gray-800 rounded-full"></div>
-                        <div className="w-1.5 h-1.5 bg-gray-800 rounded-full"></div>
-                        <div className="w-1.5 h-1.5 bg-gray-800 rounded-full"></div>
-                        <div className="w-1.5 h-1.5 bg-gray-800 rounded-full"></div>
-                      </div>
+                  {/* Silver border effect */}
+                  <div className="absolute inset-0 rounded-lg" style={{
+                    background: 'linear-gradient(145deg, transparent 0%, rgba(192,192,192,0.15) 50%, transparent 100%)',
+                    border: '1px solid rgba(192,192,192,0.3)'
+                  }}></div>
+                  
+                  {/* Trophy icon for ranked */}
+                  <div className="absolute top-4 left-1/2 transform -translate-x-1/2">
+                    <div className="w-10 h-10 rounded-md flex items-center justify-center" style={{
+                      background: 'linear-gradient(145deg, #ffd700 0%, #ffed4e 50%, #fbbf24 100%)',
+                      boxShadow: 'inset 1px 1px 2px rgba(255,255,255,0.8), inset -1px -1px 2px rgba(0,0,0,0.2), 0 2px 4px rgba(0,0,0,0.3)'
+                    }}>
+                      <div className="text-amber-900 text-lg font-bold">🏆</div>
                     </div>
                   </div>
-                  {/* Text */}
+                  
+                  {/* Professional text styling */}
                   <div className="absolute bottom-4 left-0 right-0 text-center">
-                    <div className="text-white font-bold text-sm leading-tight drop-shadow-lg">
-                      Ranked
+                    <div className="text-blue-100 font-bold text-sm leading-tight" style={{
+                      textShadow: '1px 1px 2px rgba(0,0,0,0.8), 0 0 4px rgba(59,130,246,0.4)'
+                    }}>
+                      RANKED
                     </div>
                   </div>
-                  {/* Shine effect */}
-                  <div className="absolute inset-0 bg-gradient-to-tr from-transparent via-white/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                  
+                  {/* Hover glow effect */}
+                  <div className="absolute inset-0 rounded-lg opacity-0 group-hover:opacity-100 transition-opacity duration-300" style={{
+                    background: 'radial-gradient(circle at center, rgba(59,130,246,0.15) 0%, transparent 70%)'
+                  }}></div>
                 </button>
               </div>
 
-              {/* Bottom Row - Tournament and Training */}
               {/* Tournament Mode */}
               <div className="relative group">
                 <button 
-                  className="w-full h-32 rounded-2xl shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105 group relative overflow-hidden"
+                  className="w-full h-36 rounded-lg relative overflow-hidden transition-all duration-200 hover:scale-[1.02] active:scale-[0.98]"
                   style={{
-                    background: 'linear-gradient(135deg, #7C2D12 0%, #B45309 50%, #EA580C 100%)'
+                    background: 'linear-gradient(145deg, #2d1b69 0%, #4c1d95 20%, #6b21a8 40%, #7c3aed 60%, #8b5cf6 80%, #a78bfa 100%)',
+                    boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.1), inset 0 -1px 0 rgba(0,0,0,0.3), 0 4px 8px rgba(0,0,0,0.4)'
                   }}
                   onClick={() => handleGameMode('tournament')}
                 >
-                  {/* Domino icon */}
-                  <div className="absolute top-3 left-1/2 transform -translate-x-1/2">
-                    <div className="w-8 h-8 bg-yellow-100 rounded-lg flex items-center justify-center">
-                      <div className="grid grid-cols-2 gap-0.5">
-                        <div className="w-1.5 h-1.5 bg-gray-800 rounded-full"></div>
-                        <div className="w-1.5 h-1.5 bg-gray-800 rounded-full"></div>
-                        <div className="w-1.5 h-1.5 bg-gray-800 rounded-full"></div>
-                        <div className="w-1.5 h-1.5 bg-gray-800 rounded-full"></div>
-                      </div>
+                  {/* Purple border effect */}
+                  <div className="absolute inset-0 rounded-lg" style={{
+                    background: 'linear-gradient(145deg, transparent 0%, rgba(168,85,247,0.15) 50%, transparent 100%)',
+                    border: '1px solid rgba(168,85,247,0.3)'
+                  }}></div>
+                  
+                  {/* Crown icon for tournament */}
+                  <div className="absolute top-4 left-1/2 transform -translate-x-1/2">
+                    <div className="w-10 h-10 rounded-md flex items-center justify-center" style={{
+                      background: 'linear-gradient(145deg, #ffd700 0%, #ffed4e 50%, #fbbf24 100%)',
+                      boxShadow: 'inset 1px 1px 2px rgba(255,255,255,0.8), inset -1px -1px 2px rgba(0,0,0,0.2), 0 2px 4px rgba(0,0,0,0.3)'
+                    }}>
+                      <div className="text-amber-900 text-lg font-bold">👑</div>
                     </div>
                   </div>
-                  {/* Text */}
+                  
+                  {/* Professional text styling */}
                   <div className="absolute bottom-4 left-0 right-0 text-center">
-                    <div className="text-white font-bold text-sm leading-tight drop-shadow-lg">
-                      Room<br/>Tournament
+                    <div className="text-purple-100 font-bold text-sm leading-tight" style={{
+                      textShadow: '1px 1px 2px rgba(0,0,0,0.8), 0 0 4px rgba(168,85,247,0.4)'
+                    }}>
+                      ROOM<br/>TOURNAMENT
                     </div>
                   </div>
-                  {/* Shine effect */}
-                  <div className="absolute inset-0 bg-gradient-to-tr from-transparent via-white/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                  
+                  {/* Hover glow effect */}
+                  <div className="absolute inset-0 rounded-lg opacity-0 group-hover:opacity-100 transition-opacity duration-300" style={{
+                    background: 'radial-gradient(circle at center, rgba(168,85,247,0.15) 0%, transparent 70%)'
+                  }}></div>
                 </button>
               </div>
 
               {/* Training Mode */}
               <div className="relative group">
                 <button 
-                  className="w-full h-32 rounded-2xl shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105 group relative overflow-hidden"
+                  className="w-full h-36 rounded-lg relative overflow-hidden transition-all duration-200 hover:scale-[1.02] active:scale-[0.98]"
                   style={{
-                    background: 'linear-gradient(135deg, #92400E 0%, #CA8A04 50%, #EAB308 100%)'
+                    background: 'linear-gradient(145deg, #134e4a 0%, #0f766e 20%, #0d9488 40%, #14b8a6 60%, #2dd4bf 80%, #5eead4 100%)',
+                    boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.1), inset 0 -1px 0 rgba(0,0,0,0.3), 0 4px 8px rgba(0,0,0,0.4)'
                   }}
                   onClick={() => handleGameMode('training')}
                 >
-                  {/* Domino icon */}
-                  <div className="absolute top-3 left-1/2 transform -translate-x-1/2">
-                    <div className="w-8 h-8 bg-yellow-100 rounded-lg flex items-center justify-center">
-                      <div className="grid grid-cols-2 gap-0.5">
-                        <div className="w-1.5 h-1.5 bg-gray-800 rounded-full"></div>
-                        <div className="w-1.5 h-1.5 bg-gray-800 rounded-full"></div>
-                        <div className="w-1.5 h-1.5 bg-gray-800 rounded-full"></div>
-                        <div className="w-1.5 h-1.5 bg-gray-800 rounded-full"></div>
-                      </div>
+                  {/* Teal border effect */}
+                  <div className="absolute inset-0 rounded-lg" style={{
+                    background: 'linear-gradient(145deg, transparent 0%, rgba(45,212,191,0.15) 50%, transparent 100%)',
+                    border: '1px solid rgba(45,212,191,0.3)'
+                  }}></div>
+                  
+                  {/* Book/Study icon for training */}
+                  <div className="absolute top-4 left-1/2 transform -translate-x-1/2">
+                    <div className="w-10 h-10 rounded-md flex items-center justify-center" style={{
+                      background: 'linear-gradient(145deg, #f8f8f8 0%, #e0e0e0 50%, #d0d0d0 100%)',
+                      boxShadow: 'inset 1px 1px 2px rgba(255,255,255,0.8), inset -1px -1px 2px rgba(0,0,0,0.2), 0 2px 4px rgba(0,0,0,0.3)'
+                    }}>
+                      <div className="text-gray-700 text-lg font-bold">📚</div>
                     </div>
                   </div>
-                  {/* Text */}
+                  
+                  {/* Professional text styling */}
                   <div className="absolute bottom-4 left-0 right-0 text-center">
-                    <div className="text-white font-bold text-sm leading-tight drop-shadow-lg">
-                      Training
+                    <div className="text-teal-100 font-bold text-sm leading-tight" style={{
+                      textShadow: '1px 1px 2px rgba(0,0,0,0.8), 0 0 4px rgba(45,212,191,0.4)'
+                    }}>
+                      TRAINING
                     </div>
                   </div>
-                  {/* Shine effect */}
-                  <div className="absolute inset-0 bg-gradient-to-tr from-transparent via-white/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                  
+                  {/* Hover glow effect */}
+                  <div className="absolute inset-0 rounded-lg opacity-0 group-hover:opacity-100 transition-opacity duration-300" style={{
+                    background: 'radial-gradient(circle at center, rgba(45,212,191,0.15) 0%, transparent 70%)'
+                  }}></div>
                 </button>
               </div>
             </div>

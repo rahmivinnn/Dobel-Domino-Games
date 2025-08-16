@@ -57,17 +57,27 @@ export default function SpinWheelModal({ isOpen, onClose, onComplete }: SpinWhee
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4" style={{
+      background: 'radial-gradient(circle at center, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.98) 100%)'
+    }}>
       
-      {/* Simple container - just the wheel */}
+      {/* Professional container */}
       <div className="relative z-20 flex items-center justify-center">
         
-        {/* Simple Close Button */}
+        {/* Professional Close Button */}
         <button
           onClick={onClose}
-          className="absolute -top-4 -right-4 w-8 h-8 rounded-full flex items-center justify-center text-white bg-black/50 hover:bg-black/70 transition-all duration-300"
+          className="absolute -top-4 -right-4 w-10 h-10 rounded-full flex items-center justify-center transition-all duration-300 hover:scale-110"
+          style={{
+            background: 'linear-gradient(145deg, #333333 0%, #1a1a1a 100%)',
+            boxShadow: 'inset 0 1px 2px rgba(255,255,255,0.1), inset 0 -1px 2px rgba(0,0,0,0.3), 0 4px 8px rgba(0,0,0,0.6)',
+            border: '1px solid rgba(255,255,255,0.1)',
+            color: '#ffffff'
+          }}
         >
-          <span className="text-lg font-bold">×</span>
+          <span className="text-lg font-bold" style={{
+            textShadow: '1px 1px 2px rgba(0,0,0,0.8)'
+          }}>×</span>
         </button>
 
         {/* Just the wheel - centered */}
@@ -85,44 +95,52 @@ export default function SpinWheelModal({ isOpen, onClose, onComplete }: SpinWhee
               }}
               onClick={!hasSpun && !isSpinning ? handleSpin : undefined}
             >
-              {/* Glow effect when spinning */}
+              {/* Professional glow effect when spinning */}
               {isSpinning && (
-                <div className="absolute -inset-4 rounded-full" style={{
-                  background: 'radial-gradient(circle, rgba(34, 197, 94, 0.6), rgba(34, 197, 94, 0.3), transparent)',
-                  filter: 'blur(8px)',
-                  opacity: 0.8
+                <div className="absolute -inset-6 rounded-full" style={{
+                  background: 'radial-gradient(circle, rgba(255, 215, 0, 0.6) 0%, rgba(255, 215, 0, 0.3) 50%, transparent 100%)',
+                  filter: 'blur(12px)',
+                  opacity: 0.9
                 }}></div>
               )}
               
-              {/* Spin Wheel Image */}
+              {/* Static professional aura */}
+              <div className="absolute -inset-2 rounded-full" style={{
+                background: 'radial-gradient(circle, rgba(255, 215, 0, 0.2) 0%, transparent 70%)',
+                filter: 'blur(4px)'
+              }}></div>
+              
+              {/* Professional Spin Wheel Image */}
               <img 
                 src="/images/spin-wheel-new.png" 
                 alt="Spin Wheel"
-                className="w-full h-full object-contain drop-shadow-2xl relative z-10"
+                className="w-full h-full object-contain relative z-10"
                 style={{ 
                   transform: `rotate(${spinAngle}deg)`,
-                  transition: isSpinning ? 'transform 3s cubic-bezier(0.25, 0.1, 0.25, 1)' : 'none'
+                  transition: isSpinning ? 'transform 3s cubic-bezier(0.25, 0.1, 0.25, 1)' : 'none',
+                  filter: 'drop-shadow(0 8px 25px rgba(0,0,0,0.8)) drop-shadow(0 0 15px rgba(255,215,0,0.3))'
                 }}
               />
               
               {/* Center Button Overlay */}
               <div className="absolute inset-0 flex items-center justify-center z-20">
                 <div 
-                  className={`w-16 h-16 lg:w-20 lg:h-20 rounded-full shadow-lg border-3 flex items-center justify-center relative
+                  className={`w-16 h-16 lg:w-20 lg:h-20 rounded-full flex items-center justify-center relative
                     ${!hasSpun && !isSpinning ? 'cursor-pointer hover:scale-110' : ''}
                     transition-transform duration-200
                   `}
                   style={{
-                    background: 'rgba(249, 115, 22, 0.95)',
-                    border: '3px solid rgba(255, 255, 255, 0.8)',
-                    boxShadow: '0 6px 16px rgba(249, 115, 22, 0.4)'
+                    background: 'linear-gradient(145deg, #b8860b 0%, #daa520 30%, #ffd700 60%, #ffed4a 100%)',
+                    border: '3px solid rgba(255, 255, 255, 0.9)',
+                    boxShadow: 'inset 0 2px 4px rgba(255,255,255,0.3), inset 0 -2px 4px rgba(0,0,0,0.2), 0 8px 20px rgba(255,215,0,0.5)'
                   }}
                 >
                   <div 
-                    className="text-white font-bold text-sm lg:text-base tracking-wider"
+                    className="font-bold text-sm lg:text-base tracking-wider"
                     style={{
                       fontFamily: 'Arial, sans-serif',
-                      textShadow: '2px 2px 4px rgba(0,0,0,0.8)'
+                      color: '#1a1a1a',
+                      textShadow: '1px 1px 2px rgba(255,255,255,0.3)'
                     }}
                   >
                     {isSpinning ? 'SPIN!' : 'FREE'}
@@ -130,26 +148,62 @@ export default function SpinWheelModal({ isOpen, onClose, onComplete }: SpinWhee
                 </div>
               </div>
 
-              {/* Pointer - positioned at the top */}
-              <div className="absolute -top-2 left-1/2 transform -translate-x-1/2 z-30">
-                <div className="w-0 h-0 border-l-4 border-r-4 border-b-8 border-transparent" style={{
-                  borderBottomColor: 'rgba(239, 68, 68, 0.9)',
-                  filter: 'drop-shadow(0 2px 4px rgba(0,0,0,0.5))'
-                }}></div>
+              {/* Professional Pointer - positioned at the top */}
+              <div className="absolute -top-3 left-1/2 transform -translate-x-1/2 z-30">
+                <div className="relative">
+                  {/* Main pointer */}
+                  <div className="w-0 h-0 border-l-6 border-r-6 border-b-12 border-transparent" style={{
+                    borderBottomColor: '#dc2626',
+                    filter: 'drop-shadow(0 3px 6px rgba(0,0,0,0.7))'
+                  }}></div>
+                  {/* Inner highlight */}
+                  <div className="absolute top-2 left-1/2 transform -translate-x-1/2 w-0 h-0 border-l-2 border-r-2 border-b-4 border-transparent" style={{
+                    borderBottomColor: '#f87171'
+                  }}></div>
+                  {/* Center dot */}
+                  <div className="absolute top-3 left-1/2 transform -translate-x-1/2 w-2 h-2 rounded-full" style={{
+                    background: 'radial-gradient(circle at center, #fbbf24 0%, #f59e0b 100%)',
+                    boxShadow: 'inset 0 1px 1px rgba(255,255,255,0.3), 0 1px 2px rgba(0,0,0,0.4)'
+                  }}></div>
+                </div>
               </div>
             </div>
           
-          {/* Result Display - Simple overlay */}
+          {/* Professional Result Display */}
           {wonReward && (
-            <div className="absolute top-full mt-4 text-center bg-green-600 text-white px-6 py-3 rounded-lg shadow-lg">
-              <div className="font-bold text-lg mb-1">🎉 SELAMAT! 🎉</div>
-              <div className="text-yellow-200 font-semibold">{wonReward.label}</div>
-              <button
-                onClick={handleClaim}
-                className="mt-3 bg-green-800 hover:bg-green-700 text-white font-bold py-2 px-4 rounded transition-colors"
-              >
-                AMBIL HADIAH
-              </button>
+            <div className="absolute top-full mt-6 text-center px-8 py-6 rounded-2xl" style={{
+              background: 'linear-gradient(145deg, rgba(22,163,74,0.95) 0%, rgba(34,197,94,0.95) 50%, rgba(74,222,128,0.95) 100%)',
+              boxShadow: 'inset 0 2px 4px rgba(255,255,255,0.2), inset 0 -2px 4px rgba(0,0,0,0.2), 0 12px 30px rgba(34,197,94,0.6)',
+              border: '2px solid rgba(255,255,255,0.3)'
+            }}>
+              {/* Success glow */}
+              <div className="absolute inset-0 rounded-2xl" style={{
+                background: 'radial-gradient(circle at center, rgba(255,255,255,0.1) 0%, transparent 70%)'
+              }}></div>
+              
+              <div className="relative z-10">
+                <div className="font-bold text-xl mb-2" style={{
+                  color: '#ffffff',
+                  textShadow: '2px 2px 4px rgba(0,0,0,0.8)'
+                }}>🎉 SELAMAT! 🎉</div>
+                <div className="font-semibold text-lg mb-4" style={{
+                  color: '#fef3c7',
+                  textShadow: '1px 1px 3px rgba(0,0,0,0.8)'
+                }}>{wonReward.label}</div>
+                <button
+                  onClick={handleClaim}
+                  className="font-bold py-3 px-6 rounded-xl transition-all duration-200 hover:scale-105"
+                  style={{
+                    background: 'linear-gradient(145deg, #b8860b 0%, #daa520 30%, #ffd700 60%, #ffed4a 100%)',
+                    boxShadow: 'inset 0 1px 2px rgba(255,255,255,0.3), inset 0 -1px 2px rgba(0,0,0,0.2), 0 4px 12px rgba(255,215,0,0.4)',
+                    color: '#1a1a1a',
+                    textShadow: '1px 1px 2px rgba(255,255,255,0.3)',
+                    border: '1px solid rgba(255,215,0,0.6)'
+                  }}
+                >
+                  AMBIL HADIAH
+                </button>
+              </div>
             </div>
           )}
         </div>

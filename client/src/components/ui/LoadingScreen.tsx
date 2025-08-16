@@ -82,31 +82,11 @@ export default function LoadingScreen({ onComplete }: LoadingScreenProps) {
         transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
       />
       
-      {/* Floating particles for ambiance */}
+      {/* Professional subtle overlay */}
       <div className="absolute inset-0 pointer-events-none">
-        {[...Array(15)].map((_, i) => (
-          <motion.div
-            key={i}
-            className="absolute w-1 h-1 bg-yellow-400/60 rounded-full"
-            initial={{ 
-              x: Math.random() * window.innerWidth,
-              y: window.innerHeight + 50,
-              scale: 0
-            }}
-            animate={{ 
-              y: -50,
-              x: Math.random() * window.innerWidth,
-              scale: [0, 1, 0],
-              opacity: [0, 0.8, 0]
-            }}
-            transition={{
-              duration: 6 + Math.random() * 4,
-              repeat: Infinity,
-              delay: Math.random() * 3,
-              ease: "easeOut"
-            }}
-          />
-        ))}
+        <div className="absolute inset-0" style={{
+          background: 'radial-gradient(circle at 30% 70%, rgba(0,0,0,0.3) 0%, transparent 50%), radial-gradient(circle at 70% 30%, rgba(0,0,0,0.2) 0%, transparent 60%)'
+        }}></div>
       </div>
       
 
@@ -171,26 +151,34 @@ export default function LoadingScreen({ onComplete }: LoadingScreenProps) {
                 exit={{ opacity: 0, y: -20 }}
                 transition={{ duration: 0.5 }}
               >
-                <motion.h1 
-                  className="text-5xl lg:text-7xl font-black mb-2 text-white"
-                  style={{
-                    fontFamily: 'Impact, Arial Black, sans-serif',
-                    textShadow: '4px 4px 8px rgba(0,0,0,0.8)'
-                  }}
+                <motion.div 
+                  className="mb-6"
                   animate={{ 
-                    scale: [1, 1.02, 1]
+                    scale: [1, 1.01, 1]
                   }}
-                  transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
+                  transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
                 >
-                  <img src="/images/new-logo.png" alt="eSDI Logo" className="h-32 lg:h-40 w-auto mx-auto" />
-                </motion.h1>
+                  <div className="relative">
+                    <img src="/images/new-logo.png" alt="eSDI Logo" className="h-32 lg:h-40 w-auto mx-auto relative z-10" style={{
+                      filter: 'drop-shadow(0 4px 12px rgba(0,0,0,0.8))'
+                    }} />
+                    {/* Professional glow effect */}
+                    <div className="absolute inset-0 h-32 lg:h-40 w-auto mx-auto blur-xl opacity-30" style={{
+                      background: 'radial-gradient(ellipse at center, rgba(255,215,0,0.4) 0%, transparent 70%)'
+                    }}></div>
+                  </div>
+                </motion.div>
                 
                 <motion.p 
-                  className="text-sm lg:text-lg text-amber-200 mb-6 lg:mb-8 drop-shadow-md leading-tight"
-                  animate={{ opacity: [0.8, 1, 0.8] }}
-                  transition={{ duration: 2.5, repeat: Infinity }}
+                  className="text-sm lg:text-lg mb-6 lg:mb-8 leading-tight font-medium"
+                  style={{
+                    color: '#d4d4aa',
+                    textShadow: '1px 1px 3px rgba(0,0,0,0.8)'
+                  }}
+                  animate={{ opacity: [0.9, 1, 0.9] }}
+                  transition={{ duration: 3, repeat: Infinity }}
                 >
-                  Masuk dan mulai petualangan seru di dalam game
+                  Bergabunglah dalam permainan domino terbaik
                 </motion.p>
                 
                 {/* Realistic Google Login Button */}
@@ -201,7 +189,12 @@ export default function LoadingScreen({ onComplete }: LoadingScreenProps) {
                 >
                   <button
                     onClick={handleGoogleLogin}
-                    className="w-full bg-white hover:bg-gray-50 border border-gray-300 rounded-lg px-6 py-3 lg:py-4 flex items-center justify-center space-x-3 shadow-md hover:shadow-lg transition-all duration-200 group"
+                    className="w-full rounded-lg px-6 py-3 lg:py-4 flex items-center justify-center space-x-3 transition-all duration-200 group relative overflow-hidden"
+                    style={{
+                      background: 'linear-gradient(145deg, #ffffff 0%, #f8f9fa 50%, #e9ecef 100%)',
+                      boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.8), inset 0 -1px 0 rgba(0,0,0,0.1), 0 4px 12px rgba(0,0,0,0.3)',
+                      border: '1px solid rgba(0,0,0,0.1)'
+                    }}
                   >
                     <svg 
                       className="w-5 h-5 lg:w-6 lg:h-6" 
@@ -217,8 +210,16 @@ export default function LoadingScreen({ onComplete }: LoadingScreenProps) {
                   
                   {/* Alternative login options */}
                   <div className="mt-4 text-center">
-                    <p className="text-xs lg:text-sm text-amber-200/70 mb-3">atau</p>
-                    <button className="w-full bg-blue-600 hover:bg-blue-700 text-white rounded-lg px-6 py-3 lg:py-4 text-sm lg:text-base font-medium shadow-md hover:shadow-lg transition-all duration-200">
+                    <p className="text-xs lg:text-sm mb-3" style={{
+                      color: 'rgba(212, 212, 170, 0.7)',
+                      textShadow: '1px 1px 2px rgba(0,0,0,0.8)'
+                    }}>atau</p>
+                    <button className="w-full rounded-lg px-6 py-3 lg:py-4 text-sm lg:text-base font-medium transition-all duration-200 relative overflow-hidden" style={{
+                      background: 'linear-gradient(145deg, #1e3a8a 0%, #3b82f6 50%, #60a5fa 100%)',
+                      boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.2), inset 0 -1px 0 rgba(0,0,0,0.2), 0 4px 12px rgba(0,0,0,0.3)',
+                      color: '#ffffff',
+                      textShadow: '1px 1px 2px rgba(0,0,0,0.5)'
+                    }}>
                       Masuk sebagai Tamu
                     </button>
                   </div>
@@ -233,33 +234,47 @@ export default function LoadingScreen({ onComplete }: LoadingScreenProps) {
                 transition={{ duration: 0.5 }}
               >
                 <motion.h2 
-                  className="text-xl lg:text-2xl font-bold text-white mb-4 lg:mb-6 drop-shadow-lg"
-                  animate={{ 
-                    opacity: [0.7, 1, 0.7],
-                    scale: [1, 1.02, 1]
+                  className="text-xl lg:text-2xl font-bold mb-4 lg:mb-6"
+                  style={{
+                    color: '#f8f8f8',
+                    textShadow: '2px 2px 4px rgba(0,0,0,0.8)'
                   }}
-                  transition={{ duration: 1.5, repeat: Infinity }}
+                  animate={{ 
+                    opacity: [0.9, 1, 0.9]
+                  }}
+                  transition={{ duration: 2, repeat: Infinity }}
                 >
                   Memuat Game...
                 </motion.h2>
                 
-                {/* Animated progress bar */}
-                <div className="w-full bg-black/40 rounded-full h-4 lg:h-6 mb-3 lg:mb-4 border-2 border-amber-600/50 overflow-hidden">
+                {/* Professional progress bar */}
+                <div className="w-full h-4 lg:h-6 mb-3 lg:mb-4 rounded-full overflow-hidden relative" style={{
+                  background: 'linear-gradient(145deg, #1a1a1a 0%, #2d2d2d 50%, #1a1a1a 100%)',
+                  boxShadow: 'inset 0 2px 4px rgba(0,0,0,0.6), inset 0 -1px 2px rgba(255,255,255,0.1)',
+                  border: '1px solid rgba(255,215,0,0.2)'
+                }}>
                   <motion.div 
-                    className="h-full bg-gradient-to-r from-amber-500 via-yellow-500 to-amber-600 rounded-full relative"
+                    className="h-full rounded-full relative"
+                    style={{
+                      background: 'linear-gradient(145deg, #b8860b 0%, #daa520 30%, #ffd700 60%, #ffed4a 100%)',
+                      boxShadow: 'inset 0 1px 2px rgba(255,255,255,0.3), 0 0 10px rgba(255,215,0,0.4)'
+                    }}
                     initial={{ width: "0%" }}
                     animate={{ width: `${progress}%` }}
                     transition={{ duration: 0.6, ease: "easeOut" }}
                   >
-                    {/* Animated shine effect */}
+                    {/* Professional shine effect */}
                     <motion.div
-                      className="absolute inset-0 bg-gradient-to-r from-transparent via-white/40 to-transparent"
+                      className="absolute inset-0 rounded-full"
+                      style={{
+                        background: 'linear-gradient(90deg, transparent 0%, rgba(255,255,255,0.4) 50%, transparent 100%)'
+                      }}
                       animate={{ x: [-100, 300] }}
                       transition={{ 
-                        duration: 1.5, 
+                        duration: 2, 
                         repeat: Infinity, 
                         ease: "easeInOut",
-                        repeatDelay: 1
+                        repeatDelay: 1.5
                       }}
                     />
                   </motion.div>
@@ -268,9 +283,13 @@ export default function LoadingScreen({ onComplete }: LoadingScreenProps) {
                 {/* Animated loading text and percentage */}
                 <motion.div className="space-y-2">
                   <motion.p 
-                    className="text-amber-200 text-base lg:text-lg font-bold"
-                    animate={{ scale: [1, 1.1, 1] }}
-                    transition={{ duration: 0.5, ease: "easeOut" }}
+                    className="text-base lg:text-lg font-bold"
+                    style={{
+                      color: '#ffd700',
+                      textShadow: '1px 1px 3px rgba(0,0,0,0.8)'
+                    }}
+                    animate={{ scale: [1, 1.05, 1] }}
+                    transition={{ duration: 0.4, ease: "easeOut" }}
                     key={progress}
                   >
                     {progress}%
@@ -279,7 +298,11 @@ export default function LoadingScreen({ onComplete }: LoadingScreenProps) {
                   <AnimatePresence mode="wait">
                     <motion.p
                       key={loadingText}
-                      className="text-amber-300/80 text-sm lg:text-base"
+                      className="text-sm lg:text-base"
+                      style={{
+                        color: '#e6e6aa',
+                        textShadow: '1px 1px 2px rgba(0,0,0,0.8)'
+                      }}
                       initial={{ opacity: 0, y: 10 }}
                       animate={{ opacity: 1, y: 0 }}
                       exit={{ opacity: 0, y: -10 }}
