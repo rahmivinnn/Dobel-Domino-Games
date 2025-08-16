@@ -84,7 +84,7 @@ export default function SpinWheelModal({ isOpen, onClose, onComplete }: SpinWhee
         <div className="flex flex-col items-center">
           {/* NEW Spin Wheel Image */}
             <div 
-              className={`relative mx-auto mb-4 lg:mb-6 cursor-pointer w-48 h-48 lg:w-64 lg:h-64 ${
+              className={`relative mx-auto mb-4 lg:mb-6 cursor-pointer w-80 h-80 lg:w-96 lg:h-96 ${
                 isSpinning 
                   ? 'animate-spin' 
                   : 'hover:scale-105 transition-transform duration-300'
@@ -97,17 +97,17 @@ export default function SpinWheelModal({ isOpen, onClose, onComplete }: SpinWhee
             >
               {/* Professional glow effect when spinning */}
               {isSpinning && (
-                <div className="absolute -inset-6 rounded-full" style={{
+                <div className="absolute -inset-8 rounded-full" style={{
                   background: 'radial-gradient(circle, rgba(255, 215, 0, 0.6) 0%, rgba(255, 215, 0, 0.3) 50%, transparent 100%)',
-                  filter: 'blur(12px)',
+                  filter: 'blur(16px)',
                   opacity: 0.9
                 }}></div>
               )}
               
               {/* Static professional aura */}
-              <div className="absolute -inset-2 rounded-full" style={{
+              <div className="absolute -inset-4 rounded-full" style={{
                 background: 'radial-gradient(circle, rgba(255, 215, 0, 0.2) 0%, transparent 70%)',
-                filter: 'blur(4px)'
+                filter: 'blur(6px)'
               }}></div>
               
               {/* Professional Spin Wheel Image */}
@@ -125,7 +125,7 @@ export default function SpinWheelModal({ isOpen, onClose, onComplete }: SpinWhee
               {/* Center Button Overlay */}
               <div className="absolute inset-0 flex items-center justify-center z-20">
                 <div 
-                  className={`w-16 h-16 lg:w-20 lg:h-20 rounded-full flex items-center justify-center relative
+                  className={`w-20 h-20 lg:w-24 lg:h-24 rounded-full flex items-center justify-center relative
                     ${!hasSpun && !isSpinning ? 'cursor-pointer hover:scale-110' : ''}
                     transition-transform duration-200
                   `}
@@ -136,7 +136,7 @@ export default function SpinWheelModal({ isOpen, onClose, onComplete }: SpinWhee
                   }}
                 >
                   <div 
-                    className="font-bold text-sm lg:text-base tracking-wider"
+                    className="font-bold text-base lg:text-lg tracking-wider"
                     style={{
                       fontFamily: 'Arial, sans-serif',
                       color: '#1a1a1a',
