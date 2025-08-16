@@ -64,10 +64,10 @@ export default function SpinWheelModal({ isOpen, onClose, onComplete }: SpinWhee
       {/* Professional container */}
       <div className="relative z-20 flex items-center justify-center">
         
-        {/* Professional Close Button */}
+        {/* Professional Close Button - Fixed positioning */}
         <button
           onClick={onClose}
-          className="absolute -top-4 -right-4 w-10 h-10 rounded-full flex items-center justify-center transition-all duration-300 hover:scale-110"
+          className="absolute top-4 right-4 w-12 h-12 rounded-full flex items-center justify-center transition-all duration-300 hover:scale-110 z-50"
           style={{
             background: 'linear-gradient(145deg, #333333 0%, #1a1a1a 100%)',
             boxShadow: 'inset 0 1px 2px rgba(255,255,255,0.1), inset 0 -1px 2px rgba(0,0,0,0.3), 0 4px 8px rgba(0,0,0,0.6)',
@@ -75,7 +75,7 @@ export default function SpinWheelModal({ isOpen, onClose, onComplete }: SpinWhee
             color: '#ffffff'
           }}
         >
-          <span className="text-lg font-bold" style={{
+          <span className="text-xl font-bold" style={{
             textShadow: '1px 1px 2px rgba(0,0,0,0.8)'
           }}>×</span>
         </button>
