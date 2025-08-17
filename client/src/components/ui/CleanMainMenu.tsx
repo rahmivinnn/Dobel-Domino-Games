@@ -160,7 +160,7 @@ export default function CleanMainMenu() {
     <div 
       className="fixed inset-0 w-full h-screen relative overflow-hidden overscroll-none touch-none"
       style={{
-        backgroundImage: 'url(/images/new-bg.png)',
+        backgroundImage: 'url(/images/tropical-bg.svg)',
         backgroundSize: 'cover',
         backgroundPosition: 'center',
         backgroundRepeat: 'no-repeat',
