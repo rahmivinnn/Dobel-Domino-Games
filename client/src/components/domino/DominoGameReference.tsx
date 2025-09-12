@@ -20,6 +20,47 @@ interface DominoTile {
   isRotated?: boolean;
 }
 
+// Function to get domino asset based on values
+const getDominoAsset = (top: number, bottom: number): string => {
+  // Map domino values to asset files
+  const dominoMap: { [key: string]: string } = {
+    '0-0': '/images/d1.png',
+    '0-1': '/images/d2.png',
+    '0-2': '/images/d3.png',
+    '0-3': '/images/d4.png',
+    '0-4': '/images/d5.png',
+    '0-5': '/images/d6.png',
+    '0-6': '/images/d7.png',
+    '1-1': '/images/d8.png',
+    '1-2': '/images/d9.png',
+    '1-3': '/images/d10.png',
+    '1-4': '/images/d11.png',
+    '1-5': '/images/d12.png',
+    '1-6': '/images/d13.png',
+    '2-2': '/images/d14.png',
+    '2-3': '/images/d15.png',
+    '2-4': '/images/d16.png',
+    '2-5': '/images/d1.png', // fallback
+    '2-6': '/images/d2.png', // fallback
+    '3-3': '/images/d3.png', // fallback
+    '3-4': '/images/d4.png', // fallback
+    '3-5': '/images/d5.png', // fallback
+    '3-6': '/images/d6.png', // fallback
+    '4-4': '/images/d7.png', // fallback
+    '4-5': '/images/d8.png', // fallback
+    '4-6': '/images/d9.png', // fallback
+    '5-5': '/images/d10.png', // fallback
+    '5-6': '/images/d11.png', // fallback
+    '6-6': '/images/d12.png', // fallback
+  };
+  
+  // Create key for both orientations
+  const key1 = `${Math.min(top, bottom)}-${Math.max(top, bottom)}`;
+  const key2 = `${Math.max(top, bottom)}-${Math.min(top, bottom)}`;
+  
+  return dominoMap[key1] || dominoMap[key2] || '/images/d1.png';
+};
+
 interface Player {
   id: string;
   name: string;
@@ -999,195 +1040,18 @@ const DominoGameReference: React.FC<DominoGameReferenceProps> = ({ playerData, o
 
       {/* Futuristic Sci-Fi Game Table */}
       <div className="absolute inset-0 overflow-hidden">
-        {/* Futuristic Background with Diamond Panel Design */}
+        {/* HGI Background Image */}
         <div 
           className="w-full h-full relative overflow-hidden"
           style={{
-            background: `
-              linear-gradient(135deg, #1a1a1a 0%, #2a2a2a 50%, #1a1a1a 100%),
-              radial-gradient(circle at 50% 50%, rgba(0, 150, 150, 0.1) 0%, transparent 70%)
-            `
+            backgroundImage: 'url(/images/HGI.png)',
+            backgroundSize: 'cover',
+            backgroundPosition: 'center',
+            backgroundRepeat: 'no-repeat'
           }}
         >
-          {/* Central Teal-Green Diamond Panel */}
-          <div className="absolute inset-0 flex items-center justify-center">
-            <div 
-              className="w-96 h-96 transform rotate-45 relative"
-              style={{
-                background: `
-                  linear-gradient(135deg, 
-                    rgba(0, 200, 200, 0.8) 0%, 
-                    rgba(0, 150, 150, 0.9) 30%, 
-                    rgba(0, 120, 120, 0.7) 70%, 
-                    rgba(0, 100, 100, 0.6) 100%
-                  )
-                `,
-                boxShadow: `
-                  inset 0 0 50px rgba(0, 200, 200, 0.3),
-                  0 0 100px rgba(0, 200, 200, 0.2),
-                  0 0 200px rgba(0, 200, 200, 0.1)
-                `,
-                borderRadius: '20px'
-              }}
-            >
-              {/* Inner Rectangle Outline */}
-              <div 
-                className="absolute inset-8 border border-cyan-300/40 rounded-lg"
-                style={{
-                  boxShadow: 'inset 0 0 20px rgba(0, 200, 200, 0.2)'
-                }}
-              ></div>
-              
-              {/* Subtle Horizontal Lines */}
-              <div 
-                className="absolute inset-0 opacity-20"
-                style={{
-                  backgroundImage: `
-                    repeating-linear-gradient(
-                      0deg,
-                      transparent,
-                      transparent 2px,
-                      rgba(255, 255, 255, 0.1) 2px,
-                      rgba(255, 255, 255, 0.1) 4px
-                    )
-                  `
-                }}
-              ></div>
-            </div>
-          </div>
-          
-          {/* Reddish-Brown Outer Structure */}
-          <div className="absolute inset-0">
-            {/* Top Panel */}
-            <div 
-              className="absolute top-0 left-0 right-0 h-32"
-              style={{
-                background: `
-                  linear-gradient(135deg, #8B4513 0%, #A0522D 50%, #8B4513 100%),
-                  repeating-linear-gradient(
-                    45deg,
-                    rgba(139, 69, 19, 0.3) 0px,
-                    rgba(139, 69, 19, 0.3) 2px,
-                    transparent 2px,
-                    transparent 8px
-                  )
-                `,
-                boxShadow: 'inset 0 0 20px rgba(0, 0, 0, 0.3)'
-              }}
-            >
-              {/* Panel Rivets */}
-              <div className="absolute inset-0">
-                {Array.from({ length: 8 }, (_, i) => (
-                  <div
-                    key={i}
-                    className="absolute w-2 h-2 bg-amber-600 rounded-full"
-                    style={{
-                      left: `${10 + i * 12}%`,
-                      top: '50%',
-                      transform: 'translateY(-50%)',
-                      boxShadow: 'inset 0 1px 2px rgba(0, 0, 0, 0.5)'
-                    }}
-                  ></div>
-                ))}
-              </div>
-            </div>
-            
-            {/* Bottom Panel */}
-            <div 
-              className="absolute bottom-0 left-0 right-0 h-32"
-              style={{
-                background: `
-                  linear-gradient(135deg, #8B4513 0%, #A0522D 50%, #8B4513 100%),
-                  repeating-linear-gradient(
-                    -45deg,
-                    rgba(139, 69, 19, 0.3) 0px,
-                    rgba(139, 69, 19, 0.3) 2px,
-                    transparent 2px,
-                    transparent 8px
-                  )
-                `,
-                boxShadow: 'inset 0 0 20px rgba(0, 0, 0, 0.3)'
-              }}
-            >
-              {/* Panel Rivets */}
-              <div className="absolute inset-0">
-                {Array.from({ length: 8 }, (_, i) => (
-                  <div
-                    key={i}
-                    className="absolute w-2 h-2 bg-amber-600 rounded-full"
-                    style={{
-                      left: `${10 + i * 12}%`,
-                      top: '50%',
-                      transform: 'translateY(-50%)',
-                      boxShadow: 'inset 0 1px 2px rgba(0, 0, 0, 0.5)'
-                    }}
-                  ></div>
-                ))}
-              </div>
-            </div>
-            
-            {/* Left Panel */}
-            <div 
-              className="absolute left-0 top-0 bottom-0 w-32"
-              style={{
-                background: `
-                  linear-gradient(45deg, #8B4513 0%, #A0522D 50%, #8B4513 100%),
-                  repeating-linear-gradient(
-                    0deg,
-                    rgba(139, 69, 19, 0.3) 0px,
-                    rgba(139, 69, 19, 0.3) 2px,
-                    transparent 2px,
-                    transparent 8px
-                  )
-                `,
-                boxShadow: 'inset 0 0 20px rgba(0, 0, 0, 0.3)'
-              }}
-            ></div>
-            
-            {/* Right Panel */}
-            <div 
-              className="absolute right-0 top-0 bottom-0 w-32"
-              style={{
-                background: `
-                  linear-gradient(-45deg, #8B4513 0%, #A0522D 50%, #8B4513 100%),
-                  repeating-linear-gradient(
-                    0deg,
-                    rgba(139, 69, 19, 0.3) 0px,
-                    rgba(139, 69, 19, 0.3) 2px,
-                    transparent 2px,
-                    transparent 8px
-                  )
-                `,
-                boxShadow: 'inset 0 0 20px rgba(0, 0, 0, 0.3)'
-              }}
-            ></div>
-          </div>
-          
-          {/* Purple/Magenta Corner Accents */}
-          <div 
-            className="absolute top-0 left-0 w-16 h-16"
-            style={{
-              background: 'linear-gradient(135deg, rgba(150, 50, 150, 0.6) 0%, rgba(200, 100, 200, 0.4) 100%)',
-              borderRadius: '0 0 20px 0'
-            }}
-          ></div>
-          <div 
-            className="absolute top-0 right-0 w-16 h-16"
-            style={{
-              background: 'linear-gradient(225deg, rgba(150, 50, 150, 0.6) 0%, rgba(200, 100, 200, 0.4) 100%)',
-              borderRadius: '0 0 0 20px'
-            }}
-          ></div>
-          
-          {/* Central Glow Effect */}
-          <div 
-            className="absolute inset-0 flex items-center justify-center"
-            style={{
-              background: `
-                radial-gradient(ellipse 600px 400px at center, rgba(0, 200, 200, 0.1) 0%, transparent 70%)
-              `
-            }}
-          ></div>
+          {/* Overlay untuk memastikan kontras yang baik */}
+          <div className="absolute inset-0 bg-black/20"></div>
           
           {/* Top Player - Exact Higgs Domino Style - Centered */}
           <div className="absolute top-12 left-1/2 transform -translate-x-1/2 z-30">
@@ -1341,48 +1205,34 @@ const DominoGameReference: React.FC<DominoGameReferenceProps> = ({ playerData, o
                       {isDragging ? 'Letakkan di sini' : 'Drag kartu ke sini'}
                     </div>
                   </div>
-                ) : (
-                  gameState.board.map((tile, index) => {
-                    // Match the reference images - all tiles should be vertical (portrait)
-                    const isRotated = false; // Always vertical like in the reference images
-                    
-                    return (
-                      <div 
-                        key={tile.id} 
-                        className={`bg-white rounded-lg border-2 border-black shadow-xl flex items-center justify-center relative flex-shrink-0 transition-all duration-500 hover:scale-105 w-12 h-24 flex-col`}
-                        style={{
-                          boxShadow: `
-                            0 10px 25px rgba(0,0,0,0.3),
-                            inset 0 1px 0 rgba(255,255,255,0.8),
-                            inset 0 -1px 0 rgba(0,0,0,0.2)
-                          `,
-                          animation: `cardDrop 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94) ${index * 0.1}s both`
-                        }}
-                      >
-                        {/* First half dots */}
-                        <div className="flex-1 flex items-center justify-center">
-                          <div className="grid grid-cols-3 gap-0.5 p-1.5">
-                            {Array.from({ length: tile.top }, (_, i) => (
-                              <div key={i} className="w-1.5 h-1.5 bg-red-600 rounded-full"></div>
-                            ))}
-                          </div>
-                        </div>
-                        
-                        {/* Center divider - Red line */}
-                        <div className="w-full h-0.5 bg-red-600"></div>
-                        
-                        {/* Second half dots */}
-                        <div className="flex-1 flex items-center justify-center">
-                          <div className="grid grid-cols-3 gap-0.5 p-1.5">
-                            {Array.from({ length: tile.bottom }, (_, i) => (
-                              <div key={i} className="w-1.5 h-1.5 bg-red-600 rounded-full"></div>
-                            ))}
-                          </div>
-                        </div>
-                      </div>
-                    );
-                  })
-                )}
+                        ) : (
+                          gameState.board.map((tile, index) => {
+                            return (
+                              <div 
+                                key={tile.id} 
+                                className={`bg-white rounded-lg border-2 border-black shadow-xl flex items-center justify-center relative flex-shrink-0 transition-all duration-500 hover:scale-105 w-12 h-24`}
+                                style={{
+                                  boxShadow: `
+                                    0 10px 25px rgba(0,0,0,0.3),
+                                    inset 0 1px 0 rgba(255,255,255,0.8),
+                                    inset 0 -1px 0 rgba(0,0,0,0.2)
+                                  `,
+                                  animation: `cardDrop 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94) ${index * 0.1}s both`
+                                }}
+                              >
+                                {/* Domino Asset Image */}
+                                <img 
+                                  src={getDominoAsset(tile.top, tile.bottom)}
+                                  alt={`${tile.top}-${tile.bottom}`}
+                                  className="w-full h-full object-cover rounded-lg"
+                                  style={{
+                                    filter: 'drop-shadow(0 2px 4px rgba(0,0,0,0.3))'
+                                  }}
+                                />
+                              </div>
+                            );
+                          })
+                        )}
               </div>
               
               {/* Right Drop Zone */}
@@ -1449,17 +1299,10 @@ const DominoGameReference: React.FC<DominoGameReferenceProps> = ({ playerData, o
           {/* Enhanced Player Cards - Curved Layout Following Table */}
           <div className="absolute bottom-24 left-1/2 transform -translate-x-1/2 z-20 w-full max-w-6xl">
             <div className="flex flex-col items-center">
-              {/* Enhanced Human player cards with curved positioning */}
+              {/* Human player cards - Flat layout */}
               <div className="relative">
-                <div 
-                  className="flex gap-2 mb-2 max-w-full overflow-x-auto px-4 py-6"
-                  style={{
-                    transform: 'perspective(1000px) rotateX(15deg)',
-                    transformOrigin: 'center bottom'
-                  }}
-                >
+                <div className="flex gap-2 mb-2 max-w-full overflow-x-auto px-4 py-6">
                   {humanPlayer?.cards.map((tile, index) => {
-                    const cardAngle = (index - (humanPlayer.cards.length - 1) / 2) * 3; // Curve cards slightly
                     return (
                       <SimpleCardBounce key={tile.id} delay={index * 0.1}>
                         <div
@@ -1472,7 +1315,6 @@ const DominoGameReference: React.FC<DominoGameReferenceProps> = ({ playerData, o
                             ${!isMyTurn ? 'cursor-not-allowed opacity-60' : 'cursor-grab active:cursor-grabbing'}
                           `}
                           style={{
-                            transform: `rotate(${cardAngle}deg) translateY(${Math.abs(cardAngle) * 2}px)`,
                             boxShadow: `
                               0 15px 35px rgba(0,0,0,0.4),
                               inset 0 2px 0 rgba(255,255,255,0.9),
@@ -1489,26 +1331,15 @@ const DominoGameReference: React.FC<DominoGameReferenceProps> = ({ playerData, o
                             </div>
                           )}
                           
-                          {/* Top half dots with shadow - Red dots */}
-                          <div className="flex-1 flex items-center justify-center z-10">
-                            <div className="grid grid-cols-3 gap-0.5 p-2">
-                              {Array.from({ length: tile.top }, (_, i) => (
-                                <div key={i} className="w-2 h-2 bg-red-600 rounded-full shadow-md" style={{ filter: 'drop-shadow(0 1px 2px rgba(0, 0, 0, 0.5))' }}></div>
-                              ))}
-                            </div>
-                          </div>
-                          
-                          {/* Center divider - Red line */}
-                          <div className="w-full h-0.5 bg-red-600 z-10"></div>
-                          
-                          {/* Bottom half dots with shadow - Red dots */}
-                          <div className="flex-1 flex items-center justify-center z-10">
-                            <div className="grid grid-cols-3 gap-0.5 p-2">
-                              {Array.from({ length: tile.bottom }, (_, i) => (
-                                <div key={i} className="w-2 h-2 bg-red-600 rounded-full shadow-md" style={{ filter: 'drop-shadow(0 1px 2px rgba(0, 0, 0, 0.5))' }}></div>
-                              ))}
-                            </div>
-                          </div>
+                          {/* Domino Asset Image */}
+                          <img 
+                            src={getDominoAsset(tile.top, tile.bottom)}
+                            alt={`${tile.top}-${tile.bottom}`}
+                            className="w-full h-full object-cover rounded-lg z-10"
+                            style={{
+                              filter: 'drop-shadow(0 2px 4px rgba(0,0,0,0.3))'
+                            }}
+                          />
                         </div>
                       </SimpleCardBounce>
                     )
@@ -1526,25 +1357,29 @@ const DominoGameReference: React.FC<DominoGameReferenceProps> = ({ playerData, o
               {gameState.players.map((player, index) => (
                 <div key={player.id} className="flex items-center gap-2">
                   <div className="text-white font-bold text-lg" style={{ fontFamily: 'Playfair Display, serif', textShadow: '0 0 6px rgba(255, 215, 0, 0.5)' }}>{player.cardCount}</div>
-                  <div className="w-6 h-8 bg-white rounded border-2 border-black flex items-center justify-center">
-                    <div className="grid grid-cols-2 gap-0.5">
-                      <div className="w-1 h-1 bg-red-600 rounded-full"></div>
-                      <div className="w-1 h-1 bg-red-600 rounded-full"></div>
-                      <div className="w-1 h-1 bg-red-600 rounded-full"></div>
-                      <div className="w-1 h-1 bg-red-600 rounded-full"></div>
-                    </div>
+                  <div className="w-6 h-8 bg-white rounded border-2 border-black flex items-center justify-center overflow-hidden">
+                    <img 
+                      src="/images/d1.png" 
+                      alt="domino" 
+                      className="w-full h-full object-cover"
+                    />
                   </div>
                   {player.cardCount === 2 && (
-                    <div className="w-6 h-8 bg-white rounded border-2 border-black flex items-center justify-center">
-                      <div className="grid grid-cols-2 gap-0.5">
-                        <div className="w-1 h-1 bg-red-600 rounded-full"></div>
-                        <div className="w-1 h-1 bg-red-600 rounded-full"></div>
-                      </div>
+                    <div className="w-6 h-8 bg-white rounded border-2 border-black flex items-center justify-center overflow-hidden">
+                      <img 
+                        src="/images/d2.png" 
+                        alt="domino" 
+                        className="w-full h-full object-cover"
+                      />
                     </div>
                   )}
                   {player.cardCount === 1 && (
-                    <div className="w-6 h-8 bg-white rounded border-2 border-black flex items-center justify-center">
-                      <div className="w-1 h-1 bg-red-600 rounded-full"></div>
+                    <div className="w-6 h-8 bg-white rounded border-2 border-black flex items-center justify-center overflow-hidden">
+                      <img 
+                        src="/images/d3.png" 
+                        alt="domino" 
+                        className="w-full h-full object-cover"
+                      />
                     </div>
                   )}
                   {player.cardCount === 0 && (
